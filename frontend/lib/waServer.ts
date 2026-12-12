@@ -1,7 +1,8 @@
 // Server only: WhatsApp campaign sending and webhook checks. The database functions it calls
-// (marketing.wa_srv_*) need the server key (EINVOICE_SERVER_KEY), so the browser can never reach them.
+// (marketing.wa_srv_*) need the messaging server key (lib/serverKeys), so the browser can never reach them.
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { serverRpc } from './serverRpc';
+import { serviceKey, type ServerService } from './serverKeys';
 
 export const GRAPH_VERSION = 'v26.0';
 const GRAPH_URL = `https://graph.facebook.com/${GRAPH_VERSION}`;
@@ -9,10 +10,8 @@ const GRAPH_URL = `https://graph.facebook.com/${GRAPH_VERSION}`;
 // Meta's rate limit errors can arrive as HTTP 400. The send was refused, so retrying is safe.
 const RATE_LIMIT_CODES = new Set([80007, 130429, 131056]);
 
-export const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  return key.length >= 32 ? key : '';
-};
+// The p_key for a service's database functions (lib/serverKeys); '' when none is set
+export const serverKey = (service: ServerService = 'messaging') => serviceKey(service);
 
 export const sameSecret = (a: string, b: string) => {
   const x = Buffer.from(a || '');

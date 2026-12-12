@@ -1,10 +1,11 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
+import { serviceKey } from '@/lib/serverKeys';
 
 // POST /api/docs/sign-finalize { tenant, request }
 // Makes the signed copy and certificate of completion again for a finished request whose copy failed.
 // The person must be able to open the request (docs.sign_get checks that); the rebuild itself runs in the Supabase
-// Edge Function "esign", which only accepts it with ErpJoy's server key.
+// Edge Function "esign", which only accepts it with ErpJoy's documents key (SERVER_KEY_DOCS).
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -15,8 +16,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     limit(`sign-finalize:${subOf(token) || token.slice(-16)}`, 6);
     const request = String(req.body?.request || '');
     if (!UUID.test(request)) throw new RouteError('Request not found');
-    const key = process.env.EINVOICE_SERVER_KEY || '';
-    if (key.length < 32) throw new RouteError('Signed copies can’t be made on this server yet', 503);
+    const key = serviceKey('docs');
+    if (!key) throw new RouteError('Signed copies can’t be made on this server yet', 503);
     const { data: detail, error } = await db.schema('docs').rpc('sign_get', { p_tenant: tenant, p_request: request });
     if (error || !detail) throw new RouteError(error?.message || 'Request not found', 404);
     if (detail.status !== 'completed') throw new RouteError('Everyone has to sign first');

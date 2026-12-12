@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { BUILT_IN, checkPayment, startPayment } from '@/lib/payAdapters';
 import { publicUrl } from '@/lib/publicAddress';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
+import { serviceKey } from '@/lib/serverKeys';
 
 // POST /api/pos/charge
 //   { tenant, action: 'start', amount, reference }   -> { id, status, pay_url }
@@ -15,15 +16,15 @@ import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 //              description, mode} to their create URL and GET their status URL, sending their key in
 //              the header they name. Their answer needs { id, status } and optionally { pay_url }.
 // The provider key is read from Vault by commerce.card_server_context, which only answers this server
-// (EINVOICE_SERVER_KEY). The browser never sees it. Every attempt is logged in commerce.card_payments.
+// (payments server key). The browser never sees it. Every attempt is logged in commerce.card_payments.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ZERO_DECIMAL = new Set(['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF']);
 type Status = 'pending' | 'approved' | 'declined' | 'cancelled' | 'failed';
 
 const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new RouteError('Card payments aren’t switched on for this server yet', 503);
+  const key = serviceKey('payments');
+  if (!key) throw new RouteError('Card payments aren’t switched on for this server yet', 503);
   return key;
 };
 

@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { Context, handle, HttpError, sameSecret, sendClaimed, serverKey, serviceClient, srv } from '@/lib/zatca/server';
+import { wakeKey } from '@/lib/serverKeys';
 
 // The retry queue. The database wakes this every 5 minutes when something is waiting
 // (einvoice.kick_queue, through pg_cron and pg_net, with the X-Einvoice-Key header); a Vercel cron
@@ -9,10 +10,11 @@ import { Context, handle, HttpError, sameSecret, sendClaimed, serverKey, service
 export const config = { maxDuration: 60 };
 
 export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
-  const key = serverKey();
+  serverKey(); // 503 when e-invoicing isn't set up on this server
+  const wake = wakeKey();
   const given = String(req.headers['x-einvoice-key'] || '');
   const cron = process.env.CRON_SECRET && sameSecret(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
-  if (!(given && sameSecret(given, key)) && !cron) throw new HttpError(401, 'Not allowed');
+  if (!(given && sameSecret(given, wake)) && !cron) throw new HttpError(401, 'Not allowed');
 
   const db = serviceClient();
   const started = Date.now();

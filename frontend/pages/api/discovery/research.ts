@@ -3,7 +3,8 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { researchAiConnected as aiConnected, usageLimitMessage, researchAiKey as aiKey } from '@/lib/claude';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
-import { sameSecret, serverKey } from '@/lib/waServer';
+import { sameSecret } from '@/lib/waServer';
+import { serviceKey, wakeKey } from '@/lib/serverKeys';
 
 // POST /api/discovery/research
 //   signed in:  { tenant, mode?: 'research' | 'watch' | 'new' }  -> { found, added, merged, in_crm, dropped, searches, cost }
@@ -245,7 +246,7 @@ const finishArgs = (o: Outcome) => ({
 });
 
 async function nightly(req: NextApiRequest, res: NextApiResponse) {
-  const key = serverKey();
+  const key = wakeKey();
   if (!key) return res.status(503).json({ error: 'Nightly research isn’t switched on for this server yet' });
   const given = String(req.headers['x-einvoice-key'] || '');
   if (!(given && sameSecret(given, key))) return res.status(403).json({ error: 'Not allowed' });
@@ -253,8 +254,8 @@ async function nightly(req: NextApiRequest, res: NextApiResponse) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return res.status(503).json({ error: 'The database connection isn’t configured on this server' });
   // The shared key only wakes this route; the database accepts the discovery service's own key (3212/3213)
-  const dbKey = process.env.SERVER_KEY_DISCOVERY || '';
-  if (dbKey.length < 32) return res.status(503).json({ error: 'SERVER_KEY_DISCOVERY isn’t set on this server' });
+  const dbKey = serviceKey('discovery');
+  if (!dbKey) return res.status(503).json({ error: 'SERVER_KEY_DISCOVERY isn’t set on this server' });
   const db: SupabaseClient = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
   const ctx = await dcall<Ctx | null>(db, 'research_srv_next', { p_key: dbKey });
   if (!ctx) return res.status(200).json({ due: 0 });

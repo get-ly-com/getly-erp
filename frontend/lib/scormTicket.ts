@@ -10,6 +10,7 @@
 // change it) and holds: the company, the course, the person, when it ends, and the person's sign-in
 // token. It only ever opens files of that one course.
 import { createCipheriv, createDecipheriv, createHmac, randomBytes } from 'crypto';
+import { wakeKey } from './serverKeys';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { RouteError } from '@/lib/serverDb';
 
@@ -27,7 +28,7 @@ export const TICKET_HOURS = 8;
 // SCORM_TICKET_SECRET seals tickets; without it a key is derived from a secret the server already has.
 const sealKey = () => {
   const own = process.env.SCORM_TICKET_SECRET || '';
-  const base = own.length >= 32 ? own : (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.EINVOICE_SERVER_KEY || '');
+  const base = own.length >= 32 ? own : (process.env.SUPABASE_SERVICE_ROLE_KEY || wakeKey());
   if (base.length < 32) throw new RouteError('Courses can’t be opened on this server yet. An administrator needs to set SCORM_TICKET_SECRET.', 503);
   return createHmac('sha256', base).update('getly-scorm-ticket-v1').digest();
 };

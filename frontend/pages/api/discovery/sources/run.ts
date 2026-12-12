@@ -3,19 +3,20 @@ import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
 import { sourceByCode, type SourceCode } from '@/lib/discoverySources/catalogue';
 import { runAdapter, type Ctx } from '@/lib/discoverySources/adapters';
+import { serviceKey } from '@/lib/serverKeys';
 
 // POST /api/discovery/sources/run  { tenant, code, action: 'test' | 'run', input?, prospect? }
 // test: one tiny query (two results at most), nothing saved. run: up to 20 results saved as
 // prospects with evidence (or contacts, for enrichment sources).
-// discovery.source_server_begin checks the server key (EINVOICE_SERVER_KEY), the person's role and
+// discovery.source_server_begin checks the discovery server key, the person's role and
 // the company's daily cap in SQL, then hands over that source's key from Vault for this run only.
 // Every outbound call is logged with discovery.source_server_log. The browser never sees a key.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new RouteError('Data sources aren’t switched on for this server yet', 503);
+  const key = serviceKey('discovery');
+  if (!key) throw new RouteError('Data sources aren’t switched on for this server yet', 503);
   return key;
 };
 

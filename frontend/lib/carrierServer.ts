@@ -1,12 +1,15 @@
 // Server only: the courier routes' database calls. Person-facing calls go through the signed-in client;
 // the poller and webhook call the procure.courier_srv_* functions with the anon key plus the server key
-// (EINVOICE_SERVER_KEY), so the provider keys they hand out never reach a browser.
+// (the logistics key, lib/serverKeys), so the provider keys they hand out never reach a browser.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { carrierFor, CarrierError } from './carriers';
 import type { LabelFormat, LabelRef } from './carriers';
 import { RouteError } from './serverDb';
+import { serverKey as keyFor } from './waServer';
 
-export { sameSecret, serverKey } from './waServer';
+export { sameSecret } from './waServer';
+// The logistics key (procure.courier_*); '' when none is set
+export const serverKey = () => keyFor('logistics');
 
 const BASE = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/+$/, '');
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';

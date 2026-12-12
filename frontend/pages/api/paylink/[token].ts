@@ -2,20 +2,21 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { GATEWAY_NAME, checkPayment, startPayment, type Ctx } from '@/lib/payAdapters';
 import { RouteError, appOrigin, clientIp, limitShared, sendError, shortHash, userClient } from '@/lib/serverDb';
+import { serviceKey } from '@/lib/serverKeys';
 
 // Public invoice "Pay now", through the company's OWN payment gateway (migration 953).
 //   GET  /api/paylink/:token          -> invoice details + whether it can be paid online
 //   GET  /api/paylink/:token?check=1  -> also asks the gateway about payments started here, records any that are paid
 //   POST /api/paylink/:token { phone? } -> starts a payment at the gateway, returns { url } (or a phone prompt for M-Pesa)
-// The customer is not signed in. Every database step needs the server key (EINVOICE_SERVER_KEY), so the
+// The customer is not signed in. Every database step needs the payments server key, so the
 // browser can never read the gateway key or mark an invoice paid. A payment is only recorded after the
 // gateway itself says that exact payment was paid.
 
 const TOKEN = /^[0-9a-f]{64}$/;
 
 const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new RouteError('Online payments aren’t switched on for this server yet', 503);
+  const key = serviceKey('payments');
+  if (!key) throw new RouteError('Online payments aren’t switched on for this server yet', 503);
   return key;
 };
 

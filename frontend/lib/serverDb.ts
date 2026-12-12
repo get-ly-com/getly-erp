@@ -3,7 +3,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { createHash } from 'crypto';
-import { serverKey } from '@/lib/zatca/server';
+import { anyServiceKey } from '@/lib/serverKeys';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -84,7 +84,7 @@ export const shortHash = (value: string) => createHash('sha256').update(value).d
 export async function limitShared(bucket: string, max: number, seconds: number) {
   let allowed: boolean | null = null;
   try {
-    const { data, error } = await userClient('').rpc('srv_rate_hit', { p_key: serverKey(), p_bucket: bucket.slice(0, 200), p_max: max, p_seconds: seconds });
+    const { data, error } = await userClient('').rpc('srv_rate_hit', { p_key: anyServiceKey(), p_bucket: bucket.slice(0, 200), p_max: max, p_seconds: seconds });
     if (!error && typeof data === 'boolean') allowed = data;
   } catch { /* fall back below */ }
   if (allowed === null) return limit(bucket, Math.max(1, Math.ceil((max * 60) / seconds)));

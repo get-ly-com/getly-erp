@@ -16,7 +16,7 @@ const CACHE = new Map<string, { at: number; ctx: { provider: string; google_key:
 async function contextFor(slug: string) {
   const hit = CACHE.get(slug);
   if (hit && Date.now() - hit.at < 60000) return hit.ctx;
-  const { data, error } = await userClient('').schema('commerce').rpc('shop_address_context', { p_key: serverKey(), p_slug: slug });
+  const { data, error } = await userClient('').schema('commerce').rpc('shop_address_context', { p_key: serverKey('payments'), p_slug: slug });
   if (error) throw new Error('off');
   const ctx = { provider: String(data?.provider || 'off'), google_key: data?.google_key ? String(data.google_key) : null };
   CACHE.set(slug, { at: Date.now(), ctx });

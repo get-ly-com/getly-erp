@@ -1,21 +1,22 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
+import { serviceKey } from '@/lib/serverKeys';
 
 // POST /api/discovery/contacts
 //   { tenant, action: 'search', domain, company?, prospect? } -> { saved, contacts }
 //   { tenant, action: 'verify', contact }                     -> { contact }
 // Looks up people at a company through the company's own Hunter.io account (pay per use, their key).
 // Only Hunter's official API is called; nothing is scraped. The key is read from Vault by
-// discovery.enrich_server_context, which only answers this server (EINVOICE_SERVER_KEY), and it is
+// discovery.enrich_server_context, which only answers this server (discovery server key), and it is
 // sent in the X-API-KEY header, never in a URL. The browser never sees it.
 
 const HUNTER = 'https://api.hunter.io/v2';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new RouteError('Contact lookup isn’t switched on for this server yet', 503);
+  const key = serviceKey('discovery');
+  if (!key) throw new RouteError('Contact lookup isn’t switched on for this server yet', 503);
   return key;
 };
 

@@ -5,6 +5,7 @@ import { aiForServer, aiIfOn } from '@/lib/aiGate';
 import { RouteError, appOrigin, call as pcall, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { noStore } from '@/lib/serverRpc';
 import { GRAPH_VERSION, sameSecret, serverKey } from '@/lib/waServer';
+import { wakeKey } from '@/lib/serverKeys';
 
 // POST /api/morning/run
 // Three callers:
@@ -37,7 +38,8 @@ async function sendWhatsapp(phone: string, body: string) {
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   noStore(res);
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
-  const key = serverKey();
+  const key = serverKey('automations');
+  const wake = wakeKey();
   const given = String(req.headers['x-einvoice-key'] || '');
   const cron = !!process.env.CRON_SECRET && sameSecret(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
   const site = origin(req);
@@ -65,7 +67,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // ---- Server: everyone who is due ----
     if (!key) return res.status(503).json({ error: 'Morning summaries aren’t switched on for this server yet' });
-    if (!cron && !sameSecret(given, key)) return res.status(403).json({ error: 'Not allowed' });
+    if (!cron && !sameSecret(given, wake)) return res.status(403).json({ error: 'Not allowed' });
     const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false, autoRefreshToken: false } }).schema('planning');
     const rpc = async <T = any>(name: string, args: Record<string, unknown>): Promise<T> => {
       const { data, error } = await db.rpc(name, { p_key: key, ...args });

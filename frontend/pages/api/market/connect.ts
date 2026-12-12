@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { StripeError, stripe, toMinor } from '@/lib/issuing';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
+import { serviceKey } from '@/lib/serverKeys';
 
 // POST /api/market/connect — Stripe Connect payouts for marketplace sellers, on the company's own Stripe
 // account (the one saved for card payments). Separate charges and transfers: buyers pay the company as
@@ -11,13 +12,13 @@ import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 //   { tenant, action: 'refresh', seller }     read the account back from Stripe: can it receive transfers yet?
 //   { tenant, action: 'transfer', payout? }   send every payout that's due (or one), each exactly once
 // The Stripe key is read from Vault by market.connect_context, which only answers this server
-// (EINVOICE_SERVER_KEY) and only for an owner or admin.
+// (payments server key) and only for an owner or admin.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new RouteError('Stripe Connect isn’t switched on for this server yet', 503);
+  const key = serviceKey('payments');
+  if (!key) throw new RouteError('Stripe Connect isn’t switched on for this server yet', 503);
   return key;
 };
 

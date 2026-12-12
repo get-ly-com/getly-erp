@@ -5,6 +5,7 @@ import { Awaiting, findReplies, freshToken } from '@/lib/crmReplies';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { noStore } from '@/lib/serverRpc';
 import { sameSecret, serverKey } from '@/lib/waServer';
+import { wakeKey } from '@/lib/serverKeys';
 
 // POST /api/crm/email-replies (migration 872)
 // Looks in connected Gmail / Outlook mailboxes for replies to CRM emails. A reply is recorded on the
@@ -28,13 +29,14 @@ async function rpc(db: any, name: string, args: Record<string, unknown>) {
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   noStore(res);
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
-  const key = serverKey();
+  const key = serverKey('messaging');
+  const wake = wakeKey();
   const given = String(req.headers['x-einvoice-key'] || '');
 
   try {
     // ---- Background check ----
     if (given) {
-      if (!key || !sameSecret(given, key)) return res.status(403).json({ error: 'Not allowed' });
+      if (!key || !sameSecret(given, wake)) return res.status(403).json({ error: 'Not allowed' });
       const srv = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
       const due: any[] = (await rpc(srv, 'email_reply_srv_due', { p_key: key, p_limit: 20 })) || [];
       let replies = 0;

@@ -36,7 +36,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const k = String((req.method === 'POST' ? req.body?.k : req.query.k) || '');
   const link = readLink(k);
   if (link.ok === false) return res.status(400).send(page('Link not valid', `<h1>That link doesn’t work</h1><p>${esc(link.error)}</p>`, 'bad'));
-  const key = serverKey();
+  const key = serverKey('automations');
   if (!key) return res.status(503).send(page('Not set up', '<h1>Not switched on</h1><p>This server can’t act on links yet.</p>', 'bad'));
   const c = link.claims;
   const verb = c.a ? 'Approve' : 'Reject';
