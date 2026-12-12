@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AgentProfiles from '@/components/AgentProfiles';
 import AgentOrg from '@/components/AgentOrg';
 import AgentLearning from '@/components/AgentLearning';
-import AutoDoneAgents, { isAutoDone } from '@/components/AutoDoneAgents';
+import AutoDoneAgents, { AUTO_ACT_AGENTS, isAutoDone } from '@/components/AutoDoneAgents';
 import { FilterPills, SortTh, useSort } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CollectionsDrafts from '@/components/CollectionsDrafts';
@@ -120,7 +120,6 @@ function Agents() {
   const [vendors, setVendors] = useState<{ id: string; name: string }[]>([]);
   const [limits, setLimits] = useState<Limits | null>(null);
   const [names, setNames] = useState<Record<string, string>>({});
-  const [autoAct, setAutoAct] = useState(false);
   const busy = useSubmit();
 
   const load = useCallback(async () => {
@@ -132,11 +131,9 @@ function Agents() {
   useEffect(() => {
     if (!account?.tenantId) return;
     load();
-    // Names for agents the page has no card for, and whether this company is in the auto pilot
+    // Names for agents the page has no card for (planning.agent_registry is readable by everyone signed in)
     getSupabase().schema('planning').from('agent_registry').select('key, name')
       .then(({ data: rows }) => setNames(Object.fromEntries((rows || []).map((r: any) => [r.key, r.name]))));
-    getSupabase().schema('planning').from('auto_act_tenants').select('tenant_id').eq('tenant_id', account.tenantId).maybeSingle()
-      .then(({ data: row }) => setAutoAct(!!row));
     rpc<any[]>('accounting', 'vendor_list').then((list) => setVendors((list || []).filter((v) => v.is_active !== false))).catch(() => setVendors([]));
   }, [account?.tenantId, load]);
 
@@ -172,6 +169,9 @@ function Agents() {
   const pending = (data?.proposals || []).filter((x) => x.status === 'pending');
   const autoDone = (data?.proposals || []).filter(isAutoDone);
   const past = (data?.proposals || []).filter((x) => x.status !== 'pending' && !isAutoDone(x));
+  // Only companies in the auto pilot (planning.auto_act_tenants) can put a to-do-only agent on auto,
+  // so an active auto policy for one of them means agents here act on their own.
+  const autoAct = !!limits?.policies.some((x) => AUTO_ACT_AGENTS.includes(x.agent) && x.mode === 'auto' && !x.paused);
   const nameOf = (key: string) => AGENTS[key as AgentKey]?.name || names[key] || key;
   const pastShown = past.filter((x) => pastFilter === 'all' || x.status === pastFilter);
   const pastStatuses = Array.from(new Set(past.map((x) => x.status)));
