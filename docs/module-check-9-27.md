@@ -158,6 +158,6 @@ Total: 2,569 functions checked, 837 cross-company links checked, 0 cross-company
 | 5050_module_check_procure.sql | 4afb81795 | POs from approved purchase requests and awarded RFQs (and their bills) get the default VAT rate | Every company raising POs from requests/RFQs with a default or single active tax rate | 4903 (now live) |
 | 5051_procure_calloff_default_vat.sql | see git log | Call-off POs from blanket orders (and their bills) get the default VAT rate when the blanket line has none | Every company calling off blanket orders whose lines lack a tax rate (all 6 lines in prod today carry one) | 4903 (live) |
 
-Status 2026-12-12: 5000, 5020 and 5050 were APPLIED LIVE (one batch migration `module_check_5000_5020_5050`). 5051 is committed only.
+Status 2026-12-12: 5000, 5020 and 5050 were APPLIED LIVE (one batch migration `module_check_5000_5020_5050`); 5051 APPLIED LIVE as `procure_calloff_default_vat_5051`. Nothing is waiting.
 
 5051 rolled-back test (Test Cool Air HVAC): before, call-off PO-0001 = 1,000 with no tax rate; after, PO 1,050, BILL-0001 1,000 + 50 = 1,050, approve posts Dr 6000 1,000 / Dr 2100 50 / Cr 2000 1,050, TB 1,050 = 1,050; applying twice patches once.
