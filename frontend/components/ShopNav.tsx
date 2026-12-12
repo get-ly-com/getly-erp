@@ -13,6 +13,7 @@ export const SECTIONS = [
   { name: 'Tickets and rentals', path: '/dashboard/shop/tickets' },
   { name: 'Orders', path: '/dashboard/shop/orders' },
   { name: 'Returns', path: '/dashboard/shop/returns' },
+  { name: 'Orders to check', path: '/dashboard/shop/order-checks' },
   { name: 'Customers', path: '/dashboard/shop/customers' },
   { name: 'Tables', path: '/dashboard/shop/floor' },
   { name: 'Kitchen', path: '/dashboard/shop/kitchen' },
