@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AgentProfiles from '@/components/AgentProfiles';
 import AgentOrg from '@/components/AgentOrg';
 import AgentLearning from '@/components/AgentLearning';
+import AutoDoneAgents, { isAutoDone } from '@/components/AutoDoneAgents';
 import { FilterPills, SortTh, useSort } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CollectionsDrafts from '@/components/CollectionsDrafts';
@@ -17,6 +18,7 @@ import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { Centre, measure } from '@/lib/command';
 import { rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
 import { money } from '@/lib/planning';
 import { PortfolioData } from '@/lib/portfolio';
 import { Market, Overview, cockpitWeeks, forecast } from '@/lib/treasury';
@@ -27,7 +29,8 @@ import b from '@/styles/brain.module.css';
 
 // Agents prepare work; people decide. Each run writes a proposal. Nothing happens until an owner
 // or admin approves it, unless the company turns on auto-run for collections or purchasing with a
-// limit. Every step (run, approval, change, result) is kept in the audit trail below.
+// limit, or the company is in the auto pilot (planning.auto_act_tenants), where agents that only add
+// to-dos act on their own and can be undone ("Done on its own"). Every step (run, approval, change, result) is kept in the audit trail below.
 
 export default function AgentsPage() {
   return <AppShell><Agents /></AppShell>;
@@ -41,7 +44,7 @@ const isRegistry = (a: string): a is RegistryKey => (REGISTRY as readonly string
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
   id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
-  status: 'pending' | 'approved' | 'rejected' | 'done' | 'failed' | 'expired'; created_at: string; created_by_email: string | null;
+  status: 'pending' | 'approved' | 'rejected' | 'done' | 'failed' | 'expired'; created_at: string; executed_at: string | null; created_by_email: string | null;
   decided_by_email: string | null; decided_at: string | null; decision_note: string | null; skipped: string[]; auto: boolean; result: any;
 };
 type Data = {
@@ -116,6 +119,8 @@ function Agents() {
   const [pastFilter, setPastFilter] = useState<'all' | Proposal['status']>('all');
   const [vendors, setVendors] = useState<{ id: string; name: string }[]>([]);
   const [limits, setLimits] = useState<Limits | null>(null);
+  const [names, setNames] = useState<Record<string, string>>({});
+  const [autoAct, setAutoAct] = useState(false);
   const busy = useSubmit();
 
   const load = useCallback(async () => {
@@ -127,6 +132,11 @@ function Agents() {
   useEffect(() => {
     if (!account?.tenantId) return;
     load();
+    // Names for agents the page has no card for, and whether this company is in the auto pilot
+    getSupabase().schema('planning').from('agent_registry').select('key, name')
+      .then(({ data: rows }) => setNames(Object.fromEntries((rows || []).map((r: any) => [r.key, r.name]))));
+    getSupabase().schema('planning').from('auto_act_tenants').select('tenant_id').eq('tenant_id', account.tenantId).maybeSingle()
+      .then(({ data: row }) => setAutoAct(!!row));
     rpc<any[]>('accounting', 'vendor_list').then((list) => setVendors((list || []).filter((v) => v.is_active !== false))).catch(() => setVendors([]));
   }, [account?.tenantId, load]);
 
@@ -160,7 +170,9 @@ function Agents() {
   if (error) return <div className="stack"><div className="card"><ErrorNotice title="Agents didn’t load" message={error} onRetry={load} /></div></div>;
 
   const pending = (data?.proposals || []).filter((x) => x.status === 'pending');
-  const past = (data?.proposals || []).filter((x) => x.status !== 'pending');
+  const autoDone = (data?.proposals || []).filter(isAutoDone);
+  const past = (data?.proposals || []).filter((x) => x.status !== 'pending' && !isAutoDone(x));
+  const nameOf = (key: string) => AGENTS[key as AgentKey]?.name || names[key] || key;
   const pastShown = past.filter((x) => pastFilter === 'all' || x.status === pastFilter);
   const pastStatuses = Array.from(new Set(past.map((x) => x.status)));
   const base = data?.base || 'USD';
@@ -171,7 +183,9 @@ function Agents() {
         <div>
           <nav aria-label="Breadcrumb" className="muted small"><Link href="/dashboard/brain">Brain</Link></nav>
           <h1>Agents</h1>
-          <p className="muted">They prepare the routine work. You approve it. Nothing is sent, ordered or moved until you do.</p>
+          <p className="muted">{autoAct
+            ? 'They prepare the routine work. Agents that only add to-dos act on their own, and you can undo what they did. Everything else waits for your approval: nothing is sent, ordered or moved until you approve it.'
+            : 'They prepare the routine work. You approve it. Nothing is sent, ordered or moved until you do.'}</p>
         </div>
       </div>
 
@@ -223,6 +237,11 @@ function Agents() {
         </div>
       </Card>
 
+      {data && (autoAct || autoDone.length > 0) && (
+        <AutoDoneAgents items={autoDone} manager={manager} onChanged={load}
+          agentName={(key) => names[key] || AGENTS[key as AgentKey]?.name || key} />
+      )}
+
       {past.length > 0 && (
         <Card title="Decided" aside="Last 90 days">
           {pastStatuses.length > 1 && <FilterPills<"all" | Proposal["status"]> label="Show decided proposals" value={pastFilter} onChange={setPastFilter} options={[{ id: 'all' as const, label: 'All', count: past.length },
@@ -236,7 +255,7 @@ function Agents() {
                   <tr key={x.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open ${x.title}`}
                     onClick={() => setOpenPast(x)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenPast(x); } }}>
                     <td className="wrap">{x.title}{x.auto && <span className="chip">Auto-run</span>}</td>
-                    <td className={b.hideSm}>{AGENTS[x.agent].name}</td>
+                    <td className={b.hideSm}>{nameOf(x.agent)}</td>
                     <td className="wrap"><span className={`badge ${STATUS_PILL[x.status]}`}>{STATUS_TEXT[x.status]}</span> <span className="muted small">{x.result?.message || x.result?.error || x.decision_note || ''}</span></td>
                     <td className={`muted small ${b.hideSm}`}>{x.decided_at ? `${when(x.decided_at)}${x.decided_by_email ? ` by ${x.decided_by_email}` : ''}` : when(x.created_at)}</td>
                   </tr>
@@ -244,7 +263,7 @@ function Agents() {
               </tbody>
             </table>
           </div>
-          <Drawer open={!!openPast} title={openPast?.title} subtitle={openPast ? AGENTS[openPast.agent].name : ''} onClose={() => setOpenPast(null)}
+          <Drawer open={!!openPast} title={openPast?.title} subtitle={openPast ? nameOf(openPast.agent) : ''} onClose={() => setOpenPast(null)}
             footer={<Link className="button primary" href="/dashboard/brain/autopilot">See autopilot and track record</Link>}>
             {openPast && (
               <dl className="stack">
@@ -319,7 +338,7 @@ function Performance({ data }: { data: Data }) {
     if (r.rate !== null && r.rate < 50) alerts.push({ key: `${r.key}-rate`, tone: 'warn', title: `${name}: only ${r.rate}% of proposals approved`, agent: name, at: null });
   }
   for (const x of data.proposals.filter((p) => p.status === 'failed').slice(0, 3)) {
-    alerts.push({ key: x.id, tone: 'danger', title: `${AGENTS[x.agent].name}: ${x.title} couldn’t be carried out`, agent: AGENTS[x.agent].name, at: x.decided_at });
+    alerts.push({ key: x.id, tone: 'danger', title: `${AGENTS[x.agent]?.name || x.agent}: ${x.title} couldn’t be carried out`, agent: AGENTS[x.agent]?.name || x.agent, at: x.decided_at });
   }
 
   return (
@@ -501,7 +520,7 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
       <div className={p.proposalHead}>
         <div>
           <h3>{x.title}</h3>
-          <div className="muted small">{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</div>
+          <div className="muted small">{AGENTS[x.agent]?.name || x.agent} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</div>
         </div>
         {x.agent !== 'close' && x.agent !== 'triage' && x.agent !== 'stock' && x.agent !== 'ship' && (!isRegistry(x.agent) || Number(x.total) > 0) && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' || x.agent === 'chase' || x.agent === 'renewals' || x.agent === 'quotes' || x.agent === 'season' || x.agent === 'winback' || x.agent === 'margin' || x.agent === 'billcheck' || x.agent === 'prepay' || x.agent === 'markdown' || x.agent === 'payready' || x.agent === 'cashwatch' || isRegistry(x.agent) ? x.total : total, currency)}</strong>}
       </div>
