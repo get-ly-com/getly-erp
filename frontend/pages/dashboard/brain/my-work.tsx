@@ -32,8 +32,11 @@ type Data = {
   counts: { open: number; overdue: number; today: number; proposals: number };
 };
 type Filter = 'all' | 'overdue' | 'today' | 'agents';
-type Role = { role: string; label: string; tasks: number; finished: number; hours: number; top: { agent: string; name: string; tasks: number; hours: number }[] };
-type Saved = { from: string; to: string; hours: number; prepared: number; finished: number; on_its_own: number; roles: Role[] };
+// Same source as the AI staff page (planning.ai_staff_report, 4909), so names and hours match there.
+type Duty = { agent: string; name: string; tasks: number };
+type Staff = { key: string; title: string; tasks: number; finished: number; hours: number; duties: Duty[] };
+type Saved = { from: string; to: string; hours: number; staff: Staff[] };
+const TOP_STAFF = 3;
 
 const LIMIT_TEXT: Record<LimitAgent, { name: string; rule: string }> = {
   timesheet_approve: { name: 'Timesheets', rule: 'Approves submitted hours while the project stays inside its budget hours. Never your own time. Optional cap on hours per person per project.' },
@@ -57,7 +60,7 @@ function MyWork() {
   useEffect(() => { if (tenant) load(); }, [tenant, load]);
   useEffect(() => {
     if (!tenant) return;
-    rpc<Saved>('planning', 'hours_saved', { p_from: null, p_to: null }).then(setSaved, () => setSaved(null));
+    rpc<Saved>('planning', 'ai_staff_report', { p_from: null, p_to: null }).then(setSaved, () => setSaved(null));
   }, [tenant]);
 
   const todos = useMemo(() => (data?.todos || []).filter((t) =>
@@ -195,23 +198,29 @@ function MyWork() {
   );
 }
 
-// Hours-saved ledger (planning.hours_saved, migration 4908). Minutes per task are estimates, and the card says so.
+// AI staff this month: the busiest few staff, with the same names and hours as /dashboard/brain/staff.
+// Minutes per task are estimates, and the card says so.
 function AiStaff({ saved }: { saved: Saved }) {
-  const tasks = saved.prepared + saved.finished;
+  const working = saved.staff.filter((s) => s.tasks > 0).sort((a, b) => b.hours - a.hours || b.tasks - a.tasks);
+  const tasks = working.reduce((n, s) => n + s.tasks, 0);
+  const finished = working.reduce((n, s) => n + s.finished, 0);
   return (
-    <Card title="Your AI staff this month" aside={<Link href="/dashboard/brain/staff">About {saved.hours.toLocaleString()} h saved · see all 27</Link>}>
+    <Card title="Your AI staff this month" aside={<Link href="/dashboard/brain/staff">About {saved.hours.toLocaleString()} h saved · see all {saved.staff.length}</Link>}>
       {tasks === 0 ? (
-        <EmptyState compact icon="sparkle" title="No work counted yet" line="When you approve what the agents prepared, or they finish work inside your limits, the time it saved shows here." />
+        <EmptyState compact icon="sparkle" title="No work counted yet" line="When you approve what the AI staff prepared, or they finish work inside your limits, the time it saved shows here." />
       ) : (
         <>
           <div className="stats">
-            {saved.roles.map((r) => (
-              <UiStat key={r.role} label={r.label} value={`${r.hours.toLocaleString()} h`}
-                note={`${plural(r.tasks, 'task')}${r.finished ? ` · ${r.finished} finished on its own` : ''}${r.top[0] ? ` · most: ${r.top[0].name}` : ''}`} />
-            ))}
+            {working.slice(0, TOP_STAFF).map((s) => {
+              const top = [...s.duties].sort((a, b) => b.tasks - a.tasks)[0];
+              return (
+                <UiStat key={s.key} label={s.title} value={`${s.hours.toLocaleString()} h`}
+                  note={`${plural(s.tasks, 'task')}${s.finished ? ` · ${s.finished} finished on its own` : ''}${top && top.tasks ? ` · most: ${top.name}` : ''}`} />
+              );
+            })}
           </div>
           <p className="muted small" style={{ marginBottom: 0 }}>
-            {plural(saved.prepared, 'task')} prepared for a person{saved.finished ? `, ${saved.finished} finished by agents inside your limits` : ''}, since {formatDate(saved.from)}.
+            {working.length} of {saved.staff.length} AI staff handled {plural(tasks, 'task')}{finished ? `, ${finished} finished inside your limits` : ''}, since {formatDate(saved.from)}.
             Hours are estimates: a few minutes for each task a person would otherwise find and prepare by hand. Turned-down and undone work counts nothing.
           </p>
         </>
