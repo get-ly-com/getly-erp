@@ -18,6 +18,13 @@ import { BEST_TIMES, LOCATIONS, MAX_PAINS, SIZES, TOOLS, briefNote, painsFor, ty
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/onboarding.module.css';
 
+// Came from the free audit page on erpjoy.com (?audit=1): remembered for this tab, so it survives the steps
+const auditFirst = () => {
+  if (typeof window === 'undefined') return false;
+  if (new URLSearchParams(window.location.search).get('audit') === '1') sessionStorage.setItem('ej-audit', '1');
+  return sessionStorage.getItem('ej-audit') === '1';
+};
+
 const STEPS = ['Your business', 'What to fix', 'Your team', 'Your ErpJoy', 'Your price'] as const;
 const PRODUCTS = new Map<string, NavProduct>(
   [...NAV_GROUPS.flatMap((g) => g.items), ...NAV_ADMIN, ...NAV_FOOT].filter((p) => !p.alias).map((p) => [p.key, p])
@@ -74,7 +81,7 @@ export default function Start() {
       const adding = new URLSearchParams(window.location.search).get('new') === '1';
       if (!adding) {
         const me = await api.get('/api/me').catch(() => null);
-        if (me?.tenant?.id) return router.replace('/dashboard/today');
+        if (me?.tenant?.id) return router.replace(auditFirst() ? '/dashboard/brain/audit' : '/dashboard/today');
       }
       api.get('/api/invites').then((list) => setInvites(Array.isArray(list) ? list : [])).catch(() => setInvites([]));
       setReady(true);
@@ -203,8 +210,10 @@ export default function Start() {
                 <h1 className={s.h}>Your price is on its way</h1>
                 <p className={s.sub}>A specialist will contact you {phone.trim() ? 'on WhatsApp' : 'by email'} within one business day, in the {bestTime.toLowerCase()}, with a price for {company.trim()}. Your ErpJoy is ready now, so you can look around while you wait.</p>
                 <p className={s.card} style={{ marginTop: 12 }}>
-                  <strong>While you wait: see what your AI staff would do.</strong> Bring in your customers, invoices and bills, and your AI staff check them once and show you the jobs, the money involved and the hours saved.{' '}
-                  <Link href="/dashboard/import">Bring in your data</Link> · <Link href="/dashboard/brain/audit">AI staff audit</Link>
+                  <strong>{auditFirst() ? 'Next: your free AI staff audit.' : 'While you wait: see what your AI staff would do.'}</strong> Bring in your customers, invoices and bills, and your AI staff check them once and show you the jobs, the money involved and the hours saved.{' '}
+                  {auditFirst()
+                    ? <Link className="button primary" href="/dashboard/import?audit=1">Bring in your data</Link>
+                    : <><Link href="/dashboard/import">Bring in your data</Link> · <Link href="/dashboard/brain/audit">AI staff audit</Link></>}
                 </p>
                 {setupIssues.length > 0 && (
                   <p className={s.card} role="alert" style={{ marginTop: 12 }}>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { ChangeEvent, useMemo, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
@@ -341,6 +342,7 @@ function ImportPage() {
           <p className="muted">Bring your books from QuickBooks, Xero, Sage, Tally, Odoo or a spreadsheet. Nothing changes in the old system.</p>
         </div>
       </div>
+      <AuditNote />
       <div className="row-actions" role="tablist" aria-label="How to import" style={{ justifyContent: 'flex-start' }}>
         <button role="tab" aria-selected={mode === 'switch'} className={mode === 'switch' ? 'primary' : ''} onClick={() => setMode('switch')}>Switch everything at once</button>
         <button role="tab" aria-selected={mode === 'list'} className={mode === 'list' ? 'primary' : ''} onClick={() => setMode('list')}>Add one list</button>
@@ -678,6 +680,17 @@ function ImportApp() {
           </EmptyState>
         </div>
       )}
+    </div>
+  );
+}
+
+// Arriving from the free audit (?audit=1): say what happens after the import
+function AuditNote() {
+  const router = useRouter();
+  if (router.query.audit !== '1') return null;
+  return (
+    <div className="notice">
+      <strong>Your free AI staff audit starts here.</strong> Bring in what you have: customers, invoices, bills, stock or staff. When the import finishes, run the audit and your AI staff check it all once. <Link href="/dashboard/brain/audit">Go to the audit</Link>
     </div>
   );
 }

@@ -406,7 +406,8 @@ export default function SwitchWizard() {
             {' '}Run it again any time with newer files: what came over before is matched, not doubled.
           </p>
           <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
-            <Link className="button primary" href="/dashboard/accounting/trial-balance">Check the trial balance</Link>
+            <Link className="button primary" href="/dashboard/brain/audit?run=1">Get your free AI staff audit</Link>
+            <Link className="button" href="/dashboard/accounting/trial-balance">Check the trial balance</Link>
             <button disabled={busy} onClick={() => undo(done)}>Undo this import</button>
           </div>
         </div>

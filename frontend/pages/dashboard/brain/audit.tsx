@@ -52,8 +52,9 @@ function AuditScreen() {
         try { await rpc('planning', 'run_staff', { p_staff: hired[i].key }); } catch { /* one staff member failing doesn't stop the audit */ }
       }
       setProgress({ at: hired.length, total: hired.length, title: 'Writing your report' });
-      setAudit(await rpc<Audit>('planning', 'staff_audit'));
-      toast.success('Your AI staff audit is ready');
+      const done = await rpc<Audit & { emailed?: boolean }>('planning', 'staff_audit');
+      setAudit(done);
+      toast.success('Your AI staff audit is ready', done.emailed ? { detail: 'We’ve also emailed you the summary.' } : undefined);
     } catch (err: any) {
       setError(err?.message || 'The audit didn’t finish');
     } finally {
@@ -73,7 +74,7 @@ function AuditScreen() {
         <div>
           <nav aria-label="Breadcrumb" className="muted small no-print"><Link href="/dashboard/brain">Brain</Link> · <Link href="/dashboard/brain/staff">AI staff</Link></nav>
           <h1>AI staff audit</h1>
-          <p className="muted">Your AI staff check your own records once and show you what they would take off your team: the jobs, the money involved and the hours. Nothing is sent or approved: what they find waits for you in My work.</p>
+          <p className="muted">Your AI staff check your own records once and show you what they would take off your team: the jobs, the money involved and the hours. What they find waits for you in My work, unless you have already let them finish that kind of job on their own.</p>
         </div>
         <div className="no-print" style={{ display: 'flex', gap: 8 }}>
           {audit && <button className="ghost" onClick={() => window.print()}>Print or save as PDF</button>}
