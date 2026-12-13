@@ -188,6 +188,8 @@ test('label route serves a TEST PDF and ZPL, refuses anything else', async () =>
 });
 test('courier route needs a sign-in, poll route needs the server key, webhook needs the hook token', async () => {
   process.env.EINVOICE_SERVER_KEY = 'k'.repeat(40);
+  // The poll route also needs the logistics service's own key (migration 3212) before it checks the wake-up key
+  process.env.SERVER_KEY_LOGISTICS = 'l'.repeat(40);
   const { default: courier } = await import('../pages/api/inventory/courier.ts');
   const { default: poll } = await import('../pages/api/inventory/courier-poll.ts');
   const { default: hook } = await import('../pages/api/inventory/courier-webhook.ts');
