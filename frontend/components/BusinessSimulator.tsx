@@ -3,6 +3,7 @@ import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { rpc } from '@/lib/db';
+import SimRipple from '@/components/SimRipple';
 import { compact, money, monthLabel } from '@/lib/planning';
 import p from '@/styles/planning.module.css';
 
@@ -213,6 +214,8 @@ export default function BusinessSimulator({ canEdit }: { canEdit: boolean }) {
       {(res.warnings || []).length > 0 && (
         <ul className={`small ${p.warn}`}>{res.warnings!.map((w) => <li key={w}>{w}</li>)}</ul>
       )}
+
+      <SimRipple levers={payload} months={months} baseMonths={baseMonths} />
 
       <h4>Month by month</h4>
       <div className="table-wrap">
