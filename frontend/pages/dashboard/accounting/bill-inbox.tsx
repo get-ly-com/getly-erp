@@ -188,6 +188,8 @@ function Inbox() {
         </div>
       </div>
 
+      <ReadyToPost reloadKey={items} onPosted={load} />
+
       <div
         className="card"
         onDragOver={(e) => e.preventDefault()}
@@ -539,5 +541,59 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
         </div>
       )}
     </div>
+  );
+}
+
+// Snap & Post (migration 5302): bills the reader is sure about (vendor matched, account found, no duplicate,
+// nothing to review) can be posted together. Each goes through the normal bill save, so approvals still run.
+type Ready = { id: string; file_name: string; vendor_id: string; vendor_name: string; bill_number: string | null; bill_date: string | null;
+  due_date: string | null; currency: string | null; total: number; account_id: string; po_id: string | null; fields: any };
+
+function ReadyToPost({ reloadKey, onPosted }: { reloadKey: unknown; onPosted: () => void }) {
+  const [ready, setReady] = useState<Ready[]>([]);
+  const [posting, setPosting] = useState(false);
+  useEffect(() => {
+    rpc<{ items: Ready[] }>('accounting', 'bill_capture_ready').then((d) => setReady(d.items || [])).catch(() => setReady([]));
+  }, [reloadKey]);
+  if (!ready.length) return null;
+
+  const postAll = async () => {
+    if (!(await confirmDialog(`Post ${ready.length} bill${ready.length === 1 ? '' : 's'} as drafts? They still go through bill approval before payment.`))) return;
+    setPosting(true);
+    let done = 0;
+    const failed: string[] = [];
+    for (const r of ready) {
+      try {
+        const bill: any = await api.post('/api/accounting/bills', {
+          vendor_id: r.vendor_id,
+          vendor_ref: r.bill_number || null,
+          bill_date: r.bill_date || undefined,
+          due_date: r.due_date || null,
+          currency: r.currency || undefined,
+          notes: `From the bill inbox: ${r.file_name}`,
+          line_items: [{ description: r.vendor_name, account_id: r.account_id, amount: Number(r.total), tax_rate_id: null }]
+        });
+        await rpc('accounting', 'bill_capture_link_bill', { p_capture: r.id, p_bill: bill.id });
+        done += 1;
+      } catch (err: any) {
+        failed.push(`${r.vendor_name}: ${err.message}`);
+      }
+    }
+    setPosting(false);
+    if (done) toast.success(`${done} bill${done === 1 ? '' : 's'} posted`, { detail: 'They are drafts. Approve them on the Bills page.' });
+    if (failed.length) toast.error(`${failed.length} not posted`, { detail: failed.slice(0, 3).join('; ') });
+    onPosted();
+  };
+
+  const currencies = new Set(ready.map((r) => r.currency || ''));
+  const total = currencies.size === 1 ? amountOf(ready.reduce((s, r) => s + Number(r.total || 0), 0), ready[0].currency) : null;
+  return (
+    <section className="card" aria-label="Ready to post" style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+      <div>
+        <strong>{ready.length} bill{ready.length === 1 ? '' : 's'} ready to post</strong>
+        <p className="muted" style={{ margin: 0 }}>Vendor and account matched, no duplicates, nothing to check. {ready.slice(0, 3).map((r) => r.vendor_name).join(', ')}{ready.length > 3 ? '…' : ''}{total ? ` (total ${total})` : ''}</p>
+      </div>
+      <button type="button" className="primary" disabled={posting} onClick={postAll}>{posting ? 'Posting…' : 'Post all'}</button>
+    </section>
   );
 }

@@ -13,6 +13,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Follow-ups', path: '/dashboard/accounting/follow-ups' },
       { name: 'Collections', path: '/dashboard/accounting/collections' },
       { name: 'Automatic reminders', path: '/dashboard/accounting/reminders' },
+      { name: 'Auto-chase', path: '/dashboard/accounting/auto-chase' },
       { name: 'Receive payment', path: '/dashboard/accounting/receive-payment' },
       { name: 'Disputes', path: '/dashboard/accounting/disputes' },
       { name: 'Proforma invoices', path: '/dashboard/accounting/proforma' },
