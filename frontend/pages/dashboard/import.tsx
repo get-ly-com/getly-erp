@@ -672,7 +672,7 @@ function ImportApp() {
             )}
             {summary.added > 0 && (
               <p className="small" style={{ marginTop: 12 }}>
-                Your AI staff can check what you just brought in. <Link href="/dashboard/brain/staff?run=1">See what they find →</Link>
+                Your AI staff can check what you just brought in. <Link href="/dashboard/brain/audit?run=1">Get your free AI staff audit →</Link>
               </p>
             )}
           </EmptyState>

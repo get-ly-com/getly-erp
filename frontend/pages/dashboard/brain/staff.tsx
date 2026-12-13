@@ -110,7 +110,7 @@ function AiStaff() {
     <div className="stack">
       <div className="page-head">
         <div>
-          <nav aria-label="Breadcrumb" className="muted small"><Link href="/dashboard/brain">Brain</Link> · <Link href="/dashboard/brain/my-work">My work</Link></nav>
+          <nav aria-label="Breadcrumb" className="muted small"><Link href="/dashboard/brain">Brain</Link> · <Link href="/dashboard/brain/my-work">My work</Link> · <Link href="/dashboard/brain/audit">AI staff audit</Link></nav>
           <h1>AI staff</h1>
           <p className="muted">One AI staff member for each part of the business. Each morning they check their module, prepare the work for the right person, and finish what you allow inside your limits.</p>
         </div>

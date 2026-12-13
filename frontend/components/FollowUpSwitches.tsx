@@ -46,7 +46,7 @@ export default function FollowUpSwitches() {
   useEffect(() => { load(); }, [load]);
 
   return (
-    <Card title="Let AI staff finish follow-ups" aside="Owners only">
+    <div id="follow-ups"><Card title="Let AI staff finish follow-ups" aside="Owners only">
       <p className="muted small" style={{ marginTop: 0 }}>
         Switched on, the AI staff member does these each morning without waiting for you, up to the daily number you set.
         A bigger run waits for you as usual. Everything they do shows under Done for you, and payment reminders are on
@@ -70,7 +70,7 @@ export default function FollowUpSwitches() {
           ))}
         </div>
       )}
-    </Card>
+    </Card></div>
   );
 }
 
