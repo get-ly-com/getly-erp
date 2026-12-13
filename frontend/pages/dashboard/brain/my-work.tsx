@@ -4,6 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { FilterPills } from '@/components/AccountingKit';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import FollowUpSwitches from '@/components/FollowUpSwitches';
 import { Card } from '@/components/PlanningKit';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -194,6 +195,7 @@ function MyWork() {
       </Card>
 
       {data?.owner && data.limits && <Limits limits={data.limits} onSaved={load} />}
+      {data?.owner && <FollowUpSwitches />}
     </div>
   );
 }
