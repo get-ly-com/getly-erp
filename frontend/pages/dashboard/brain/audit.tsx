@@ -9,6 +9,7 @@ import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
 import { count } from '@/lib/format';
 
 // AI staff audit (migration 4914): bring in your data, let every hired AI staff member
@@ -72,7 +73,7 @@ function AuditScreen() {
         <div>
           <nav aria-label="Breadcrumb" className="muted small no-print"><Link href="/dashboard/brain">Brain</Link> · <Link href="/dashboard/brain/staff">AI staff</Link></nav>
           <h1>AI staff audit</h1>
-          <p className="muted">Your AI staff check your own records once and show you what they would take off your team: the jobs, the money involved and the hours. Nothing is sent or changed.</p>
+          <p className="muted">Your AI staff check your own records once and show you what they would take off your team: the jobs, the money involved and the hours. Nothing is sent or approved: what they find waits for you in My work.</p>
         </div>
         <div className="no-print" style={{ display: 'flex', gap: 8 }}>
           {audit && <button className="ghost" onClick={() => window.print()}>Print or save as PDF</button>}
@@ -110,7 +111,11 @@ function AuditScreen() {
 // ErpJoy team only: every audit run, so someone can call the business. Hidden for everyone else.
 function AllAudits() {
   const [rows, setRows] = useState<AuditRow[] | null>(null);
-  useEffect(() => { rpc<AuditRow[]>('planning', 'staff_audits_all', { p_limit: 200 }, false).then(setRows, () => setRows(null)); }, []);
+  useEffect(() => {
+    getSupabase().rpc('platform_admin_me').then(({ data }) => {
+      if (data === true) rpc<AuditRow[]>('planning', 'staff_audits_all', { p_limit: 200 }, false).then(setRows, () => setRows(null));
+    });
+  }, []);
   if (!rows) return null;
   return (
     <div className="no-print"><Card title="Every audit run" aside="ErpJoy team only">
