@@ -93,7 +93,107 @@ function TimeMachine() {
       {error && <ErrorNotice message={error} onRetry={load} />}
       {!error && (loading || !data) && <SkeletonStats />}
       {!error && !loading && data && <Results data={data} />}
+      <Replay from={then} />
     </div>
+  );
+}
+
+type ReplayResult = {
+  base: string; from: string; today: string; cash_now: number; cash_what_if: number;
+  sales: number; costs: number; price_effect: number; cost_effect: number; on_time_effect: number;
+  late: { invoices: number; amount: number; avg_days_late: number; still_unpaid: number;
+          customers: { customer: string; invoices: number; amount: number; avg_days_late: number }[] };
+  top_costs: { account: string; spent: number; saving: number }[];
+};
+
+// "What if I had...": replays history from the "Then" date with different choices (migration 5201)
+function Replay({ from }: { from: string }) {
+  const [pricePct, setPricePct] = useState(5);
+  const [costPct, setCostPct] = useState(0);
+  const [onTime, setOnTime] = useState(true);
+  const [data, setData] = useState<ReplayResult | null>(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (from >= isoDay(0)) { setData(null); setError('Pick a "Then" day before today to replay from it.'); return; }
+    let live = true;
+    setError('');
+    const timer = setTimeout(async () => {
+      try {
+        const r = await rpc<ReplayResult>('analytics', 'time_machine_replay',
+          { p_from: from, p_price_pct: pricePct, p_cost_pct: costPct, p_paid_on_time: onTime });
+        if (live) setData(r);
+      } catch (e) {
+        if (live) setError(e instanceof Error ? e.message : 'Could not replay that period');
+      }
+    }, 300);
+    return () => { live = false; clearTimeout(timer); };
+  }, [from, pricePct, costPct, onTime]);
+
+  const base = data?.base ?? 'USD';
+  const gain = data ? Number(data.cash_what_if) - Number(data.cash_now) : 0;
+  return (
+    <Card title={`What if, since ${from}, you had…`}>
+      <div className="form-grid">
+        <label>Prices changed by {pricePct}%
+          <input type="range" min={-20} max={30} step={1} value={pricePct} onChange={(e) => setPricePct(Number(e.target.value))} />
+        </label>
+        <label>Costs cut by {costPct}%
+          <input type="range" min={0} max={50} step={1} value={costPct} onChange={(e) => setCostPct(Number(e.target.value))} />
+        </label>
+        <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <input type="checkbox" checked={onTime} onChange={(e) => setOnTime(e.target.checked)} />
+          Every customer paid on their due date
+        </label>
+      </div>
+
+      {error && <ErrorNotice message={error} />}
+      {!error && data && (
+        <>
+          <div className="stats" style={{ marginTop: 16 }}>
+            <Stat label="Cash today, for real" value={money(data.cash_now, base)} />
+            <Stat label="Cash today, in the replay" value={money(data.cash_what_if, base)}
+              note={`${gain >= 0 ? '+' : '−'}${money(Math.abs(gain), base)}`} tone={gain >= 0 ? 'good' : 'bad'} />
+            <Stat label="From prices" value={money(data.price_effect, base)} note={`on ${money(data.sales, base)} of sales`} />
+            <Stat label="From costs" value={money(data.cost_effect, base)} note={`on ${money(data.costs, base)} of costs`} />
+            <Stat label="From paying on time" value={money(data.on_time_effect, base)}
+              note={`${data.late.invoices} late invoices, ${data.late.avg_days_late} days late on average`} />
+          </div>
+          <p className="muted small">
+            Cost cuts are applied evenly to every cost, including non-cash ones like depreciation. Paying on time
+            counts only money that is still unpaid past its due date; late money that already arrived is shown as days of waiting.
+          </p>
+
+          {data.late.customers.length > 0 && (
+            <>
+              <h4>Who paid late</h4>
+              <table className="table">
+                <thead><tr><th>Customer</th><th>Late invoices</th><th>Amount</th><th>Days late (avg)</th></tr></thead>
+                <tbody>
+                  {data.late.customers.map((c) => (
+                    <tr key={c.customer}><td>{c.customer}</td><td>{c.invoices}</td><td>{money(c.amount, base)}</td><td>{c.avg_days_late}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+
+          {costPct > 0 && data.top_costs.length > 0 && (
+            <>
+              <h4>Where a {costPct}% cut would come from</h4>
+              <table className="table">
+                <thead><tr><th>Cost</th><th>Spent</th><th>Saving</th></tr></thead>
+                <tbody>
+                  {data.top_costs.map((c) => (
+                    <tr key={c.account}><td>{c.account}</td><td>{money(c.spent, base)}</td><td>{money(c.saving, base)}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+        </>
+      )}
+    </Card>
   );
 }
 
