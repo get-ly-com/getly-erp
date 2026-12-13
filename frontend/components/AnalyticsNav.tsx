@@ -6,6 +6,7 @@ import a from '@/styles/analytics.module.css';
 export const SECTIONS = [
   { name: 'Dashboard', path: '/dashboard/analytics' },
   { name: 'CEO view', path: '/dashboard/analytics/ceo' },
+  { name: 'Business twin', path: '/dashboard/analytics/twin' },
   { name: 'CFO view', path: '/dashboard/analytics/cfo' },
   { name: 'COO view', path: '/dashboard/analytics/coo' },
   { name: 'Weekly review', path: '/dashboard/analytics/review' },
