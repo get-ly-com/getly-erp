@@ -7,6 +7,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { Card } from '@/components/PlanningKit';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import UiStat from '@/components/ui/Stat';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
@@ -109,16 +110,36 @@ function AuditScreen() {
   );
 }
 
+type Funnel = { companies: number; audits_7d: number; audits_all: number; price_requests: number; demo_audits: number };
+
+// ErpJoy team only: is the free audit turning into sales? Demo companies are left out.
+function FunnelCard({ funnel }: { funnel: Funnel }) {
+  return (
+    <div className="no-print"><Card title="Free audit funnel" aside="ErpJoy team only">
+      <div className="stats">
+        <UiStat label="Companies audited" value={count(funnel.companies)} note={`${count(funnel.audits_all)} audits in all, demo companies left out`} />
+        <UiStat label="Audits in the last 7 days" value={count(funnel.audits_7d)} />
+        <UiStat label="Asked for a price after an audit" value={count(funnel.price_requests)} note="Same email asked for a price after their audit" />
+      </div>
+    </Card></div>
+  );
+}
+
 // ErpJoy team only: every audit run, so someone can call the business. Hidden for everyone else.
 function AllAudits() {
   const [rows, setRows] = useState<AuditRow[] | null>(null);
+  const [funnel, setFunnel] = useState<Funnel | null>(null);
   useEffect(() => {
     getSupabase().rpc('platform_admin_me').then(({ data }) => {
-      if (data === true) rpc<AuditRow[]>('planning', 'staff_audits_all', { p_limit: 200 }, false).then(setRows, () => setRows(null));
+      if (data !== true) return;
+      rpc<AuditRow[]>('planning', 'staff_audits_all', { p_limit: 200 }, false).then(setRows, () => setRows(null));
+      rpc<Funnel>('planning', 'staff_audit_funnel', {}, false).then(setFunnel, () => setFunnel(null));
     });
   }, []);
   if (!rows) return null;
   return (
+    <>
+    {funnel && <FunnelCard funnel={funnel} />}
     <div className="no-print"><Card title="Every audit run" aside="ErpJoy team only">
       {rows.length === 0 ? <p className="muted" style={{ margin: 0 }}>No audits yet.</p> : (
         <table>
@@ -135,5 +156,6 @@ function AllAudits() {
         </table>
       )}
     </Card></div>
+    </>
   );
 }
