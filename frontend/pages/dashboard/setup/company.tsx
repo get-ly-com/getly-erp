@@ -175,7 +175,7 @@ function Profile() {
 
       <section className="card" style={{ marginBottom: 16 }}>
         <h2>Your modules</h2>
-        <p className="muted">These sit at the top of the sidebar. Everything else stays one click away under More modules.</p>
+        <p className="muted">These sit at the top of the sidebar. Everything else stays one click away under More modules. To switch modules on or off for the whole company, use <Link href="/dashboard/setup/modules">Setup &rsaquo; Modules</Link>.</p>
         <div className="cp-mods">
           {PICKABLE.map((m) => {
             const on = draft.modules.includes(m.key);

@@ -26,7 +26,7 @@ export async function landingFor(next?: unknown): Promise<string> {
       db.from('tenant_members').select('tenant_id', { count: 'exact', head: true })
     ]);
     if (admin === true) return '/dashboard/platform';
-    if (!count) return '/onboarding';
+    if (!count) return '/start';
   } catch {
     // Can't tell just now: Today works for everyone and sends anyone without a company to set-up
   }

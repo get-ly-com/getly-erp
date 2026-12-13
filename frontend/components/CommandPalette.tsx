@@ -8,7 +8,8 @@ import { rpc } from '@/lib/db';
 import { Plan, checkPlan, looksLikeCommand, parseLocal } from '@/lib/commandParser';
 import { logCommand, logOutcome, planWithModel, prepare } from '@/lib/commandRun';
 import { intelligence } from '@/lib/intelligence';
-import { PAGE_INDEX, QUICK_ACTIONS } from '@/lib/nav';
+import { PAGE_INDEX, QUICK_ACTIONS, productFor } from '@/lib/nav';
+import { isOn, latestModules } from '@/lib/installedModules';
 import { ThemePref, setThemePref } from '@/lib/theme';
 import { isMac, store, trapTab, useReturnFocus, useScrollLock } from '@/lib/ui';
 
@@ -349,7 +350,9 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
       { id: 'shortcuts', group: 'Quick actions', title: 'Keyboard shortcuts', icon: 'keyboard', keys: ['?'], run: onShortcuts },
       ...THEME_ACTIONS.map(({ pref, title, icon }) => ({ id: `theme:${pref}`, group: 'Quick actions', title, icon, run: () => setThemePref(pref) }))
     ];
-    const pages: Item[] = PAGE_INDEX.map((page) => ({ id: page.id, group: 'Go to', title: page.title, hint: page.hint === 'App' ? undefined : page.hint, icon: page.icon, path: page.path, words: page.words } as Item & { words: string }));
+    // pages of switched-off modules stay out of search
+    const mods = latestModules();
+    const pages: Item[] = PAGE_INDEX.filter((page) => isOn(productFor(page.path.split('?')[0])?.key, mods)).map((page) => ({ id: page.id, group: 'Go to', title: page.title, hint: page.hint === 'App' ? undefined : page.hint, icon: page.icon, path: page.path, words: page.words } as Item & { words: string }));
 
     const commandRows: Item[] = [];
     if (local) {
