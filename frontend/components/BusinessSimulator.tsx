@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -47,6 +48,16 @@ export default function BusinessSimulator({ canEdit }: { canEdit: boolean }) {
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const first = useRef(true);
+  const router = useRouter();
+
+  // Opened from Suggested prices with ?price_pct=: start with that price change filled in (once)
+  useEffect(() => {
+    const raw = router.query.price_pct;
+    const v = Number(Array.isArray(raw) ? raw[0] : raw);
+    if (router.isReady && raw !== undefined && Number.isFinite(v) && v > -90 && v <= 500) {
+      setLevers((l) => ({ ...l, price_pct: String(v) }));
+    }
+  }, [router.isReady, router.query.price_pct]);
 
   const payload = useMemo(() => {
     const out: Record<string, any> = { include_hr_payroll: hrPay };
