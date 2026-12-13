@@ -202,6 +202,10 @@ export default function Start() {
                 <div className={s.glyph}><Icon name="paid" size={28} /></div>
                 <h1 className={s.h}>Your price is on its way</h1>
                 <p className={s.sub}>A specialist will contact you {phone.trim() ? 'on WhatsApp' : 'by email'} within one business day, in the {bestTime.toLowerCase()}, with a price for {company.trim()}. Your ErpJoy is ready now, so you can look around while you wait.</p>
+                <p className={s.card} style={{ marginTop: 12 }}>
+                  <strong>While you wait: see what your AI staff would do.</strong> Bring in your customers, invoices and bills, and your AI staff check them once and show you the jobs, the money involved and the hours saved.{' '}
+                  <Link href="/dashboard/import">Bring in your data</Link> · <Link href="/dashboard/brain/audit">AI staff audit</Link>
+                </p>
                 {setupIssues.length > 0 && (
                   <p className={s.card} role="alert" style={{ marginTop: 12 }}>
                     Some of your setup didn't finish: {setupIssues.join(', ')}. Our specialist will see this, or you can finish it on <Link href="/dashboard/setup/company">Setup › Company</Link>.

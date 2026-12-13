@@ -16,12 +16,14 @@
     "livekit-client": "2.24.0",
     "livekit-server-sdk": "2.19.3",
     "next": "^16.4.6",
+    "nodemailer": "^10.6.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "reactflow": "^11.11.4"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "typescript": "^5.0.0"

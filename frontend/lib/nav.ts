@@ -53,7 +53,7 @@ export const TODAY: NavProduct = { key: 'today', name: 'Today', path: '/dashboar
 
 const P = {
   assistant: { key: 'assistant', name: 'Assistant', path: '/dashboard/assistant', icon: 'assistant', key2: 'q', words: 'ai ask help to do' },
-  brain: { key: 'brain', name: 'Brain', path: '/dashboard/brain', icon: 'brain', key2: 'b', sections: [{ name: 'Ideas', path: '/dashboard/brain' }, { name: 'Agents', path: '/dashboard/brain/agents' }, { name: 'Autopilot', path: '/dashboard/brain/autopilot' }], words: 'ai ideas advice suggestions approve forecast what if mcp agents autopilot autonomy trust collections purchasing close approvals' },
+  brain: { key: 'brain', name: 'Brain', path: '/dashboard/brain', icon: 'brain', key2: 'b', sections: [{ name: 'Ideas', path: '/dashboard/brain' }, { name: 'My work', path: '/dashboard/brain/my-work' }, { name: 'AI staff', path: '/dashboard/brain/staff' }, { name: 'AI staff audit', path: '/dashboard/brain/audit' }, { name: 'Agents', path: '/dashboard/brain/agents' }, { name: 'Autopilot', path: '/dashboard/brain/autopilot' }], words: 'ai staff audit report team employees my work inbox to-dos tasks ai ideas advice suggestions approve forecast what if mcp agents autopilot autonomy trust collections purchasing close approvals' },
   crm: { key: 'crm', name: 'CRM', path: '/dashboard/crm', icon: 'crm', key2: 'c', sections: CRM, words: 'sales customers contacts deals' },
   discovery: { key: 'discovery', name: 'Discovery', path: '/dashboard/discovery', icon: 'search', words: 'prospects find companies leads prospecting icp ideal customer buying signals outbound' },
   chat: { key: 'chat', name: 'Chat', path: '/dashboard/chat', icon: 'chat', key2: 'l', sections: CHAT, words: 'live chat inbox support tickets' },
