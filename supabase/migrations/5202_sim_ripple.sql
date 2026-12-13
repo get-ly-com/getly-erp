@@ -1,8 +1,8 @@
--- 5200: Business simulator ripple ("what else changes").
+-- 5202: Business simulator ripple ("what else changes").
 -- The simulator (1631) shows profit and cash. This adds what the same scenario does to the rest of the
 -- company: employer payroll costs and end-of-service, VAT, cash tied up in stock, and approval load.
 -- Reads the same baseline and levers as planning.sim_run, so the two always agree. Rules only, no AI.
--- Additive only: new functions, nothing existing is changed. Undo: supabase/rollback/5200_sim_ripple_down.sql
+-- Additive only: new functions, nothing existing is changed. Undo: supabase/rollback/5202_sim_ripple_down.sql
 
 -- Monthly set-aside for an end-of-service rule, as a share of monthly pay, read from the pack's wording:
 -- "21 days ... per year" -> 21/30/12, "half month ... per year" -> 0.5/12, "one month ... per year" -> 1/12,

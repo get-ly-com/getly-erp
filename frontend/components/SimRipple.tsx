@@ -3,7 +3,7 @@ import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 import p from '@/styles/planning.module.css';
 
-// "What else changes" under the business simulator (migration 5200, planning.sim_ripple): the same scenario's
+// "What else changes" under the business simulator (migration 5202, planning.sim_ripple): the same scenario's
 // effect on employer payroll costs and end-of-service, VAT, cash tied up in stock, and approval load.
 // Rules only, no AI. Hides itself while the function isn't installed or the person may not use it.
 
