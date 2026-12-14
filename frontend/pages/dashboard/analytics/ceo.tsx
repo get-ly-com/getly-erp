@@ -26,6 +26,7 @@ import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
 import ChannelProfit from '@/components/ChannelProfit';
+import GrossToNetBridge from '@/components/GrossToNetBridge';
 import GoLiveCard from '@/components/GoLiveCard';
 import OwnerPayPlanner from '@/components/OwnerPayPlanner';
 import LtvForecast from '@/components/LtvForecast';
@@ -227,6 +228,7 @@ function CeoApp() {
       <DriftEntry />
       <OwnerPayPlanner />
       <ChannelProfit />
+      <GrossToNetBridge />
 
       <Attention items={items} title="Needs attention" clear="All key numbers are within target" />
 
