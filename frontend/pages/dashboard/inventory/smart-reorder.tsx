@@ -4,6 +4,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import InventoryNav from '@/components/InventoryNav';
+import OrderCombiner from '@/components/OrderCombiner';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -95,6 +96,8 @@ function SmartReorderApp() {
           </table></div>
         )}
       </section>
+
+      <OrderCombiner />
 
       <section className="card stack">
         <strong style={{ fontSize: 18 }}>{p.slow_count} item{p.slow_count === 1 ? '' : 's'} not selling: {money(p.tied_up_total)} tied up</strong>
