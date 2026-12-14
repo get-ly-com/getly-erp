@@ -24,7 +24,6 @@ export default function Banking() {
 
 function BankingApp() {
   const account = useAccount();
-  const tenant = account?.tenantId;
   const tenant = account?.tenantId || '';
   const [accounts, setAccounts] = useState<any[]>([]);
   const [accountId, setAccountId] = useState('');
