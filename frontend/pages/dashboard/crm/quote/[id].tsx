@@ -10,6 +10,7 @@ import CrmNav from '@/components/CrmNav';
 import DocumentEmail from '@/components/DocumentEmail';
 import QuoteForm from '@/components/QuoteForm';
 import QuotePricing from '@/components/QuotePricing';
+import QuoteMargin from '@/components/QuoteMargin';
 import { api, formatDate, money, queryId } from '@/lib/api';
 import { quoteBadge, quoteLabel } from '../quotes';
 import useSubmit from '@/lib/useSubmit';
@@ -125,6 +126,7 @@ function QuoteApp() {
           )}
 
           <QuotePricing quote={quote} onChanged={load} />
+          <QuoteMargin key={quote.updated_at} quoteId={quote.id} />
 
           <BrandedDocument kind="quote" brand={brand} fallbackName={company} number={quote.quote_number}
             meta={[['Date', formatDate(quote.issue_date)], ['Valid until', quote.valid_until ? formatDate(quote.valid_until) : null]]}

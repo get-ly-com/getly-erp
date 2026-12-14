@@ -5,6 +5,7 @@ import s from '@/styles/scheduler.module.css';
 export const SECTIONS = [
   { name: 'Bookings', path: '/dashboard/scheduler' },
   { name: 'Services', path: '/dashboard/scheduler/services' },
+  { name: 'No-show guard', path: '/dashboard/scheduler/no-show-guard' },
   { name: 'Studio', path: '/dashboard/scheduler/studio' },
   { name: 'Forms', path: '/dashboard/scheduler/forms' },
   { name: 'Hotel', path: '/dashboard/scheduler/hotel' },
