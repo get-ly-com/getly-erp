@@ -8,6 +8,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import SuggestedPrices from '@/components/SuggestedPrices';
+import SegmentPrices from '@/components/SegmentPrices';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
@@ -51,6 +52,7 @@ function Pricing() {
       {data && !data.enough_data && <EmptyState icon="sell" title="No sales in the last 12 months" line="Pricing leakage reads the lines on your sent and paid invoices." />}
       {data?.enough_data && <Report d={data} />}
       {account?.tenantId && <SuggestedPrices canApply={!!account?.isManager} />}
+      {account?.tenantId && <SegmentPrices canApply={!!account?.isManager} />}
     </div>
   );
 }
