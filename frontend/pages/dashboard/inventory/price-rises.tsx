@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import BuyPriceBenchmark from '@/components/BuyPriceBenchmark';
 import InventoryNav from '@/components/InventoryNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -133,6 +134,7 @@ function PriceRisesApp() {
           </table></div>
         </>
       )}
+      <BuyPriceBenchmark />
       <ServiceRises minPct={pct} />
     </div>
   );
