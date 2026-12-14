@@ -1,9 +1,11 @@
+import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import DocumentEmail from '@/components/DocumentEmail';
+import { dupWhy, useDupFlags } from '@/components/DuplicatePayStopper';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -92,6 +94,8 @@ function PaymentRunsApp() {
     }, `Terms saved for ${terms.name}`);
   };
 
+  const dupFlags = useDupFlags(plan?.candidates?.map((c) => c.bill_id) ?? []);
+
   const exportFile = (r: Run) => downloadCsv(`${r.run_number}-bank-file.csv`, [
     ['Payment date', 'Vendor', 'Account name', 'Bank', 'Account number', 'Sort / routing code', 'IBAN', 'SWIFT / BIC', 'Amount', 'Reference'],
     ...r.lines.map((l) => [r.pay_date, l.vendor, l.account_name || l.vendor, l.bank_name, l.account_number, l.routing_code, l.iban, l.swift,
@@ -166,7 +170,9 @@ function PaymentRunsApp() {
                     <td className="num">{money(c.balance)}</td>
                     <td className="num">{Number(c.discount) > 0 ? <>{money(c.discount)}<div className="muted">{Number(c.discount_pct)}% until {formatDate(c.discount_until)}</div></> : '—'}</td>
                     <td className="num">{money(Number(c.balance) - Number(c.discount))}</td>
-                    <td>{!c.payable ? (c.approval !== 'approved' && c.approval !== 'not_needed' ? `Approval ${c.approval}` : `${c.currency} bill, pay it from Bills`) : c.approval === 'approved' ? 'Approved' : 'Ready'}</td>
+                    <td>{!c.payable ? (c.approval !== 'approved' && c.approval !== 'not_needed' ? `Approval ${c.approval}` : `${c.currency} bill, pay it from Bills`) : c.approval === 'approved' ? 'Approved' : 'Ready'}
+                      {dupFlags[c.bill_id] && <div className="small text-danger" title={dupWhy(dupFlags[c.bill_id].reasons)}>Possible duplicate: <Link href={`/dashboard/accounting/bills?open=${dupFlags[c.bill_id].other_id}`}>see the other bill</Link></div>}
+                    </td>
                   </tr>
                 ))}</tbody>
               </table>
