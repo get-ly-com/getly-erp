@@ -22,6 +22,7 @@ type Levers = {
 type Baseline = {
   role: string; base: string; has_data: boolean; as_of: string | null; revenue: number; expenses: number; cash: number;
   ar_outstanding: number; dso_days: number; headcount: number; tax_rate: number; tax_rate_set: boolean; staff_cost_estimate: number;
+  staff_cost_source?: 'payroll' | 'estimate';
 };
 type Month = { month: number; revenue: number; costs: number; tax: number; profit: number; cash: number; base_revenue: number; base_profit: number; base_cash: number };
 type Totals = {
@@ -116,7 +117,12 @@ function Twin() {
 
   const chart = useMemo(() => {
     if (!result) return null;
-    const months = result.months.map((m) => `M${m.month}`);
+    // the chart reads real dates: month 1 is the month after the snapshot
+    const from = result.baseline.as_of ? new Date(`${result.baseline.as_of}T00:00:00Z`) : new Date();
+    const months = result.months.map((m) => {
+      const d = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + m.month, 1));
+      return d.toISOString().slice(0, 10);
+    });
     return {
       months,
       series: [
@@ -176,7 +182,8 @@ function Twin() {
         <Card title="Why these numbers">
           <ul>{(result?.why || []).map((w) => <li key={w}>{w}</li>)}</ul>
           {b && <p className="muted">Starting from: sales {fmt(b.revenue)} and costs {fmt(b.expenses)} a month, cash {fmt(b.cash)},
-            {' '}{b.headcount} staff, customers owe {fmt(b.ar_outstanding)}.</p>}
+            {' '}{b.headcount} staff, customers owe {fmt(b.ar_outstanding)}. Cost per new person starts at {fmt(b.staff_cost_estimate)},
+            {' '}{b.staff_cost_source === 'payroll' ? 'the average monthly pay on your payroll' : 'a rough guess because payroll is not set up yet; type your own figure'}.</p>}
         </Card>
       </div>
 
