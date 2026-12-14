@@ -103,7 +103,7 @@ function Profile() {
         <div>
           <h1>Company profile</h1>
           <p className="muted">What ErpJoy knows about your business. The Brain, the Assistant and Today use it to give advice that fits your market.</p>
-          <p className="muted">Opening a new branch or a company in another country? <Link href="/dashboard/setup/clone-company">Copy this company’s setup</Link>.</p>
+          <p className="muted">Opening a new branch or a company in another country? <Link href="/dashboard/setup/clone-company">Copy this company’s setup</Link>. Worried about who can get in? Open the <Link href="/dashboard/setup/safe-box">Safe Box</Link>.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {canEdit && <button type="button" className="ghost" onClick={() => setResearchOpen((v) => !v)}><Icon name="sparkle" size={16} />{profile?.profile?.summary ? 'Research again' : 'Research my company'}</button>}
