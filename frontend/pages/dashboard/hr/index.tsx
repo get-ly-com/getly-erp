@@ -8,6 +8,7 @@ import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell
 import HrNav from '@/components/HrNav';
 import HireOrNot from '@/components/HireOrNot';
 import LeaveLiabilityCard from '@/components/LeaveLiabilityCard';
+import HolidayImpact from '@/components/HolidayImpact';
 import MyYearEnd from '@/components/MyYearEnd';
 import StaffLoad from '@/components/StaffLoad';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
@@ -226,6 +227,7 @@ function PeopleApp() {
 
       {manager && <StaffLoad />}
       {manager && <HireOrNot />}
+      {manager && <HolidayImpact />}
 
       {!loading && people.length > 0 && <SavedViews entity="employee" filters={viewFilters} onApply={applyView} />}
       <div className="report-filters">
