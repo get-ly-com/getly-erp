@@ -4,6 +4,7 @@ import AssetCare from '@/components/AssetCare';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import LeaseClock from '@/components/LeaseClock';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -71,6 +72,8 @@ function AssetsApp() {
       </PageHead>
 
       {error && <ErrorNotice title="Fixed assets didn’t load" message={error} onRetry={load} />}
+
+      {account?.isManager && account.tenantId && <LeaseClock tenant={account.tenantId} />}
 
       {!loading && (() => {
         const spent = assets.filter((asset) => asset.status === 'active' && Number(asset.book_value) <= 0);
