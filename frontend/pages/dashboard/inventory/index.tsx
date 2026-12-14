@@ -12,6 +12,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import InventoryNav, { Attention, SearchBox, StockBar, stockLevel } from '@/components/InventoryNav';
 import LotsPanel from '@/components/LotsPanel';
+import ShrinkTracker from '@/components/ShrinkTracker';
 import { AvailabilityPanel, CommittedNote, UnitsPanel, useCommitted } from '@/components/StockUnits';
 import Modal from '@/components/Modal';
 import Segmented from '@/components/ui/Segmented';
@@ -237,6 +238,7 @@ function InventoryApp() {
             <Stat label="Low or out of stock" value={count(lowCount)} tone={outCount > 0 ? 'bad' : lowCount > 0 ? 'warn' : 'good'}
               note={lowCount > 0 ? `${count(outCount)} out, ${count(lowCount - outCount)} low` : 'All stocked up'} />
           </div>
+          {account?.isManager && account.tenantId && <ShrinkTracker tenant={account.tenantId} />}
           <ShareBar title="Stock health" total={items.length} fmt={(n) => `${count(n)} items`} parts={[
             { label: 'In stock', amount: goodCount, tone: 'good' },
             { label: 'Low', amount: lowCount - outCount, tone: 'warn' },
