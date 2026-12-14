@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import EmptyState from '@/components/EmptyState';
+import QuoteChase from '@/components/QuoteChase';
 import QuoteForm from '@/components/QuoteForm';
 import QuoteLab from '@/components/QuoteLab';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -88,6 +89,7 @@ function QuotesApp() {
             </div>
           )}
           {account?.isManager && account.tenantId && <QuoteLab tenant={account.tenantId} />}
+          {account?.isManager && account.tenantId && <QuoteChase tenant={account.tenantId} />}
           <div className="card stack">
             <div className={styles.listTools}>
               <Segmented label="Quote status" value={status} onChange={setStatus} options={[
