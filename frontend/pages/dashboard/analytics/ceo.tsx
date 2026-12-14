@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { AskWhy, WhyAnswers } from '@/components/CeoAskWhy';
 import CeoBookQuality from '@/components/CeoBookQuality';
 import CeoDataQuality from '@/components/CeoDataQuality';
+import DuplicateContacts from '@/components/DuplicateContacts';
 import CeoPlan from '@/components/CeoPlan';
 import CeoProfitPools from '@/components/CeoProfitPools';
 import CeoReports from '@/components/CeoReports';
@@ -211,6 +212,8 @@ function CeoApp() {
       <CeoBookQuality />
 
       <CeoDataQuality />
+
+      <DuplicateContacts />
 
       <CeoPlan />
 
