@@ -23,6 +23,7 @@ import ProductivityPulse from '@/components/ProductivityPulse';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
+import ChannelProfit from '@/components/ChannelProfit';
 import GoLiveCard from '@/components/GoLiveCard';
 import OwnerPayPlanner from '@/components/OwnerPayPlanner';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
@@ -220,6 +221,7 @@ function CeoApp() {
       <CheckBackEntry />
       <DriftEntry />
       <OwnerPayPlanner />
+      <ChannelProfit />
 
       <Attention items={items} title="Needs attention" clear="All key numbers are within target" />
 
