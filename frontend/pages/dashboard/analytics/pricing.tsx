@@ -10,6 +10,7 @@ import { SkeletonStats } from '@/components/Skeleton';
 import PriceAutopilot from '@/components/PriceAutopilot';
 import SuggestedPrices from '@/components/SuggestedPrices';
 import SegmentPrices from '@/components/SegmentPrices';
+import PriceConsistency from '@/components/PriceConsistency';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
@@ -55,6 +56,7 @@ function Pricing() {
       {account?.tenantId && <SuggestedPrices canApply={!!account?.isManager} />}
       {account?.tenantId && <PriceAutopilot />}
       {account?.tenantId && <SegmentPrices canApply={!!account?.isManager} />}
+      {account?.tenantId && <PriceConsistency />}
     </div>
   );
 }
