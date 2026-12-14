@@ -18,6 +18,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import GoalLadder from '@/components/GoalLadder';
 import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
+import ProductivityPulse from '@/components/ProductivityPulse';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
@@ -236,6 +237,7 @@ function CeoApp() {
 
       <GoalLadder />
       <ConcentrationAlarm />
+      <ProductivityPulse />
 
       <DecisionDiary />
 
