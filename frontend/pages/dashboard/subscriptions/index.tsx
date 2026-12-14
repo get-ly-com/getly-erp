@@ -15,6 +15,7 @@ import s from '@/styles/subscriptions.module.css';
 import { BarChart } from '@/components/ui/DataViz';
 import Segmented from '@/components/ui/Segmented';
 import BillingForecast from '@/components/BillingForecast';
+import MrrHealth from '@/components/MrrHealth';
 
 export default function SubscriptionsOverview() {
   return <AppShell><OverviewApp /></AppShell>;
@@ -298,6 +299,8 @@ function OverviewApp() {
               )}
             </section>
           </div>
+
+          <MrrHealth />
 
           <BillingForecast />
 
