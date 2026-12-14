@@ -3,6 +3,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import LeaseClock from '@/components/LeaseClock';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -23,7 +24,8 @@ function AssetsApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
-  const canEdit = useAccount()?.canEdit;
+  const account = useAccount();
+  const canEdit = account?.canEdit;
   const [disposing, setDisposing] = useState<any>(null);
 
   const load = async () => {
@@ -69,6 +71,8 @@ function AssetsApp() {
       </PageHead>
 
       {error && <ErrorNotice title="Fixed assets didn’t load" message={error} onRetry={load} />}
+
+      {account?.isManager && account.tenantId && <LeaseClock tenant={account.tenantId} />}
 
       {!loading && (() => {
         const spent = assets.filter((asset) => asset.status === 'active' && Number(asset.book_value) <= 0);
