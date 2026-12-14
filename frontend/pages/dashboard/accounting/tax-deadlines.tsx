@@ -5,6 +5,7 @@ import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import LawRadar from '@/components/LawRadar';
+import TaxSetAsideJar from '@/components/TaxSetAsideJar';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -59,6 +60,8 @@ function TaxDeadlinesApp() {
     <div className="stack">
       <AccountingNav />
       {head}
+
+      <TaxSetAsideJar />
 
       {(late > 0 || urgent > 0) && (
         <div className="card" role="alert" style={{ borderColor: 'var(--danger, #b42318)' }}>
