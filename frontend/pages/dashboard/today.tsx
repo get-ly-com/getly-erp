@@ -11,6 +11,7 @@ import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
 import BreakEvenClock from '@/components/BreakEvenClock';
 import RealProfitCard from '@/components/RealProfitCard';
+import SeasonPrep from '@/components/SeasonPrep';
 import StaffHome from '@/components/StaffHome';
 import EmptyState from '@/components/EmptyState';
 import GoLiveCard from '@/components/GoLiveCard';
@@ -131,6 +132,7 @@ function TodayPage() {
         <aside className="today-side" aria-label="Business performance">
           {account?.isManager && tenant && <RealProfitCard tenant={tenant} />}
           {account?.isManager && tenant && <BreakEvenClock tenant={tenant} />}
+          {account?.isManager && tenant && <SeasonPrep tenant={tenant} />}
           <BrainTodayCard />
           <Performance dashboard={dashboard} away={away} />
         </aside>
