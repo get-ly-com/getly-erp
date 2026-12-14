@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import HrNav from '@/components/HrNav';
+import PayrollWatchCard from '@/components/PayrollWatchCard';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -28,6 +29,8 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 const MONTHS = [-1, 0, 1].map((o) => monthStart(o));
 
 function OneTapApp() {
+  const account = useAccount();
+  const tenant = account?.tenantId || '';
   const [month, setMonth] = useState(iso(MONTHS[1]));
   const [payDate, setPayDate] = useState(() => { const m = MONTHS[1]; return iso(new Date(m.getFullYear(), m.getMonth() + 1, 0)); });
   const [r, setR] = useState<Ready | null>(null);
@@ -107,6 +110,8 @@ function OneTapApp() {
                 {!r.ready && r.employees > 0 && <span className="muted"> Fix the red items first.</span>}</div>
             )}
           </div>
+
+          {tenant && r.run && r.run.status === 'draft' && <PayrollWatchCard tenant={tenant} runId={r.run.id} />}
 
           {made && (
             <div className="card stack">
