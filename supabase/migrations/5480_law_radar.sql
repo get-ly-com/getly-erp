@@ -171,8 +171,12 @@ declare v_role text;
 begin
   select m.role into v_role from public.tenant_members m where m.tenant_id = p_tenant and m.user_id = (select auth.uid());
   if v_role is null then raise exception 'Not found' using errcode = 'P0002'; end if;
+  -- items quote the company's revenue, so the radar is for owners, admins and managers only
+  if v_role not in ('owner', 'admin', 'manager') then
+    raise exception 'Only owners, admins and managers can see the tax and law radar' using errcode = '42501';
+  end if;
   return jsonb_build_object(
-    'can_act', v_role in ('owner', 'admin', 'manager'),
+    'can_act', true,
     'base', accounting.base_currency(p_tenant),
     'items', core.radar_items(p_tenant),
     'countries', coalesce((select jsonb_agg(jsonb_build_object('country', cp.country, 'name', cp.name, 'status', cp.status,
