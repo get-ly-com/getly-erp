@@ -1,0 +1,11 @@
+select cron.unschedule('price-consistency-weekly') where exists (select 1 from cron.job where jobname = 'price-consistency-weekly');
+drop function if exists analytics.price_consistency_notify_all();
+drop function if exists analytics.price_consistency_ack(uuid, uuid, boolean);
+drop function if exists analytics.price_consistency_set(uuid, numeric);
+drop function if exists analytics.price_consistency(uuid);
+drop function if exists analytics.pc_build(uuid, date);
+drop function if exists analytics.pc_lines(uuid, date);
+drop function if exists analytics.pc_sold(uuid, date);
+drop function if exists analytics.pc_lists(uuid, date);
+drop table if exists analytics.price_consistency_ack;
+drop table if exists analytics.price_consistency_settings;
