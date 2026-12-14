@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import FeeFinder from '@/components/FeeFinder';
 import BankImport from '@/components/BankImport';
+import BankBalanceGuard from '@/components/BankBalanceGuard';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -24,6 +25,7 @@ export default function Banking() {
 function BankingApp() {
   const account = useAccount();
   const tenant = account?.tenantId;
+  const tenant = account?.tenantId || '';
   const [accounts, setAccounts] = useState<any[]>([]);
   const [accountId, setAccountId] = useState('');
   const [tab, setTab] = useState<'lines' | 'reconcile' | 'rules' | 'feeds'>('lines');
@@ -59,6 +61,7 @@ function BankingApp() {
       </div>
 
       {account?.isManager && tenant && <FeeFinder tenant={tenant} />}
+      {account?.isManager && tenant && <BankBalanceGuard tenant={tenant} />}
 
       <div className="tabs" role="tablist" aria-label="Banking">
         <button role="tab" aria-selected={tab === 'lines'} className={tab === 'lines' ? 'active' : ''} onClick={() => setTab('lines')}>Statement lines</button>
