@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import EmptyState from '@/components/EmptyState';
+import QuoteChase from '@/components/QuoteChase';
 import QuoteForm from '@/components/QuoteForm';
 import { SkeletonTable } from '@/components/Skeleton';
 import { api, formatDate, money, today } from '@/lib/api';
@@ -26,6 +27,7 @@ export default function Quotes() {
 
 function QuotesApp() {
   const router = useRouter();
+  const account = useAccount();
   const [quotes, setQuotes] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -85,6 +87,7 @@ function QuotesApp() {
               <button type="button" onClick={() => setStatus(expired > 0 ? 'expired' : 'sent')}>{expired > 0 ? 'Show expired' : 'Show sent'}</button>
             </div>
           )}
+          {account?.isManager && account.tenantId && <QuoteChase tenant={account.tenantId} />}
           <div className="card stack">
             <div className={styles.listTools}>
               <Segmented label="Quote status" value={status} onChange={setStatus} options={[
