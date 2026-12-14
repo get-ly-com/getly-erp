@@ -4,6 +4,7 @@ import { PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import LawRadar from '@/components/LawRadar';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -101,6 +102,8 @@ function TaxDeadlinesApp() {
         ))}</ul>
         <p className="muted" style={{ margin: 0 }}>Your tax office may have given you a different frequency. If so, change the dates in <Link href="/dashboard/governance/dates">Key dates</Link>.</p>
       </section>
+
+      <LawRadar />
     </div>
   );
 }
