@@ -8,6 +8,7 @@ import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import PostDatedCheques from '@/components/PostDatedCheques';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import {
@@ -24,6 +25,7 @@ export default function Treasury() {
 type View = 'overview' | 'forecast' | 'debt' | 'fx';
 
 function TreasuryApp() {
+  const account = useAccount();
   const [view, setView] = useState<View>('overview');
   const [data, setData] = useState<Overview | null>(null);
   const [market, setMarket] = useState<Market | null>(null);
@@ -92,6 +94,8 @@ function TreasuryApp() {
         />
         <Stat label="Borrowing" value={money(debt, base)} note={avgRate !== null ? `${avgRate.toFixed(2)}% average cost today` : data.facilities.length ? 'Waiting for today’s SOFR' : 'No loans recorded'} />
       </div>
+
+      <PostDatedCheques tenant={account?.tenantId || ''} />
 
       <Tabs<View> value={view} onChange={setView} options={[
         { id: 'overview', label: 'Overview' },
