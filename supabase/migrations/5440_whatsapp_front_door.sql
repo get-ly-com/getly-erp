@@ -249,7 +249,10 @@ begin
       continue when v_phone is null or v_body = '' or marketing.wa_is_stop(v_body);
 
       v_code := substring(v_body from '(?i)^\s*link\s+(\d{6})\s*$');
-      if v_code is not null then
+      if v_code is not null and (select count(*) from field.wa_log g where g.tenant_id = p_tenant and g.phone = v_phone
+                                   and g.action in ('link_failed', 'link_locked') and g.created_at > now() - interval '1 hour') >= 5 then
+        res := jsonb_build_object('action', 'link_locked', 'ok', false, 'reply', 'Too many wrong codes from this phone. Try again in an hour.');
+      elsif v_code is not null then
         select c.technician_id into tech from field.wa_link_codes c
          where c.tenant_id = p_tenant and c.code = v_code and c.expires_at > now();
         if tech is null then
