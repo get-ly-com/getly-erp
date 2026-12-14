@@ -20,6 +20,7 @@ export const SECTIONS = [
   { name: 'Guarding', path: '/dashboard/hr/security' },
   { name: 'Expenses', path: '/dashboard/hr/expenses' },
   { name: 'Payroll', path: '/dashboard/hr/payroll' },
+  { name: 'One-tap payroll', path: '/dashboard/hr/one-tap-payroll' },
   { name: 'Payroll rules', path: '/dashboard/hr/payroll-rules' },
   { name: 'Year-end statements', path: '/dashboard/hr/year-end' },
   { name: 'Staff loans', path: '/dashboard/hr/loans' },

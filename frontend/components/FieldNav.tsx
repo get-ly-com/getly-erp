@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 
 export const SECTIONS = [
   { name: 'Jobs', path: '/dashboard/field' },
+  { name: 'Today', path: '/dashboard/field/today' },
   { name: 'Estimates', path: '/dashboard/field/estimates' },
   { name: 'Estimate follow-ups', path: '/dashboard/field/estimate-follow-ups' },
   { name: 'Online booking', path: '/dashboard/field/booking' },
