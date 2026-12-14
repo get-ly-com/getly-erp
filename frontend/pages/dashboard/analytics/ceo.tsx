@@ -16,6 +16,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
+import DriftEntry from '@/components/DriftEntry';
 import GoLiveCard from '@/components/GoLiveCard';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
@@ -207,6 +208,7 @@ function CeoApp() {
 
       <PriceAdvisorEntry />
       <CheckBackEntry />
+      <DriftEntry />
 
       <Attention items={items} title="Needs attention" clear="All key numbers are within target" />
 
