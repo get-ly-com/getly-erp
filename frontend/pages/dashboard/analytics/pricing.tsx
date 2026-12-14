@@ -8,6 +8,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import PriceAutopilot from '@/components/PriceAutopilot';
+import PriceFit from '@/components/PriceFit';
 import SuggestedPrices from '@/components/SuggestedPrices';
 import SegmentPrices from '@/components/SegmentPrices';
 import { rpc } from '@/lib/db';
@@ -54,6 +55,7 @@ function Pricing() {
       {data?.enough_data && <Report d={data} />}
       {account?.tenantId && <SuggestedPrices canApply={!!account?.isManager} />}
       {account?.tenantId && <PriceAutopilot />}
+      {account?.tenantId && <PriceFit />}
       {account?.tenantId && <SegmentPrices canApply={!!account?.isManager} />}
     </div>
   );
