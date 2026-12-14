@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import CrmNav from '@/components/CrmNav';
 import ChurnRadar from '@/components/ChurnRadar';
+import ContractRadar from '@/components/ContractRadar';
 import { DealForm } from '@/components/CrmForms';
 import CustomerValueMap from '@/components/CustomerValueMap';
 import { BarChart } from '@/components/ui/DataViz';
@@ -115,6 +116,7 @@ function TodayApp() {
           </div>
 
           <ChurnRadar />
+          <ContractRadar />
 
           <section className="card todo" ref={box} aria-labelledby="mine-title">
             <div className="section-head">
