@@ -14,6 +14,7 @@ import InventoryNav, { Attention, SearchBox, StockBar, stockLevel } from '@/comp
 import LotsPanel from '@/components/LotsPanel';
 import ShrinkTracker from '@/components/ShrinkTracker';
 import StockBalancer from '@/components/StockBalancer';
+import DeadStock from '@/components/DeadStock';
 import { AvailabilityPanel, CommittedNote, UnitsPanel, useCommitted } from '@/components/StockUnits';
 import Modal from '@/components/Modal';
 import Segmented from '@/components/ui/Segmented';
@@ -224,6 +225,7 @@ function InventoryApp() {
       {loading ? <SkeletonStats count={4} /> : items.length > 0 && (
         <>
           <StockBalancer canEdit={canEdit} />
+          <DeadStock />
           <Attention
             clear={`Every ${itemWord} is above its reorder level and has a cost.`}
             tone={outCount > 0 ? 'bad' : 'warn'}
