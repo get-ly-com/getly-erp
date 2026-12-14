@@ -99,7 +99,7 @@ BEGIN
     FOR o IN SELECT u.id, u.email FROM public.tenant_members m JOIN auth.users u ON u.id = m.user_id
              WHERE m.tenant_id = s.tenant_id AND m.role = 'owner' AND u.email IS NOT NULL LOOP
       v_id := core.msg_queue(s.tenant_id, NULL, 'expiry_weekly', 'email', o.email::text, NULL,
-        v_n || ' thing' || CASE WHEN v_n = 1 THEN '' ELSE 's' END || ' expire in the next 30 days',
+        v_n || CASE WHEN v_n = 1 THEN ' thing expires' ELSE ' things expire' END || ' in the next 30 days',
         'Expiring in the next 30 days, or already expired:' || E'\n\n' || v_body || E'\n\n' ||
         'See them all: ' || accounting.app_url() || '/dashboard/governance/expiry?c=' || s.tenant_id || E'\n' ||
         'You get this because weekly expiry emails are on. Turn them off on the same page.',
