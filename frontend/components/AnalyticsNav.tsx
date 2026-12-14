@@ -24,6 +24,7 @@ export const SECTIONS = [
   { name: 'Goals', path: '/dashboard/analytics/goals' },
   { name: 'History', path: '/dashboard/analytics/history' },
   { name: 'Time machine', path: '/dashboard/analytics/time-machine' },
+  { name: 'Price creep', path: '/dashboard/analytics/price-creep' },
   { name: 'Alerts', path: '/dashboard/analytics/alerts' },
   { name: 'Plans', path: '/dashboard/analytics/plans' },
   { name: 'Variance', path: '/dashboard/analytics/variance' },
