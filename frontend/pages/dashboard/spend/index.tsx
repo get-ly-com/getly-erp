@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -7,6 +7,7 @@ import IssueCardModal from '@/components/IssueCardModal';
 import RevealCard from '@/components/RevealCard';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
+import SubscriptionLeak from '@/components/SubscriptionLeak';
 import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -24,6 +25,7 @@ const BLANK = { id: '', employee_id: '', name: '', last4: '', network: 'visa', c
 
 function Cards() {
   const { data, error, setError, load } = useSpend();
+  const account = useAccount();
   const [form, setForm] = useState<typeof BLANK | null>(null);
   const [paying, setPaying] = useState<Card | null>(null);
   const [pay, setPay] = useState({ amount: '', date: today(), from: '', note: '' });
@@ -140,6 +142,8 @@ function Cards() {
           </div>
         );
       })()}
+
+      {account?.isManager && account.tenantId && <SubscriptionLeak tenant={account.tenantId} />}
 
       {form && (
         <form className="card" onSubmit={save}>
