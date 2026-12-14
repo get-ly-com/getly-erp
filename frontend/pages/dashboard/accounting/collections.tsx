@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
+import CreditTermsAdvisor from '@/components/CreditTermsAdvisor';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -136,7 +137,10 @@ function CollectionsApp() {
       )}
 
       {tab === 'credit' && (
-        <CreditTab data={chaseData} onRefresh={() => setAttempt(a => a + 1)} />
+        <>
+          <CreditTab data={chaseData} onRefresh={() => setAttempt(a => a + 1)} />
+          <CreditTermsAdvisor onApplied={() => setAttempt(a => a + 1)} />
+        </>
       )}
 
       {showModal === 'settings' && (
