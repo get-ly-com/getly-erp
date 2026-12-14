@@ -9,6 +9,7 @@ import MyWork from '@/components/MyWork';
 import { SampleDataBanner } from '@/components/OriginBadge';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
+import BreakEvenClock from '@/components/BreakEvenClock';
 import RealProfitCard from '@/components/RealProfitCard';
 import StaffHome from '@/components/StaffHome';
 import EmptyState from '@/components/EmptyState';
@@ -129,6 +130,7 @@ function TodayPage() {
         </div>
         <aside className="today-side" aria-label="Business performance">
           {account?.isManager && tenant && <RealProfitCard tenant={tenant} />}
+          {account?.isManager && tenant && <BreakEvenClock tenant={tenant} />}
           <BrainTodayCard />
           <Performance dashboard={dashboard} away={away} />
         </aside>
