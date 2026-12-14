@@ -209,11 +209,32 @@ begin
   return analytics.sd_build(p_tenant, current_date);
 end $$;
 
--- Monthly: tell the owners once a month while a warning stands.
+-- One row per company per month, so the monthly job can tell what is NEW (see supplier_dependency_notify_all)
+create table if not exists analytics.supplier_dependency_snapshots (
+  tenant_id uuid not null references public.tenants(id) on delete cascade,
+  snap_month date not null,
+  red_items int not null default 0,
+  red_sales numeric not null default 0,
+  single_pct numeric,
+  primary key (tenant_id, snap_month)
+);
+alter table analytics.supplier_dependency_snapshots enable row level security;
+revoke all on analytics.supplier_dependency_snapshots from public, anon, authenticated;
+
+-- Monthly: tell the owners only about what is new since last month's snapshot, never the same standing problem twice:
+--   * red exposure: sales on single-source items of a red supplier reach red_notify_sales (1,000 in base currency) when last month
+--     they were below it;
+--   * the single-source share of sales value crosses 25% when it was at or below 25% last month.
+-- A company with no earlier snapshot has nothing to compare with, so it is told only about red exposure of 1,000 or more.
+-- Country and city warnings stay on the card; they are not sent.
 create or replace function analytics.supplier_dependency_notify_all()
 returns int language plpgsql volatile security definer set search_path to '' as $$
-declare t record; v jsonb; n int := 0; k int; v_key text := to_char(current_date, 'YYYY-MM'); v_n int;
+declare
+  t record; v jsonb; sm jsonb; pv record; n int := 0; k int; v_month date := date_trunc('month', current_date)::date;
+  v_key text := to_char(current_date, 'YYYY-MM'); v_limit numeric := (analytics.sd_limits()->>'single_sales_pct')::numeric;
+  v_red numeric; v_pct numeric; v_msgs text[]; v_new_red boolean; v_new_cross boolean;
 begin
+  delete from analytics.supplier_dependency_snapshots where snap_month < current_date - 800;
   for t in
     select distinct on (m.tenant_id) m.tenant_id, m.user_id
       from public.tenant_members m
@@ -225,18 +246,37 @@ begin
       perform set_config('request.jwt.claims', json_build_object('sub', t.user_id, 'role', 'authenticated', 'aal', 'aal2')::text, true);
       perform set_config('request.jwt.claim.sub', t.user_id::text, true);
       v := analytics.sd_build(t.tenant_id, current_date);
-      v_n := jsonb_array_length(v->'warnings');
-      if v_n > 0 then
+      sm := v->'summary';
+      v_red := coalesce((sm->>'red_sales')::numeric, 0);
+      v_pct := (sm->>'sales_at_risk_pct')::numeric;
+      select p.red_sales, p.single_pct into pv from analytics.supplier_dependency_snapshots p
+       where p.tenant_id = t.tenant_id and p.snap_month < v_month order by p.snap_month desc limit 1;
+
+      v_new_red := v_red >= 1000 and (not found or pv.red_sales < 1000);
+      v_new_cross := found and v_pct is not null and v_pct > v_limit and coalesce(pv.single_pct, 0) <= v_limit;
+      v_msgs := '{}';
+      if v_new_red then
+        v_msgs := v_msgs || format('%s of sales are on %s item%s bought only from a supplier rated red (%s).',
+          round(v_red), sm->>'red_items', case when (sm->>'red_items')::int = 1 then '' else 's' end, sm->>'red_suppliers');
+      end if;
+      if v_new_cross then
+        v_msgs := v_msgs || format('%s%% of your sales value is now on items with only one supplier (it was %s%% last month).',
+          v_pct, coalesce(pv.single_pct::text, '0'));
+      end if;
+      if array_length(v_msgs, 1) > 0 then
         insert into crm.notifications (tenant_id, user_id, title, body, link, dedupe_key, category)
         select t.tenant_id, o.user_id,
-               'Supplier dependency: ' || v_n || ' warning' || case when v_n = 1 then '' else 's' end,
-               v->'warnings'->>0 || case when v_n > 1 then ' (+' || (v_n - 1) || ' more)' else '' end,
+               case when v_new_red then 'New supplier dependency: sales on a high-risk supplier' else 'New supplier dependency: one-supplier items passed 25% of sales' end,
+               array_to_string(v_msgs, ' '),
                '/dashboard/inventory/supplier-performance#dependency', 'supdep:' || v_key, 'insights'
           from public.tenant_members o where o.tenant_id = t.tenant_id and o.role = 'owner'
         on conflict do nothing;
         get diagnostics k = row_count;
         n := n + k;
       end if;
+      insert into analytics.supplier_dependency_snapshots (tenant_id, snap_month, red_items, red_sales, single_pct)
+      values (t.tenant_id, v_month, coalesce((sm->>'red_items')::int, 0), v_red, v_pct)
+      on conflict (tenant_id, snap_month) do update set red_items = excluded.red_items, red_sales = excluded.red_sales, single_pct = excluded.single_pct;
     exception when others then
       null; -- one company's broken data must not stop the others
     end;

@@ -127,7 +127,7 @@ export default function SupplierDependencyMap() {
       <p className="muted small" style={{ margin: 0 }}>
         Country is the one on the supplier’s tax profile. City is read from the supplier’s address (the part after the street).
         Suppliers over 40% of spend are marked in red; the Concentration alarm on the CEO view warns about that.
-        You get one summary a month when a warning stands.
+        You get a message once a month only when something new appears: sales on a high-risk supplier, or one-supplier items passing 25% of sales.
       </p>
     </section>
   );
