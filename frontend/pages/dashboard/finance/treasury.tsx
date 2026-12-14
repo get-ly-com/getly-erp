@@ -33,7 +33,6 @@ function TreasuryApp() {
   const [market, setMarket] = useState<Market | null>(null);
   const [error, setError] = useState('');
   const [collectOverdue, setCollectOverdue] = useState(true);
-  const account = useAccount();
 
   const load = useCallback(async () => {
     try {
