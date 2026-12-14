@@ -6,6 +6,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import LenderPackView from '@/components/LenderPackView';
+import VatProof from '@/components/VatProof';
 import { toast } from '@/components/Toast';
 import { rows, rpc } from '@/lib/db';
 import { lenderWorkbook, type Checks } from '@/lib/lenderPack';
@@ -155,6 +156,7 @@ function LenderPacks() {
         </div>
       )}
 
+      {open && <VatProof months={Number(open.months) >= 24 ? 24 : 12} />}
       {open ? <LenderPackView data={open.data} checks={open.checks} purpose={open.purpose} />
         : !error && <div className="card"><EmptyState icon="accounting" title="No lender pack yet"
             line="Pick the last full month and how many years, then build. ErpJoy checks the books first and tells you exactly what to fix before a lender sees them."
