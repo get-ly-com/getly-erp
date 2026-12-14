@@ -5,6 +5,7 @@ import AnalyticsNav, { Attention, AttentionItem, ChartTable } from '@/components
 import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CashForecast13w from '@/components/CashForecast13w';
+import CashWeather from '@/components/CashWeather';
 import BusinessSimulator from '@/components/BusinessSimulator';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -233,6 +234,7 @@ function ForecastApp() {
         {Number(data.undated.deals) > 0 && <p className={p.source}>{data.undated.deals} open deals ({money(data.undated.weighted, base)} weighted) have no expected close date, so they aren’t in any month. Add dates in CRM to count them.</p>}
       </Card>
 
+      <div id="cash-weather"><CashWeather /></div>
       <CashForecast13w />
       <div id="simulator"><BusinessSimulator canEdit={!!account?.canEdit} /></div>
 
