@@ -24,7 +24,7 @@ BEGIN
   INSERT INTO pr_emp
   SELECT e.id, btrim(coalesce(e.first_name, '') || ' ' || coalesce(e.last_name, '')),
          coalesce(p.basic_monthly, 0) + coalesce(p.housing_allowance, 0) + coalesce(p.transport_allowance, 0) + coalesce(p.other_allowance, 0),
-         nullif(btrim(coalesce(p.iban, '')), ''), nullif(btrim(coalesce(e.email, '')), ''), nullif(btrim(coalesce(e.phone, '')), '')
+         nullif(btrim(coalesce(to_jsonb(p)->>'iban', to_jsonb(p)->>'iban_enc', '')), ''), nullif(btrim(coalesce(e.email, '')), ''), nullif(btrim(coalesce(e.phone, '')), '')
   FROM hr.employees e LEFT JOIN hr.payroll_profiles p ON p.employee_id = e.id
   WHERE e.tenant_id = p_tenant AND e.start_date IS NOT NULL AND e.start_date <= v_end AND (e.end_date IS NULL OR e.end_date >= v_start);
   SELECT count(*) INTO v_emp FROM pr_emp;
