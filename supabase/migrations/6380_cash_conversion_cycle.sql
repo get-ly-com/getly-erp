@@ -160,7 +160,7 @@ begin
   return analytics.ccc_build(p_tenant, current_date);
 end $$;
 
--- Monthly (day 1): tell the owners once if the cycle got 5 days or more longer over the month that just ended.
+-- Monthly (day 1): tell the owners once if the cycle got 10 days or more longer over the month that just ended.
 create or replace function analytics.ccc_notify_all()
 returns int language plpgsql volatile security definer set search_path to '' as $$
 declare t record; g jsonb; n int := 0;
@@ -174,7 +174,8 @@ begin
   loop
     begin
       g := analytics.ccc_build(t.tenant_id, v_end);
-      if (g#>>'{change,ccc}') is not null and (g#>>'{change,ccc}')::numeric >= 5 then
+      if (g#>>'{change,ccc}') is not null and (g#>>'{change,ccc}')::numeric >= 10
+         and (select count(*) from jsonb_array_elements(g->'points') p where p->>'ccc' is not null) >= 2 then
         insert into crm.notifications (tenant_id, user_id, title, body, link, dedupe_key, category)
         select t.tenant_id, o.user_id,
                'Cash is tied up ' || trim(to_char((g#>>'{change,ccc}')::numeric, 'FM990.0')) || ' days longer than a month ago',
