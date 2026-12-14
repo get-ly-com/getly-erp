@@ -33,7 +33,7 @@ alter table analytics.hygiene_snoozes enable row level security;
 revoke all on analytics.hygiene_snoozes from public, anon, authenticated;
 
 -- One row per open deal with its flags. No role check: callers are pipeline_hygiene and the weekly job.
-create or replace function analytics.ph_compute(p_tenant uuid, p_today date default current_date)
+create or replace function analytics.hyg_compute(p_tenant uuid, p_today date default current_date)
 returns table (deal_id uuid, owner_id uuid, title text, stage_name text, lost_stage_id uuid, value numeric, expected_close date,
                idle_days int, rot_days int, days_in_stage int, stage_median numeric, snoozed boolean,
                f_stale boolean, f_no_next boolean, f_close_past boolean, f_no_value boolean, f_stuck boolean)
@@ -82,7 +82,7 @@ begin
   with c as (
     select c.*, (c.f_stale or c.f_no_next or c.f_close_past or c.f_no_value or c.f_stuck) bad,
            (c.f_stale::int + c.f_no_next::int + c.f_close_past::int + c.f_no_value::int + c.f_stuck::int) nflags
-      from analytics.ph_compute(p_tenant, current_date) c),
+      from analytics.hyg_compute(p_tenant, current_date) c),
   o as (
     select c.owner_id, u.email, count(*)::int open_deals, count(*) filter (where c.bad)::int flagged,
            count(*) filter (where c.f_stale)::int stale, count(*) filter (where c.f_no_next)::int no_next,
@@ -155,7 +155,7 @@ begin
       select count(*)::int, count(*) filter (where f_stale or f_no_next or f_close_past or f_no_value or f_stuck)::int,
              count(*) filter (where f_stale)::int, count(*) filter (where f_no_next)::int
         into v_open, v_bad, v_stale, v_next
-        from analytics.ph_compute(t.tenant_id, current_date);
+        from analytics.hyg_compute(t.tenant_id, current_date);
       if v_bad >= 3 then
         insert into crm.notifications (tenant_id, user_id, title, body, link, dedupe_key, category)
         select t.tenant_id, m.user_id,
@@ -177,7 +177,7 @@ begin
   return n;
 end $$;
 
-revoke all on function analytics.ph_compute(uuid, date), analytics.pipeline_hygiene_notify_all() from public, anon, authenticated;
+revoke all on function analytics.hyg_compute(uuid, date), analytics.pipeline_hygiene_notify_all() from public, anon, authenticated;
 revoke all on function analytics.pipeline_hygiene(uuid), analytics.pipeline_hygiene_snooze(uuid, uuid, int) from public, anon;
 grant execute on function analytics.pipeline_hygiene(uuid), analytics.pipeline_hygiene_snooze(uuid, uuid, int) to authenticated;
 
