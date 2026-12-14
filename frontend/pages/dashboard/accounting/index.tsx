@@ -25,6 +25,7 @@ import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import PreparedNote from '@/components/PreparedNote';
+import UnbilledWork from '@/components/UnbilledWork';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -275,6 +276,8 @@ function AccountingApp() {
           <Stat icon="paid" tone="good" label="Net profit" value={summary.netProfit} />
         </div>
       )}
+
+      {tab === 'invoices' && account?.isManager && account.tenantId && <UnbilledWork tenant={account.tenantId} />}
 
       {!loading && invoices.length > 0 && (
         <InsightsRow>
