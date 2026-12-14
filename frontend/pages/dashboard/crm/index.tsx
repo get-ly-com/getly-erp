@@ -9,6 +9,7 @@ import ContractRadar from '@/components/ContractRadar';
 import { DealForm } from '@/components/CrmForms';
 import CustomerValueMap from '@/components/CustomerValueMap';
 import RepScoreboard from '@/components/RepScoreboard';
+import PipelineHygiene from '@/components/PipelineHygiene';
 import { BarChart } from '@/components/ui/DataViz';
 import { ActivityChecklist, Bars, ChecklistSkeleton, RecordDrawer, StatTile, openInDrawer } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
@@ -280,6 +281,7 @@ function TodayApp() {
 
       <CustomerValueMap />
       <RepScoreboard />
+      <PipelineHygiene />
 
       {adding && <DealForm onClose={() => setAdding(false)} onSaved={async () => { toast.success('Deal added'); await load(); }} />}
       <RecordDrawer kind="lead" record={lead} onClose={() => setLead(null)} onChanged={load} />
