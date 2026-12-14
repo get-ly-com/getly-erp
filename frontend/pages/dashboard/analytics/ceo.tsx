@@ -10,6 +10,7 @@ import CeoProfitPools from '@/components/CeoProfitPools';
 import CeoReports from '@/components/CeoReports';
 import CeoStrategy from '@/components/CeoStrategy';
 import CeoWaiting from '@/components/CeoWaiting';
+import ConcentrationAlarm from '@/components/ConcentrationAlarm';
 import DecisionDiary from '@/components/DecisionDiary';
 import SpendAudit from '@/components/SpendAudit';
 import Drawer from '@/components/Drawer';
@@ -232,6 +233,7 @@ function CeoApp() {
       <CeoStrategy />
 
       <GoalLadder />
+      <ConcentrationAlarm />
 
       <DecisionDiary />
 
