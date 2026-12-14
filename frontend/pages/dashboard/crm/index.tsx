@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import CrmNav from '@/components/CrmNav';
 import { DealForm } from '@/components/CrmForms';
+import SecondOrderCard from '@/components/SecondOrderCard';
 import { BarChart } from '@/components/ui/DataViz';
 import { ActivityChecklist, Bars, ChecklistSkeleton, RecordDrawer, StatTile, openInDrawer } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
@@ -272,6 +273,7 @@ function TodayApp() {
       )}
 
       {adding && <DealForm onClose={() => setAdding(false)} onSaved={async () => { toast.success('Deal added'); await load(); }} />}
+      <SecondOrderCard />
       <RecordDrawer kind="lead" record={lead} onClose={() => setLead(null)} onChanged={load} />
     </div>
   );
