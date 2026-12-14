@@ -16,6 +16,7 @@ import {
 } from '@/lib/treasury';
 import s from '@/styles/finance.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import IdleCashSweep from '@/components/IdleCashSweep';
 
 export default function Treasury() {
   return <AppShell><TreasuryApp /></AppShell>;
@@ -29,6 +30,7 @@ function TreasuryApp() {
   const [market, setMarket] = useState<Market | null>(null);
   const [error, setError] = useState('');
   const [collectOverdue, setCollectOverdue] = useState(true);
+  const account = useAccount();
 
   const load = useCallback(async () => {
     try {
@@ -43,6 +45,7 @@ function TreasuryApp() {
   useEffect(() => { load(); }, [load]);
 
   const sofr = market?.sofr?.rate ?? null;
+  const bill3m = market?.curve?.points.find((p) => p.tenor === '3M')?.yld ?? null;
   const weeks = useMemo(() => (data ? forecast(data, sofr, collectOverdue) : []), [data, sofr, collectOverdue]);
   const fx = useMemo(() => (data ? exposures(data, market?.fx?.rates ?? null) : []), [data, market]);
 
@@ -101,6 +104,7 @@ function TreasuryApp() {
       ]} />
 
       {view === 'overview' && <OverviewView data={data} weeks={weeks} fx={fx} sofr={sofr} onOpen={setView} />}
+      {view === 'overview' && account?.tenantId && <IdleCashSweep tenant={account.tenantId} marketRate={data.base === 'USD' ? bill3m : null} sofr={sofr} />}
       {view === 'forecast' && <ForecastView data={data} weeks={weeks} collectOverdue={collectOverdue} setCollectOverdue={setCollectOverdue} reload={load} />}
       {view === 'debt' && <DebtView data={data} sofr={sofr} reload={load} />}
       {view === 'fx' && <FxView data={data} market={market} fx={fx} reload={load} />}
