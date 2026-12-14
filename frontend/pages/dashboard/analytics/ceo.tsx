@@ -19,6 +19,7 @@ import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
 import GoLiveCard from '@/components/GoLiveCard';
+import LtvForecast from '@/components/LtvForecast';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -229,6 +230,8 @@ function CeoApp() {
       <DecisionDiary />
 
       <WhatIf m={m} base={base} />
+
+      <LtvForecast />
 
       <CeoReports base={base} />
 
