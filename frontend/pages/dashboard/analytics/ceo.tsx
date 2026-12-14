@@ -10,6 +10,7 @@ import CeoProfitPools from '@/components/CeoProfitPools';
 import CeoReports from '@/components/CeoReports';
 import CeoStrategy from '@/components/CeoStrategy';
 import CeoWaiting from '@/components/CeoWaiting';
+import DecisionDiary from '@/components/DecisionDiary';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -224,6 +225,8 @@ function CeoApp() {
       <Benchmarks base={base} />
 
       <CeoStrategy />
+
+      <DecisionDiary />
 
       <WhatIf m={m} base={base} />
 
