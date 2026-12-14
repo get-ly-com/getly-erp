@@ -44,6 +44,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Bank feeds', path: '/dashboard/accounting/bank-feeds' },
       { name: 'Tax', path: '/dashboard/accounting/taxes' },
       { name: 'Tax returns', path: '/dashboard/accounting/tax-returns' },
+      { name: 'Tax deadlines', path: '/dashboard/accounting/tax-deadlines' },
       { name: 'Zakat', path: '/dashboard/accounting/zakat' },
       { name: 'Tax engine', path: '/dashboard/accounting/tax-engine' },
       { name: 'Withholding and 1099', path: '/dashboard/accounting/withholding' },
