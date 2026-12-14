@@ -27,6 +27,7 @@ import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
 import ChannelProfit from '@/components/ChannelProfit';
 import GrossToNetBridge from '@/components/GrossToNetBridge';
+import CashConversionCycle from '@/components/CashConversionCycle';
 import GoLiveCard from '@/components/GoLiveCard';
 import OwnerPayPlanner from '@/components/OwnerPayPlanner';
 import LtvForecast from '@/components/LtvForecast';
@@ -242,6 +243,8 @@ function CeoApp() {
       <WhyAnswers />
 
       <Benchmarks base={base} />
+
+      {account?.tenantId && <CashConversionCycle tenant={account.tenantId} />}
 
       <CeoStrategy />
 
