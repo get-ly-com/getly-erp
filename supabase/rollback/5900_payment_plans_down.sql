@@ -1,0 +1,10 @@
+select cron.unschedule('payment-plans-daily') where exists (select 1 from cron.job where jobname = 'payment-plans-daily');
+drop function if exists accounting.pp_list(uuid);
+drop function if exists accounting.pp_cancel(uuid, uuid);
+drop function if exists accounting.pp_create(uuid, uuid, uuid[], jsonb, int, text);
+drop function if exists accounting.pp_refresh_all();
+drop function if exists accounting.pp_refresh_tenant(uuid);
+drop function if exists accounting.pp_refresh(uuid);
+drop table if exists accounting.payment_plan_items;
+drop table if exists accounting.payment_plan_invoices;
+drop table if exists accounting.payment_plans;

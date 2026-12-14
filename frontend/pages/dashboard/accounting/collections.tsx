@@ -13,6 +13,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import CreditTermsAdvisor from '@/components/CreditTermsAdvisor';
+import PaymentPlans from '@/components/PaymentPlans';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -124,6 +125,8 @@ function CollectionsApp() {
           onRefresh={() => setAttempt(a => a + 1)}
         />
       )}
+
+      {tab === 'chase' && <PaymentPlans rows={chaseData.rows || []} />}
 
       {tab === 'promises' && (
         <PromisesTab
