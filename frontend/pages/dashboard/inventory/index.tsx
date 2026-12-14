@@ -26,6 +26,7 @@ import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { OriginBadge, useOrigins } from '@/components/OriginBadge';
+import CountCoach from '@/components/CountCoach';
 
 const blankItem = {
   sku: '', name: '', barcode: '', unit: 'units', category_id: '', vendor_id: '',
@@ -73,7 +74,9 @@ function InventoryApp() {
   const [open, setOpen] = useState<any>(null);
   const [managingCategories, setManagingCategories] = useState(false);
   const router = useRouter();
-  const canEdit = useAccount()?.canEdit !== false;
+  const account = useAccount();
+  const canEdit = account?.canEdit !== false;
+  const tenant = account?.tenantId;
 
   const load = async () => {
     try {
@@ -239,6 +242,7 @@ function InventoryApp() {
             { label: 'Low', amount: lowCount - outCount, tone: 'warn' },
             { label: 'Out', amount: outCount, tone: 'danger' }
           ]} />
+          {tenant && <CountCoach tenant={tenant} />}
         </>
       )}
 
