@@ -11,6 +11,7 @@ import CeoReports from '@/components/CeoReports';
 import CeoStrategy from '@/components/CeoStrategy';
 import CeoWaiting from '@/components/CeoWaiting';
 import ConcentrationAlarm from '@/components/ConcentrationAlarm';
+import BudgetAutopilot from '@/components/BudgetAutopilot';
 import DecisionDiary from '@/components/DecisionDiary';
 import SpendAudit from '@/components/SpendAudit';
 import Drawer from '@/components/Drawer';
@@ -238,6 +239,7 @@ function CeoApp() {
       <GoalLadder />
       <ConcentrationAlarm />
       <ProductivityPulse />
+      <BudgetAutopilot />
 
       <DecisionDiary />
 
