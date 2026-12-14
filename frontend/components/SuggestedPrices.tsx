@@ -6,10 +6,10 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
-// Suggested prices on the Pricing page (migration 5201, analytics.price_advice): what to charge next for each
+// Suggested prices on the Pricing page (migration 5203, analytics.price_advice): what to charge next for each
 // item, from cost catch-up, the margin floor and how sales answered earlier price moves, with the reasons.
 // The leakage report above counts money already given away; this is the forward-looking part.
-// Owners and admins can apply a price (logged by analytics.price_apply). Hides until 5201 is applied.
+// Owners and admins can apply a price (logged by analytics.price_apply). Hides until 5203 is applied.
 
 type Advice = {
   id: string; name: string; sku: string | null; list: number; cost_now: number | null; margin_now: number | null;

@@ -4,7 +4,7 @@ import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
 // A small way into suggested prices (Pricing page) from the CEO view, with the headline number. Stays hidden
-// until migration 5201 is applied, for people who cannot open it, and when there is nothing to suggest.
+// until migration 5203 is applied, for people who cannot open it, and when there is nothing to suggest.
 export default function PriceAdvisorEntry() {
   const [res, setRes] = useState<{ currency: string; gain_year: number } | null>(null);
   useEffect(() => {

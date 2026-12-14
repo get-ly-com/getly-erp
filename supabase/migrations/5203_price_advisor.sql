@@ -1,4 +1,4 @@
--- 5201: Price advisor. A suggested list price for each stock item, from the company's own records:
+-- 5203: Price advisor. A suggested list price for each stock item, from the company's own records:
 --   cost catch-up   cost now against cost a year ago, and the price that keeps the margin you had then
 --   margin floor    items whose list price is clearly under the target margin
 --   sensitivity     where the price you charged moved before, whether how much you sold moved with it;
@@ -7,7 +7,7 @@
 -- this adds what to charge next, on the same page.
 -- Every suggestion says why. Reading is open to the CEO-view roles; changing a price is owner or admin only,
 -- one item at a time, and every change is logged (the log is the price history later runs learn from).
--- Rules only, no AI. Additive: one table, new functions. Undo: supabase/rollback/5201_price_advisor_down.sql
+-- Rules only, no AI. Additive: one table, new functions. Undo: supabase/rollback/5203_price_advisor_down.sql
 
 create table if not exists analytics.price_changes (
   id uuid primary key default gen_random_uuid(),

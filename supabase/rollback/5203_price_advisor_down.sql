@@ -1,4 +1,4 @@
--- Undo 5201: drop the price advisor functions and the price change log.
+-- Undo 5203: drop the price advisor functions and the price change log.
 drop function if exists analytics.price_apply(uuid, uuid, numeric, text);
 drop function if exists analytics.price_advice(uuid, numeric);
 drop function if exists analytics.price_costs(uuid);
