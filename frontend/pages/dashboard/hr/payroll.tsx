@@ -4,11 +4,12 @@ import { BarChart } from '@/components/ui/DataViz';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { PayStepper, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
 import PayrollConfidenceNotice from '@/components/PayrollConfidenceNotice';
+import PayrollWatchCard from '@/components/PayrollWatchCard';
 import Modal from '@/components/Modal';
 import PayCorrections from '@/components/PayCorrections';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
@@ -22,6 +23,8 @@ export default function Payroll() {
 }
 
 function PayrollApp() {
+  const account = useAccount();
+  const tenant = account?.tenantId || '';
   const [runs, setRuns] = useState<any[] | null>(null);
   const [payroll, setPayroll] = useState<boolean | null>(null);
   const [creating, setCreating] = useState(false);
@@ -80,6 +83,8 @@ function PayrollApp() {
           </div>
         );
       })()}
+
+      {tenant && runs && runs[0] && runs[0].status !== 'void' && <PayrollWatchCard tenant={tenant} runId={runs[0].id} />}
 
       {runs && runs[0] && runs[0].status !== 'void' && (
         <Link href={`/dashboard/hr/payroll/${runs[0].id}`} className="card stat-link" style={{ display: 'grid', gap: 12 }}>

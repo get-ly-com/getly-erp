@@ -3,12 +3,13 @@ import { ShareBar } from '@/components/ui/DataViz';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import { PayStepper, PersonCell, fullName, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
 import PayrollConfidenceNotice from '@/components/PayrollConfidenceNotice';
+import PayrollWatchCard from '@/components/PayrollWatchCard';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import PayRunFiles from '@/components/PayRunFiles';
@@ -30,6 +31,8 @@ const deductions = (line: any) => Number(line.income_tax) + Number(line.employee
 function PayRunApp() {
   const router = useRouter();
   const id = queryId(router.query.id);
+  const account = useAccount();
+  const tenant = account?.tenantId || '';
   const [run, setRun] = useState<any>(null);
   const [editing, setEditing] = useState<any>(null);
   const [paying, setPaying] = useState(false);
@@ -147,6 +150,8 @@ function PayRunApp() {
       </div>
 
       {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
+
+      {tenant && run.status !== 'void' && <PayrollWatchCard tenant={tenant} runId={run.id} />}
 
       <div className="stats">
         <div className="card"><div className="stat-label">Gross pay</div><div className="stat-value">{money(run.gross)}</div></div>
