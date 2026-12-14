@@ -6,6 +6,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import HireOrNot from '@/components/HireOrNot';
 import MyYearEnd from '@/components/MyYearEnd';
 import StaffLoad from '@/components/StaffLoad';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
@@ -220,6 +221,7 @@ function PeopleApp() {
       )}
 
       {manager && <StaffLoad />}
+      {manager && <HireOrNot />}
 
       {!loading && people.length > 0 && <SavedViews entity="employee" filters={viewFilters} onApply={applyView} />}
       <div className="report-filters">
