@@ -4,6 +4,7 @@ import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ExitReady from '@/components/ExitReady';
 import ErrorNotice from '@/components/ErrorNotice';
 import LenderPackView from '@/components/LenderPackView';
 import VatProof from '@/components/VatProof';
@@ -96,6 +97,8 @@ function LenderPacks() {
       <PageHead className="no-print" title="Lender pack"
         line="Everything a bank asks for with a loan or credit-line application, from your books in one click: accounts for up to 3 years, cash flow, ageing, bank activity, loans, tax status, payroll and the ratios lenders test." />
       {error && <ErrorNotice title="Lender packs didn’t load" message={error} onRetry={() => load()} />}
+
+      <ExitReady />
 
       <div className="card no-print">
         <div className="report-filters">
