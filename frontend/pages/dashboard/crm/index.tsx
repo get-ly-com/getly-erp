@@ -6,6 +6,7 @@ import { celebrate } from '@/components/Celebrate';
 import CrmNav from '@/components/CrmNav';
 import ChurnRadar from '@/components/ChurnRadar';
 import { DealForm } from '@/components/CrmForms';
+import CustomerValueMap from '@/components/CustomerValueMap';
 import { BarChart } from '@/components/ui/DataViz';
 import { ActivityChecklist, Bars, ChecklistSkeleton, RecordDrawer, StatTile, openInDrawer } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
@@ -273,6 +274,8 @@ function TodayApp() {
           </section>
         </>
       )}
+
+      <CustomerValueMap />
 
       {adding && <DealForm onClose={() => setAdding(false)} onSaved={async () => { toast.success('Deal added'); await load(); }} />}
       <RecordDrawer kind="lead" record={lead} onClose={() => setLead(null)} onChanged={load} />
