@@ -1,0 +1,12 @@
+select cron.unschedule('late-orders-daily') where exists (select 1 from cron.job where jobname = 'late-orders-daily');
+drop function if exists analytics.late_orders_notify_all();
+drop function if exists analytics.late_orders_notify(uuid);
+drop function if exists analytics.late_order_set_promise(uuid, uuid, date);
+drop function if exists analytics.late_orders(uuid, int);
+drop function if exists analytics.lo_build(uuid, date, int);
+drop function if exists analytics.lo_staff_risks(uuid, date, int);
+drop function if exists analytics.lo_stock_risks(uuid, date, int);
+drop function if exists analytics.lo_tech_days(uuid, date, date);
+drop function if exists analytics.lo_incoming(uuid, date);
+drop function if exists analytics.lo_commitments(uuid);
+alter table revenue.orders drop column if exists promised_date;
