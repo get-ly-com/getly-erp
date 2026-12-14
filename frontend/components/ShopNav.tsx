@@ -51,6 +51,7 @@ export const SECTIONS = [
   { name: 'Geo rules', path: '/dashboard/shop/geo' },
   { name: 'Product extras', path: '/dashboard/shop/product-extras' },
   { name: 'Cash drawer', path: '/dashboard/shop/shifts' },
+  { name: 'Leak detector', path: '/dashboard/shop/leaks' },
   { name: 'Theme', path: '/dashboard/shop/theme' },
   { name: 'Footer', path: '/dashboard/shop/footer' },
   { name: 'Payments', path: '/dashboard/shop/payments' },

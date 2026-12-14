@@ -43,7 +43,8 @@ export const GROUPS = [
     sections: [
       { name: 'Entities', path: '/dashboard/governance/entities' },
       { name: 'Board and meetings', path: '/dashboard/governance/board' },
-      { name: 'Key dates', path: '/dashboard/governance/dates' }
+      { name: 'Key dates', path: '/dashboard/governance/dates' },
+      { name: 'Expiry keeper', path: '/dashboard/governance/expiry' }
     ]
   },
   {
