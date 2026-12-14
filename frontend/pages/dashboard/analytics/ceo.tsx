@@ -15,6 +15,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
+import ProductivityPulse from '@/components/ProductivityPulse';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
@@ -225,6 +226,8 @@ function CeoApp() {
       <Benchmarks base={base} />
 
       <CeoStrategy />
+
+      <ProductivityPulse />
 
       <DecisionDiary />
 
