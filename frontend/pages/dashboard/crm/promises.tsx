@@ -4,6 +4,7 @@ import AppShell from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import PromiseGraph from '@/components/PromiseGraph';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -99,6 +100,7 @@ function PromisesApp() {
           ))}</tbody>
         </table></div>
       )}
+      <PromiseGraph days={days} />
       {rec.due > 0 && (
         <p className="muted small">
           Track record by type: {(Object.keys(rec.by_kind) as Kind[]).map((k) => `${KIND_LABEL[k]}s ${rec.by_kind[k]!.kept} of ${rec.by_kind[k]!.due}`).join(' · ')}.
