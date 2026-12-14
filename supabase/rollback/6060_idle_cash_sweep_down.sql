@@ -1,0 +1,11 @@
+select cron.unschedule('idle-cash-weekly') where exists (select 1 from cron.job where jobname = 'idle-cash-weekly');
+drop function if exists analytics.idle_cash_notify_all();
+drop function if exists analytics.idle_cash_set(uuid, numeric, numeric);
+drop function if exists analytics.idle_cash_sweep(uuid, numeric, numeric);
+drop function if exists analytics.ic_build(uuid, date, jsonb, numeric, numeric);
+drop function if exists analytics.ic_accounts(uuid, date, numeric);
+drop function if exists analytics.ic_liability(uuid, date, text, text);
+drop function if exists analytics.ic_fixed_monthly(uuid, date);
+drop function if exists analytics.ic_class(text);
+alter table treasury.settings drop column if exists idle_buffer_months;
+alter table treasury.settings drop column if exists idle_deposit_rate;
