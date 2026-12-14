@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
+import CustomerPaymentHabit from '@/components/CustomerPaymentHabit';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -123,6 +124,8 @@ function CollectionsApp() {
           onRefresh={() => setAttempt(a => a + 1)}
         />
       )}
+
+      {tab === 'chase' && <CustomerPaymentHabit />}
 
       {tab === 'promises' && (
         <PromisesTab
