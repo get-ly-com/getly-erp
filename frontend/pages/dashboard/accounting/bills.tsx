@@ -9,6 +9,7 @@ import {
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import DuplicatePayStopper from '@/components/DuplicatePayStopper';
 import ErrorNotice from '@/components/ErrorNotice';
 import CurrencyFields from '@/components/CurrencyFields';
 import Drawer from '@/components/Drawer';
@@ -243,6 +244,8 @@ function BillsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      <DuplicatePayStopper />
 
       {!loading && bills.length > 0 && (
         <InsightsRow>
