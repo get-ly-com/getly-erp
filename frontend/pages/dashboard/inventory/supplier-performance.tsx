@@ -8,6 +8,7 @@ import EmptyState from '@/components/EmptyState';
 import Drawer from '@/components/Drawer';
 import { SkeletonTable } from '@/components/Skeleton';
 import SupplierDelayImpact from '@/components/SupplierDelayImpact';
+import SupplierBackups from '@/components/SupplierBackups';
 import { pct, qty } from '@/components/OpsKit';
 import { money } from '@/lib/api';
 import { toast } from '@/components/Toast';
@@ -235,6 +236,7 @@ function SupplierPerformanceApp() {
           onClose={() => setViewing(null)}
         />
       )}
+      <SupplierBackups />
     </div>
   );
 }
