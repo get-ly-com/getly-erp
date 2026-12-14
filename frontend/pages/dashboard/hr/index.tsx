@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
+import CertExpiry from '@/components/CertExpiry';
 import HrNav from '@/components/HrNav';
 import HireOrNot from '@/components/HireOrNot';
 import LeaveLiabilityCard from '@/components/LeaveLiabilityCard';
@@ -169,6 +170,7 @@ function PeopleApp() {
       )}
 
       {!loading && (manager || payroll) && account?.tenantId && <LeaveLiabilityCard tenant={account.tenantId} />}
+      {!loading && manager && <CertExpiry />}
 
       {!overview && loading ? <SkeletonStats count={4} /> : overview && (
         <div className="stats">
