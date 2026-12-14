@@ -31,7 +31,7 @@ returns jsonb language plpgsql security definer set search_path to '' as $$
 declare s record; b jsonb; lv jsonb; v_exp jsonb; v_none jsonb; rows jsonb; v_id uuid;
 begin
   perform analytics.ceo_role(p_tenant);
-  if access.base_role(p_tenant, (select auth.uid())) not in ('owner', 'admin') then
+  if coalesce(access.base_role(p_tenant, (select auth.uid())), '') not in ('owner', 'admin') then
     raise exception 'Only the owner and admins can commit to a scenario' using errcode = '42501';
   end if;
   select * into s from planning.sim_scenarios where id = p_scenario and tenant_id = p_tenant;
@@ -66,7 +66,7 @@ returns jsonb language plpgsql security definer set search_path to '' as $$
 declare n int;
 begin
   perform analytics.ceo_role(p_tenant);
-  if access.base_role(p_tenant, (select auth.uid())) not in ('owner', 'admin') then
+  if coalesce(access.base_role(p_tenant, (select auth.uid())), '') not in ('owner', 'admin') then
     raise exception 'Only the owner and admins can stop checking back' using errcode = '42501';
   end if;
   delete from planning.commitments where id = p_id and tenant_id = p_tenant;
