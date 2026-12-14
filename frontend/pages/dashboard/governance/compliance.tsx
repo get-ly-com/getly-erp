@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import RetentionClock from '@/components/RetentionClock';
 import Segmented from '@/components/ui/Segmented';
 import { CONTROL_STATE, Card, GovPage, Loading, Meter, Pill, confirmDelete, day, useRpc } from '@/components/GovKit';
 import Modal from '@/components/Modal';
@@ -76,6 +77,7 @@ function ComplianceApp() {
 
   return (
     <GovPage title={TITLE} line={LINE} actions={actions}>
+      {isManager && <RetentionClock />}
       {data.frameworks.length === 0 ? (
         <div className="card">
           <EmptyState icon="check" title="Pick a framework to work towards" line={isManager ? 'Start with SOC 2 if customers ask for it, ISO 27001 for an international certificate, or the privacy basics if you hold customer data.' : 'An owner or admin can add one.'}
