@@ -8,6 +8,7 @@ import EmptyState from '@/components/EmptyState';
 import { PersonCell } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
 import { ExpenseForm, openReceipt } from '@/components/HrWork';
+import ExpensePolicyCheck from '@/components/ExpensePolicyCheck';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -177,6 +178,8 @@ function ExpensesApp() {
           {toDecide.length > 0 && <div className="card"><div className="stat-label">For you to decide</div><div className="stat-value">{toDecide.length}</div></div>}
         </div>
       )}
+
+      {handles && claims && <ExpensePolicyCheck refresh={claims} />}
 
       {toDecide.length > 0 && (
         <div className="card table-wrap">
