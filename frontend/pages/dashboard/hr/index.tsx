@@ -6,6 +6,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import HolidayImpact from '@/components/HolidayImpact';
 import MyYearEnd from '@/components/MyYearEnd';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
 import Icon from '@/components/Icon';
@@ -217,6 +218,8 @@ function PeopleApp() {
       {me && !me.employee && !manager && (
         <p className="muted">Your sign-in isn&apos;t linked to an employee yet. Ask an owner or admin to link it so you can ask for leave.</p>
       )}
+
+      {manager && <HolidayImpact />}
 
       {!loading && people.length > 0 && <SavedViews entity="employee" filters={viewFilters} onApply={applyView} />}
       <div className="report-filters">
