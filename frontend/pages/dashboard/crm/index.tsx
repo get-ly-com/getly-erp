@@ -9,6 +9,7 @@ import { BarChart } from '@/components/ui/DataViz';
 import { ActivityChecklist, Bars, ChecklistSkeleton, RecordDrawer, StatTile, openInDrawer } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { scoreBadge, scoreLabel } from '@/components/LeadForms';
+import SourceRoi from '@/components/SourceRoi';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
@@ -270,6 +271,8 @@ function TodayApp() {
           </section>
         </>
       )}
+
+      <SourceRoi />
 
       {adding && <DealForm onClose={() => setAdding(false)} onSaved={async () => { toast.success('Deal added'); await load(); }} />}
       <RecordDrawer kind="lead" record={lead} onClose={() => setLead(null)} onChanged={load} />
