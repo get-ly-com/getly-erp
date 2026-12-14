@@ -28,6 +28,7 @@ import DriftEntry from '@/components/DriftEntry';
 import ChannelProfit from '@/components/ChannelProfit';
 import GoLiveCard from '@/components/GoLiveCard';
 import OwnerPayPlanner from '@/components/OwnerPayPlanner';
+import LtvForecast from '@/components/LtvForecast';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -253,6 +254,8 @@ function CeoApp() {
       <IntercompanyMatch />
 
       <WhatIf m={m} base={base} />
+
+      <LtvForecast />
 
       <CeoReports base={base} />
 
