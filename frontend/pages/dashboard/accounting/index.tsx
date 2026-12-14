@@ -7,6 +7,7 @@ import {
   PageHead, RankedList, SortTh, Sparkline, StatusPill, isOverdue, rowOpener, shownStatus, styles, useSort
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
+import AuditReadiness from '@/components/AuditReadiness';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
 import Drawer from '@/components/Drawer';
@@ -275,6 +276,8 @@ function AccountingApp() {
           <Stat icon="paid" tone="good" label="Net profit" value={summary.netProfit} />
         </div>
       )}
+
+      {account?.isManager && account.tenantId && <AuditReadiness tenant={account.tenantId} />}
 
       {!loading && invoices.length > 0 && (
         <InsightsRow>
