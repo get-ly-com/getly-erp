@@ -35,7 +35,7 @@ alter table commerce.delivery_cost_defaults enable row level security;
 revoke all on commerce.delivery_cost_defaults from public, anon, authenticated;
 
 -- The whole answer for one company. No role check: callers are delivery_cost (checks) and the monthly job.
-create or replace function analytics.dc_build(p_tenant uuid, p_days int default 90, p_today date default current_date)
+create or replace function analytics.drc_build(p_tenant uuid, p_days int default 90, p_today date default current_date)
 returns jsonb language plpgsql volatile security definer set search_path to '' as $$
 declare
   v_days int := least(greatest(coalesce(p_days, 90), 7), 365);
@@ -174,7 +174,7 @@ create or replace function analytics.delivery_cost(p_tenant uuid, p_days int def
 returns jsonb language plpgsql volatile security definer set search_path to '' as $$
 begin
   perform analytics.ceo_role(p_tenant);
-  return analytics.dc_build(p_tenant, p_days, current_date);
+  return analytics.drc_build(p_tenant, p_days, current_date);
 end $$;
 
 -- Owner types what a delivery costs when the courier fee is not recorded. p_area null or '' = the whole shop; p_cost null removes it.
@@ -193,7 +193,7 @@ begin
     insert into commerce.delivery_cost_defaults (tenant_id, area, cost, updated_by) values (p_tenant, v_area, round(p_cost, 2), auth.uid())
     on conflict (tenant_id, area) do update set cost = excluded.cost, updated_by = excluded.updated_by, updated_at = now();
   end if;
-  return analytics.dc_build(p_tenant, 90, current_date);
+  return analytics.drc_build(p_tenant, 90, current_date);
 end $$;
 
 -- Monthly: tell the owners once a month when delivery loses money. Skips companies running only on guesses.
@@ -207,7 +207,7 @@ begin
        and exists (select 1 from public.tenant_members m where m.tenant_id = o.tenant_id and m.role = 'owner')
   loop
     begin
-      g := analytics.dc_build(t.tenant_id, 90, current_date);
+      g := analytics.drc_build(t.tenant_id, 90, current_date);
       if g->>'status' = 'ok' and ((g->>'loss_areas')::int > 0 or (g->'totals'->>'gap')::numeric < 0) then
         insert into crm.notifications (tenant_id, user_id, title, body, link, dedupe_key, category)
         select t.tenant_id, m.user_id,
@@ -224,7 +224,7 @@ begin
   return n;
 end $$;
 
-revoke all on function analytics.dc_build(uuid, int, date), analytics.delivery_cost_notify_all() from public, anon, authenticated;
+revoke all on function analytics.drc_build(uuid, int, date), analytics.delivery_cost_notify_all() from public, anon, authenticated;
 revoke all on function analytics.delivery_cost(uuid, int), analytics.delivery_cost_default_save(uuid, text, numeric) from public, anon;
 grant execute on function analytics.delivery_cost(uuid, int), analytics.delivery_cost_default_save(uuid, text, numeric) to authenticated;
 

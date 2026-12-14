@@ -61,7 +61,7 @@ language sql stable security definer set search_path to '' as $$
 $$;
 
 -- The whole answer for one company. No role check: callers are commission_check (checks) and the monthly job.
-create or replace function analytics.cc_build(p_tenant uuid, p_today date default current_date)
+create or replace function analytics.cmc_build(p_tenant uuid, p_today date default current_date)
 returns jsonb language plpgsql stable security definer set search_path to '' as $$
 declare
   v_from date := (date_trunc('month', p_today) - interval '2 months')::date;
@@ -141,7 +141,7 @@ create or replace function analytics.commission_check(p_tenant uuid)
 returns jsonb language plpgsql stable security definer set search_path to '' as $$
 begin
   perform analytics.ceo_role(p_tenant);
-  return analytics.cc_build(p_tenant, current_date);
+  return analytics.cmc_build(p_tenant, current_date);
 end $$;
 
 -- Monthly: tell the owners once a month when statements and rules disagree.
@@ -153,7 +153,7 @@ begin
     select distinct s.tenant_id from hr.commission_statements s where s.period_to >= current_date - 120
   loop
     begin
-      g := analytics.cc_build(t.tenant_id, current_date);
+      g := analytics.cmc_build(t.tenant_id, current_date);
       if g->>'status' = 'issues' then
         v_sum := coalesce((g->'totals'->>'over')::numeric, 0) + coalesce((g->'totals'->>'under')::numeric, 0)
                + coalesce((g->'totals'->>'never_on_statement')::numeric, 0);
@@ -171,7 +171,7 @@ begin
   return n;
 end $$;
 
-revoke all on function analytics.cc_rows(uuid, date, date), analytics.cc_build(uuid, date),
+revoke all on function analytics.cc_rows(uuid, date, date), analytics.cmc_build(uuid, date),
   analytics.commission_check_notify_all() from public, anon, authenticated;
 revoke all on function analytics.commission_check(uuid) from public, anon;
 grant execute on function analytics.commission_check(uuid) to authenticated;
