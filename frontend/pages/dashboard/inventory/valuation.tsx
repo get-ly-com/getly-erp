@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
+import StockCostDrift from '@/components/StockCostDrift';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
@@ -75,6 +76,7 @@ function ValuationApp() {
         {data && data.items.length > 0 && <button type="button" onClick={download}>Download CSV</button>}
       </div>
       <InventoryNav />
+      <StockCostDrift />
 
       <div className={styles.toolbar}>
         <label>At the end of<input type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} /></label>
