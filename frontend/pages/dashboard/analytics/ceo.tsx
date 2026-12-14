@@ -15,6 +15,7 @@ import SpendAudit from '@/components/SpendAudit';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import GoalLadder from '@/components/GoalLadder';
 import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
@@ -229,6 +230,8 @@ function CeoApp() {
       <Benchmarks base={base} />
 
       <CeoStrategy />
+
+      <GoalLadder />
 
       <DecisionDiary />
 
