@@ -16,6 +16,7 @@ import {
 } from '@/lib/treasury';
 import s from '@/styles/finance.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import DebtPlanner from '@/components/DebtPlanner';
 
 export default function Treasury() {
   return <AppShell><TreasuryApp /></AppShell>;
@@ -402,6 +403,8 @@ function DebtView({ data, sofr, reload }: { data: Overview; sofr: number | null;
                 </tbody>
               </table>
             </div>
+
+            {account?.tenantId && <DebtPlanner tenant={account.tenantId} sofr={sofr} />}
 
             <div className={s.grid2}>
               <Card title="Credit lines" aside="Drawn against the limit">
