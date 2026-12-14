@@ -7,6 +7,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
+import WarrantyTracker from '@/components/WarrantyTracker';
 import { Attention, withCount, ItemSelect, Lookups, REPAIR_STATUS, Status, qty, ref, text, useLookups } from '@/components/MfgKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
@@ -43,7 +44,8 @@ const DONE_WORDS: Record<string, string> = {
 const lineTotal = (l: any) => Number(l.quantity || 0) * Number(l.unit_price || 0);
 
 function RepairsApp() {
-  const canEdit = useAccount()?.canEdit;
+  const account = useAccount();
+  const canEdit = account?.canEdit;
   const lookups = useLookups();
   const [repairs, setRepairs] = useState<any[] | null>(null);
   const [lines, setLines] = useState<any[]>([]);
@@ -130,6 +132,8 @@ function RepairsApp() {
           ...ready.map((r) => ({ key: `r-${r.id}`, tag: 'Ready to hand back', text: <>{ref('RO', r.number)} · {r.product_name || 'Product'} for {customerName(r.customer_id)}{r.under_warranty ? ' · warranty' : ` · ${money(totalOf(r))} to invoice`}</>, onClick: () => setOpenId(r.id), action: 'Open' }))
         ]} />
       )}
+
+      {account?.isManager && <WarrantyTracker />}
 
       {!repairs ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>
