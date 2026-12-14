@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
+import CertExpiry from '@/components/CertExpiry';
 import HrNav from '@/components/HrNav';
 import MyYearEnd from '@/components/MyYearEnd';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
@@ -160,6 +161,8 @@ function PeopleApp() {
           )}
         </section>
       )}
+
+      {!loading && manager && <CertExpiry />}
 
       {!overview && loading ? <SkeletonStats count={4} /> : overview && (
         <div className="stats">
