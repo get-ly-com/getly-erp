@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
+import AssetCare from '@/components/AssetCare';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -23,7 +24,8 @@ function AssetsApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
-  const canEdit = useAccount()?.canEdit;
+  const account = useAccount();
+  const canEdit = account?.canEdit;
   const [disposing, setDisposing] = useState<any>(null);
 
   const load = async () => {
@@ -81,6 +83,8 @@ function AssetsApp() {
           </div>
         );
       })()}
+
+      {account?.isManager && account.tenantId && <AssetCare tenant={account.tenantId} />}
 
       <div className="card">
         <div className="report-filters">
