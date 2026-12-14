@@ -14,6 +14,7 @@ export const SECTIONS = [
   { name: 'Diagnostic', path: '/dashboard/analytics/diagnostic' },
   { name: 'Lead to cash', path: '/dashboard/analytics/flow' },
   { name: 'Customer profit', path: '/dashboard/analytics/customer-profit' },
+  { name: 'Margin map', path: '/dashboard/analytics/margin-map' },
   { name: 'Cost cut', path: '/dashboard/analytics/cost-cut' },
   { name: 'Pricing', path: '/dashboard/analytics/pricing' },
   { name: 'Staff', path: '/dashboard/analytics/staff' },

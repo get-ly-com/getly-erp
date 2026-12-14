@@ -10,6 +10,7 @@ import { SampleDataBanner } from '@/components/OriginBadge';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
 import RealProfitCard from '@/components/RealProfitCard';
+import StaffHome from '@/components/StaffHome';
 import EmptyState from '@/components/EmptyState';
 import GoLiveCard from '@/components/GoLiveCard';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -101,6 +102,7 @@ function TodayPage() {
         </button>
       </header>
 
+      {!account?.isManager && tenant && <StaffHome tenant={tenant} />}
       {tenant && <SampleDataBanner key={tenant} />}
       {tenant && <BusinessPulse tenant={tenant} />}
       {tenant && <IndustryStart tenant={tenant} />}
