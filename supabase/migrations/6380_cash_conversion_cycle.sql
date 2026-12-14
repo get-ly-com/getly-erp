@@ -160,7 +160,8 @@ begin
   return analytics.ccc_build(p_tenant, current_date);
 end $$;
 
--- Monthly (day 1): tell the owners once if the cycle got 10 days or more longer over the month that just ended.
+-- Monthly (day 1): tell the owners once if the cycle got 10 days or more longer over the month that just ended, AND at least 25% longer
+-- than the month end before (a month end with a zero or negative cycle counts as passing), AND the change tied up 1,000 or more in base currency.
 create or replace function analytics.ccc_notify_all()
 returns int language plpgsql volatile security definer set search_path to '' as $$
 declare t record; g jsonb; n int := 0;
@@ -175,6 +176,8 @@ begin
     begin
       g := analytics.ccc_build(t.tenant_id, v_end);
       if (g#>>'{change,ccc}') is not null and (g#>>'{change,ccc}')::numeric >= 10
+         and ((g#>>'{previous,ccc}')::numeric <= 0 or (g#>>'{change,ccc}')::numeric >= 0.25 * (g#>>'{previous,ccc}')::numeric)
+         and coalesce((g#>>'{change,cash}')::numeric, 0) >= 1000
          and (select count(*) from jsonb_array_elements(g->'points') p where p->>'ccc' is not null) >= 2 then
         insert into crm.notifications (tenant_id, user_id, title, body, link, dedupe_key, category)
         select t.tenant_id, o.user_id,
