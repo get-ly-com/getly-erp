@@ -18,6 +18,7 @@ import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
+import CashConversionCycle from '@/components/CashConversionCycle';
 import GoLiveCard from '@/components/GoLiveCard';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
@@ -223,6 +224,8 @@ function CeoApp() {
       <WhyAnswers />
 
       <Benchmarks base={base} />
+
+      {account?.tenantId && <CashConversionCycle tenant={account.tenantId} />}
 
       <CeoStrategy />
 
