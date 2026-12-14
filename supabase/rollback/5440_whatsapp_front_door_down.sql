@@ -1,0 +1,11 @@
+drop function if exists marketing.wa_srv_reply_context(text, uuid);
+drop function if exists marketing.wa_srv_staff(text, uuid, jsonb);
+drop function if exists field.wa_run(uuid, uuid, text);
+drop function if exists field.wa_find_item(uuid, text);
+drop function if exists field.wa_parse_parts(text);
+drop function if exists field.wa_door(uuid);
+drop function if exists field.wa_unlink(uuid);
+drop function if exists field.wa_link_code(uuid);
+drop table if exists field.wa_log;
+drop table if exists field.wa_link_codes;
+drop table if exists field.wa_links;

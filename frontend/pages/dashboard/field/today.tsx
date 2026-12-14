@@ -4,6 +4,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import FieldNav from '@/components/FieldNav';
+import WhatsAppDoor from '@/components/WhatsAppDoor';
 import { SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 
@@ -57,6 +58,7 @@ function TodayApp() {
         <strong>{b.jobs}</strong> job{b.jobs === 1 ? '' : 's'} · {b.done} done · {b.on_site} on site · {b.travelling} on the way · {b.waiting} not started
         {b.needs_attention > 0 && <> · <strong className="text-danger">{b.needs_attention} need attention</strong></>}
       </p>
+      <WhatsAppDoor />
       <label><input type="checkbox" checked={onlyFlagged} onChange={(e) => setOnlyFlagged(e.target.checked)} /> Only jobs that need attention</label>
       {rows.length === 0 ? (
         <EmptyState title={onlyFlagged ? 'Nothing needs you' : 'No jobs today'} line={onlyFlagged ? 'Every job today is on track.' : 'Jobs scheduled for today will show here.'} />

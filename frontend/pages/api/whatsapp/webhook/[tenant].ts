@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { serverRpc } from '@/lib/serverRpc';
+import { handleStaffMessages } from '@/lib/waStaff';
 import { sameSecret, serverKey, validSignature } from '@/lib/waServer';
 
 // Meta's WhatsApp webhook for one company's campaigns:
@@ -62,5 +63,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const saved = await serverRpc('wa_srv_webhook', { p_key: key, p_tenant: tenant, p_payload: payload });
   // A 5xx makes Meta retry later; repeats are safe because updates only move forwards and STOP ids are kept
   if (!saved.ok) return res.status(502).send('Try again');
-  return res.status(200).json({ ok: true });
+  // Staff running jobs from WhatsApp (5440); customers' messages are left alone
+  const staff = await handleStaffMessages(key, tenant, payload);
+  return res.status(200).json({ ok: true, staff_replies: staff });
 }

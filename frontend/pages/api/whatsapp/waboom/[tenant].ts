@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { serverRpc } from '@/lib/serverRpc';
+import { handleStaffMessages } from '@/lib/waStaff';
 import { sameSecret, serverKey } from '@/lib/waServer';
 
 // Waboom's webhook for one company's campaigns: POST /api/whatsapp/waboom/{tenant}?key={verify token}
@@ -55,5 +56,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const saved = await serverRpc<{ statuses: number; opt_outs: number }>('wa_srv_webhook', { p_key: key, p_tenant: tenant, p_payload: payload });
   if (!saved.ok) return res.status(502).send('Try again');
-  return res.status(200).json({ ok: true, ...(saved.data || {}) });
+  // Staff running jobs from WhatsApp (5440); customers' messages are left alone
+  const staff = await handleStaffMessages(key, tenant, payload);
+  return res.status(200).json({ ok: true, staff_replies: staff, ...(saved.data || {}) });
 }
