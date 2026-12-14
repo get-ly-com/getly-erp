@@ -1,7 +1,8 @@
 import { FormEvent, Fragment, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import { PageHead } from '@/components/AccountingKit';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
+import CommissionCheck from '@/components/CommissionCheck';
 import EmptyState from '@/components/EmptyState';
 import HrNav from '@/components/HrNav';
 import Modal from '@/components/Modal';
@@ -21,6 +22,7 @@ const monthStart = () => { const d = new Date(); return isoDate(new Date(d.getFu
 const monthEnd = () => { const d = new Date(); return isoDate(new Date(d.getFullYear(), d.getMonth() + 1, 0)); };
 
 function CommissionsApp() {
+  const tenant = useAccount()?.tenantId || '';
   const [from, setFrom] = useState(monthStart());
   const [to, setTo] = useState(monthEnd());
   const { data, error, reload } = useRpc<any>('hr', 'commission_report', { p_from: from, p_to: to });
@@ -69,6 +71,7 @@ function CommissionsApp() {
 
       {!data ? <SkeletonTable rows={4} columns={4} /> : (
         <>
+          {data.is_manager && <CommissionCheck tenant={tenant} />}
           <section className="card">
             <h2 style={{ marginTop: 0 }}>{data.is_manager ? 'Commission by person' : 'Your commission'}</h2>
             {data.staff.length === 0 ? <EmptyState compact icon="hr" title="No commissionable sales in this period" line="Sales rung up in the shop or till, van sales, bookings and invoiced field jobs show here." /> : (
