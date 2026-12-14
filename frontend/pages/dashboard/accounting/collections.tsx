@@ -15,6 +15,7 @@ import { rpc } from '@/lib/db';
 import CreditTermsAdvisor from '@/components/CreditTermsAdvisor';
 import PaymentPlans from '@/components/PaymentPlans';
 import CustomerPaymentHabit from '@/components/CustomerPaymentHabit';
+import CreditLimitAdvisor from '@/components/CreditLimitAdvisor';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -147,6 +148,7 @@ function CollectionsApp() {
           <CreditTermsAdvisor onApplied={() => setAttempt(a => a + 1)} />
         </>
       )}
+      {tab === 'credit' && <CreditLimitAdvisor onApplied={() => setAttempt(a => a + 1)} />}
 
       {showModal === 'settings' && (
         <SettingsModal
