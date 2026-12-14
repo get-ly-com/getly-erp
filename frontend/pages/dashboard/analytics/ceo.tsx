@@ -14,6 +14,8 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
+import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
+import CheckBackEntry from '@/components/CheckBackEntry';
 import GoLiveCard from '@/components/GoLiveCard';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
@@ -202,6 +204,9 @@ function CeoApp() {
       <CeoProfitPools />
 
       <FixProfitEntry />
+
+      <PriceAdvisorEntry />
+      <CheckBackEntry />
 
       <Attention items={items} title="Needs attention" clear="All key numbers are within target" />
 

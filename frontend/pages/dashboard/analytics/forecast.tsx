@@ -84,7 +84,7 @@ function ForecastApp() {
         <AnalyticsNav />{head}
         <div className="card"><EmptyState icon="analytics" title="Not enough history yet" line="A forecast needs at least two closed months of sales. Bring in monthly totals from your old system to start sooner."
           action={manager ? { label: 'Import past months', onClick: () => setImporting(true) } : undefined} /></div>
-        <BusinessSimulator canEdit={!!account?.canEdit} />
+        <div id="simulator"><BusinessSimulator canEdit={!!account?.canEdit} /></div>
         {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
       </div>
     );
@@ -234,7 +234,7 @@ function ForecastApp() {
       </Card>
 
       <CashForecast13w />
-      <BusinessSimulator canEdit={!!account?.canEdit} />
+      <div id="simulator"><BusinessSimulator canEdit={!!account?.canEdit} /></div>
 
       {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
     </div>

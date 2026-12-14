@@ -1,8 +1,11 @@
+import { useRouter } from 'next/router';
 import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { rpc } from '@/lib/db';
+import SimRipple from '@/components/SimRipple';
+import CheckBack, { CheckBackResult } from '@/components/CheckBack';
 import { compact, money, monthLabel } from '@/lib/planning';
 import p from '@/styles/planning.module.css';
 
@@ -46,7 +49,22 @@ export default function BusinessSimulator({ canEdit }: { canEdit: boolean }) {
   const [name, setName] = useState('');
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Check back (5204): which saved scenarios are committed; null until it loads (or when 5204 isn't there)
+  const [cbKey, setCbKey] = useState(0);
+  const [cb, setCb] = useState<CheckBackResult | null>(null);
+  const onCheckBack = useCallback((r: CheckBackResult | null) => setCb(r), []);
+  const committed = useMemo(() => new Set((cb?.items ?? []).map((c) => c.scenario_id)), [cb]);
   const first = useRef(true);
+  const router = useRouter();
+
+  // Opened from Suggested prices with ?price_pct=: start with that price change filled in (once)
+  useEffect(() => {
+    const raw = router.query.price_pct;
+    const v = Number(Array.isArray(raw) ? raw[0] : raw);
+    if (router.isReady && raw !== undefined && Number.isFinite(v) && v > -90 && v <= 500) {
+      setLevers((l) => ({ ...l, price_pct: String(v) }));
+    }
+  }, [router.isReady, router.query.price_pct]);
 
   const payload = useMemo(() => {
     const out: Record<string, any> = { include_hr_payroll: hrPay };
@@ -104,6 +122,14 @@ export default function BusinessSimulator({ canEdit }: { canEdit: boolean }) {
     setHrPay(s.levers.include_hr_payroll !== false);
     setMonths(s.months); setBaseMonths(s.base_months);
     setName(s.name); setSavedId(s.id);
+  };
+  const commit = async (s: Saved) => {
+    if (!(await confirmDialog(`Commit to ${s.name}? What it expects today is frozen, and each closed month is checked against your books.`))) return;
+    try {
+      const r = await rpc<{ first_check: string }>('planning', 'sim_commit', { p_scenario: s.id });
+      toast.success(`Committed. First check after ${monthLabel(r.first_check, true)} closes.`);
+      setCbKey((k) => k + 1);
+    } catch (err: any) { toast.error('It wasn’t committed', { detail: err.message }); }
   };
   const remove = async (s: Saved) => {
     if (!(await confirmDialog(`Delete the scenario ${s.name}? This can't be undone.`))) return;
@@ -214,6 +240,8 @@ export default function BusinessSimulator({ canEdit }: { canEdit: boolean }) {
         <ul className={`small ${p.warn}`}>{res.warnings!.map((w) => <li key={w}>{w}</li>)}</ul>
       )}
 
+      <SimRipple levers={payload} months={months} baseMonths={baseMonths} />
+
       <h4>Month by month</h4>
       <div className="table-wrap">
         <table>
@@ -299,6 +327,9 @@ export default function BusinessSimulator({ canEdit }: { canEdit: boolean }) {
                   <td className="num">{s.totals ? s.totals.end_headcount : '-'}</td>
                   <td className="row-actions">
                     <button type="button" className="small" onClick={() => open(s)}>Open</button>
+                    {canEdit && cb && (committed.has(s.id)
+                      ? <a className="small muted" href="#check-back">Checking back</a>
+                      : <button type="button" className="small" onClick={() => commit(s)}>We&apos;re doing this</button>)}
                     {canEdit && <button type="button" className="small" onClick={() => remove(s)}>Delete</button>}
                   </td>
                 </tr>
@@ -329,6 +360,7 @@ export default function BusinessSimulator({ canEdit }: { canEdit: boolean }) {
           </table>
         </div>
       )}
+      <CheckBack canEdit={canEdit} refreshKey={cbKey} onLoaded={onCheckBack} />
     </Card>
   );
 }
