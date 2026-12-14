@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ApprovalLag from '@/components/ApprovalLag';
 import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
 import CountryPackChanges from '@/components/CountryPackChanges';
@@ -133,6 +134,7 @@ function TodayPage() {
           {account?.isManager && tenant && <RealProfitCard tenant={tenant} />}
           {account?.isManager && tenant && <BreakEvenClock tenant={tenant} />}
           {account?.isManager && tenant && <SeasonPrep tenant={tenant} />}
+          {account?.isManager && tenant && <ApprovalLag tenant={tenant} />}
           <BrainTodayCard />
           <Performance dashboard={dashboard} away={away} />
         </aside>
