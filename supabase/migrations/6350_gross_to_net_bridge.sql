@@ -140,6 +140,8 @@ declare
   c_min_list constant numeric := 500;      -- a smaller month is too small to judge
   c_min_docs constant int := 5;
   c_rise_pts constant numeric := 5;        -- leak share of list revenue, points above the 3 months before
+  c_rise_ratio constant numeric := 1.5;    -- and at least this many times the average of the 3 months before
+  c_min_step_money constant numeric := 1000; -- and the step that moved most must be worth this much in base currency
   v_cur_month date := date_trunc('month', p_today)::date;
   v_from date := (date_trunc('month', p_today) - interval '11 months')::date;
   v_closed date := (date_trunc('month', p_today) - interval '1 month')::date;
@@ -200,7 +202,7 @@ begin
 
   -- last closed month against the 3 before it: leak share jumped, and which step moved most
   select jsonb_build_object('month', v_closed, 'leak_pct', cm.pct, 'was_pct', pre.pct, 'step', st.k, 'step_label', st.label,
-           'step_pct', st.now_pct, 'step_was_pct', st.was_pct)
+           'step_pct', st.now_pct, 'step_was_pct', st.was_pct, 'step_amount', round(st.now_pct * cm.lr / 100, 2))
     into v_alert
     from (select (x->>'leak_pct')::numeric pct, (x->>'list_revenue')::numeric lr, (x->>'docs')::int docs
             from jsonb_array_elements(v_months) x where (x->>'month')::date = v_closed) cm,
@@ -219,7 +221,8 @@ begin
                                          ('fees', 'Payment fees', 'fees'), ('bad_debt', 'Bad debt', 'bad_debt')) s(k, label, key)) z
                    order by coalesce(now_pct, 0) - coalesce(was_pct, 0) desc limit 1) st
    where cm.lr >= c_min_list and cm.docs >= c_min_docs and coalesce(pre.lr, 0) >= c_min_list
-     and cm.pct >= pre.pct + c_rise_pts;
+     and cm.pct >= pre.pct + c_rise_pts and cm.pct >= pre.pct * c_rise_ratio
+     and coalesce(st.now_pct, 0) * cm.lr / 100 >= c_min_step_money;
 
   return jsonb_build_object('has_data', true, 'currency', v_cur, 'today', p_today, 'from', v_from, 'closed_month', v_closed,
     'months', v_months, 'total', v_total, 'steps', coalesce(v_steps, '[]'::jsonb), 'biggest', v_biggest,
@@ -234,7 +237,8 @@ begin
   return analytics.gn_build(p_tenant, current_date);
 end $$;
 
--- Monthly (1st, 10:10 UTC): tell the owners once if last month's leak share ran 5+ points above the 3 months before.
+-- Monthly (1st, 10:10 UTC): tell the owners once if last month's leak share ran 5+ points AND 1.5x above the 3 months before AND the
+-- step that moved most is worth 1,000 or more in base currency.
 create or replace function analytics.gross_to_net_notify_all()
 returns int language plpgsql volatile security definer set search_path to '' as $$
 declare t record; g jsonb; a jsonb; n int := 0; v_key text := to_char(current_date, 'YYYY-MM'); v_body text;
