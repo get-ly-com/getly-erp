@@ -11,6 +11,7 @@ import LeaveLiabilityCard from '@/components/LeaveLiabilityCard';
 import HolidayImpact from '@/components/HolidayImpact';
 import MyYearEnd from '@/components/MyYearEnd';
 import StaffLoad from '@/components/StaffLoad';
+import TurnoverRadar from '@/components/TurnoverRadar';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -228,6 +229,7 @@ function PeopleApp() {
       {manager && <StaffLoad />}
       {manager && <HireOrNot />}
       {manager && <HolidayImpact />}
+      {manager && <TurnoverRadar />}
 
       {!loading && people.length > 0 && <SavedViews entity="employee" filters={viewFilters} onApply={applyView} />}
       <div className="report-filters">
