@@ -22,6 +22,7 @@ import GoLiveCard from '@/components/GoLiveCard';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import WeeklyLetter from '@/components/WeeklyLetter';
 import { rpc } from '@/lib/db';
 import { compact, money, monthLabel } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
@@ -196,6 +197,8 @@ function CeoApp() {
       </div>
 
       <GoLiveCard />
+
+      <WeeklyLetter />
 
       <CeoBookQuality />
 
