@@ -14,6 +14,7 @@ import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import CreditTermsAdvisor from '@/components/CreditTermsAdvisor';
 import PaymentPlans from '@/components/PaymentPlans';
+import CustomerPaymentHabit from '@/components/CustomerPaymentHabit';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -127,6 +128,7 @@ function CollectionsApp() {
       )}
 
       {tab === 'chase' && <PaymentPlans rows={chaseData.rows || []} />}
+      {tab === 'chase' && <CustomerPaymentHabit />}
 
       {tab === 'promises' && (
         <PromisesTab
