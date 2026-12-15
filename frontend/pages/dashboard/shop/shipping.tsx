@@ -14,6 +14,7 @@ import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import FreightShareCard from '@/components/FreightShareCard';
+import ShippingRecoveryCard from '@/components/ShippingRecoveryCard';
 
 export default function ShopShipping() {
   return <AppShell><ShippingApp /></AppShell>;
@@ -132,6 +133,7 @@ function ShippingApp() {
       ]} />
       {account?.isManager && <DeliveryRouteCost tenant={account.tenantId} canEdit={canEdit} />}
       {account?.isManager && account.tenantId && <FreightShareCard tenant={account.tenantId} />}
+      {account?.isManager && <ShippingRecoveryCard />}
       {data.shipments.length > 0 && (
         <section className="card" aria-label="Shipments by status">
           <h2 className={shopCss.title}>Shipments by status <span className="muted small">{data.shipments.length} in all</span></h2>
