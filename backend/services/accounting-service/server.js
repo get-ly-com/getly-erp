@@ -1929,6 +1929,7 @@ require('./supplier-portal')(app, { sendError, UUID });
 require('./tax-authority')(app, { sendError, UUID });
 require('./segment-reporting')(app, { sendError, UUID });
 require('./transfer-pricing')(app, { sendError, UUID });
+require('./target-costing')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
