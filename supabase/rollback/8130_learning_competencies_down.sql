@@ -1,0 +1,10 @@
+drop function if exists learning.skill_suggestions(uuid);
+drop function if exists learning.skill_rate(uuid, uuid, uuid, int);
+drop function if exists learning.skill_need_set(uuid, text, uuid, int);
+drop function if exists learning.skill_delete(uuid, uuid);
+drop function if exists learning.skill_save(uuid, uuid, text, text, uuid[]);
+drop function if exists learning.skills_overview(uuid);
+drop table if exists learning.competency_courses;
+drop table if exists learning.employee_competencies;
+drop table if exists learning.role_competencies;
+drop table if exists learning.competencies;
