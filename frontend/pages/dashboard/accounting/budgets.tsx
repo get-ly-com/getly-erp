@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
+import BudgetGapCard from '@/components/BudgetGapCard';
 import { Amount, PageHead, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -91,6 +92,7 @@ function BudgetsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+      <BudgetGapCard />
 
       {!loaded ? <SkeletonTable rows={5} columns={4} /> : budgets.length === 0 ? (
         <div className="card">
