@@ -27,6 +27,7 @@ import { rpc } from '@/lib/db';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import PreparedNote from '@/components/PreparedNote';
 import UnbilledWork from '@/components/UnbilledWork';
+import CreditNoteRatio from '@/components/CreditNoteRatio';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -291,6 +292,8 @@ function AccountingApp() {
           </InsightCard>
         </InsightsRow>
       )}
+
+      {account?.tenantId && <CreditNoteRatio tenant={account.tenantId} />}
 
       {!loading && (counts.overdue > 0 || counts.draft > 0) && (
         <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
