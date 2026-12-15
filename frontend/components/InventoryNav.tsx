@@ -31,6 +31,8 @@ export const GROUPS = [
       { name: 'Blanket orders', path: '/dashboard/inventory/blanket-orders' },
       { name: 'Drop shipping', path: '/dashboard/inventory/drop-ship' },
       { name: 'Quotes', path: '/dashboard/inventory/quotes' },
+      { name: 'Contracts', path: '/dashboard/inventory/contracts' },
+      { name: 'Spend analysis', path: '/dashboard/inventory/spend-analysis' },
       { name: 'Goods in', path: '/dashboard/inventory/receiving' },
       { name: 'Put-away', path: '/dashboard/inventory/putaway' },
       { name: 'Three-way match', path: '/dashboard/inventory/matching' },
