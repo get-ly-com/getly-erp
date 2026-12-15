@@ -5,6 +5,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { pluralize } from '@/lib/industry';
+import FreeGoodsCost from '@/components/FreeGoodsCost';
 import ShopListingCheck from '@/components/ShopListingCheck';
 import ShopNav, { StatusBadge, UnpaidBadge, amount, money0 } from '@/components/ShopNav';
 import Stat from '@/components/ui/Stat';
@@ -116,6 +117,7 @@ function OverviewApp() {
       </div>
 
       <ProfitSection />
+      <FreeGoodsCost />
 
       <div className={s.grid}>
         <section className="card" aria-labelledby="week-h">
