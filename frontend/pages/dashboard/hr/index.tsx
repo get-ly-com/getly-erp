@@ -15,6 +15,7 @@ import MyYearEnd from '@/components/MyYearEnd';
 import StaffLoad from '@/components/StaffLoad';
 import TurnoverRadar from '@/components/TurnoverRadar';
 import OvertimeWatch from '@/components/OvertimeWatch';
+import OvertimeSpike from '@/components/OvertimeSpike';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -237,6 +238,7 @@ function PeopleApp() {
       {manager && <HolidayImpact />}
       {manager && <TurnoverRadar />}
       {manager && <OvertimeWatch />}
+      {(manager || payroll) && <OvertimeSpike />}
 
       {!loading && people.length > 0 && <SavedViews entity="employee" filters={viewFilters} onApply={applyView} />}
       <div className="report-filters">
