@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Amount, NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import BrokenPayPromises from '@/components/BrokenPayPromises';
 import ErrorNotice from '@/components/ErrorNotice';
 import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
@@ -130,6 +131,8 @@ function CollectionsApp() {
           onRefresh={() => setAttempt(a => a + 1)}
         />
       )}
+
+      {tab === 'promises' && company && <BrokenPayPromises tenant={company} />}
 
       {tab === 'results' && (
         <ResultsTab data={resultsData} />
