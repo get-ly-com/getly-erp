@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import InventoryNav from '@/components/InventoryNav';
+import ReturnsNotSentBack from '@/components/ReturnsNotSentBack';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -53,6 +54,7 @@ function SupplierReturnsApp() {
     <div className="stack">
       <InventoryNav />
       {head}
+      <ReturnsNotSentBack refreshKey={data} />
       {data.returns.length === 0 ? (
         <div className="card"><EmptyState icon="quote" title="No returns to suppliers" line="Returns go against an approved bill with stock items that still has a balance." action={{ label: 'Go to goods in', href: '/dashboard/inventory/receiving' }} /></div>
       ) : (
