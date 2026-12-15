@@ -10,6 +10,7 @@ import HrNav from '@/components/HrNav';
 import HireOrNot from '@/components/HireOrNot';
 import LeaveLiabilityCard from '@/components/LeaveLiabilityCard';
 import HolidayImpact from '@/components/HolidayImpact';
+import ProbationEndReminder from '@/components/ProbationEndReminder';
 import MyYearEnd from '@/components/MyYearEnd';
 import StaffLoad from '@/components/StaffLoad';
 import TurnoverRadar from '@/components/TurnoverRadar';
@@ -207,6 +208,8 @@ function PeopleApp() {
           <Balances rows={me.balances} />
         </div>
       )}
+
+      {manager && <ProbationEndReminder />}
 
       {upcoming.length > 0 && (
         <div className="card table-wrap">
