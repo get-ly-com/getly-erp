@@ -25,6 +25,7 @@ import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import PreparedNote from '@/components/PreparedNote';
+import MissedRecurringInvoices from '@/components/MissedRecurringInvoices';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -264,6 +265,8 @@ function AccountingApp() {
       </PageHead>
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+
+      {account?.tenantId && <MissedRecurringInvoices tenant={account.tenantId} />}
 
       {!summary && loading ? <SkeletonStats count={6} /> : summary && (
         <div className="stats">
