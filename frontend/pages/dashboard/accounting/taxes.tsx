@@ -10,6 +10,7 @@ import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
+import TaxRateCheck from '@/components/TaxRateCheck';
 import useSubmit from '@/lib/useSubmit';
 
 // Opens the side panel on click, Enter or Space, so the row works without a mouse
@@ -76,6 +77,7 @@ function TaxesApp() {
         {open && <Facts items={[['Rate', `${Number(open.rate)}%`], ['Status', <StatusPill key="s" status={open.is_active ? 'active' : 'inactive'} />]]} />}
       </Drawer>
       {!loading && <p className="sr-only" role="status" aria-live="polite">{`${rates.length} ${rates.length === 1 ? 'tax rate' : 'tax rates'}`}</p>}
+      <TaxRateCheck />
       <ErrorNotice title="Tax rates didn’t load" message={error} onRetry={() => { load(); }} />
 
       {loading ? <SkeletonTable rows={3} columns={4} /> : rates.length === 0 ? (
