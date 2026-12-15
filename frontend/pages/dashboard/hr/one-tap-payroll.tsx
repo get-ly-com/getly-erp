@@ -8,6 +8,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import MinimumWageCard from '@/components/MinimumWageCard';
 
 // One-tap payroll (migration 5360): check what will go wrong, make the run with approved hours in one tap, see whose
 // pay moved against last month, and send every payslip by email or WhatsApp once the run is approved.
@@ -79,6 +80,7 @@ function OneTapApp() {
     <div className="stack">
       <HrNav />
       {head}
+      <MinimumWageCard />
       <div className="row" style={{ gap: 16, alignItems: 'end', flexWrap: 'wrap' }}>
         <label>Month{' '}
           <select value={month} onChange={(e) => pickMonth(e.target.value)}>
