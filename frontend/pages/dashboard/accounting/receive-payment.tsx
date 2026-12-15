@@ -8,6 +8,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, ListFilter, Pill, Stat, Tabs, day, hasText, money, todayIso } from '@/components/GovKit';
 import Modal from '@/components/Modal';
+import UnappliedCash from '@/components/UnappliedCash';
 import { SkeletonStats, SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -119,6 +120,8 @@ function ReceivePaymentApp() {
         <Stat label="Late charges to review" value={money(data.stats.fees_suggested, cur)} tone={toReview ? 'warn' : undefined}
           note={data.settings?.fee_enabled ? `${toReview} suggested, ${money(data.stats.fees_charged_12m, cur)} charged in 12 months` : 'Late fees are off'} />
       </div>
+
+      {account?.tenantId && <UnappliedCash key={`u-${version}`} tenant={account.tenantId} />}
 
       <Tabs<Tab> value={tab} onChange={setTab} options={[
         { id: 'receive', label: 'Receive a payment' },
