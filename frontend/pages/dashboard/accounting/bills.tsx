@@ -30,6 +30,7 @@ import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import BillMatch from '@/components/BillMatch';
 import EarlyDiscountTaker from '@/components/EarlyDiscountTaker';
+import MissingMonthlyBills from '@/components/MissingMonthlyBills';
 
 const blankLine = { description: '', account_id: '', amount: '', tax_rate_id: '', cost_center_id: '' };
 const blankBill = { vendor_id: '', vendor_ref: '', bill_date: '', due_date: '', notes: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
@@ -250,6 +251,7 @@ function BillsApp() {
       <DuplicatePayStopper />
       <EarlyDiscountTaker />
       <PoBillMatchCard />
+      {account?.tenantId && <MissingMonthlyBills tenant={account.tenantId} />}
 
       {!loading && bills.length > 0 && (
         <InsightsRow>
