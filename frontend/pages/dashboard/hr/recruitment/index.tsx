@@ -72,6 +72,9 @@ function RecruitmentApp() {
         </div>
         <div className="row-actions">
           <Link className="button" href="/dashboard/hr/recruitment/referrals">Referrals</Link>
+          <Link className="button" href="/dashboard/hr/recruitment/manager-review">Manager review</Link>
+          <Link className="button" href="/dashboard/hr/recruitment/checks">Checks</Link>
+          {manager && <Link className="button" href="/dashboard/hr/recruitment/diversity">Diversity</Link>}
           {manager && <Link className="button" href="/dashboard/hr/recruitment/reports">Reports</Link>}
           {manager && <button onClick={() => setCareers(true)}>Careers page</button>}
           {manager && <button className="primary" onClick={() => setAdding(true)}>New job</button>}
