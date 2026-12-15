@@ -19,6 +19,7 @@ import CustomerPaymentHabit from '@/components/CustomerPaymentHabit';
 import CreditLimitAdvisor from '@/components/CreditLimitAdvisor';
 import BadDebtProvision from '@/components/BadDebtProvision';
 import PaymentHabitShift from '@/components/PaymentHabitShift';
+import StatementGaps from '@/components/StatementGaps';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -96,6 +97,7 @@ function CollectionsApp() {
       {error && <ErrorNotice message={error} onRetry={() => setAttempt(a => a + 1)} />}
 
       {tenantId && <BadDebtProvision tenant={tenantId} />}
+      <StatementGaps onPick={setSelectedCustomerId} />
 
       <div className={k.tabsHeader}>
         <button
