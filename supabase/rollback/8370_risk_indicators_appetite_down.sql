@@ -1,0 +1,10 @@
+drop function if exists grc.delete_kri_reading(uuid, uuid);
+drop function if exists grc.add_kri_reading(uuid, uuid, numeric, date, text);
+drop function if exists grc.archive_kri(uuid, uuid);
+drop function if exists grc.save_kri(uuid, uuid, jsonb);
+drop function if exists grc.save_risk_appetite(uuid, text, int, text);
+drop function if exists grc.risk_watch(uuid);
+drop function if exists grc.kri_level(numeric, text, numeric, numeric);
+drop table if exists grc.risk_kri_readings;
+drop table if exists grc.risk_kris;
+drop table if exists grc.risk_appetite;
