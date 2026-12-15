@@ -10,6 +10,7 @@ import HrNav from '@/components/HrNav';
 import ExpenseClaimDelay from '@/components/ExpenseClaimDelay';
 import { ExpenseForm, openReceipt } from '@/components/HrWork';
 import ExpensePolicyCheck from '@/components/ExpensePolicyCheck';
+import PolicyBreaches from '@/components/PolicyBreaches';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -182,6 +183,7 @@ function ExpensesApp() {
       )}
 
       {handles && claims && <ExpensePolicyCheck refresh={claims} />}
+      {handles && claims && <PolicyBreaches refresh={claims} />}
 
       {toDecide.length > 0 && (
         <div className="card table-wrap">
