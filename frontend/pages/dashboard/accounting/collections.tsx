@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
+import StatementGaps from '@/components/StatementGaps';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -85,6 +86,8 @@ function CollectionsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={() => setAttempt(a => a + 1)} />}
+
+      <StatementGaps onPick={setSelectedCustomerId} />
 
       <div className={k.tabsHeader}>
         <button
