@@ -3,6 +3,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill, Facts, rowOpener } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
+import VatThresholdWatch from '@/components/VatThresholdWatch';
 import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -70,6 +71,8 @@ function TaxesApp() {
       <PageHead title="Tax rates" line="A rate can't be edited once created, so past invoices stay correct. When a rate changes, deactivate it and add a new one.">
         <button className="primary" onClick={() => setAdding(true)}>New tax rate</button>
       </PageHead>
+
+      <VatThresholdWatch />
 
       <Drawer open={!!open} title={open?.name || ''} subtitle={open ? `${Number(open.rate)}%` : undefined} onClose={() => setOpen(null)}
         footer={open && <Link className="button" href="/dashboard/accounting/tax-returns">Tax returns</Link>}>
