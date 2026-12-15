@@ -11,6 +11,7 @@ import HireOrNot from '@/components/HireOrNot';
 import LeaveLiabilityCard from '@/components/LeaveLiabilityCard';
 import HolidayImpact from '@/components/HolidayImpact';
 import ProbationEndReminder from '@/components/ProbationEndReminder';
+import LeaveNotTaken from '@/components/LeaveNotTaken';
 import MyYearEnd from '@/components/MyYearEnd';
 import StaffLoad from '@/components/StaffLoad';
 import TurnoverRadar from '@/components/TurnoverRadar';
@@ -173,6 +174,7 @@ function PeopleApp() {
 
       {!loading && (manager || payroll) && account?.tenantId && <LeaveLiabilityCard tenant={account.tenantId} />}
       {!loading && manager && <CertExpiry />}
+      {!loading && manager && account?.tenantId && <LeaveNotTaken tenant={account.tenantId} />}
 
       {!overview && loading ? <SkeletonStats count={4} /> : overview && (
         <div className="stats">
