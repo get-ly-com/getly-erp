@@ -3,6 +3,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
+import PayMethodCost from '@/components/PayMethodCost';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import Stat from '@/components/ui/Stat';
@@ -155,6 +156,7 @@ function PayoutsApp() {
       <ShopNav />
       {head}
       <ErrorNotice message={problem} />
+      {account?.tenantId && <PayMethodCost tenant={account.tenantId} />}
       {rows && (
         <section className="card" aria-labelledby="po-check">
           <h2 id="po-check" className={s.title}>Check the file <span className="muted small">{rows.length} lines</span></h2>
