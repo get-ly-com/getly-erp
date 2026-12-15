@@ -16,6 +16,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
+import RevenuePerEmployee from '@/components/RevenuePerEmployee';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
 import GoLiveCard from '@/components/GoLiveCard';
@@ -223,6 +224,8 @@ function CeoApp() {
       <WhyAnswers />
 
       <Benchmarks base={base} />
+
+      <RevenuePerEmployee />
 
       <CeoStrategy />
 
