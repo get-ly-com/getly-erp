@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
+import BadDebtProvision from '@/components/BadDebtProvision';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -25,6 +26,7 @@ function CollectionsApp() {
   const [selectedCustomerId, setSelectedCustomerId] = useState('');
   const [error, setError] = useState('');
   const [company, setCompany] = useState('');
+  const [tenantId, setTenantId] = useState('');
   const [showModal, setShowModal] = useState('');
   const [attempt, setAttempt] = useState(0);
 
@@ -38,6 +40,7 @@ function CollectionsApp() {
 
       const me = await api.get('/api/me');
       setCompany(me.tenant.name);
+      setTenantId(me.tenant.id || '');
 
       setError('');
     } catch (err: any) {
@@ -85,6 +88,8 @@ function CollectionsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={() => setAttempt(a => a + 1)} />}
+
+      {tenantId && <BadDebtProvision tenant={tenantId} />}
 
       <div className={k.tabsHeader}>
         <button
