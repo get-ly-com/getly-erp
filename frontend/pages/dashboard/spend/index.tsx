@@ -8,6 +8,7 @@ import RevealCard from '@/components/RevealCard';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
 import SubscriptionLeak from '@/components/SubscriptionLeak';
+import UtilityCost from '@/components/UtilityCost';
 import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -232,6 +233,8 @@ function Cards() {
           </table>
         )}
       </div>
+
+      {account?.isManager && account.tenantId && <UtilityCost tenant={account.tenantId} />}
 
       <Drawer open={!!viewed} title={viewed ? `${viewed.name} ••${viewed.last4}` : ''} subtitle={viewed ? `${viewed.holder} · ${viewed.network}` : undefined} onClose={() => setViewId(null)}
         footer={viewed && <>
