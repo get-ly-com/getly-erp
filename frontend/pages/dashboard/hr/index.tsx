@@ -6,6 +6,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import ProbationEndReminder from '@/components/ProbationEndReminder';
 import MyYearEnd from '@/components/MyYearEnd';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
 import Icon from '@/components/Icon';
@@ -196,6 +197,8 @@ function PeopleApp() {
           <Balances rows={me.balances} />
         </div>
       )}
+
+      {manager && <ProbationEndReminder />}
 
       {upcoming.length > 0 && (
         <div className="card table-wrap">
