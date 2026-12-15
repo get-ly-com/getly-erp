@@ -4,6 +4,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { Attention, amount } from '@/components/ShopNav';
+import StoredValueLiability from '@/components/StoredValueLiability';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -84,6 +85,8 @@ function GiftCardsApp() {
       <Attention clear="No card with money left expires in the next 30 days." items={[
         soon.length > 0 && { label: `${soon.length} ${soon.length === 1 ? 'card expires' : 'cards expire'} within 30 days with ${amount(soon.reduce((n: number, c: any) => n + Number(c.current_balance), 0), cur)} unspent`, tone: 'warn' }
       ]} />
+
+      {account?.isManager && account.tenantId && <StoredValueLiability tenant={account.tenantId} />}
 
       <div className="stats">
         <div className="card"><div className="stat-label">Still to be spent</div><div className="stat-value">{amount(data.outstanding, cur)}</div><span className="muted">Owed to card holders</span></div>
