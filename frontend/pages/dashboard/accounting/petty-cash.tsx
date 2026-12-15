@@ -1,7 +1,8 @@
 import { FormEvent, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
+import PettyCashControl from '@/components/PettyCashControl';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Segmented from '@/components/ui/Segmented';
@@ -22,6 +23,8 @@ export default function PettyCash() {
 const KIND: Record<string, string> = { opening: 'Opening float', topup: 'Top-up', voucher: 'Voucher', over_short: 'Count difference' };
 
 function PettyCashApp() {
+  const account = useAccount();
+  const tenant = account?.tenantId || '';
   const { data, error, reload } = useAccountingData<any>('petty_cash_overview');
   const { busy, act } = useAction(reload);
   const [boxId, setBoxId] = useState<string>('');
@@ -77,6 +80,8 @@ function PettyCashApp() {
           <button className="primary" onClick={() => setVoucher({ txn_date: today(), amount: '', payee: '', description: '', expense_account_id: data.expense_accounts[0]?.id || '', receipt_ref: '' })}>Pay a voucher</button>
         </>}
       </PageHead>
+
+      {account?.isManager && tenant && <PettyCashControl tenant={tenant} />}
 
       {data.boxes.length === 0 ? (
         <div className="card"><EmptyState icon="wallet" title="No cash box yet" line={data.is_manager ? 'Open a cash box with its float, and the opening cash is drawn from your bank account.' : 'Ask an owner or admin to open a cash box.'} /></div>

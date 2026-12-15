@@ -3,6 +3,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill, Facts, rowOpener } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
+import VatThresholdWatch from '@/components/VatThresholdWatch';
 import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -10,6 +11,7 @@ import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
+import TaxRateCheck from '@/components/TaxRateCheck';
 import useSubmit from '@/lib/useSubmit';
 
 // Opens the side panel on click, Enter or Space, so the row works without a mouse
@@ -71,11 +73,14 @@ function TaxesApp() {
         <button className="primary" onClick={() => setAdding(true)}>New tax rate</button>
       </PageHead>
 
+      <VatThresholdWatch />
+
       <Drawer open={!!open} title={open?.name || ''} subtitle={open ? `${Number(open.rate)}%` : undefined} onClose={() => setOpen(null)}
         footer={open && <Link className="button" href="/dashboard/accounting/tax-returns">Tax returns</Link>}>
         {open && <Facts items={[['Rate', `${Number(open.rate)}%`], ['Status', <StatusPill key="s" status={open.is_active ? 'active' : 'inactive'} />]]} />}
       </Drawer>
       {!loading && <p className="sr-only" role="status" aria-live="polite">{`${rates.length} ${rates.length === 1 ? 'tax rate' : 'tax rates'}`}</p>}
+      <TaxRateCheck />
       <ErrorNotice title="Tax rates didn’t load" message={error} onRetry={() => { load(); }} />
 
       {loading ? <SkeletonTable rows={3} columns={4} /> : rates.length === 0 ? (

@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { renderEmail, RenderInput } from '@/lib/reportEmail';
 import { noStore } from '@/lib/serverRpc';
 import { sameSecret, serverKey } from '@/lib/waServer';
+import { wakeKey } from '@/lib/serverKeys';
 
 // POST /api/analytics/schedules/run
 // Scheduled report emails. pg_cron runs analytics.schedules_kick() every 5 minutes; when a
@@ -20,11 +21,12 @@ export const config = { maxDuration: 60 };
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   noStore(res);
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
-  const key = serverKey();
+  const key = serverKey('automations');
+  const wake = wakeKey();
   if (!key) return res.status(503).json({ error: 'Scheduled emails aren’t switched on for this server yet' });
   const given = String(req.headers['x-einvoice-key'] || '');
   const cron = process.env.CRON_SECRET && sameSecret(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
-  if (!(given && sameSecret(given, key)) && !cron) return res.status(403).json({ error: 'Not allowed' });
+  if (!(given && sameSecret(given, wake)) && !cron) return res.status(403).json({ error: 'Not allowed' });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

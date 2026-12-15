@@ -6,6 +6,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
+import ContractRenewalRadar from '@/components/ContractRenewalRadar';
 import Segmented from '@/components/ui/Segmented';
 import dm from '@/styles/docs.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -75,6 +76,7 @@ function RenewalsApp() {
     <div className={`stack ${dm.page}`}>
       <DocsNav />
       {head}
+      <ContractRenewalRadar />
 
       {events && (
         soon.length > 0 ? (

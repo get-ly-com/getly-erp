@@ -5,6 +5,9 @@ import AnalyticsNav, { Attention, AttentionItem, ChartTable } from '@/components
 import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CashForecast13w from '@/components/CashForecast13w';
+import CashUnlock from '@/components/CashUnlock';
+import CashWeather from '@/components/CashWeather';
+import SalesSeasonality from '@/components/SalesSeasonality';
 import BusinessSimulator from '@/components/BusinessSimulator';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -84,7 +87,7 @@ function ForecastApp() {
         <AnalyticsNav />{head}
         <div className="card"><EmptyState icon="analytics" title="Not enough history yet" line="A forecast needs at least two closed months of sales. Bring in monthly totals from your old system to start sooner."
           action={manager ? { label: 'Import past months', onClick: () => setImporting(true) } : undefined} /></div>
-        <BusinessSimulator canEdit={!!account?.canEdit} />
+        <div id="simulator"><BusinessSimulator canEdit={!!account?.canEdit} /></div>
         {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
       </div>
     );
@@ -233,8 +236,11 @@ function ForecastApp() {
         {Number(data.undated.deals) > 0 && <p className={p.source}>{data.undated.deals} open deals ({money(data.undated.weighted, base)} weighted) have no expected close date, so they aren’t in any month. Add dates in CRM to count them.</p>}
       </Card>
 
+      <div id="cash-weather"><CashWeather /></div>
+      <CashUnlock />
+      {account?.isManager && <SalesSeasonality />}
       <CashForecast13w />
-      <BusinessSimulator canEdit={!!account?.canEdit} />
+      <div id="simulator"><BusinessSimulator canEdit={!!account?.canEdit} /></div>
 
       {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
     </div>

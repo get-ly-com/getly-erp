@@ -16,6 +16,7 @@ import useSubmit from '@/lib/useSubmit';
 import { readXlsx } from '@/lib/xlsx';
 import s from '@/styles/settings.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import BalanceProof, { type Proof } from '@/components/BalanceProof';
 
 // Switch from another system in one go: drop every export from QuickBooks, Xero, Sage, Tally, Odoo
 // or a spreadsheet, check what each file is and which column is which (rules first, Claude for the
@@ -64,6 +65,8 @@ export default function SwitchWizard() {
   const [note, setNote] = useState('');
   const [thinking, setThinking] = useState(false);
   const [done, setDone] = useState<{ id: string; summary: any } | null>(null);
+  const [proof, setProof] = useState<Proof | null>(null);
+  const [proofFor, setProofFor] = useState<string | null>(null);
   const [past, setPast] = useState<PastImport[]>([]);
   const [links, setLinks] = useState<Record<string, string>>({});
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -171,6 +174,11 @@ export default function SwitchWizard() {
         p_source: sourceInfo.label, p_cutover: cutover, p_payload: plan.payload
       });
       setDone(result);
+      // Keep the old trial balance with the import and compare it with our books on the switch date
+      setProof(null);
+      if (plan.payload.opening.length) {
+        rpc<Proof>('public', 'switch_import_proof', { p_import: result.id, p_old: plan.payload.opening }).then(setProof).catch(() => setProof(null));
+      }
       setFiles([]);
       setOverrides({});
       loadPast();
@@ -405,8 +413,10 @@ export default function SwitchWizard() {
             {done.summary.items_repriced ? ` ${done.summary.items_repriced} item price${done.summary.items_repriced === 1 ? ' was' : 's were'} updated from the new file.` : ''}
             {' '}Run it again any time with newer files: what came over before is matched, not doubled.
           </p>
+          {proof && <BalanceProof importId={done.id} initial={proof} />}
           <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
-            <Link className="button primary" href="/dashboard/accounting/trial-balance">Check the trial balance</Link>
+            <Link className="button primary" href="/dashboard/brain/audit?run=1">Get your free AI staff audit</Link>
+            <Link className="button" href="/dashboard/accounting/trial-balance">Check the trial balance</Link>
             <button disabled={busy} onClick={() => undo(done)}>Undo this import</button>
           </div>
         </div>
@@ -427,12 +437,15 @@ export default function SwitchWizard() {
                     <td className="wrap small">
                       {p.summary?.accounts ?? 0} accounts, {p.summary?.customers ?? 0} customers, {p.summary?.vendors ?? 0} vendors, {p.summary?.items ?? 0} items, {p.summary?.invoices ?? 0} invoices, {p.summary?.bills ?? 0} bills
                     </td>
-                    <td>{p.undone_at ? <span className="badge">Undone {formatDate(p.undone_at)}</span> : <button className="small" disabled={busy} onClick={() => undo(p)}>Undo</button>}</td>
+                    <td>{p.undone_at ? <span className="badge">Undone {formatDate(p.undone_at)}</span> : <>
+                      <button className="small ghost" onClick={() => setProofFor(proofFor === p.id ? null : p.id)}>Check balances</button>{' '}
+                      <button className="small" disabled={busy} onClick={() => undo(p)}>Undo</button></>}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          {proofFor && <BalanceProof key={proofFor} importId={proofFor} />}
         </div>
       )}
     </div>

@@ -64,7 +64,7 @@ const env = (name: string) => {
 };
 
 async function db<T>(name: string, args: Record<string, unknown>): Promise<T> {
-  const { data, error } = await userClient('').rpc(name, { p_key: serverKey(), ...args });
+  const { data, error } = await userClient('').rpc(name, { p_key: serverKey('guard'), ...args });
   if (error) throw new RouteError(error.message || 'Guard database call failed', error.code === '42501' ? 403 : 500);
   return data as T;
 }

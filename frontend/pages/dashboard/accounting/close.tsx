@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -10,6 +10,14 @@ import useSubmit from '@/lib/useSubmit';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import CloseChecklist from '@/components/CloseChecklist';
+import SelfClose from '@/components/SelfClose';
+import AssetLedgerCard from '@/components/AssetLedgerCard';
+import DeferredRevenueRelease from '@/components/DeferredRevenueRelease';
+import StockLedgerCard from '@/components/StockLedgerCard';
+import MissedRecurringJournals from '@/components/MissedRecurringJournals';
+import DepreciationGapsCard from '@/components/DepreciationGapsCard';
+import UnpostedDocuments from '@/components/UnpostedDocuments';
+import MonthEndCutoff from '@/components/MonthEndCutoff';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -41,6 +49,7 @@ const lastMonth = () => {
 const pct = (v: number | null) => (v === null || v === undefined ? 'n/a' : `${(Number(v) * 100).toFixed(1)}%`);
 
 function MonthEndClose() {
+  const tenantId = useAccount()?.tenantId;
   const [month, setMonth] = useState(lastMonth());
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
@@ -110,7 +119,15 @@ function MonthEndClose() {
 
       {error && <ErrorNotice message={error} onRetry={load} />}
 
+      <SelfClose />
+      <AssetLedgerCard />
+      <StockLedgerCard />
+      <MissedRecurringJournals />
+      <DepreciationGapsCard />
+      <UnpostedDocuments />
       <CloseChecklist month={month} />
+      {tenantId && <DeferredRevenueRelease tenant={tenantId} />}
+      <MonthEndCutoff month={month} />
 
       {period && !closed && (tasksLeft > 0 || recsLeft > 0 || fluxLeft > 0 || stale > 0) && (
         <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">

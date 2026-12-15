@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { authorizationFacts, transactionFacts, verifyStripeSignature } from '@/lib/issuing';
 import { userClient } from '@/lib/serverDb';
+import { serviceKey } from '@/lib/serverKeys';
 
 // Stripe Issuing webhook for one company: https://<app>/api/spend/stripe-webhook/<tenant id>
 // Events used:
@@ -34,10 +35,7 @@ async function rawBody(req: NextApiRequest): Promise<Buffer> {
   return Buffer.concat(chunks);
 }
 
-const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  return key.length >= 32 ? key : '';
-};
+const serverKey = () => serviceKey('payments');
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');

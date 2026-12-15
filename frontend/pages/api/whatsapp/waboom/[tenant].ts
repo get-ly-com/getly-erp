@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { serverRpc } from '@/lib/serverRpc';
+import { handleStaffMessages } from '@/lib/waStaff';
 import { sameSecret, serverKey } from '@/lib/waServer';
 
 // Waboom's webhook for one company's campaigns: POST /api/whatsapp/waboom/{tenant}?key={verify token}
@@ -35,7 +36,7 @@ function findWhatsApp(v: unknown, depth = 0): any {
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
   const tenant = String(req.query.tenant || '');
-  const key = serverKey();
+  const key = serverKey('messaging');
   if (!UUID.test(tenant)) return res.status(404).send('Not found');
   if (!key) return res.status(503).send('Not set up');
   if (req.method !== 'POST' && req.method !== 'GET') { res.setHeader('Allow', 'GET, POST'); return res.status(405).send('Use POST'); }
@@ -55,5 +56,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const saved = await serverRpc<{ statuses: number; opt_outs: number }>('wa_srv_webhook', { p_key: key, p_tenant: tenant, p_payload: payload });
   if (!saved.ok) return res.status(502).send('Try again');
-  return res.status(200).json({ ok: true, ...(saved.data || {}) });
+  // Staff running jobs from WhatsApp (5440); customers' messages are left alone
+  const staff = await handleStaffMessages(key, tenant, payload);
+  return res.status(200).json({ ok: true, staff_replies: staff, ...(saved.data || {}) });
 }

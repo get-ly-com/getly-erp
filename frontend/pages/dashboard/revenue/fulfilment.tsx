@@ -5,6 +5,8 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import RevenueNav from '@/components/RevenueNav';
+import LateOrders from '@/components/LateOrders';
+import StaleReservations from '@/components/StaleReservations';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
@@ -34,7 +36,8 @@ const today = () => new Date().toISOString().slice(0, 10);
 const DN_STATUS: Record<string, [string, string]> = { picking: ['pending', 'Picking'], delivered: ['posted', 'Delivered'], cancelled: ['cancelled', 'Cancelled'] };
 
 function FulfilmentApp() {
-  const canEdit = useAccount()?.canEdit !== false;
+  const account = useAccount();
+  const canEdit = account?.canEdit !== false;
   const [data, setData] = useState<{ orders: Order[]; locations: Place[] } | null>(null);
   const [error, setError] = useState('');
   const [show, setShow] = useState<'owed' | 'all'>('owed');
@@ -76,11 +79,13 @@ function FulfilmentApp() {
     <div className="stack">
       <RevenueNav />
       {head}
+      {account?.isManager && <LateOrders tenant={account.tenantId} />}
       <div className="stats">
         <div className="card"><div className="stat-label">Orders with stock owed</div><div className="stat-value">{owing.length}</div><span className="muted">{n(backorderUnits)} units on backorder</span></div>
         <div className="card"><div className="stat-label">Being picked</div><div className="stat-value">{onPick.length}</div><span className="muted">delivery notes not yet out</span></div>
         <div className="card"><div className="stat-label">Delivered, not invoiced</div><div className="stat-value">{toInvoice.length}</div><span className="muted">delivery notes to bill</span></div>
       </div>
+      <StaleReservations />
       {orders.length === 0 ? (
         <div className="card"><EmptyState icon="quote" title="No orders to fulfil" line="Accept a sent quote as an order, then pick and deliver it here." action={{ label: 'Go to orders', href: '/dashboard/revenue/orders' }} /></div>
       ) : (

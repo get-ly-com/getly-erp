@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { Ctx, context, dianPoll, runDirect, Scheme } from '@/lib/einvoiceDirect/run';
 import { handle, HttpError, sameSecret, serverKey, serviceClient, srv } from '@/lib/zatca/server';
+import { wakeKey } from '@/lib/serverKeys';
 
 // The automatic queue for Spain (VERI*FACTU), Greece (myDATA) and Colombia (DIAN), migration 1119.
 // einvoice.direct_kick (pg_cron, every minute) wakes this with the X-Einvoice-Key header when something is due:
@@ -12,10 +13,11 @@ export const config = { maxDuration: 60 };
 type Due = { id: string; tenant_id: string; scheme: Scheme; status: string; invoice_id: string; credit_note_id: string | null };
 
 export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
-  const key = serverKey();
+  serverKey(); // 503 when e-invoicing isn't set up on this server
+  const wake = wakeKey();
   const given = String(req.headers['x-einvoice-key'] || '');
   const cron = process.env.CRON_SECRET && sameSecret(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
-  if (!(given && sameSecret(given, key)) && !cron) throw new HttpError(401, 'Not allowed');
+  if (!(given && sameSecret(given, wake)) && !cron) throw new HttpError(401, 'Not allowed');
 
   const db = serviceClient();
   const started = Date.now();

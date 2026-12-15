@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, appOrigin, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { noStore } from '@/lib/serverRpc';
 import { processSmsQueue, sameSecret, serverKey } from '@/lib/smsServer';
+import { wakeKey } from '@/lib/serverKeys';
 
 // POST /api/sms/send
 // Works the SMS campaign queue: claims due texts, sends them through the company's own Twilio account,
@@ -16,13 +17,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   noStore(res);
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
   try {
-    const key = serverKey();
+    const key = serverKey('messaging');
+    const wake = wakeKey();
     if (!key) throw new RouteError('SMS sending isn’t switched on for this server yet', 503);
     const origin = appOrigin(req);
 
     const header = String(req.headers['x-einvoice-key'] || '');
     if (header) {
-      if (!sameSecret(header, key)) throw new RouteError('Not allowed', 403);
+      if (!sameSecret(header, wake)) throw new RouteError('Not allowed', 403);
       return res.status(200).json(await processSmsQueue(key, null, origin, 45000));
     }
 

@@ -8,6 +8,10 @@ import EmptyState from '@/components/EmptyState';
 import Drawer from '@/components/Drawer';
 import { SkeletonTable } from '@/components/Skeleton';
 import SupplierDelayImpact from '@/components/SupplierDelayImpact';
+import SupplierBackups from '@/components/SupplierBackups';
+import SupplierDependencyMap from '@/components/SupplierDependencyMap';
+import SupplierLeadTimeDrift from '@/components/SupplierLeadTimeDrift';
+import SupplierRejectRate from '@/components/SupplierRejectRate';
 import { pct, qty } from '@/components/OpsKit';
 import { money } from '@/lib/api';
 import { toast } from '@/components/Toast';
@@ -102,6 +106,9 @@ function SupplierPerformanceApp() {
         to the supplier. Price: order prices against what the same supplier charged for the same item before. The score uses only the
         measures that have data; where there is nothing to go on it says so instead of guessing.
       </p>
+
+      <SupplierLeadTimeDrift />
+      <SupplierRejectRate />
 
       {error && <ErrorNotice title="Could not load suppliers" message={error} onRetry={loadData} />}
 
@@ -229,12 +236,15 @@ function SupplierPerformanceApp() {
         </div>
       )}
 
+      <SupplierDependencyMap />
+
       {viewing && (
         <SupplierDetailDrawer
           supplier={viewing}
           onClose={() => setViewing(null)}
         />
       )}
+      <SupplierBackups />
     </div>
   );
 }

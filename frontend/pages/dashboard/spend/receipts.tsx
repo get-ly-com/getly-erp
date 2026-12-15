@@ -4,6 +4,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
+import MissingReceipts from '@/components/MissingReceipts';
 import ReceiptReader, { ReceiptFields } from '@/components/ReceiptReader';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -166,6 +167,7 @@ function Receipts() {
       <header className="page-head"><div><h1>Receipts</h1><p className="muted">Add a receipt and it’s matched to its card charge by amount, date and merchant.</p></div></header>
       <SpendNav />
       {error && <ErrorNotice message={error} />}
+      <MissingReceipts />
 
       <section className="card" style={{ marginBottom: 16 }}>
         <h2 style={{ marginTop: 0 }}>Add a receipt</h2>

@@ -1,10 +1,14 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import EmptyState from '@/components/EmptyState';
+import QuoteChase from '@/components/QuoteChase';
+import QuoteExpiry from '@/components/QuoteExpiry';
 import QuoteForm from '@/components/QuoteForm';
+import QuoteLab from '@/components/QuoteLab';
+import QuoteWinRate from '@/components/QuoteWinRate';
 import { SkeletonTable } from '@/components/Skeleton';
 import { api, formatDate, money, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
@@ -26,6 +30,7 @@ export default function Quotes() {
 
 function QuotesApp() {
   const router = useRouter();
+  const account = useAccount();
   const [quotes, setQuotes] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -85,6 +90,9 @@ function QuotesApp() {
               <button type="button" onClick={() => setStatus(expired > 0 ? 'expired' : 'sent')}>{expired > 0 ? 'Show expired' : 'Show sent'}</button>
             </div>
           )}
+          {account?.isManager && account.tenantId && <QuoteLab tenant={account.tenantId} />}
+          {account?.isManager && account.tenantId && <QuoteChase tenant={account.tenantId} />}
+          {account?.isManager && account.tenantId && <QuoteExpiry tenant={account.tenantId} />}
           <div className="card stack">
             <div className={styles.listTools}>
               <Segmented label="Quote status" value={status} onChange={setStatus} options={[
@@ -129,6 +137,8 @@ function QuotesApp() {
           </table>
         </div>
       )}
+
+      {!loading && account?.isManager && account.tenantId && <QuoteWinRate tenant={account.tenantId} />}
 
       {adding && <QuoteForm initial={prefilled || undefined} onClose={() => { setAdding(false); setPrefilled(null); }} onSaved={(id) => { router.push(`/dashboard/crm/quote/${id}`); }} />}
     </div>

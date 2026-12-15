@@ -3,7 +3,11 @@ import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit
 import AccountingNav from '@/components/AccountingNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import FeeFinder from '@/components/FeeFinder';
 import BankImport from '@/components/BankImport';
+import BankBalanceGuard from '@/components/BankBalanceGuard';
+import RecLagCard from '@/components/RecLagCard';
+import BankFeeWatch from '@/components/BankFeeWatch';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -21,6 +25,8 @@ export default function Banking() {
 }
 
 function BankingApp() {
+  const account = useAccount();
+  const tenant = account?.tenantId || '';
   const [accounts, setAccounts] = useState<any[]>([]);
   const [accountId, setAccountId] = useState('');
   const [tab, setTab] = useState<'lines' | 'reconcile' | 'rules' | 'feeds'>('lines');
@@ -44,6 +50,7 @@ function BankingApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title="Banking" line="Match your bank statement to your books, then reconcile to lock it in." />
+      <RecLagCard />
 
       <div className="report-filters">
         <label>Account
@@ -55,6 +62,9 @@ function BankingApp() {
         </label>
       </div>
 
+      {account?.isManager && tenant && <FeeFinder tenant={tenant} />}
+      {account?.isManager && tenant && <BankBalanceGuard tenant={tenant} />}
+
       <div className="tabs" role="tablist" aria-label="Banking">
         <button role="tab" aria-selected={tab === 'lines'} className={tab === 'lines' ? 'active' : ''} onClick={() => setTab('lines')}>Statement lines</button>
         <button role="tab" aria-selected={tab === 'reconcile'} className={tab === 'reconcile' ? 'active' : ''} onClick={() => setTab('reconcile')}>Reconcile</button>
@@ -63,6 +73,7 @@ function BankingApp() {
       </div>
 
       {error && <ErrorNotice title="Bank accounts didn’t load" message={error} />}
+      {['owner', 'admin', 'accountant'].includes(account?.role ?? '') && <BankFeeWatch />}
 
       {!ready && <SkeletonTable rows={6} columns={4} />}
       {ready && !accountId && tab !== 'rules' && tab !== 'feeds' && (

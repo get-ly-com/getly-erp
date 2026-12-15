@@ -66,7 +66,9 @@ export const GROUPS = [
       { name: 'Replenishment plan', path: '/dashboard/inventory/replenishment' },
       { name: 'ABC classification', path: '/dashboard/inventory/abc' },
       { name: 'Stock aging', path: '/dashboard/inventory/aging' },
-      { name: 'Reorder', path: '/dashboard/inventory/reorder' }
+      { name: 'Reorder', path: '/dashboard/inventory/reorder' },
+      { name: 'Price rises', path: '/dashboard/inventory/price-rises' },
+      { name: 'Smart reorder', path: '/dashboard/inventory/smart-reorder' }
     ]
   }
 ];

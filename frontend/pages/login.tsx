@@ -38,10 +38,10 @@ export default function Login() {
       const { data, error } = await auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${origin}/start` }
+        options: { emailRedirectTo: `${origin}/start${router.query.audit === '1' ? '?audit=1' : ''}` }
       });
       if (error) setError(error.message);
-      else if (data.session) router.push('/start');
+      else if (data.session) router.push(router.query.audit === '1' ? '/start?audit=1' : '/start');
       else setNotice('Check your email to confirm your account, then sign in.');
     } else {
       if (SSO) {

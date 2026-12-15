@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { type DueLabel, sameSecret, serverKey, srvRpc, trackDue } from '@/lib/carrierServer';
+import { wakeKey } from '@/lib/serverKeys';
 import { RouteError, appOrigin, sendError } from '@/lib/serverDb';
 
 // POST /api/inventory/courier-poll
@@ -14,8 +15,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
   try {
     const key = serverKey();
+    const wake = wakeKey();
     if (!key) throw new RouteError('Courier tracking isn’t switched on for this server yet', 503);
-    if (!sameSecret(String(req.headers['x-einvoice-key'] || ''), key)) throw new RouteError('Not allowed', 403);
+    if (!sameSecret(String(req.headers['x-einvoice-key'] || ''), wake)) throw new RouteError('Not allowed', 403);
     const origin = appOrigin(req);
     const started = Date.now();
     let checked = 0; let failed = 0;

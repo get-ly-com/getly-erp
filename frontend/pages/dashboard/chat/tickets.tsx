@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
+import ComplaintTrends from '@/components/ComplaintTrends';
 import { celebrate } from '@/components/Celebrate';
 import ChatNav, { PRIORITY, TICKET_STATUS, TICKET_STATUS_STYLES, dueText, timeText } from '@/components/ChatNav';
 import EmptyState from '@/components/EmptyState';
@@ -37,6 +38,7 @@ const blank = { subject: '', description: '', priority: 'normal', assigned_to: '
 
 function Tickets() {
   const router = useRouter();
+  const account = useAccount();
   const [overview, setOverview] = useState<any>(null);
   const [team, setTeam] = useState<any[]>([]);
   const [filter, setFilter] = useState('open');
@@ -117,6 +119,7 @@ function Tickets() {
         {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} />New ticket</button>}
       </div>
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+      {account?.isManager && account.tenantId && <ComplaintTrends tenant={account.tenantId} />}
       {overview ? (<>
         <section className={`${c.attention} ${lateCount > 0 ? c.danger : Number(overview.tickets_open) > 0 ? c.warn : c.good}`} aria-label="What needs you now">
           <div>

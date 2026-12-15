@@ -6,6 +6,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import FieldError from '@/components/FieldError';
 import EmptyState from '@/components/EmptyState';
 import Segmented from '@/components/ui/Segmented';
+import SplitPurchaseWatch from '@/components/SplitPurchaseWatch';
 import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -130,6 +131,7 @@ function BillApprovalsApp() {
   return (
     <div className="stack">
       <AccountingNav />
+      <SplitPurchaseWatch />
       <PageHead title="Bill approvals" line="Bills over your approval limits, or that don't match their purchase order and goods received, must be approved before they can be paid. The person who entered a bill cannot approve it.">
         {data.is_manager && (
           <>

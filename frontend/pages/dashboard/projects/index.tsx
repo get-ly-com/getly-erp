@@ -8,6 +8,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { Avatars, BudgetMeter, Health, ProjectForm, ProjectStatus, Progress, STATUS_LABELS } from '@/components/ProjectForms';
+import ProjectProfitGuard from '@/components/ProjectProfitGuard';
 import ProjectsNav from '@/components/ProjectsNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
@@ -36,7 +37,8 @@ function ProjectsApp() {
   const words = useWords();
   const project = words.project.toLowerCase();
   const projects_ = pluralize(words.project);
-  const canEdit = useAccount()?.canEdit;
+  const account = useAccount();
+  const canEdit = account?.canEdit;
   const [projects, setProjects] = useState<any[] | null>(null);
   const [summary, setSummary] = useState<any>(null);
   const [error, setError] = useState('');
@@ -129,6 +131,8 @@ function ProjectsApp() {
           <button type="button" className="small always" onClick={() => setShow('attention')}>Show them</button>
         </div>
       )}
+
+      {account?.isManager && <ProjectProfitGuard tenant={account.tenantId} />}
 
       {!summary ? (error ? null : <SkeletonStats count={4} />) : (
         <div className={s.tiles}>

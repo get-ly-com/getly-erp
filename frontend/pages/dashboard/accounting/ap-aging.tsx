@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { NameWithAvatar, PageHead, FilterPills, SortTh, useSort } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
+import SupplierCreditChaser from '@/components/SupplierCreditChaser';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -11,6 +12,7 @@ import { money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import Drawer from '@/components/Drawer';
+import PayablesAgeingShift from '@/components/PayablesAgeingShift';
 import k from '@/styles/accounting.module.css';
 
 interface AgingBucket {
@@ -48,6 +50,7 @@ function APAgingApp() {
   const [view, setView] = useState<AgingView>('all');
   const [currency, setCurrency] = useState('USD');
   const { busy } = useSubmit();
+  const account = useAccount();
 
   useEffect(() => {
     loadData();
@@ -115,6 +118,8 @@ function APAgingApp() {
 
       {error && <ErrorNotice message={error} onRetry={loadData} />}
 
+      {account?.tenantId && <SupplierCreditChaser tenant={account.tenantId} />}
+
       {!loading && data.length > 0 && hasOverdue && (
         <div className={`card ${k.attention}`} role="note">
           <strong>Payment attention needed</strong>
@@ -157,6 +162,8 @@ function APAgingApp() {
           )}
         </>
       )}
+
+      <PayablesAgeingShift />
 
       {loading ? (
         <SkeletonTable rows={8} columns={7} />

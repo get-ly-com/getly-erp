@@ -1,0 +1,10 @@
+select cron.unschedule('decision-diary-daily') where exists (select 1 from cron.job where jobname = 'decision-diary-daily');
+drop function if exists analytics.diary_due_tick();
+drop function if exists analytics.diary_view(uuid);
+drop function if exists analytics.diary_drop(uuid, uuid);
+drop function if exists analytics.diary_review(uuid, uuid, text, text, boolean);
+drop function if exists analytics.diary_add(uuid, jsonb);
+drop function if exists analytics.diary_met(text, numeric, numeric, numeric);
+drop function if exists analytics.diary_metric_now(uuid, text);
+drop function if exists analytics.diary_metrics();
+drop table if exists analytics.decision_diary;

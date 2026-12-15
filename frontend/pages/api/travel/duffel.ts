@@ -4,6 +4,7 @@ import {
   type Cabin, DuffelError, duffel, offerRequestBody, offerSummary, orderBody, orderFacts, policyFlags, staySummary, staysSearchBody
 } from '@/lib/duffel';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
+import { serviceKey } from '@/lib/serverKeys';
 
 // POST /api/travel/duffel
 //   { tenant, trip, action: 'flights', origin, destination, depart, return?, cabin }  -> offers with a policy check each
@@ -18,8 +19,8 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CABINS: Cabin[] = ['economy', 'premium_economy', 'business', 'first'];
 
 const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new RouteError('Travel booking isn’t switched on for this server yet', 503);
+  const key = serviceKey('payments');
+  if (!key) throw new RouteError('Travel booking isn’t switched on for this server yet', 503);
   return key;
 };
 

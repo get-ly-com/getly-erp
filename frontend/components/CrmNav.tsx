@@ -16,6 +16,7 @@ export const SECTIONS = [
   { name: 'Account plans', path: '/dashboard/crm/account-plans' },
   { name: 'Customer health', path: '/dashboard/crm/health' }, // label is swapped for the industry's word at render time
   { name: 'Quotes', path: '/dashboard/crm/quotes' },
+  { name: 'Quote margins', path: '/dashboard/crm/quote-margins' },
   { name: 'Onboarding', path: '/dashboard/crm/onboarding' },
   { name: 'Pricing', path: '/dashboard/crm/pricing' },
   { name: 'Activities', path: '/dashboard/crm/tasks' },

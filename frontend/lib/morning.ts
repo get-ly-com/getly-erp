@@ -7,6 +7,7 @@ import { createHmac, randomBytes } from 'node:crypto';
 import { textOf } from './claude';
 import type { AiGate } from './aiGate';
 import { sameSecret } from './waServer';
+import { wakeKey } from './serverKeys';
 
 export type MorningData = {
   company: string; name: string; date: string; currency: string; tenant: string; user: string;
@@ -44,7 +45,7 @@ const vsUsual = (s: Sum | undefined, weekday: string, cur: string) => {
 const linkSecret = () => {
   const own = process.env.MORNING_LINK_SECRET || '';
   if (own.length >= 32) return own;
-  const server = process.env.EINVOICE_SERVER_KEY || '';
+  const server = wakeKey();
   return server.length >= 32 ? createHmac('sha256', server).update('morning-links').digest('hex') : '';
 };
 export const LINK_HOURS = () => Math.min(72, Math.max(1, Number(process.env.MORNING_LINK_HOURS) || 24));

@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { cardSaverFor, type FeeCharge } from '@/lib/savedCards';
 import { RouteError, appOrigin, sendError, userClient } from '@/lib/serverDb';
+import { serviceKey, wakeKey } from '@/lib/serverKeys';
 
 // Charges queued no-show and late-cancel fees to saved cards (migrations 981 and 1040), on the gateway each card was saved with. The database wakes this
 // (scheduler.kick_fee_charges, through pg_net, with the X-Einvoice-Key header) whenever a fee is queued;
@@ -12,9 +13,9 @@ import { RouteError, appOrigin, sendError, userClient } from '@/lib/serverDb';
 export const config = { maxDuration: 60 };
 
 const same = (a: string, b: string) => {
-  const x = Buffer.from(a);
-  const y = Buffer.from(b);
-  return x.length === y.length && timingSafeEqual(x, y);
+  const x = Buffer.from(a || '');
+  const y = Buffer.from(b || '');
+  return x.length > 0 && x.length === y.length && timingSafeEqual(x, y);
 };
 
 async function rpc<T = any>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T> {
@@ -30,11 +31,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       res.setHeader('Allow', 'POST, GET');
       return res.status(405).json({ error: 'Use POST' });
     }
-    const key = process.env.EINVOICE_SERVER_KEY || '';
-    if (key.length < 32) throw new RouteError('Not set up', 503);
+    const key = serviceKey('payments');
+    const wake = wakeKey();
+    if (!key) throw new RouteError('Not set up', 503);
     const given = String(req.headers['x-einvoice-key'] || '');
     const cron = process.env.CRON_SECRET && same(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
-    if (!(given && same(given, key)) && !cron) throw new RouteError('Not allowed', 401);
+    if (!(given && same(given, wake)) && !cron) throw new RouteError('Not allowed', 401);
 
     const db = userClient('');
     const started = Date.now();

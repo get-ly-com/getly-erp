@@ -7,6 +7,8 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import RevenueNav from '@/components/RevenueNav';
+import BackorderAgeing from '@/components/BackorderAgeing';
+import CancelledOrders from '@/components/CancelledOrders';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -22,7 +24,9 @@ type Order = { id: string; number: number; status: string; order_date: string; c
   quote_id: string | null; quote_number: string | null; invoice_id: string | null; invoice_number: string | null; invoice_status: string | null; revenue_contract_id: string | null };
 
 function OrdersApp() {
-  const canEdit = useAccount()?.canEdit !== false;
+  const account = useAccount();
+  const canEdit = account?.canEdit !== false;
+  const tenant = account?.tenantId || '';
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [error, setError] = useState('');
   const [openOrder, setOpenOrder] = useState<Order | null>(null);
@@ -81,6 +85,8 @@ function OrdersApp() {
         </div>
       )}
       <p className="sr-only" role="status" aria-live="polite">{orders.length} {orders.length === 1 ? 'order' : 'orders'}, {orders.filter((o) => o.status === 'open').length} open</p>
+      {tenant && <BackorderAgeing tenant={tenant} />}
+      {tenant && <CancelledOrders tenant={tenant} />}
       {orders.length === 0 ? (
         <div className="card"><EmptyState icon="quote" title="No orders yet" line="Open a sent quote and choose Accept as an order." action={{ label: 'Go to quotes', href: '/dashboard/crm/quotes' }} /></div>
       ) : (

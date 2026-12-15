@@ -1,9 +1,12 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
+import AssetCare from '@/components/AssetCare';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import LeaseClock from '@/components/LeaseClock';
 import EmptyState from '@/components/EmptyState';
+import IdleAssetFinder from '@/components/IdleAssetFinder';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -23,7 +26,8 @@ function AssetsApp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
-  const canEdit = useAccount()?.canEdit;
+  const account = useAccount();
+  const canEdit = account?.canEdit;
   const [disposing, setDisposing] = useState<any>(null);
 
   const load = async () => {
@@ -70,6 +74,8 @@ function AssetsApp() {
 
       {error && <ErrorNotice title="Fixed assets didn’t load" message={error} onRetry={load} />}
 
+      {account?.isManager && account.tenantId && <LeaseClock tenant={account.tenantId} />}
+
       {!loading && (() => {
         const spent = assets.filter((asset) => asset.status === 'active' && Number(asset.book_value) <= 0);
         return spent.length > 0 && (
@@ -82,12 +88,16 @@ function AssetsApp() {
         );
       })()}
 
+      {account?.isManager && account.tenantId && <AssetCare tenant={account.tenantId} />}
+
       <div className="card">
         <div className="report-filters">
           <label>Depreciate through<input type="date" value={through} onChange={(e) => setThrough(e.target.value)} /></label>
         </div>
         <div className="form-actions"><button disabled={!through || busy} onClick={depreciate}>Run depreciation</button></div>
       </div>
+
+      <IdleAssetFinder />
 
       {loading ? <SkeletonTable rows={4} columns={7} /> : assets.length === 0 ? (
         <div className="card">

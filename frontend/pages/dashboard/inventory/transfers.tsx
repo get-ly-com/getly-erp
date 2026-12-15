@@ -12,6 +12,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
+import TransferGaps from '@/components/TransferGaps';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -124,6 +125,7 @@ function TransfersApp() {
             <Stat label="Drafts" value={data.counts.draft} tone={data.counts.draft ? 'warn' : undefined} note="Not sent yet" />
             <Stat label="Received" value={data.counts.done} note={`${data.counts.cancelled} cancelled`} />
           </div>
+          {account?.tenantId && <TransferGaps tenant={account.tenantId} />}
         </>
       )}
 

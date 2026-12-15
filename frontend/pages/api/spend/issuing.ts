@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { StripeError, cardBody, stripe } from '@/lib/issuing';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
+import { serviceKey } from '@/lib/serverKeys';
 
 // POST /api/spend/issuing
 //   { tenant, action: 'issue', employee, policy?, name, per_txn?, monthly?, address: {line1, city, postal_code, country, state?} }
@@ -9,7 +10,7 @@ import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 //   { tenant, action: 'reveal_start', card }          publishable key and Stripe card id, so Stripe.js can make a nonce
 //   { tenant, action: 'reveal', card, nonce }         ephemeral key for Stripe's Issuing Elements to show the card (logged)
 // Issues virtual company cards through the company's own Stripe Issuing account. The Stripe key is read
-// from Vault by spend.issuing_server_context, which only answers this server (EINVOICE_SERVER_KEY).
+// from Vault by spend.issuing_server_context, which only answers this server (payments server key).
 // Card numbers and CVCs never pass through ErpJoy: Stripe's Issuing Elements draw them in Stripe's own
 // iframes, using a short-lived ephemeral key for that one card. Only the cardholder or an owner or admin
 // can reveal a card, and each reveal is logged (spend.card_reveals).
@@ -17,8 +18,8 @@ import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new RouteError('Card issuing isn’t switched on for this server yet', 503);
+  const key = serviceKey('payments');
+  if (!key) throw new RouteError('Card issuing isn’t switched on for this server yet', 503);
   return key;
 };
 

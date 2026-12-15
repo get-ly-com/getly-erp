@@ -1,14 +1,20 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ApprovalLag from '@/components/ApprovalLag';
 import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
 import CountryPackChanges from '@/components/CountryPackChanges';
 import IndustryStart from '@/components/IndustryStart';
 import MyWork from '@/components/MyWork';
+import OverdueTasksByOwner from '@/components/OverdueTasksByOwner';
 import { SampleDataBanner } from '@/components/OriginBadge';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
+import BreakEvenClock from '@/components/BreakEvenClock';
+import RealProfitCard from '@/components/RealProfitCard';
+import SeasonPrep from '@/components/SeasonPrep';
+import StaffHome from '@/components/StaffHome';
 import EmptyState from '@/components/EmptyState';
 import GoLiveCard from '@/components/GoLiveCard';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -100,6 +106,7 @@ function TodayPage() {
         </button>
       </header>
 
+      {!account?.isManager && tenant && <StaffHome tenant={tenant} />}
       {tenant && <SampleDataBanner key={tenant} />}
       {tenant && <BusinessPulse tenant={tenant} />}
       {tenant && <IndustryStart tenant={tenant} />}
@@ -119,12 +126,17 @@ function TodayPage() {
           <Approvals inbox={inbox} marks={marks} />
           {tenant && <CountryPackChanges variant="notice" reloadKey={tenant} />}
           {account?.isManager && tenant && <MyWork tenant={tenant} />}
+          {account?.isManager && tenant && <OverdueTasksByOwner tenant={tenant} />}
           {account?.isManager && tenant && <GoLiveCard tenant={tenant} />}
           {tenant && <EdgeCard tenant={tenant} />}
           <ToDo feed={feed} tenant={tenant} setup={setup} marks={marks} />
           <GettingStarted tenant={tenant} setup={setup} />
         </div>
         <aside className="today-side" aria-label="Business performance">
+          {account?.isManager && tenant && <RealProfitCard tenant={tenant} />}
+          {account?.isManager && tenant && <BreakEvenClock tenant={tenant} />}
+          {account?.isManager && tenant && <SeasonPrep tenant={tenant} />}
+          {account?.isManager && tenant && <ApprovalLag tenant={tenant} />}
           <BrainTodayCard />
           <Performance dashboard={dashboard} away={away} />
         </aside>

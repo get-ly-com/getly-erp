@@ -291,6 +291,8 @@ function Feeds() {
         </div>
       )}
 
+      <SureMatches account={account} onDone={refresh} />
+
       <div className="card">
         <h2>Connections</h2>
         {feeds.length > 0 ? (
@@ -457,5 +459,59 @@ function Feeds() {
         )}
       </div>
     </div>
+  );
+}
+
+// Auto-Match (migration 5311): lines whose best match is certain (exact amount owed and the invoice or bill number
+// in the bank text, no close second) are matched together. Each still goes through the normal payment posting.
+type Sure = { txn_id: string; date: string; description: string; amount: number; kind: 'invoice' | 'bill'; label: string; confidence: number };
+type Stats = { total: number; waiting: number; matched: number; posted: number; by_rule: number; done_pct: number | null };
+
+function SureMatches({ account, onDone }: { account: string; onDone: () => Promise<void> }) {
+  const [sure, setSure] = useState<Sure[]>([]);
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(async () => {
+    if (!account) return;
+    try {
+      const [s, st] = await Promise.all([
+        rpc<Sure[]>('accounting', 'feed_sure_matches', { p_account: account }),
+        rpc<Stats>('accounting', 'feed_match_stats')
+      ]);
+      setSure(s || []); setStats(st);
+    } catch { setSure([]); }
+  }, [account]);
+  useEffect(() => { load(); }, [load]);
+
+  const acceptAll = async () => {
+    if (!(await confirmDialog(`Match ${sure.length} line${sure.length === 1 ? '' : 's'}? Each records the payment against the invoice or bill shown.`))) return;
+    setBusy(true);
+    try {
+      const r = await rpc<{ matched: number; skipped: number; failed: { error: string }[] }>('accounting', 'feed_accept_sure', { p_txns: sure.map((x) => x.txn_id) });
+      toast.success(`${r.matched} matched`, { detail: r.skipped || r.failed.length ? `${r.skipped} changed since the list was shown, ${r.failed.length} failed${r.failed[0] ? `: ${r.failed[0].error}` : ''}` : undefined });
+      await onDone(); await load();
+    } catch (err: any) { toast.error('Matching failed', { detail: err.message }); }
+    finally { setBusy(false); }
+  };
+
+  if (!sure.length && !stats?.total) return null;
+  return (
+    <section className="card stack" aria-label="Sure matches">
+      <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <strong>{sure.length ? `${sure.length} line${sure.length === 1 ? '' : 's'} with a sure match` : 'No sure matches waiting'}</strong>
+          {stats && stats.total > 0 && (
+            <p className="muted" style={{ margin: 0 }}>Last 90 days: {stats.done_pct ?? 0}% of lines dealt with ({stats.matched + stats.posted} of {stats.total} lines), {stats.by_rule} by your rules, {stats.waiting} waiting.</p>
+          )}
+        </div>
+        {sure.length > 0 && <button type="button" className="primary" disabled={busy} onClick={acceptAll}>{busy ? 'Matching…' : 'Match all'}</button>}
+      </div>
+      {sure.length > 0 && (
+        <ul style={{ margin: 0 }}>
+          {sure.slice(0, 8).map((x) => <li key={x.txn_id}>{formatDate(x.date)} · {x.description} · {money(Math.abs(x.amount))} → {x.label}</li>)}
+          {sure.length > 8 && <li className="muted">and {sure.length - 8} more</li>}
+        </ul>
+      )}
+    </section>
   );
 }

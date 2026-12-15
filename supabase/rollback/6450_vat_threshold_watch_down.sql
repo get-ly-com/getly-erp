@@ -1,0 +1,10 @@
+select cron.unschedule('vat-threshold-weekly') where exists (select 1 from cron.job where jobname = 'vat-threshold-weekly');
+drop function if exists analytics.vt_notify_all();
+drop function if exists analytics.vat_threshold_set(uuid, numeric, numeric);
+drop function if exists analytics.vat_threshold(uuid);
+drop function if exists analytics.vt_build(uuid, date);
+drop function if exists analytics.vt_cross(numeric[], numeric, date);
+drop function if exists analytics.vt_months(uuid, date);
+drop function if exists analytics.vt_pack(uuid);
+drop function if exists analytics.vt_registered(uuid, date);
+drop table if exists analytics.vat_threshold_overrides;

@@ -1,7 +1,8 @@
 // Server only: WhatsApp campaign sending and webhook checks. The database functions it calls
-// (marketing.wa_srv_*) need the server key (EINVOICE_SERVER_KEY), so the browser can never reach them.
+// (marketing.wa_srv_*) need the messaging server key (lib/serverKeys), so the browser can never reach them.
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { serverRpc } from './serverRpc';
+import { serviceKey, type ServerService } from './serverKeys';
 
 export const GRAPH_VERSION = 'v26.0';
 const GRAPH_URL = `https://graph.facebook.com/${GRAPH_VERSION}`;
@@ -9,10 +10,8 @@ const GRAPH_URL = `https://graph.facebook.com/${GRAPH_VERSION}`;
 // Meta's rate limit errors can arrive as HTTP 400. The send was refused, so retrying is safe.
 const RATE_LIMIT_CODES = new Set([80007, 130429, 131056]);
 
-export const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  return key.length >= 32 ? key : '';
-};
+// The p_key for a service's database functions (lib/serverKeys); '' when none is set
+export const serverKey = (service: ServerService = 'messaging') => serviceKey(service);
 
 export const sameSecret = (a: string, b: string) => {
   const x = Buffer.from(a || '');
@@ -131,4 +130,33 @@ export async function processQueue(key: string, tenant: string | null, budgetMs 
     }
   }
   return { sent, failed };
+}
+
+// Free-text reply inside WhatsApp's 24-hour window (the person has just messaged us), used by the
+// staff front door (5440). Meta: type "text". Waboom (WhatsJet API): /contact/send-message.
+export type ReplyContext = { provider: 'meta' | 'waboom'; phone_number_id: string | null; vendor_uid: string | null; token: string | null };
+
+export async function sendText(c: ReplyContext, to: string, text: string): Promise<{ ok: boolean; error: string | null }> {
+  const phone = to.replace(/^\+/, '');
+  const body = text.slice(0, 4000);
+  if (!c.token) return { ok: false, error: 'WhatsApp isn’t fully connected for this company' };
+  try {
+    const response = c.provider === 'waboom'
+      ? await fetch(`${WABOOM_URL}/${encodeURIComponent(c.vendor_uid || '')}/contact/send-message`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${c.token}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ phone_number: phone, message_body: body, ...(c.phone_number_id ? { from_phone_number_id: c.phone_number_id } : {}) }),
+          signal: AbortSignal.timeout(15000)
+        })
+      : await fetch(`${GRAPH_URL}/${c.phone_number_id}/messages`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${c.token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messaging_product: 'whatsapp', to: phone, type: 'text', text: { body, preview_url: false } }),
+          signal: AbortSignal.timeout(15000)
+        });
+    if (!response.ok) return { ok: false, error: `WhatsApp returned HTTP ${response.status}` };
+    return { ok: true, error: null };
+  } catch (err: any) {
+    return { ok: false, error: `Could not reach WhatsApp: ${err?.message || 'no answer'}` };
+  }
 }

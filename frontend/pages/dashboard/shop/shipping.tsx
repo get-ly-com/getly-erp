@@ -6,12 +6,15 @@ import shopCss from '@/styles/shop.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import { BarChart } from '@/components/ui/DataViz';
 import ShopNav, { Attention, amount } from '@/components/ShopNav';
+import DeliveryRouteCost from '@/components/DeliveryRouteCost';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { downloadCsv, parseCsv } from '@/lib/csv';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import FreightShareCard from '@/components/FreightShareCard';
+import ShippingRecoveryCard from '@/components/ShippingRecoveryCard';
 
 export default function ShopShipping() {
   return <AppShell><ShippingApp /></AppShell>;
@@ -128,6 +131,9 @@ function ShippingApp() {
         drafts > 0 && { label: `${drafts} ${drafts === 1 ? 'remittance' : 'remittances'} not posted to the books yet`, tone: 'warn' },
         Number(data.cod_outstanding) > 0 && { label: `${amount(data.cod_outstanding, cur)} cash on delivery still owed by couriers`, tone: 'warn' }
       ]} />
+      {account?.isManager && <DeliveryRouteCost tenant={account.tenantId} canEdit={canEdit} />}
+      {account?.isManager && account.tenantId && <FreightShareCard tenant={account.tenantId} />}
+      {account?.isManager && <ShippingRecoveryCard />}
       {data.shipments.length > 0 && (
         <section className="card" aria-label="Shipments by status">
           <h2 className={shopCss.title}>Shipments by status <span className="muted small">{data.shipments.length} in all</span></h2>

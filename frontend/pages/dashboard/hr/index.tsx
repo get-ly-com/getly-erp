@@ -1,12 +1,22 @@
 import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { KeyboardEvent, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
+import CertExpiry from '@/components/CertExpiry';
 import HrNav from '@/components/HrNav';
+import HireOrNot from '@/components/HireOrNot';
+import LeaveLiabilityCard from '@/components/LeaveLiabilityCard';
+import HolidayImpact from '@/components/HolidayImpact';
+import ProbationEndReminder from '@/components/ProbationEndReminder';
+import LeaveNotTaken from '@/components/LeaveNotTaken';
 import MyYearEnd from '@/components/MyYearEnd';
+import StaffLoad from '@/components/StaffLoad';
+import TurnoverRadar from '@/components/TurnoverRadar';
+import OvertimeWatch from '@/components/OvertimeWatch';
+import OvertimeSpike from '@/components/OvertimeSpike';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -41,6 +51,7 @@ const payText = (pay: any) => {
 };
 
 function PeopleApp() {
+  const account = useAccount();
   const [overview, setOverview] = useState<any>(null);
   const [me, setMe] = useState<any>(null);
   const [people, setPeople] = useState<any[]>([]);
@@ -161,6 +172,10 @@ function PeopleApp() {
         </section>
       )}
 
+      {!loading && (manager || payroll) && account?.tenantId && <LeaveLiabilityCard tenant={account.tenantId} />}
+      {!loading && manager && <CertExpiry />}
+      {!loading && manager && account?.tenantId && <LeaveNotTaken tenant={account.tenantId} />}
+
       {!overview && loading ? <SkeletonStats count={4} /> : overview && (
         <div className="stats">
           <div className="card">
@@ -197,6 +212,8 @@ function PeopleApp() {
         </div>
       )}
 
+      {manager && <ProbationEndReminder />}
+
       {upcoming.length > 0 && (
         <div className="card table-wrap">
           <h2>Coming up</h2>
@@ -217,6 +234,13 @@ function PeopleApp() {
       {me && !me.employee && !manager && (
         <p className="muted">Your sign-in isn&apos;t linked to an employee yet. Ask an owner or admin to link it so you can ask for leave.</p>
       )}
+
+      {manager && <StaffLoad />}
+      {manager && <HireOrNot />}
+      {manager && <HolidayImpact />}
+      {manager && <TurnoverRadar />}
+      {manager && <OvertimeWatch />}
+      {(manager || payroll) && <OvertimeSpike />}
 
       {!loading && people.length > 0 && <SavedViews entity="employee" filters={viewFilters} onApply={applyView} />}
       <div className="report-filters">

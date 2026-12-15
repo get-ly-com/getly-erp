@@ -1,0 +1,13 @@
+select cron.unschedule('dup-contacts-weekly') where exists (select 1 from cron.job where jobname = 'dup-contacts-weekly');
+drop function if exists analytics.dup_contacts_notify_all();
+drop function if exists analytics.dup_contacts(uuid, int);
+drop function if exists analytics.dc_build(uuid, int);
+drop function if exists analytics.dc_kind(uuid, text, int);
+drop function if exists analytics.dc_pairs(uuid, text);
+drop function if exists analytics.dc_sim(text, text);
+drop function if exists analytics.dc_name_numbers(text);
+drop function if exists analytics.dc_phone_key(text);
+drop function if exists analytics.dc_email_shared(text);
+drop function if exists analytics.dc_email_key(text);
+drop function if exists analytics.dc_tax_key(text);
+drop function if exists analytics.dc_norm_name(text);

@@ -9,7 +9,9 @@ import {
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import DuplicatePayStopper from '@/components/DuplicatePayStopper';
 import ErrorNotice from '@/components/ErrorNotice';
+import PoBillMatchCard from '@/components/PoBillMatchCard';
 import CurrencyFields from '@/components/CurrencyFields';
 import Drawer from '@/components/Drawer';
 import Attachments from '@/components/Attachments';
@@ -27,6 +29,8 @@ import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/Bulk
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import BillMatch from '@/components/BillMatch';
+import EarlyDiscountTaker from '@/components/EarlyDiscountTaker';
+import MissingMonthlyBills from '@/components/MissingMonthlyBills';
 
 const blankLine = { description: '', account_id: '', amount: '', tax_rate_id: '', cost_center_id: '' };
 const blankBill = { vendor_id: '', vendor_ref: '', bill_date: '', due_date: '', notes: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
@@ -243,6 +247,11 @@ function BillsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      <DuplicatePayStopper />
+      <EarlyDiscountTaker />
+      <PoBillMatchCard />
+      {account?.tenantId && <MissingMonthlyBills tenant={account.tenantId} />}
 
       {!loading && bills.length > 0 && (
         <InsightsRow>

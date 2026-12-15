@@ -7,7 +7,9 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { PersonCell } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import ExpenseClaimDelay from '@/components/ExpenseClaimDelay';
 import { ExpenseForm, openReceipt } from '@/components/HrWork';
+import ExpensePolicyCheck from '@/components/ExpensePolicyCheck';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -162,6 +164,7 @@ function ExpensesApp() {
           {staff.online && <div className="form-actions"><button onClick={() => staff.flush().then(() => load())}>Send now</button></div>}
         </div>
       )}
+      {handles && tenantId && <ExpenseClaimDelay tenant={tenantId} />}
       {claims && !mine && !manager && <p className="muted">Your sign-in isn&apos;t linked to an employee, so you can&apos;t claim expenses. Ask an owner or admin to link it.</p>}
 
       {!claims && !error ? <SkeletonStats count={3} /> : (
@@ -177,6 +180,8 @@ function ExpensesApp() {
           {toDecide.length > 0 && <div className="card"><div className="stat-label">For you to decide</div><div className="stat-value">{toDecide.length}</div></div>}
         </div>
       )}
+
+      {handles && claims && <ExpensePolicyCheck refresh={claims} />}
 
       {toDecide.length > 0 && (
         <div className="card table-wrap">

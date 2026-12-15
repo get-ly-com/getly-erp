@@ -90,7 +90,7 @@ export default function RolesPage() {
       <div className={s.head}>
         <div>
           <h1>Role Management</h1>
-          <p>Give team members roles. Roles and their permissions are set up in <Link href="/dashboard/access">Access</Link>.</p>
+          <p>Give team members roles. Roles and their permissions are set up in <Link href="/dashboard/access">Access</Link>. Choose what each role sees first in <Link href="/dashboard/setup/role-home">Staff home screens</Link>.</p>
         </div>
         {data && data.members.length > 0 && (
           <button onClick={() => { loadAuditLog(); }}>View Audit Log</button>

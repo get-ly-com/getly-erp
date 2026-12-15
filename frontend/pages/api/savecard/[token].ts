@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { randomBytes } from 'crypto';
 import { cardSaverFor } from '@/lib/savedCards';
 import { RouteError, appOrigin, clientIp, limitShared, sendError, shortHash, userClient } from '@/lib/serverDb';
+import { serviceKey } from '@/lib/serverKeys';
 
 // Save a card for no-show and late-cancel fees, from the public booking pages (migrations 981 and 1040).
 //   GET  /api/savecard/:token                  -> may this booking save a card, and is one saved (no secrets)
@@ -14,8 +15,8 @@ import { RouteError, appOrigin, clientIp, limitShared, sendError, shortHash, use
 const TOKEN = /^[0-9a-f]{64}$/;
 
 const serverKey = () => {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new RouteError('Online payments aren’t switched on for this server yet', 503);
+  const key = serviceKey('payments');
+  if (!key) throw new RouteError('Online payments aren’t switched on for this server yet', 503);
   return key;
 };
 

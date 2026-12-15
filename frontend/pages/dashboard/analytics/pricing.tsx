@@ -7,8 +7,15 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
+import PriceAutopilot from '@/components/PriceAutopilot';
+import PriceElasticity from '@/components/PriceElasticity';
+import SuggestedPrices from '@/components/SuggestedPrices';
+import SegmentPrices from '@/components/SegmentPrices';
+import PriceConsistency from '@/components/PriceConsistency';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
+import PriceOverrideWatch from '@/components/PriceOverrideWatch';
+import BelowCostSales from '@/components/BelowCostSales';
 
 // Pricing leakage (migration 1110): money given away on price in the last 12 months. Discounts off list price,
 // items sold below cost, and services sold below their usual price, counted so no amount appears twice.
@@ -49,6 +56,13 @@ function Pricing() {
       {!data && !error && <SkeletonStats />}
       {data && !data.enough_data && <EmptyState icon="sell" title="No sales in the last 12 months" line="Pricing leakage reads the lines on your sent and paid invoices." />}
       {data?.enough_data && <Report d={data} />}
+      {account?.tenantId && <PriceOverrideWatch tenant={account.tenantId} />}
+      {account?.tenantId && <BelowCostSales tenant={account.tenantId} />}
+      {account?.tenantId && <SuggestedPrices canApply={!!account?.isManager} />}
+      {account?.tenantId && <PriceAutopilot />}
+      {account?.tenantId && <PriceElasticity />}
+      {account?.tenantId && <SegmentPrices canApply={!!account?.isManager} />}
+      {account?.tenantId && <PriceConsistency />}
     </div>
   );
 }

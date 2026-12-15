@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { serverRpc } from '@/lib/serverRpc';
+import { handleStaffMessages } from '@/lib/waStaff';
 import { sameSecret, serverKey, validSignature } from '@/lib/waServer';
 
 // Meta's WhatsApp webhook for one company's campaigns:
@@ -30,7 +31,7 @@ type Context = { verify_token: string; phone_number_id: string | null; app_secre
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
   const tenant = String(req.query.tenant || '');
-  const key = serverKey();
+  const key = serverKey('messaging');
   if (!UUID.test(tenant)) return res.status(404).send('Not found');
   if (!key) return res.status(503).send('Not set up');
   if (req.method !== 'GET' && req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).send('Use GET or POST'); }
@@ -62,5 +63,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const saved = await serverRpc('wa_srv_webhook', { p_key: key, p_tenant: tenant, p_payload: payload });
   // A 5xx makes Meta retry later; repeats are safe because updates only move forwards and STOP ids are kept
   if (!saved.ok) return res.status(502).send('Try again');
-  return res.status(200).json({ ok: true });
+  // Staff running jobs from WhatsApp (5440); customers' messages are left alone
+  const staff = await handleStaffMessages(key, tenant, payload);
+  return res.status(200).json({ ok: true, staff_replies: staff });
 }

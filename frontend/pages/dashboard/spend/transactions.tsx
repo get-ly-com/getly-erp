@@ -8,7 +8,7 @@ import SpendNav from '@/components/SpendNav';
 import SpendCategoryRules, { NEW_RULE, Rule, RuleDraft, ruleTextFor } from '@/components/SpendCategoryRules';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { rows, rpc } from '@/lib/db';
 import { TXN_STATUS, parseStatement, useSpend } from '@/lib/spend';
 import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
@@ -37,6 +37,9 @@ function Transactions() {
     try { setRules(await rpc('spend', 'category_rules_list')); } catch { /* the rules list is extra; the page still works */ }
   }, []);
   useEffect(() => { loadRules(); }, [loadRules]);
+  // VAT rates for marking the VAT shown on a receipt; posting splits it out of the card amount
+  const [taxRates, setTaxRates] = useState<{ id: string; name: string; rate: number; is_active: boolean }[]>([]);
+  useEffect(() => { rows<any>('accounting', 'tax_rates').then((r) => setTaxRates((r || []).filter((x: any) => x.is_active))).catch(() => setTaxRates([])); }, []);
   const reloadAll = async () => { await Promise.all([load(), loadRules()]); };
   // The category chosen in the list, else the one a rule or the merchant's history suggested
   const pick = (t: { id: string; category_id: string | null }) => picked[t.id] ?? t.category_id ?? '';
@@ -71,6 +74,15 @@ function Transactions() {
     }
   });
 
+  const setTax = (id: string, taxRate: string) => run(async () => {
+    try {
+      await rpc('spend', 'set_card_txn_tax', { p_txn: id, p_tax_rate: taxRate || null });
+      await load();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
+
   if (!data) {
     return <div className="stack"><SpendNav />{error ? <ErrorNotice title="Could not load spend" message={error} onRetry={() => load()} /> : <><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></>}</div>;
   }
@@ -81,6 +93,7 @@ function Transactions() {
   const n = (f: Filter) => data.transactions.filter((t) => inFilter(t, f)).length;
   const oldestOpen = data.transactions.filter((t) => t.status === 'open').reduce<string | null>((a, t) => (!a || t.txn_date < a ? t.txn_date : a), null);
   const catName = Object.fromEntries(data.categories.map((c) => [c.id, c.name]));
+  const taxName = Object.fromEntries(taxRates.map((r) => [r.id, `${r.name}`]));
   const toReview = data.transactions.filter((t) => t.status === 'open');
   const postedTotal = data.transactions.filter((t) => t.status === 'posted').reduce((sum, t) => sum + Number(t.amount || 0), 0);
   const openTxn = data.transactions.find((t) => t.id === openId) || null;
@@ -145,7 +158,7 @@ function Transactions() {
           <EmptyState compact icon="money" title={filter === 'open' ? 'All caught up' : 'No transactions here'} line={filter === 'open' ? 'Every imported charge has been sorted. Import the next statement above when it arrives.' : 'Import a card statement above and its lines appear here.'} />
         ) : (
           <table className={k.collapse}>
-            <thead><tr><th>Date</th><th>Merchant</th><th className={k.lo}>Card</th><th className="num">Amount</th><th>Category</th><th>Status</th><th /></tr></thead>
+            <thead><tr><th>Date</th><th>Merchant</th><th className={k.lo}>Card</th><th className="num">Amount</th><th>Category</th>{taxRates.length > 0 && <th>VAT</th>}<th>Status</th><th /></tr></thead>
             <tbody>
               {shown.map((t) => (
                 <tr key={t.id}>
@@ -165,6 +178,16 @@ function Transactions() {
                       </>
                     ) : (t.category_id && t.status === 'posted' ? catName[t.category_id] : '—')}
                   </td>
+                  {taxRates.length > 0 && (
+                    <td>
+                      {t.status === 'open' && !t.claim_id ? (
+                        <select aria-label={`VAT for ${t.merchant}`} value={t.tax_rate_id || ''} disabled={busy} onChange={(e) => setTax(t.id, e.target.value)}>
+                          <option value="">No VAT</option>
+                          {taxRates.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                        </select>
+                      ) : (t.tax_rate_id ? taxName[t.tax_rate_id] || 'VAT' : '—')}
+                    </td>
+                  )}
                   <td><span className={`badge ${TXN_BADGE[t.status] || ''}`}>{TXN_STATUS[t.status] || t.status}</span></td>
                   <td className="num">
                     {t.claim_id ? <span className="muted">On a claim</span> : t.status === 'open' ? (
@@ -194,10 +217,11 @@ function Transactions() {
             <div><dt className="stat-label">Amount</dt><dd className="stat-value">{money(openTxn.amount)}</dd></div>
             <div><dt className="stat-label">Status</dt><dd><span className={`badge ${TXN_BADGE[openTxn.status] || ''}`}>{TXN_STATUS[openTxn.status] || openTxn.status}</span></dd></div>
             <div><dt className="stat-label">Category</dt><dd>{openTxn.category_id ? catName[openTxn.category_id] || '—' : 'Not chosen yet'}</dd></div>
+            <div><dt className="stat-label">VAT</dt><dd>{openTxn.tax_rate_id ? `${taxName[openTxn.tax_rate_id] || 'VAT'}, included in the amount` : 'No VAT'}</dd></div>
             <div><dt className="stat-label">Expense claim</dt><dd>{openTxn.claim_id ? 'Matched to a claim' : 'None'}</dd></div>
           </dl>
         )}
-        {openTxn && openTxn.status === 'open' && !openTxn.claim_id && <p className="muted small">Choose a category in the list, then Post.</p>}
+        {openTxn && openTxn.status === 'open' && !openTxn.claim_id && <p className="muted small">Choose a category in the list, mark the VAT if the receipt shows it, then Post.</p>}
       </Drawer>
     </div>
   );

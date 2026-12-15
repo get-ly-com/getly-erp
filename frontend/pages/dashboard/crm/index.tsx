@@ -4,11 +4,23 @@ import { useEffect, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import CrmNav from '@/components/CrmNav';
+import ChurnRadar from '@/components/ChurnRadar';
+import ContractRadar from '@/components/ContractRadar';
+import ContactGaps from '@/components/ContactGaps';
+import OneOrderCustomers from '@/components/OneOrderCustomers';
+import SpendDrop from '@/components/SpendDrop';
 import { DealForm } from '@/components/CrmForms';
+import CustomerValueMap from '@/components/CustomerValueMap';
+import RepScoreboard from '@/components/RepScoreboard';
+import PipelineHygiene from '@/components/PipelineHygiene';
+import ServeCostCard from '@/components/ServeCostCard';
+import SecondOrderCard from '@/components/SecondOrderCard';
+import ReorderDue from '@/components/ReorderDue';
 import { BarChart } from '@/components/ui/DataViz';
 import { ActivityChecklist, Bars, ChecklistSkeleton, RecordDrawer, StatTile, openInDrawer } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { scoreBadge, scoreLabel } from '@/components/LeadForms';
+import SourceRoi from '@/components/SourceRoi';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
@@ -111,6 +123,13 @@ function TodayApp() {
             <StatTile label="Won this month" icon="paid" tone="good" value={money(data.won_this_month)} note={Number(data.won_this_month) > 0 ? 'Nice going' : 'Your next win goes here'} />
             <StatTile label="Win rate, 90 days" icon="star" href="/dashboard/crm/reports" value={decided ? `${Math.round((Number(data.won_90) / decided) * 100)}%` : '—'} note={`${data.won_90} won, ${data.lost_90} lost`} />
           </div>
+
+          <ChurnRadar />
+          <ContractRadar />
+          <ContactGaps />
+          <ReorderDue />
+          <OneOrderCustomers />
+          <SpendDrop />
 
           <section className="card todo" ref={box} aria-labelledby="mine-title">
             <div className="section-head">
@@ -271,7 +290,14 @@ function TodayApp() {
         </>
       )}
 
+      <CustomerValueMap />
+      <RepScoreboard />
+      <PipelineHygiene />
+      <SourceRoi />
+      <ServeCostCard />
+
       {adding && <DealForm onClose={() => setAdding(false)} onSaved={async () => { toast.success('Deal added'); await load(); }} />}
+      <SecondOrderCard />
       <RecordDrawer kind="lead" record={lead} onClose={() => setLead(null)} onChanged={load} />
     </div>
   );
