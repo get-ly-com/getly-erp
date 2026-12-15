@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import RepMargin from '@/components/RepMargin';
 import { SkeletonTable } from '@/components/Skeleton';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -99,6 +100,8 @@ function MarginMapApp() {
           </div>
         </section>
       )}
+
+      <RepMargin />
 
       <section className="card row" style={{ gap: 12, flexWrap: 'wrap' }}>
         <Link className="button" href="/dashboard/inventory/profit">Profit per product</Link>
