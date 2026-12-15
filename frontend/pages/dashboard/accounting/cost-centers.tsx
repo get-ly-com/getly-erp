@@ -10,6 +10,7 @@ import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 export default function CostCenters() {
@@ -54,6 +55,25 @@ function CostCentersApp() {
     }
   });
 
+  // Parent changes go through accounting.cc8060_set_parent, which refuses loops.
+  const setParent = (center: any, parent_id: string): Promise<void> => once(async () => {
+    try {
+      await rpc('accounting', 'cc8060_set_parent', { p_center: center.id, p_parent: parent_id || null });
+      await load();
+      const parent = centers.find((c) => c.id === parent_id);
+      toast.success('Cost center moved', { detail: parent ? `${center.code} now sits under ${parent.code}` : `${center.code} is now at the top` });
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
+  const byId = new Map(centers.map((c) => [c.id, c]));
+  const pathOf = (c: any): string => {
+    const seen = new Set<string>();
+    let label = c.code; let p = c.parent_id ? byId.get(c.parent_id) : null;
+    while (p && !seen.has(p.id)) { seen.add(p.id); label = `${p.code} / ${label}`; p = p.parent_id ? byId.get(p.parent_id) : null; }
+    return label;
+  };
+
   const activeCount = centers.filter((c) => c.is_active).length;
   const shown = centers.filter((c) => (show === 'all' || (show === 'active') === !!c.is_active)
     && (!q || `${c.code} ${c.name}`.toLowerCase().includes(q.toLowerCase())));
@@ -61,7 +81,7 @@ function CostCentersApp() {
   return (
     <div className="stack">
       <AccountingNav />
-      <PageHead title="Cost centers" line="Tag invoices, bills, expenses and journal lines by branch or department, then see profit for each under Reports.">
+      <PageHead title="Cost centers" line="Tag invoices, bills, expenses and journal lines by branch or department. Put centers under each other to build a tree, then see profit for each under Cost center profit.">
         {canEdit && <button className="primary" onClick={() => setAdding(true)}>New cost center</button>}
       </PageHead>
 
@@ -83,12 +103,19 @@ function CostCentersApp() {
           )}
           {shown.length === 0 ? <EmptyState icon="search" title="No cost centers match" line="Try another search or status." action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} /> : (
           <table>
-            <thead><tr><th>Code</th><th>Name</th><th>Status</th><th /></tr></thead>
+            <thead><tr><th>Code</th><th>Name</th><th>Sits under</th><th>Status</th><th /></tr></thead>
             <tbody>
               {shown.map((center) => (
                 <tr key={center.id}>
                   <td>{center.code}</td>
-                  <td className="wrap">{center.name}</td>
+                  <td className="wrap">{center.name}{center.parent_id && <div className="muted">{pathOf(center)}</div>}</td>
+                  <td>
+                    <label className="sr-only" htmlFor={`parent-${center.id}`}>Parent of {center.code}</label>
+                    <select id={`parent-${center.id}`} value={center.parent_id || ''} disabled={busy || !canEdit} onChange={(e) => setParent(center, e.target.value)}>
+                      <option value="">Top level</option>
+                      {centers.filter((c) => c.id !== center.id).map((c) => <option key={c.id} value={c.id}>{c.code} {c.name}</option>)}
+                    </select>
+                  </td>
                   <td><StatusPill status={center.is_active ? 'active' : 'inactive'} /></td>
                   <td>
                     <div className="row-actions">
