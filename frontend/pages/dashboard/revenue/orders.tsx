@@ -8,6 +8,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import RevenueNav from '@/components/RevenueNav';
 import BackorderAgeing from '@/components/BackorderAgeing';
+import CancelledOrders from '@/components/CancelledOrders';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -85,6 +86,7 @@ function OrdersApp() {
       )}
       <p className="sr-only" role="status" aria-live="polite">{orders.length} {orders.length === 1 ? 'order' : 'orders'}, {orders.filter((o) => o.status === 'open').length} open</p>
       {tenant && <BackorderAgeing tenant={tenant} />}
+      {tenant && <CancelledOrders tenant={tenant} />}
       {orders.length === 0 ? (
         <div className="card"><EmptyState icon="quote" title="No orders yet" line="Open a sent quote and choose Accept as an order." action={{ label: 'Go to quotes', href: '/dashboard/crm/quotes' }} /></div>
       ) : (
