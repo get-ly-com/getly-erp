@@ -100,6 +100,9 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Journal', path: '/dashboard/accounting/journal' },
       { name: 'General ledger', path: '/dashboard/accounting/ledger' },
       { name: 'Trial balance', path: '/dashboard/accounting/trial-balance' },
+      { name: 'Parallel ledgers', path: '/dashboard/accounting/parallel-ledgers' },
+      { name: 'Account matching', path: '/dashboard/accounting/account-matching' },
+      { name: 'Cost center ledger', path: '/dashboard/accounting/cost-center-ledger' },
       { name: 'Books', path: '/dashboard/accounting/books' }
     ]
   },
