@@ -1,0 +1,10 @@
+select cron.unschedule('billing-retry-daily') where exists (select 1 from cron.job where jobname = 'billing-retry-daily');
+drop function if exists billing.r8031_tick();
+drop function if exists billing.r8031_record(uuid, uuid, int, text, text);
+drop function if exists billing.r8031_plan(uuid);
+drop function if exists billing.r8031_compute(uuid, date);
+drop function if exists billing.r8031_save(uuid, boolean, jsonb);
+drop function if exists billing.r8031_get(uuid);
+drop function if exists billing.r8031_steps(uuid);
+drop table if exists billing.retry_attempts;
+drop table if exists billing.retry_schedules;
