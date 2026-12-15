@@ -127,7 +127,56 @@ function resolveContractClauses(contract, library) {
   };
 }
 
+const MAX_WINDOW_DAYS = 365;
+const DATE_STATUSES = ['upcoming', 'active', 'expiring', 'expired', 'terminated'];
+
+// Query-string window for the obligations list. Empty means the default.
+function parseWindowDays(value) {
+  if (value === undefined || value === null || value === '') return DEFAULT_WINDOW_DAYS;
+  const days = Number(value);
+  if (!Number.isInteger(days) || days < 0 || days > MAX_WINDOW_DAYS) {
+    throw new Error(`window_days must be a whole number from 0 to ${MAX_WINDOW_DAYS}`);
+  }
+  return days;
+}
+
+function parseAsOf(value, today) {
+  const asOf = value === undefined || value === null || value === '' ? today : value;
+  try {
+    parseDay(asOf, 'as_of');
+  } catch {
+    throw new Error('as_of must be YYYY-MM-DD');
+  }
+  return asOf;
+}
+
+// Copies of the rows with date_status added. A workflow status of 'terminated' counts as terminated.
+// Each row's own alert_days decides when it starts counting as expiring.
+function withDateStatus(rows, asOf, onlyStatus) {
+  if (onlyStatus && !DATE_STATUSES.includes(onlyStatus)) {
+    throw new Error(`status must be one of ${DATE_STATUSES.join(', ')}`);
+  }
+  const mapped = rows.map((row) => ({
+    ...row,
+    date_status: deriveContractStatus(
+      { ...row, terminated: row.status === 'terminated' },
+      asOf,
+      { alertDays: Number.isInteger(row.alert_days) ? row.alert_days : DEFAULT_ALERT_DAYS },
+    ),
+  }));
+  return onlyStatus ? mapped.filter((row) => row.date_status === onlyStatus) : mapped;
+}
+
+function nextClausePosition(links) {
+  return links.reduce((max, link) => Math.max(max, Number(link.position) || 0), 0) + 1;
+}
+
 module.exports = {
+  DATE_STATUSES,
+  parseWindowDays,
+  parseAsOf,
+  withDateStatus,
+  nextClausePosition,
   deriveContractStatus,
   validateContract,
   obligationWindow,

@@ -6,6 +6,10 @@ const {
   obligationWindow,
   resolveContractClauses,
   validateClause,
+  parseWindowDays,
+  parseAsOf,
+  withDateStatus,
+  nextClausePosition,
 } = require('./contract-calc');
 
 const AS_OF = '2026-12-15';
@@ -186,4 +190,60 @@ test('resolveContractClauses returns referenced clauses and reports missing ids'
 
 test('resolveContractClauses returns empty results for a contract with no clauses', () => {
   assert.deepEqual(resolveContractClauses({}, []), { clauses: [], missing_ids: [] });
+});
+
+test('parseWindowDays defaults to 30 and accepts whole days up to 365', () => {
+  assert.equal(parseWindowDays(undefined), 30);
+  assert.equal(parseWindowDays(''), 30);
+  assert.equal(parseWindowDays('0'), 0);
+  assert.equal(parseWindowDays('90'), 90);
+  assert.equal(parseWindowDays(365), 365);
+});
+
+test('parseWindowDays rejects negatives, fractions, text and values over 365', () => {
+  for (const bad of ['-1', '1.5', 'abc', '366', 'Infinity']) {
+    assert.throws(() => parseWindowDays(bad), /window_days must be a whole number from 0 to 365/);
+  }
+});
+
+test('parseAsOf uses the given date or falls back to today', () => {
+  assert.equal(parseAsOf('2026-02-28', '2026-12-15'), '2026-02-28');
+  assert.equal(parseAsOf(undefined, '2026-12-15'), '2026-12-15');
+  assert.throws(() => parseAsOf('2026-02-30', '2026-12-15'), /as_of must be YYYY-MM-DD/);
+});
+
+test('withDateStatus adds a date-derived status using each contract alert window', () => {
+  // Arrange
+  const rows = [
+    { id: 'a', status: 'active', start_date: '2025-01-01', end_date: '2027-01-10', alert_days: 30 },
+    { id: 'b', status: 'active', start_date: '2025-01-01', end_date: '2027-01-10', alert_days: 7 },
+    { id: 'c', status: 'terminated', start_date: '2025-01-01', end_date: '2027-06-30', alert_days: 30 },
+    { id: 'd', status: 'draft', start_date: null, end_date: null, alert_days: 30 },
+  ];
+
+  // Act
+  const result = withDateStatus(rows, AS_OF);
+
+  // Assert
+  assert.deepEqual(result.map((r) => r.date_status), ['expiring', 'active', 'terminated', 'active']);
+  assert.equal(result[0].status, 'active');
+  assert.equal(rows[0].date_status, undefined);
+});
+
+test('withDateStatus filters to one date status when asked', () => {
+  const rows = [
+    { id: 'a', status: 'active', start_date: '2025-01-01', end_date: '2026-12-01', alert_days: 30 },
+    { id: 'b', status: 'active', start_date: '2027-01-01', end_date: null, alert_days: 30 },
+  ];
+
+  assert.deepEqual(withDateStatus(rows, AS_OF, 'upcoming').map((r) => r.id), ['b']);
+});
+
+test('withDateStatus rejects an unknown status filter', () => {
+  assert.throws(() => withDateStatus([], AS_OF, 'paused'), /status must be one of/);
+});
+
+test('nextClausePosition is one past the highest position, or 1 for none', () => {
+  assert.equal(nextClausePosition([]), 1);
+  assert.equal(nextClausePosition([{ position: 2 }, { position: 5 }, { position: 3 }]), 6);
 });
