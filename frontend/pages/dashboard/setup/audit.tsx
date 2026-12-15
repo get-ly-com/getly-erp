@@ -158,6 +158,9 @@ function AuditApp() {
       </div>
       <div className="actions">
         <button type="button" disabled={busy || !page || page.total === 0} onClick={exportCsv}>Export CSV</button>
+        <Link href="/dashboard/setup/audit-alerts" className="button ghost">Alerts</Link>
+        <Link href="/dashboard/setup/audit-timeline" className="button ghost">Person timeline</Link>
+        <Link href="/dashboard/setup/audit-seal" className="button ghost">Seal and keeping</Link>
         <Link href="/dashboard/setup" className="button ghost">Back to setup</Link>
       </div>
     </div>
