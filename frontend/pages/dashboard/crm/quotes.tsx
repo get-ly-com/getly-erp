@@ -7,6 +7,7 @@ import EmptyState from '@/components/EmptyState';
 import QuoteChase from '@/components/QuoteChase';
 import QuoteForm from '@/components/QuoteForm';
 import QuoteLab from '@/components/QuoteLab';
+import QuoteWinRate from '@/components/QuoteWinRate';
 import { SkeletonTable } from '@/components/Skeleton';
 import { api, formatDate, money, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
@@ -134,6 +135,8 @@ function QuotesApp() {
           </table>
         </div>
       )}
+
+      {!loading && account?.isManager && account.tenantId && <QuoteWinRate tenant={account.tenantId} />}
 
       {adding && <QuoteForm initial={prefilled || undefined} onClose={() => { setAdding(false); setPrefilled(null); }} onSaved={(id) => { router.push(`/dashboard/crm/quote/${id}`); }} />}
     </div>
