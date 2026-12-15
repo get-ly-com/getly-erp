@@ -631,6 +631,7 @@ app.post('/public-holidays/import', callHr('import_holidays', (req) => {
 }, 201));
 
 require('./recruit-match')(app, { sendError, UUID });
+require('./okr-360')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
