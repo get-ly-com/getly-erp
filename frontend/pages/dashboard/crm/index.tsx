@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import CrmNav from '@/components/CrmNav';
 import { DealForm } from '@/components/CrmForms';
+import ReorderDue from '@/components/ReorderDue';
 import { BarChart } from '@/components/ui/DataViz';
 import { ActivityChecklist, Bars, ChecklistSkeleton, RecordDrawer, StatTile, openInDrawer } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
@@ -111,6 +112,8 @@ function TodayApp() {
             <StatTile label="Won this month" icon="paid" tone="good" value={money(data.won_this_month)} note={Number(data.won_this_month) > 0 ? 'Nice going' : 'Your next win goes here'} />
             <StatTile label="Win rate, 90 days" icon="star" href="/dashboard/crm/reports" value={decided ? `${Math.round((Number(data.won_90) / decided) * 100)}%` : '—'} note={`${data.won_90} won, ${data.lost_90} lost`} />
           </div>
+
+          <ReorderDue />
 
           <section className="card todo" ref={box} aria-labelledby="mine-title">
             <div className="section-head">
