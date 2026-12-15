@@ -1907,6 +1907,7 @@ require('./sox-controls')(app, { sendError, UUID });
 require('./quality-inspection')(app, { sendError, UUID });
 require('./billing-usage')(app, { sendError, UUID });
 require('./revenue-schedule')(app, { sendError, UUID });
+require('./abc-costing')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
