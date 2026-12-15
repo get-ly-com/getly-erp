@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Amount, NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import CreditReviewDue from '@/components/CreditReviewDue';
 import ErrorNotice from '@/components/ErrorNotice';
 import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
@@ -85,6 +86,8 @@ function CollectionsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={() => setAttempt(a => a + 1)} />}
+
+      <CreditReviewDue />
 
       <div className={k.tabsHeader}>
         <button
