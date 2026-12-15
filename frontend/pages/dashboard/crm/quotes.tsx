@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import EmptyState from '@/components/EmptyState';
 import QuoteForm from '@/components/QuoteForm';
+import QuoteWinRate from '@/components/QuoteWinRate';
 import { SkeletonTable } from '@/components/Skeleton';
 import { api, formatDate, money, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
@@ -26,6 +27,7 @@ export default function Quotes() {
 
 function QuotesApp() {
   const router = useRouter();
+  const account = useAccount();
   const [quotes, setQuotes] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -129,6 +131,8 @@ function QuotesApp() {
           </table>
         </div>
       )}
+
+      {!loading && account?.isManager && account.tenantId && <QuoteWinRate tenant={account.tenantId} />}
 
       {adding && <QuoteForm initial={prefilled || undefined} onClose={() => { setAdding(false); setPrefilled(null); }} onSaved={(id) => { router.push(`/dashboard/crm/quote/${id}`); }} />}
     </div>
