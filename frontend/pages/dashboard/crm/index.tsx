@@ -8,6 +8,7 @@ import ChurnRadar from '@/components/ChurnRadar';
 import ContractRadar from '@/components/ContractRadar';
 import ContactGaps from '@/components/ContactGaps';
 import OneOrderCustomers from '@/components/OneOrderCustomers';
+import SpendDrop from '@/components/SpendDrop';
 import { DealForm } from '@/components/CrmForms';
 import CustomerValueMap from '@/components/CustomerValueMap';
 import RepScoreboard from '@/components/RepScoreboard';
@@ -128,6 +129,7 @@ function TodayApp() {
           <ContactGaps />
           <ReorderDue />
           <OneOrderCustomers />
+          <SpendDrop />
 
           <section className="card todo" ref={box} aria-labelledby="mine-title">
             <div className="section-head">
