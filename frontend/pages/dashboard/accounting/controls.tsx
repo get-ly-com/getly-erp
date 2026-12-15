@@ -13,6 +13,7 @@ import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import AfterHoursWatch from '@/components/AfterHoursWatch';
+import ManualJournalWatch from '@/components/ManualJournalWatch';
 
 const TABLE_NAMES: Record<string, string> = {
   invoices: 'Invoice',
@@ -159,6 +160,8 @@ function ControlsApp() {
           </ul>
         </div>
       )}
+
+      {loaded && manager && <ManualJournalWatch />}
 
       {!loaded ? (
         <>
