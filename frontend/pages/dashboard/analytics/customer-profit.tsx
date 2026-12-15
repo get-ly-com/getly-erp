@@ -3,10 +3,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import CustomerPriceErosion from '@/components/CustomerPriceErosion';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import SmallOrderCostCard from '@/components/SmallOrderCostCard';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
@@ -78,7 +80,9 @@ function CustomerProfit() {
       {error && <ErrorNotice message={error} onRetry={() => load(rate)} />}
       {!data && !error && <div role="status" aria-label="Loading profit by customer"><SkeletonStats /><SkeletonTable rows={6} columns={6} /></div>}
       {data && data.customers.length === 0 && <EmptyState icon="insights" title="No sales in the last 12 months" line="Profit by customer needs sent or paid invoices from the last 12 months." />}
+      {account?.tenantId && <SmallOrderCostCard tenant={account.tenantId} />}
       {data && data.customers.length > 0 && <Report d={data} rows={rows} rate={rate} setRate={changeRate} group={group} setGroup={setGroup} sort={sort} setSort={setSort} query={query} setQuery={setQuery} />}
+      <CustomerPriceErosion />
     </div>
   );
 }

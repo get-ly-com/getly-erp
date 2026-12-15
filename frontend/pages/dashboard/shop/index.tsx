@@ -5,7 +5,9 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { pluralize } from '@/lib/industry';
+import FreeGoodsCost from '@/components/FreeGoodsCost';
 import ShopListingCheck from '@/components/ShopListingCheck';
+import BundleFinder from '@/components/BundleFinder';
 import ShopNav, { StatusBadge, UnpaidBadge, amount, money0 } from '@/components/ShopNav';
 import Stat from '@/components/ui/Stat';
 import Segmented from '@/components/ui/Segmented';
@@ -94,6 +96,7 @@ function OverviewApp() {
       {setup && setup.done < setup.total && <SetupChecklist setup={setup} />}
 
       <ShopListingCheck currency={cur} />
+      {account?.isManager && <BundleFinder />}
 
       <section className="card" aria-labelledby="attention-h">
         <h2 id="attention-h" className={s.title}>Needs attention</h2>
@@ -116,6 +119,7 @@ function OverviewApp() {
       </div>
 
       <ProfitSection />
+      <FreeGoodsCost />
 
       <div className={s.grid}>
         <section className="card" aria-labelledby="week-h">

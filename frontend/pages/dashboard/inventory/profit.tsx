@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
+import ReturnsAnalyzer from '@/components/ReturnsAnalyzer';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
@@ -32,6 +33,7 @@ export default function Profit() {
 }
 
 function ProfitApp() {
+  const account = useAccount();
   const [range, setRange] = useState('month');
   const [[from, to], setDates] = useState(rangeDates('month'));
   const [data, setData] = useState<any>(null);
@@ -105,6 +107,8 @@ function ProfitApp() {
         Stock items on invoices dated in this period, in your main currency before tax. Cost is each item's average cost when the
         invoice was sent. Credit notes aren't split by item, so they aren't taken off here.
       </p>
+
+      {account?.isManager && account.tenantId && <ReturnsAnalyzer tenant={account.tenantId} />}
 
       <ErrorNotice title="Could not load profit" message={error} onRetry={() => setTries((n) => n + 1)} />
       <p className="sr-only" role="status" aria-live="polite">{loading ? 'Loading profit' : data ? `Gross profit ${money(data.profit)}, ${rows.length} products shown` : ''}</p>

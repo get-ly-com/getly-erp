@@ -3,15 +3,17 @@ import { ShareBar } from '@/components/ui/DataViz';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import { PayStepper, PersonCell, fullName, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
 import PayrollConfidenceNotice from '@/components/PayrollConfidenceNotice';
+import PayrollWatchCard from '@/components/PayrollWatchCard';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import PayRunFiles from '@/components/PayRunFiles';
+import PayrollChangeBridge from '@/components/PayrollChangeBridge';
 import FilingSheets from '@/components/FilingSheets';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -30,6 +32,8 @@ const deductions = (line: any) => Number(line.income_tax) + Number(line.employee
 function PayRunApp() {
   const router = useRouter();
   const id = queryId(router.query.id);
+  const account = useAccount();
+  const tenant = account?.tenantId || '';
   const [run, setRun] = useState<any>(null);
   const [editing, setEditing] = useState<any>(null);
   const [paying, setPaying] = useState(false);
@@ -148,6 +152,8 @@ function PayRunApp() {
 
       {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
+      {tenant && run.status !== 'void' && <PayrollWatchCard tenant={tenant} runId={run.id} />}
+
       <div className="stats">
         <div className="card"><div className="stat-label">Gross pay</div><div className="stat-value">{money(run.gross)}</div></div>
         <div className="card"><div className="stat-label">Deductions</div><div className="stat-value">{money(run.deductions)}</div><div className="muted">Tax and contributions you pay over</div></div>
@@ -167,6 +173,8 @@ function PayRunApp() {
       )}
 
       {run.status !== 'void' && <HandoffCard handoff={run.handoff} draft={draft} />}
+
+      {run.status !== 'void' && <PayrollChangeBridge runId={run.id} />}
 
       {run.lines.length === 0 ? (
         <div className="card">

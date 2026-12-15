@@ -5,6 +5,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import HrNav from '@/components/HrNav';
+import PeakHourStaffing from '@/components/PeakHourStaffing';
 import { addDays, hoursText, weekStart } from '@/components/HrWork';
 import Icon from '@/components/Icon';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -178,6 +179,8 @@ function RotaApp() {
           <p className={s.hint}>These are warnings, not blocks. Change the shift or leave it as it is.</p>
         </div>
       )}
+
+      {planner && <PeakHourStaffing />}
 
       {pendingClaims.length > 0 && (
         <div className="card">

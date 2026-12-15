@@ -12,6 +12,8 @@ import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import AfterHoursWatch from '@/components/AfterHoursWatch';
+import ManualJournalWatch from '@/components/ManualJournalWatch';
 
 const TABLE_NAMES: Record<string, string> = {
   invoices: 'Invoice',
@@ -159,6 +161,8 @@ function ControlsApp() {
         </div>
       )}
 
+      {loaded && manager && <ManualJournalWatch />}
+
       {!loaded ? (
         <>
           {[0, 1].map((n) => (
@@ -212,6 +216,8 @@ function ControlsApp() {
           <div className="form-actions"><button ref={closeButton} disabled={busy || !yearEnd} onClick={closeYear}>Close year</button></div>
         </div>
       )}
+
+      {manager && <AfterHoursWatch />}
 
       {manager && (
         <div className="card table-wrap" aria-live="polite">

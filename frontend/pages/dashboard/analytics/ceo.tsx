@@ -5,23 +5,39 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { AskWhy, WhyAnswers } from '@/components/CeoAskWhy';
 import CeoBookQuality from '@/components/CeoBookQuality';
 import CeoDataQuality from '@/components/CeoDataQuality';
+import DuplicateContacts from '@/components/DuplicateContacts';
 import CeoPlan from '@/components/CeoPlan';
 import CeoProfitPools from '@/components/CeoProfitPools';
 import CeoReports from '@/components/CeoReports';
 import CeoStrategy from '@/components/CeoStrategy';
 import CeoWaiting from '@/components/CeoWaiting';
+import ConcentrationAlarm from '@/components/ConcentrationAlarm';
+import BudgetAutopilot from '@/components/BudgetAutopilot';
 import DecisionDiary from '@/components/DecisionDiary';
+import SpendAudit from '@/components/SpendAudit';
+import IntercompanyMatch from '@/components/IntercompanyMatch';
+import OverheadCreep from '@/components/OverheadCreep';
+import LabourCostPct from '@/components/LabourCostPct';
+import QuoteToCash from '@/components/QuoteToCash';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import GoalLadder from '@/components/GoalLadder';
 import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
+import ProductivityPulse from '@/components/ProductivityPulse';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
+import ChannelProfit from '@/components/ChannelProfit';
+import GrossToNetBridge from '@/components/GrossToNetBridge';
+import CashConversionCycle from '@/components/CashConversionCycle';
 import GoLiveCard from '@/components/GoLiveCard';
+import OwnerPayPlanner from '@/components/OwnerPayPlanner';
+import LtvForecast from '@/components/LtvForecast';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import WeeklyLetter from '@/components/WeeklyLetter';
 import { rpc } from '@/lib/db';
 import { compact, money, monthLabel } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
@@ -197,9 +213,13 @@ function CeoApp() {
 
       <GoLiveCard />
 
+      <WeeklyLetter />
+
       <CeoBookQuality />
 
       <CeoDataQuality />
+
+      <DuplicateContacts />
 
       <CeoPlan />
 
@@ -210,6 +230,9 @@ function CeoApp() {
       <PriceAdvisorEntry />
       <CheckBackEntry />
       <DriftEntry />
+      <OwnerPayPlanner />
+      <ChannelProfit />
+      <GrossToNetBridge />
 
       <Attention items={items} title="Needs attention" clear="All key numbers are within target" />
 
@@ -224,11 +247,26 @@ function CeoApp() {
 
       <Benchmarks base={base} />
 
+      {account?.tenantId && <CashConversionCycle tenant={account.tenantId} />}
+
       <CeoStrategy />
+
+      <GoalLadder />
+      <ConcentrationAlarm />
+      <ProductivityPulse />
+      <BudgetAutopilot />
+      <OverheadCreep />
+      <LabourCostPct />
+      <QuoteToCash />
 
       <DecisionDiary />
 
+      <SpendAudit />
+      <IntercompanyMatch />
+
       <WhatIf m={m} base={base} />
+
+      <LtvForecast />
 
       <CeoReports base={base} />
 

@@ -7,6 +7,7 @@ import {
   PageHead, RankedList, SortTh, Sparkline, StatusPill, isOverdue, rowOpener, shownStatus, styles, useSort
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
+import AuditReadiness from '@/components/AuditReadiness';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
 import Drawer from '@/components/Drawer';
@@ -25,6 +26,8 @@ import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import PreparedNote from '@/components/PreparedNote';
+import UnbilledWork from '@/components/UnbilledWork';
+import CreditNoteRatio from '@/components/CreditNoteRatio';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -276,6 +279,9 @@ function AccountingApp() {
         </div>
       )}
 
+      {tab === 'invoices' && account?.isManager && account.tenantId && <UnbilledWork tenant={account.tenantId} />}
+      {account?.isManager && account.tenantId && <AuditReadiness tenant={account.tenantId} />}
+
       {!loading && invoices.length > 0 && (
         <InsightsRow>
           <InsightCard title="Revenue, last 6 months">
@@ -286,6 +292,8 @@ function AccountingApp() {
           </InsightCard>
         </InsightsRow>
       )}
+
+      {account?.tenantId && <CreditNoteRatio tenant={account.tenantId} />}
 
       {!loading && (counts.overdue > 0 || counts.draft > 0) && (
         <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">

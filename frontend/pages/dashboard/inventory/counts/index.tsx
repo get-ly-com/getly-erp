@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
+import CountVariance from '@/components/CountVariance';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
@@ -18,6 +19,7 @@ export default function Counts() {
 }
 
 function CountsApp() {
+  const account = useAccount();
   const [counts, setCounts] = useState<any[] | null>(null);
   const [places, setPlaces] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -73,6 +75,7 @@ function CountsApp() {
         Count what's really on the shelves, then apply the count: every counted item is set to what you found, in one go, and the
         difference in value goes to Stock Adjustments. Items you leave blank aren't changed.
       </p>
+      {account?.isManager && account.tenantId && <CountVariance tenant={account.tenantId} />}
       <ErrorNotice title="Could not load counts" message={error} onRetry={load} />
       <p className="sr-only" role="status" aria-live="polite">{counts ? `${visible.length} ${visible.length === 1 ? 'count' : 'counts'} shown` : 'Loading counts'}</p>
 

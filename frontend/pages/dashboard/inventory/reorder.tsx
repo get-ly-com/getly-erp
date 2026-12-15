@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav, { Attention, SearchBox, StockBar } from '@/components/InventoryNav';
+import StockCoverCard from '@/components/StockCoverCard';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -94,6 +95,7 @@ function ReorderApp() {
         </div>
       </div>
       <InventoryNav />
+      <StockCoverCard />
 
       {!rows ? <SkeletonStats count={4} /> : rows.length > 0 && (
         <>

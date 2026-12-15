@@ -20,6 +20,8 @@ import e from '@/styles/einvoice.module.css';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import TaxChecks from '@/components/TaxChecks';
+import VatReclaimFinder from '@/components/VatReclaimFinder';
+import InvoiceGaps from '@/components/InvoiceGaps';
 
 // VAT returns worked out from the ledger. Sales tax by address (US-style) is not covered here.
 
@@ -136,6 +138,8 @@ function TaxReturnsApp() {
             )}
           </section>
           <TaxChecks refreshKey={data} onOpenReturn={openReturn} />
+          <VatReclaimFinder />
+          <InvoiceGaps />
           <SettingsCard data={data} canEdit={canEdit} onSaved={load} />
           <p className="muted small">Sales tax worked out by the customer’s address, as in the United States, isn’t covered here.</p>
         </>

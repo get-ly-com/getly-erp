@@ -12,6 +12,11 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
+import CreditTermsAdvisor from '@/components/CreditTermsAdvisor';
+import PaymentPlans from '@/components/PaymentPlans';
+import CustomerPaymentHabit from '@/components/CustomerPaymentHabit';
+import CreditLimitAdvisor from '@/components/CreditLimitAdvisor';
+import BadDebtProvision from '@/components/BadDebtProvision';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -25,6 +30,7 @@ function CollectionsApp() {
   const [selectedCustomerId, setSelectedCustomerId] = useState('');
   const [error, setError] = useState('');
   const [company, setCompany] = useState('');
+  const [tenantId, setTenantId] = useState('');
   const [showModal, setShowModal] = useState('');
   const [attempt, setAttempt] = useState(0);
 
@@ -38,6 +44,7 @@ function CollectionsApp() {
 
       const me = await api.get('/api/me');
       setCompany(me.tenant.name);
+      setTenantId(me.tenant.id || '');
 
       setError('');
     } catch (err: any) {
@@ -86,6 +93,8 @@ function CollectionsApp() {
 
       {error && <ErrorNotice message={error} onRetry={() => setAttempt(a => a + 1)} />}
 
+      {tenantId && <BadDebtProvision tenant={tenantId} />}
+
       <div className={k.tabsHeader}>
         <button
           className={tab === 'chase' ? k.tabActive : k.tabInactive}
@@ -124,6 +133,9 @@ function CollectionsApp() {
         />
       )}
 
+      {tab === 'chase' && <PaymentPlans rows={chaseData.rows || []} />}
+      {tab === 'chase' && <CustomerPaymentHabit />}
+
       {tab === 'promises' && (
         <PromisesTab
           data={chaseData}
@@ -136,8 +148,12 @@ function CollectionsApp() {
       )}
 
       {tab === 'credit' && (
-        <CreditTab data={chaseData} onRefresh={() => setAttempt(a => a + 1)} />
+        <>
+          <CreditTab data={chaseData} onRefresh={() => setAttempt(a => a + 1)} />
+          <CreditTermsAdvisor onApplied={() => setAttempt(a => a + 1)} />
+        </>
       )}
+      {tab === 'credit' && <CreditLimitAdvisor onApplied={() => setAttempt(a => a + 1)} />}
 
       {showModal === 'settings' && (
         <SettingsModal

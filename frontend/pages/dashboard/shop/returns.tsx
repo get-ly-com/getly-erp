@@ -3,6 +3,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import RefundAbuseWatch from '@/components/RefundAbuseWatch';
 import RefundForm from '@/components/RefundForm';
 import ReturnRiskBadge from '@/components/ReturnRisk';
 import ShopNav, { StatusBadge, amount } from '@/components/ShopNav';
@@ -90,6 +91,7 @@ function ReturnsApp() {
     <div className="stack">
       <ShopNav />
       {head}
+      <RefundAbuseWatch />
       <section className="card" aria-labelledby="rt-find">
         <h2 id="rt-find" className={s.title}>Find an order</h2>
         <form className={s.codeRow} onSubmit={search}>

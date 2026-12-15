@@ -1,0 +1,14 @@
+select cron.unschedule('dup-pay-daily') where exists (select 1 from cron.job where jobname = 'dup-pay-daily');
+drop function if exists analytics.dup_pay_warn_all();
+drop function if exists analytics.dup_pay_restore(uuid, text, uuid, uuid);
+drop function if exists analytics.dup_pay_dismiss(uuid, text, uuid, uuid, text);
+drop function if exists analytics.dup_pay_bill_flags(uuid, uuid[]);
+drop function if exists analytics.dup_pay_report(uuid, int, int);
+drop function if exists analytics.dup_payment_card(uuid, uuid);
+drop function if exists analytics.dup_bill_card(uuid, uuid);
+drop function if exists analytics.dup_pay_payment_pairs(uuid, int);
+drop function if exists analytics.dup_pay_bill_pairs(uuid, int, int);
+drop function if exists analytics.dup_party(text, text);
+drop function if exists analytics.dup_norm_ref(text);
+drop function if exists analytics.dup_role(uuid);
+drop table if exists analytics.dup_pay_dismissed;

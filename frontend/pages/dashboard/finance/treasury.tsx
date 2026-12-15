@@ -8,6 +8,7 @@ import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import PostDatedCheques from '@/components/PostDatedCheques';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import {
@@ -16,6 +17,8 @@ import {
 } from '@/lib/treasury';
 import s from '@/styles/finance.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import DebtPlanner from '@/components/DebtPlanner';
+import IdleCashSweep from '@/components/IdleCashSweep';
 
 export default function Treasury() {
   return <AppShell><TreasuryApp /></AppShell>;
@@ -24,6 +27,7 @@ export default function Treasury() {
 type View = 'overview' | 'forecast' | 'debt' | 'fx';
 
 function TreasuryApp() {
+  const account = useAccount();
   const [view, setView] = useState<View>('overview');
   const [data, setData] = useState<Overview | null>(null);
   const [market, setMarket] = useState<Market | null>(null);
@@ -43,6 +47,7 @@ function TreasuryApp() {
   useEffect(() => { load(); }, [load]);
 
   const sofr = market?.sofr?.rate ?? null;
+  const bill3m = market?.curve?.points.find((p) => p.tenor === '3M')?.yld ?? null;
   const weeks = useMemo(() => (data ? forecast(data, sofr, collectOverdue) : []), [data, sofr, collectOverdue]);
   const fx = useMemo(() => (data ? exposures(data, market?.fx?.rates ?? null) : []), [data, market]);
 
@@ -93,6 +98,8 @@ function TreasuryApp() {
         <Stat label="Borrowing" value={money(debt, base)} note={avgRate !== null ? `${avgRate.toFixed(2)}% average cost today` : data.facilities.length ? 'Waiting for today’s SOFR' : 'No loans recorded'} />
       </div>
 
+      <PostDatedCheques tenant={account?.tenantId || ''} />
+
       <Tabs<View> value={view} onChange={setView} options={[
         { id: 'overview', label: 'Overview' },
         { id: 'forecast', label: '13-week forecast' },
@@ -101,6 +108,7 @@ function TreasuryApp() {
       ]} />
 
       {view === 'overview' && <OverviewView data={data} weeks={weeks} fx={fx} sofr={sofr} onOpen={setView} />}
+      {view === 'overview' && account?.tenantId && <IdleCashSweep tenant={account.tenantId} marketRate={data.base === 'USD' ? bill3m : null} sofr={sofr} />}
       {view === 'forecast' && <ForecastView data={data} weeks={weeks} collectOverdue={collectOverdue} setCollectOverdue={setCollectOverdue} reload={load} />}
       {view === 'debt' && <DebtView data={data} sofr={sofr} reload={load} />}
       {view === 'fx' && <FxView data={data} market={market} fx={fx} reload={load} />}
@@ -402,6 +410,8 @@ function DebtView({ data, sofr, reload }: { data: Overview; sofr: number | null;
                 </tbody>
               </table>
             </div>
+
+            {account?.tenantId && <DebtPlanner tenant={account.tenantId} sofr={sofr} />}
 
             <div className={s.grid2}>
               <Card title="Credit lines" aside="Drawn against the limit">

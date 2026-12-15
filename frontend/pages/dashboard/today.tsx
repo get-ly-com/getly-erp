@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import ApprovalLag from '@/components/ApprovalLag';
 import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
 import CountryPackChanges from '@/components/CountryPackChanges';
@@ -9,7 +10,9 @@ import MyWork from '@/components/MyWork';
 import { SampleDataBanner } from '@/components/OriginBadge';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
+import BreakEvenClock from '@/components/BreakEvenClock';
 import RealProfitCard from '@/components/RealProfitCard';
+import SeasonPrep from '@/components/SeasonPrep';
 import StaffHome from '@/components/StaffHome';
 import EmptyState from '@/components/EmptyState';
 import GoLiveCard from '@/components/GoLiveCard';
@@ -129,6 +132,9 @@ function TodayPage() {
         </div>
         <aside className="today-side" aria-label="Business performance">
           {account?.isManager && tenant && <RealProfitCard tenant={tenant} />}
+          {account?.isManager && tenant && <BreakEvenClock tenant={tenant} />}
+          {account?.isManager && tenant && <SeasonPrep tenant={tenant} />}
+          {account?.isManager && tenant && <ApprovalLag tenant={tenant} />}
           <BrainTodayCard />
           <Performance dashboard={dashboard} away={away} />
         </aside>
