@@ -7,6 +7,8 @@ export const SECTIONS = [
   { name: 'Projects', path: '/dashboard/projects' }, // label is swapped for the industry's word at render time
   { name: 'My tasks', path: '/dashboard/projects/my-tasks' },
   { name: 'Timesheet', path: '/dashboard/projects/timesheet' },
+  { name: 'Fill my timesheet', path: '/dashboard/projects/time-suggestions' },
+  { name: 'Time insights', path: '/dashboard/projects/time-insights' },
   { name: 'Workload', path: '/dashboard/projects/workload' },
   { name: 'Approvals', path: '/dashboard/projects/approvals' },
   { name: 'Contracts', path: '/dashboard/projects/contracts' },
