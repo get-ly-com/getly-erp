@@ -618,6 +618,13 @@ app.post('/reorder', async (req, res) => {
   }
 });
 
+require('./atp')(app, { sendError, UUID });
+require('./wave-planning')(app, { sendError, UUID });
+require('./labour-plan')(app, { sendError, UUID });
+require('./cross-docking')(app, { sendError });
+require('./slotting')(app, { sendError });
+require('./dock-scheduling')(app, { sendError });
+
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   // Bad JSON and too-large bodies are the sender's mistake, not ours

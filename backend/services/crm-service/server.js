@@ -731,6 +731,8 @@ app.post('/email-templates', create(templates, '*', (body) => {
 app.put('/email-templates/:id', update(templates, '*', (body) => ({ ...templateFields(body), updated_at: new Date().toISOString() }), 'Template'));
 app.delete('/email-templates/:id', remove(templates, 'Template'));
 
+require('./lead-nurture')(app, { sendError, UUID });
+
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   // Bad JSON and too-large bodies are the sender's mistake, not ours

@@ -630,6 +630,8 @@ app.post('/public-holidays/import', callHr('import_holidays', (req) => {
   return { p_days: chosen };
 }, 201));
 
+require('./recruit-match')(app, { sendError, UUID });
+
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   // Bad JSON and too-large bodies are the sender's mistake, not ours

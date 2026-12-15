@@ -1903,6 +1903,11 @@ app.delete('/bank/rules/:id', (req, res) => callLedger(req, res, 'delete_bank_ru
 })));
 
 // Error handler
+require('./sox-controls')(app, { sendError, UUID });
+require('./quality-inspection')(app, { sendError, UUID });
+require('./billing-usage')(app, { sendError, UUID });
+require('./revenue-schedule')(app, { sendError, UUID });
+
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   // Bad JSON and too-large bodies are the sender's mistake, not ours
