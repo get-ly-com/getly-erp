@@ -6,6 +6,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import FeeFinder from '@/components/FeeFinder';
 import BankImport from '@/components/BankImport';
 import BankBalanceGuard from '@/components/BankBalanceGuard';
+import RecLagCard from '@/components/RecLagCard';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -48,6 +49,7 @@ function BankingApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead title="Banking" line="Match your bank statement to your books, then reconcile to lock it in." />
+      <RecLagCard />
 
       <div className="report-filters">
         <label>Account
