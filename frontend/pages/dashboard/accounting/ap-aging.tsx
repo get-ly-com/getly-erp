@@ -12,6 +12,7 @@ import { money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import Drawer from '@/components/Drawer';
+import PayablesAgeingShift from '@/components/PayablesAgeingShift';
 import k from '@/styles/accounting.module.css';
 
 interface AgingBucket {
@@ -161,6 +162,8 @@ function APAgingApp() {
           )}
         </>
       )}
+
+      <PayablesAgeingShift />
 
       {loading ? (
         <SkeletonTable rows={8} columns={7} />
