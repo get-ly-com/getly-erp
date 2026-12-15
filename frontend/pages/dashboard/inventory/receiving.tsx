@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
+import ReceivedNotBilled from '@/components/ReceivedNotBilled';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
@@ -81,6 +82,8 @@ function ReceivingApp() {
         Goods that arrive are valued at the order price until the bill comes in (account 2150 Goods Received Not Billed). When the bill is approved,
         the stock takes the price on the bill, so it is never counted twice. Rejected units don't go into stock and count against the supplier's quality score.
       </p>
+
+      <ReceivedNotBilled />
 
       {data && orders.length > 0 && (
         <div className={styles.toolbar}>
