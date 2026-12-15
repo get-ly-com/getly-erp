@@ -7,6 +7,7 @@ import BusinessPulse from '@/components/BusinessPulse';
 import CountryPackChanges from '@/components/CountryPackChanges';
 import IndustryStart from '@/components/IndustryStart';
 import MyWork from '@/components/MyWork';
+import OverdueTasksByOwner from '@/components/OverdueTasksByOwner';
 import { SampleDataBanner } from '@/components/OriginBadge';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
@@ -125,6 +126,7 @@ function TodayPage() {
           <Approvals inbox={inbox} marks={marks} />
           {tenant && <CountryPackChanges variant="notice" reloadKey={tenant} />}
           {account?.isManager && tenant && <MyWork tenant={tenant} />}
+          {account?.isManager && tenant && <OverdueTasksByOwner tenant={tenant} />}
           {account?.isManager && tenant && <GoLiveCard tenant={tenant} />}
           {tenant && <EdgeCard tenant={tenant} />}
           <ToDo feed={feed} tenant={tenant} setup={setup} marks={marks} />
