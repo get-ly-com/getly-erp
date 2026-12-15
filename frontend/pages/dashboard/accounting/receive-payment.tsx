@@ -11,6 +11,7 @@ import DepositTracker from '@/components/DepositTracker';
 import CustomerOverpayments from '@/components/CustomerOverpayments';
 import Modal from '@/components/Modal';
 import UnappliedCash from '@/components/UnappliedCash';
+import UnusedCreditNotes from '@/components/UnusedCreditNotes';
 import { SkeletonStats, SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -125,6 +126,7 @@ function ReceivePaymentApp() {
 
       {account?.isManager && account.tenantId && <DepositTracker tenant={account.tenantId} />}
       {account?.tenantId && <UnappliedCash key={`u-${version}`} tenant={account.tenantId} />}
+      {account?.tenantId && <UnusedCreditNotes key={`ucn-${version}`} tenant={account.tenantId} />}
 
       <Tabs<Tab> value={tab} onChange={setTab} options={[
         { id: 'receive', label: 'Receive a payment' },
