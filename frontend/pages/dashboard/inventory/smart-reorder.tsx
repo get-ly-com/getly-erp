@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import InventoryNav from '@/components/InventoryNav';
+import MoqWaste from '@/components/MoqWaste';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -26,6 +27,8 @@ type Slow = { item_id: string; sku: string | null; name: string; on_hand: number
 type Plan = { buy: Buy[]; buy_count: number; buy_total: number; saving_total: number; slow: Slow[]; slow_count: number; tied_up_total: number; freed_total: number };
 
 function SmartReorderApp() {
+  const account = useAccount();
+  const tenant = account?.tenantId || '';
   const [p, setP] = useState<Plan | null>(null);
   const [error, setError] = useState('');
   const [picked, setPicked] = useState<Record<string, boolean>>({});
@@ -71,6 +74,7 @@ function SmartReorderApp() {
     <div className="stack">
       <InventoryNav />
       {head}
+      {tenant && <MoqWaste tenant={tenant} />}
       <section className="card stack">
         <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
           <div>
