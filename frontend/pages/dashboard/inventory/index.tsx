@@ -26,6 +26,7 @@ import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { OriginBadge, useOrigins } from '@/components/OriginBadge';
+import ItemDataGaps from '@/components/ItemDataGaps';
 
 const blankItem = {
   sku: '', name: '', barcode: '', unit: 'units', category_id: '', vendor_id: '',
@@ -73,7 +74,8 @@ function InventoryApp() {
   const [open, setOpen] = useState<any>(null);
   const [managingCategories, setManagingCategories] = useState(false);
   const router = useRouter();
-  const canEdit = useAccount()?.canEdit !== false;
+  const account = useAccount();
+  const canEdit = account?.canEdit !== false;
 
   const load = async () => {
     try {
@@ -212,6 +214,7 @@ function InventoryApp() {
         </div>
       </div>
       <InventoryNav />
+      <ItemDataGaps tenant={account?.tenantId || ''} />
 
       <ErrorNotice title="Could not load inventory" message={error} onRetry={() => load()} />
       <p className="sr-only" role="status" aria-live="polite">{loading ? `Loading ${itemsWord}` : `${visible.length} ${visible.length === 1 ? itemWord : itemsWord} shown`}</p>
