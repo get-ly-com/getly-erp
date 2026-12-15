@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
+import PaymentHabitShift from '@/components/PaymentHabitShift';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -112,6 +113,8 @@ function CollectionsApp() {
           Credit control
         </button>
       </div>
+
+      {tab === 'chase' && <PaymentHabitShift />}
 
       {tab === 'chase' && (
         <ChaseToday
