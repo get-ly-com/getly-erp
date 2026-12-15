@@ -4,6 +4,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import StockCostDrift from '@/components/StockCostDrift';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import NegativeStockWatch from '@/components/NegativeStockWatch';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import { ShareBar } from '@/components/ui/DataViz';
@@ -77,6 +78,7 @@ function ValuationApp() {
       </div>
       <InventoryNav />
       <StockCostDrift />
+      <NegativeStockWatch />
 
       <div className={styles.toolbar}>
         <label>At the end of<input type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} /></label>

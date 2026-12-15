@@ -26,6 +26,7 @@ import GoalLadder from '@/components/GoalLadder';
 import FixProfitEntry from '@/components/fixprofit/FixProfitEntry';
 import ProductivityPulse from '@/components/ProductivityPulse';
 import PriceAdvisorEntry from '@/components/PriceAdvisorEntry';
+import RevenuePerEmployee from '@/components/RevenuePerEmployee';
 import CheckBackEntry from '@/components/CheckBackEntry';
 import DriftEntry from '@/components/DriftEntry';
 import ChannelProfit from '@/components/ChannelProfit';
@@ -248,6 +249,7 @@ function CeoApp() {
       <Benchmarks base={base} />
 
       {account?.tenantId && <CashConversionCycle tenant={account.tenantId} />}
+      <RevenuePerEmployee />
 
       <CeoStrategy />
 

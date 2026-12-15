@@ -22,6 +22,7 @@ import { rpc } from '@/lib/db';
 import { usePrefill } from '@/lib/prefill';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import OpenPoAgeing from '@/components/OpenPoAgeing';
 
 const blankLine = { description: '', account_id: '', quantity: '1', unit_price: '', tax_rate_id: '', cost_center_id: '' };
 const blankOrder = { vendor_id: '', order_date: '', expected_date: '', notes: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
@@ -142,6 +143,8 @@ function OrdersApp() {
       <PageHead title="Purchase orders" line="An order posts nothing to the books. Once approved it can become a draft bill. People can't approve their own order if someone else in the company can.">
         <button className="primary" onClick={newOrder}>New purchase order</button>
       </PageHead>
+
+      <OpenPoAgeing />
 
       <Drawer open={!!open} title={open?.po_number || ''} subtitle={open?.vendor?.name} onClose={() => setOpen(null)}
         footer={open && <><Link className="button" href={`/dashboard/accounting/purchase-order/${open.id}`}>Print or save as PDF</Link> <Link className="button" href="/dashboard/accounting/bills">Go to bills</Link></>}>

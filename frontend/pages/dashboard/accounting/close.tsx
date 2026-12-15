@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -12,6 +12,7 @@ import { confirmDialog } from '@/components/ConfirmDialog';
 import CloseChecklist from '@/components/CloseChecklist';
 import SelfClose from '@/components/SelfClose';
 import AssetLedgerCard from '@/components/AssetLedgerCard';
+import DeferredRevenueRelease from '@/components/DeferredRevenueRelease';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -43,6 +44,7 @@ const lastMonth = () => {
 const pct = (v: number | null) => (v === null || v === undefined ? 'n/a' : `${(Number(v) * 100).toFixed(1)}%`);
 
 function MonthEndClose() {
+  const tenantId = useAccount()?.tenantId;
   const [month, setMonth] = useState(lastMonth());
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
@@ -115,6 +117,7 @@ function MonthEndClose() {
       <SelfClose />
       <AssetLedgerCard />
       <CloseChecklist month={month} />
+      {tenantId && <DeferredRevenueRelease tenant={tenantId} />}
 
       {period && !closed && (tasksLeft > 0 || recsLeft > 0 || fluxLeft > 0 || stale > 0) && (
         <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
