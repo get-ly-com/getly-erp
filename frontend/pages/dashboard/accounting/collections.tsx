@@ -18,6 +18,7 @@ import PaymentPlans from '@/components/PaymentPlans';
 import CustomerPaymentHabit from '@/components/CustomerPaymentHabit';
 import CreditLimitAdvisor from '@/components/CreditLimitAdvisor';
 import BadDebtProvision from '@/components/BadDebtProvision';
+import PaymentHabitShift from '@/components/PaymentHabitShift';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -122,6 +123,8 @@ function CollectionsApp() {
           Credit control
         </button>
       </div>
+
+      {tab === 'chase' && <PaymentHabitShift />}
 
       {tab === 'chase' && (
         <ChaseToday
