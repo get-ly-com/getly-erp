@@ -32,7 +32,7 @@ type FileRow = {
   uploader: string | null; created_at: string; can_delete: boolean;
 };
 
-// Invoices, bills, purchase orders and items also show their comments under the files (migration 917).
+// Invoices, bills, purchase orders, items and quotes (8260) also show their comments under the files (migration 917).
 // Pass comments={false} to show files only.
 export default function Attachments({ recordType, recordId, title = 'Files', comments = true }: { recordType: AttachmentRecordType; recordId: string; title?: string; comments?: boolean }) {
   const [files, setFiles] = useState<FileRow[]>([]);
