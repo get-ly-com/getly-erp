@@ -9,6 +9,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { Card, ListFilter, Pill, Stat, Tabs, day, hasText, money, todayIso } from '@/components/GovKit';
 import DepositTracker from '@/components/DepositTracker';
 import Modal from '@/components/Modal';
+import UnappliedCash from '@/components/UnappliedCash';
 import { SkeletonStats, SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -122,6 +123,7 @@ function ReceivePaymentApp() {
       </div>
 
       {account?.isManager && account.tenantId && <DepositTracker tenant={account.tenantId} />}
+      {account?.tenantId && <UnappliedCash key={`u-${version}`} tenant={account.tenantId} />}
 
       <Tabs<Tab> value={tab} onChange={setTab} options={[
         { id: 'receive', label: 'Receive a payment' },
