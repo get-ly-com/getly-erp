@@ -18,6 +18,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import LateInterestGaps from '@/components/LateInterestGaps';
 
 // Receive one customer payment across many invoices, keep what is left as credit on account,
 // spend that credit later, and charge late fees on overdue invoices (migration 871).
@@ -127,6 +128,7 @@ function ReceivePaymentApp() {
       {account?.isManager && account.tenantId && <DepositTracker tenant={account.tenantId} />}
       {account?.tenantId && <UnappliedCash key={`u-${version}`} tenant={account.tenantId} />}
       {account?.tenantId && <UnusedCreditNotes key={`ucn-${version}`} tenant={account.tenantId} />}
+      {account?.tenantId && <LateInterestGaps tenant={account.tenantId} />}
 
       <Tabs<Tab> value={tab} onChange={setTab} options={[
         { id: 'receive', label: 'Receive a payment' },
