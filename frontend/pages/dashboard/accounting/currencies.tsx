@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead } from '@/components/AccountingKit';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
@@ -10,12 +10,14 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, setBaseCurrency, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import FxExposureCard from '@/components/FxExposureCard';
 
 export default function Currencies() {
   return <AppShell><CurrenciesApp /></AppShell>;
 }
 
 function CurrenciesApp() {
+  const account = useAccount();
   const [overview, setOverview] = useState<any>(null);
   const [form, setForm] = useState({ currency: '', rate_date: today(), rate: '' });
   const [base, setBase] = useState('');
@@ -91,6 +93,8 @@ function CurrenciesApp() {
           </ul>
         </div>
       )}
+
+      {account?.isManager && account.tenantId && <FxExposureCard tenant={account.tenantId} />}
 
       <div className="card">
         <h2>Base currency: {overview.base}</h2>
