@@ -7,6 +7,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, ListFilter, Pill, Stat, Tabs, day, hasText, money, todayIso } from '@/components/GovKit';
+import CustomerOverpayments from '@/components/CustomerOverpayments';
 import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -128,6 +129,7 @@ function ReceivePaymentApp() {
       ]} />
 
       {tab === 'receive' && <ReceiveTab key={`r-${version}-${preset}`} data={data} canEdit={canEdit} onDone={reload} preset={preset} />}
+      {tab === 'credit' && account?.tenantId && <CustomerOverpayments key={`o-${version}`} tenant={account.tenantId} />}
       {tab === 'credit' && <CreditTab key={`c-${version}-${preset}`} data={data} canEdit={canEdit} onDone={reload} preset={preset} />}
       {tab === 'receipts' && <ReceiptsTab data={data} canEdit={canEdit} onDone={reload} />}
       {tab === 'fees' && <FeesTab key={`f-${version}`} data={data} onDone={reload} />}
