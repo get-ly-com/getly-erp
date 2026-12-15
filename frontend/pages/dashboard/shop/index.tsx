@@ -6,6 +6,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { pluralize } from '@/lib/industry';
 import ShopListingCheck from '@/components/ShopListingCheck';
+import SalesHourHeatmap from '@/components/SalesHourHeatmap';
 import ShopNav, { StatusBadge, UnpaidBadge, amount, money0 } from '@/components/ShopNav';
 import Stat from '@/components/ui/Stat';
 import Segmented from '@/components/ui/Segmented';
@@ -94,6 +95,8 @@ function OverviewApp() {
       {setup && setup.done < setup.total && <SetupChecklist setup={setup} />}
 
       <ShopListingCheck currency={cur} />
+
+      <SalesHourHeatmap />
 
       <section className="card" aria-labelledby="attention-h">
         <h2 id="attention-h" className={s.title}>Needs attention</h2>
