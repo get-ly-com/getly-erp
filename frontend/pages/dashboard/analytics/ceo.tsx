@@ -14,6 +14,7 @@ import CeoStrategy from '@/components/CeoStrategy';
 import CeoWaiting from '@/components/CeoWaiting';
 import ConcentrationAlarm from '@/components/ConcentrationAlarm';
 import BudgetAutopilot from '@/components/BudgetAutopilot';
+import ContractorSpend from '@/components/ContractorSpend';
 import DecisionDiary from '@/components/DecisionDiary';
 import SpendAudit from '@/components/SpendAudit';
 import IntercompanyMatch from '@/components/IntercompanyMatch';
@@ -267,6 +268,7 @@ function CeoApp() {
       <SpendAudit />
       <IntercompanyMatch />
       <ApprovalBottlenecks />
+      <ContractorSpend />
 
       <WhatIf m={m} base={base} />
 
