@@ -31,9 +31,10 @@ begin
   with lines as (
     select s.id as return_id, sl.item_id, sl.quantity, sl.unit_cost,
            coalesce(i.avg_cost, 0) as avg_cost,
-           coalesce((select st.quantity from inventory.stock_levels st
+           case when coalesce(s.location_id, v_main) is null then null
+                else coalesce((select st.quantity from inventory.stock_levels st
                       where st.item_id = sl.item_id and st.location_id = coalesce(s.location_id, v_main)
-                        and st.tenant_id = p_tenant), 0) as on_hand
+                        and st.tenant_id = p_tenant), 0) end as on_hand
     from inventory.supplier_returns s
     join inventory.supplier_return_lines sl on sl.return_id = s.id and sl.tenant_id = p_tenant
     left join inventory.items i on i.id = sl.item_id and i.tenant_id = p_tenant
@@ -41,7 +42,7 @@ begin
   ), per_return as (
     select return_id, count(*) as line_count, sum(quantity) as units,
            sum(quantity * unit_cost) as value, sum(quantity * avg_cost) as stock_value,
-           count(*) filter (where on_hand < quantity) as short_lines
+           count(*) filter (where on_hand is not null and on_hand < quantity) as short_lines
     from lines group by return_id
   ), base as (
     select s.id, inventory.rtv_ref(s.number) as ref, s.reason, b.id as bill_id, b.bill_number, b.status as bill_status,
