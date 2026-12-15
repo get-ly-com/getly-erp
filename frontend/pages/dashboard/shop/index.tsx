@@ -8,6 +8,7 @@ import { pluralize } from '@/lib/industry';
 import FreeGoodsCost from '@/components/FreeGoodsCost';
 import ShopListingCheck from '@/components/ShopListingCheck';
 import BundleFinder from '@/components/BundleFinder';
+import SalesHourHeatmap from '@/components/SalesHourHeatmap';
 import ShopNav, { StatusBadge, UnpaidBadge, amount, money0 } from '@/components/ShopNav';
 import Stat from '@/components/ui/Stat';
 import Segmented from '@/components/ui/Segmented';
@@ -97,6 +98,8 @@ function OverviewApp() {
 
       <ShopListingCheck currency={cur} />
       {account?.isManager && <BundleFinder />}
+
+      <SalesHourHeatmap />
 
       <section className="card" aria-labelledby="attention-h">
         <h2 id="attention-h" className={s.title}>Needs attention</h2>
