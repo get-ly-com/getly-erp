@@ -46,7 +46,7 @@ export default function ItemDataGaps({ tenant }: { tenant: string }) {
         ))}
       </ul>
       <p className="muted" style={{ margin: 0 }}>
-        Duplicate SKUs and barcodes are in <a href="/dashboard/analytics/data-quality">Data quality</a>.
+        Duplicate SKUs and barcodes are in <a href="/dashboard/analytics/ceo">Data quality</a>.
       </p>
     </section>
   );
