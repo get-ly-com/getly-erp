@@ -4,6 +4,7 @@ import { Amount, NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import BrokenPayPromises from '@/components/BrokenPayPromises';
+import BouncedContacts from '@/components/BouncedContacts';
 import ErrorNotice from '@/components/ErrorNotice';
 import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
@@ -98,6 +99,7 @@ function CollectionsApp() {
 
       {tenantId && <BadDebtProvision tenant={tenantId} />}
       <StatementGaps onPick={setSelectedCustomerId} />
+      {company && <BouncedContacts tenant={company} />}
 
       <div className={k.tabsHeader}>
         <button
