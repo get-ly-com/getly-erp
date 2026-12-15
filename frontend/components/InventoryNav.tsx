@@ -49,6 +49,17 @@ export const GROUPS = [
     ]
   },
   {
+    name: 'Warehouse',
+    sections: [
+      { name: 'When can we deliver?', path: '/dashboard/inventory/promise-dates' },
+      { name: 'Pick waves', path: '/dashboard/inventory/waves' },
+      { name: 'Staff needed', path: '/dashboard/inventory/labour' },
+      { name: 'Cross-dock', path: '/dashboard/inventory/cross-dock' },
+      { name: 'Shelf placement', path: '/dashboard/inventory/slotting' },
+      { name: 'Loading bay bookings', path: '/dashboard/inventory/dock-schedule' }
+    ]
+  },
+  {
     name: 'Planning',
     sections: [
       { name: 'Demand forecast', path: '/dashboard/inventory/forecast' },

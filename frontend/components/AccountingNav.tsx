@@ -21,7 +21,9 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Recurring bills', path: '/dashboard/accounting/recurring-bills' },
       { name: 'Recurring journals', path: '/dashboard/accounting/recurring-journals' },
       { name: 'Instalment plans', path: '/dashboard/accounting/instalments', only: 'property' },
-      { name: 'Revenue schedules', path: '/dashboard/accounting/revenue' }
+      { name: 'Revenue schedules', path: '/dashboard/accounting/revenue' },
+      { name: 'Monthly earning plans', path: '/dashboard/accounting/revenue-schedules-plan' },
+      { name: 'Usage billing', path: '/dashboard/accounting/usage-billing' }
     ]
   },
   {
@@ -73,6 +75,8 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Lender pack', path: '/dashboard/accounting/lender-pack' },
       { name: 'Planning', path: '/dashboard/accounting/planning' },
       { name: 'Allocations', path: '/dashboard/accounting/allocations' },
+      { name: 'Cost by activity', path: '/dashboard/accounting/abc-costing' },
+      { name: 'Quality checks', path: '/dashboard/accounting/quality-inspection' },
       { name: 'Cost centers', path: '/dashboard/accounting/cost-centers' },
       { name: 'Funds', path: '/dashboard/accounting/funds' },
       { name: 'Donors', path: '/dashboard/accounting/donors' },
@@ -153,6 +157,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Practice (all clients)', path: '/dashboard/accounting/practice' },
       { name: 'Controls', path: '/dashboard/accounting/controls' },
       { name: 'Segregation of duties', path: '/dashboard/accounting/sod' },
+      { name: 'Control checks', path: '/dashboard/accounting/sox-controls' },
       { name: 'Anomalies', path: '/dashboard/accounting/anomalies' }
     ]
   }

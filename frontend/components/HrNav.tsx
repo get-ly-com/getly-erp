@@ -26,6 +26,7 @@ export const SECTIONS = [
   { name: 'Commissions', path: '/dashboard/hr/commissions' },
   { name: 'Recruitment', path: '/dashboard/hr/recruitment' },
   { name: 'Job requisitions', path: '/dashboard/hr/requisitions' },
+  { name: 'Candidate matching', path: '/dashboard/hr/recruit-match' },
   { name: 'Learning', path: '/dashboard/hr/learning' },
   { name: 'Learning paths', path: '/dashboard/hr/learning/paths' },
   { name: 'Training matrix', path: '/dashboard/hr/learning/matrix' },

@@ -23,6 +23,7 @@ export const SECTIONS = [
   { name: 'Reports', path: '/dashboard/crm/reports' },
   { name: 'Duplicates', path: '/dashboard/crm/duplicates' },
   { name: 'Sequences', path: '/dashboard/crm/sequences' },
+  { name: 'Lead nurture', path: '/dashboard/crm/lead-nurture' },
   { name: 'Automation', path: '/dashboard/crm/automation' },
   { name: 'Settings', path: '/dashboard/crm/settings' }
 ];
