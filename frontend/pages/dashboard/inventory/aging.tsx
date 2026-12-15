@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import DeadItems from '@/components/DeadItems';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
@@ -102,6 +103,8 @@ function AgingApp() {
           )}
         </>
       )}
+
+      <DeadItems />
 
       <div className={styles.toolbar}>
         <SearchBox value={search} onChange={setSearch} label="Search items" placeholder="Name, SKU or category" />
