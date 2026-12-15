@@ -3,6 +3,7 @@ import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
+import NegativeStockWatch from '@/components/NegativeStockWatch';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import { ShareBar } from '@/components/ui/DataViz';
@@ -75,6 +76,7 @@ function ValuationApp() {
         {data && data.items.length > 0 && <button type="button" onClick={download}>Download CSV</button>}
       </div>
       <InventoryNav />
+      <NegativeStockWatch />
 
       <div className={styles.toolbar}>
         <label>At the end of<input type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} /></label>
