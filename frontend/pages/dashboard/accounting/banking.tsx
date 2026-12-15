@@ -7,6 +7,7 @@ import FeeFinder from '@/components/FeeFinder';
 import BankImport from '@/components/BankImport';
 import BankBalanceGuard from '@/components/BankBalanceGuard';
 import RecLagCard from '@/components/RecLagCard';
+import BankFeeWatch from '@/components/BankFeeWatch';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -72,6 +73,7 @@ function BankingApp() {
       </div>
 
       {error && <ErrorNotice title="Bank accounts didn’t load" message={error} />}
+      {['owner', 'admin', 'accountant'].includes(account?.role ?? '') && <BankFeeWatch />}
 
       {!ready && <SkeletonTable rows={6} columns={4} />}
       {ready && !accountId && tab !== 'rules' && tab !== 'feeds' && (
