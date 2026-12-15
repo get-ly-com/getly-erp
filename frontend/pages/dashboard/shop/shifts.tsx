@@ -5,6 +5,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import ShopNav, { Attention, amount, cents } from '@/components/ShopNav';
 import PosSalesReport from '@/components/PosSalesReport';
+import DrawerVariance from '@/components/DrawerVariance';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -160,6 +161,8 @@ function ShiftsApp() {
             </div>
           )}
       </section>
+
+      <DrawerVariance tenant={account?.tenantId || ''} />
 
       <PosSalesReport />
     </div>
