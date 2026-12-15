@@ -4,6 +4,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import HrNav from '@/components/HrNav';
+import StaffAdvances from '@/components/StaffAdvances';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -147,6 +148,8 @@ function LoansApp() {
         <div className="card"><div className="stat-label">Overdue</div><div className="stat-value" style={num(s.overdue) > 0 ? { color: 'var(--danger)' } : undefined}>{money(s.overdue)}</div><div className="muted">{s.overdue_loans ? `${s.overdue_loans} ${s.overdue_loans === 1 ? 'loan' : 'loans'} behind schedule` : 'Nothing missed'}</div></div>
         <div className="card"><div className="stat-label">Active loans</div><div className="stat-value">{s.active ?? 0}</div><div className="muted">{s.requested ? `${s.requested} waiting for approval` : s.approved ? `${s.approved} approved, not paid out yet` : 'Paid out and being repaid'}</div></div>
       </div>
+
+      {hr && <StaffAdvances />}
 
       {!data.me && !hr && <p className="muted small">You do not have an employee record in this company, so you cannot ask for an advance here. Ask HR to add you.</p>}
       {hr && !data.books && <p className="muted small"><Icon name="info" size={14} /> No bank or cash account is set up in Accounting, so loans are tracked here but not posted to the books.</p>}
