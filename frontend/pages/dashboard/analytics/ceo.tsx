@@ -16,6 +16,7 @@ import BudgetAutopilot from '@/components/BudgetAutopilot';
 import DecisionDiary from '@/components/DecisionDiary';
 import SpendAudit from '@/components/SpendAudit';
 import IntercompanyMatch from '@/components/IntercompanyMatch';
+import OverheadCreep from '@/components/OverheadCreep';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -252,6 +253,7 @@ function CeoApp() {
       <ConcentrationAlarm />
       <ProductivityPulse />
       <BudgetAutopilot />
+      <OverheadCreep />
 
       <DecisionDiary />
 
