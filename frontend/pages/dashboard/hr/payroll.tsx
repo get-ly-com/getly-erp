@@ -5,6 +5,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import TipsCheck from '@/components/TipsCheck';
 import EmptyState from '@/components/EmptyState';
 import { PayStepper, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
@@ -25,6 +26,7 @@ export default function Payroll() {
 function PayrollApp() {
   const account = useAccount();
   const tenant = account?.tenantId || '';
+  const tenant = useAccount()?.tenantId || '';
   const [runs, setRuns] = useState<any[] | null>(null);
   const [payroll, setPayroll] = useState<boolean | null>(null);
   const [creating, setCreating] = useState(false);
@@ -67,6 +69,7 @@ function PayrollApp() {
         </div>
       </div>
       <PayrollConfidenceNotice />
+      {tenant && <TipsCheck tenant={tenant} />}
       {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       {runs && runs.length > 1 && (() => {
