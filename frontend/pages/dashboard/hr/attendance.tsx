@@ -11,6 +11,7 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, today } from '@/lib/api';
 import OfflineBar from '@/components/OfflineBar';
+import PaidVsAttendedCard from '@/components/PaidVsAttendedCard';
 import { isOffline, recall, remember, runOrQueue } from '@/lib/offline';
 import styles from '@/styles/hr.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -151,6 +152,7 @@ function AttendanceApp() {
       </div>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <OfflineBar saved={savedAt} />
+      <PaidVsAttendedCard />
 
       {!me && !error && (
         <div className="card" aria-hidden="true">
