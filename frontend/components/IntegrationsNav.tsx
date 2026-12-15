@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 export const SECTIONS = [
   { name: 'Webhooks', path: '/dashboard/integrations' },
   { name: 'Workflows', path: '/dashboard/integrations/workflows' },
+  { name: 'Approval chains', path: '/dashboard/integrations/approval-chains' },
   { name: 'Connectors', path: '/dashboard/integrations/connectors' },
   { name: 'Import wizard', path: '/dashboard/integrations/import' },
   { name: 'Incoming webhooks', path: '/dashboard/integrations/inbound' },
