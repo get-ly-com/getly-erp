@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import { useTeam } from '@/components/CrmForms';
 import { StatTile } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import TargetsForm from '@/components/TargetsForm';
+import TargetPace from '@/components/TargetPace';
 import { toast } from '@/components/Toast';
 import styles from '@/styles/crm.module.css';
 import { api, formatDate, money } from '@/lib/api';
@@ -42,6 +43,7 @@ export default function Forecast() {
 
 function ForecastApp() {
   const members = useTeam();
+  const account = useAccount();
   const [period, setPeriod] = useState('quarter');
   const [range, setRange] = useState(periodMonths('quarter'));
   const [pipeline, setPipeline] = useState('');
@@ -138,6 +140,8 @@ function ForecastApp() {
           </select>
         </label>
       </div>
+
+      {account?.isManager && account.tenantId && <TargetPace tenant={account.tenantId} />}
 
       <p className="muted">
         Won counts deals closed in the period. Open deals count in the month of their expected close.
