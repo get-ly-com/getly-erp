@@ -28,6 +28,7 @@ import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import DuplicateItems from '@/components/DuplicateItems';
 import { OriginBadge, useOrigins } from '@/components/OriginBadge';
 import CountCoach from '@/components/CountCoach';
 
@@ -251,6 +252,8 @@ function InventoryApp() {
           {tenant && <CountCoach tenant={tenant} />}
         </>
       )}
+
+      {!loading && items.length > 1 && <DuplicateItems />}
 
       <form className={styles.toolbar} onSubmit={lookUp} role="search" aria-label={`Find ${itemsWord}`}>
         <label className={styles.grow}>Scan or type a barcode
