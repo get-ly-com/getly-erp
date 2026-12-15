@@ -9,6 +9,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SmallOrderCostCard from '@/components/SmallOrderCostCard';
+import ServiceCostCard from '@/components/ServiceCostCard';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
@@ -186,6 +187,8 @@ function Report({ d, rows, rate, setRate, group, setGroup, sort, setSort, query,
         </div>
         )}
       </Card>
+
+      <ServiceCostCard />
 
       <Card title="How this is worked out" aside={<span className="muted small">As of {d.as_of}, in {d.base}</span>}>
         <ul className="small">
