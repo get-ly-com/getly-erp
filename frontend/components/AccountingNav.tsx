@@ -116,7 +116,9 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Operating segments', path: '/dashboard/accounting/segments' },
       { name: 'Related parties', path: '/dashboard/accounting/related-parties' },
       { name: 'Disclosure notes', path: '/dashboard/accounting/disclosures' },
-      { name: 'iXBRL filing', path: '/dashboard/accounting/ixbrl' }
+      { name: 'iXBRL filing', path: '/dashboard/accounting/ixbrl' },
+      { name: 'Report templates', path: '/dashboard/accounting/report-templates' },
+      { name: 'Ask for a report', path: '/dashboard/accounting/ask-reports' }
     ]
   },
   {
