@@ -6,6 +6,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import RevenueNav from '@/components/RevenueNav';
 import LateOrders from '@/components/LateOrders';
+import StaleReservations from '@/components/StaleReservations';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
@@ -84,6 +85,7 @@ function FulfilmentApp() {
         <div className="card"><div className="stat-label">Being picked</div><div className="stat-value">{onPick.length}</div><span className="muted">delivery notes not yet out</span></div>
         <div className="card"><div className="stat-label">Delivered, not invoiced</div><div className="stat-value">{toInvoice.length}</div><span className="muted">delivery notes to bill</span></div>
       </div>
+      <StaleReservations />
       {orders.length === 0 ? (
         <div className="card"><EmptyState icon="quote" title="No orders to fulfil" line="Accept a sent quote as an order, then pick and deliver it here." action={{ label: 'Go to orders', href: '/dashboard/revenue/orders' }} /></div>
       ) : (
