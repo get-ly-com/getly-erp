@@ -7,6 +7,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import HrNav from '@/components/HrNav';
 import { addDays, hoursText, weekStart } from '@/components/HrWork';
 import Icon from '@/components/Icon';
+import SalesPerStaffHour from '@/components/SalesPerStaffHour';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { today } from '@/lib/api';
@@ -178,6 +179,8 @@ function RotaApp() {
           <p className={s.hint}>These are warnings, not blocks. Change the shift or leave it as it is.</p>
         </div>
       )}
+
+      {planner && <SalesPerStaffHour />}
 
       {pendingClaims.length > 0 && (
         <div className="card">
