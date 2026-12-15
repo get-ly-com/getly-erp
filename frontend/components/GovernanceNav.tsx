@@ -36,7 +36,12 @@ export const GROUPS = [
   },
   {
     name: 'Audit',
-    sections: [{ name: 'Audits', path: '/dashboard/governance/audits' }]
+    sections: [
+      { name: 'Audits', path: '/dashboard/governance/audits' },
+      { name: 'Audit plan', path: '/dashboard/governance/audit-plan' },
+      { name: 'Audit fieldwork', path: '/dashboard/governance/audit-fieldwork' },
+      { name: 'Audit reports', path: '/dashboard/governance/audit-report' }
+    ]
   },
   {
     name: 'Board and entities',
