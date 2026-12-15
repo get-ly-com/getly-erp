@@ -9,6 +9,7 @@ const {
   annualisedRate,
   planEarlyPayments,
   pairKey,
+  withFlags,
 } = require('./ap-checks-calc');
 
 const invoice = (overrides = {}) => ({
@@ -231,4 +232,29 @@ test('planEarlyPayments rejects negative cash and bad dates', () => {
 test('bills with a bad amount or date are skipped as invalid', () => {
   const plan = planEarlyPayments([bill({ id: 'x', amount: 0 }), bill({ id: 'y', billDate: 'soon' })], { cash: 5000, asOf: '2026-12-15' });
   assert.ok(plan.decisions.every((d) => d.decision === 'skip_invalid_bill'));
+});
+
+// ---------- early-payment flags ----------
+
+test('withFlags marks only the decisions whose id is in the flagged set', () => {
+  const decisions = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  const result = withFlags(decisions, ['b']);
+  assert.deepEqual(result.map((d) => d.flagged), [false, true, false]);
+});
+
+test('withFlags compares ids as strings, so a uuid and a number still match', () => {
+  const decisions = [{ id: '123' }, { id: '456' }];
+  const result = withFlags(decisions, [123]);
+  assert.deepEqual(result.map((d) => d.flagged), [true, false]);
+});
+
+test('withFlags never flags a decision with no bill id', () => {
+  const result = withFlags([{ id: null }], [null, undefined]);
+  assert.equal(result[0].flagged, false);
+});
+
+test('withFlags treats a missing or non-array list as no flags, and a missing decisions list as empty', () => {
+  assert.deepEqual(withFlags([{ id: 'a' }], undefined).map((d) => d.flagged), [false]);
+  assert.deepEqual(withFlags([{ id: 'a' }], 'not-an-array').map((d) => d.flagged), [false]);
+  assert.deepEqual(withFlags(undefined, ['a']), []);
 });

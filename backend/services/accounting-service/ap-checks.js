@@ -2,13 +2,15 @@
 // early-payment discount plan. Bills come from accounting.bills, terms from accounting.vendor_payment_terms ->
 // accounting.payment_terms; either check also accepts the rows in the request body.
 // The rules live in ./ap-checks-calc.js; this file only validates input and talks to the database.
-const { findDuplicates, planEarlyPayments, pairKey } = require('./ap-checks-calc');
+const { findDuplicates, planEarlyPayments, pairKey, withFlags } = require('./ap-checks-calc');
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_ROWS = 5000;
 const DEFAULT_LOOKBACK_DAYS = 365;
 const DECISIONS = ['dismissed', 'confirmed'];
 const DAY_MS = 86400000;
+const FLAG_NOTE_MAX = 500;
+const FLAGGABLE_STATUSES = ['open', 'partial'];
 
 module.exports = function registerApChecks(app, { sendError, UUID }) {
   const schema = (req) => req.db.schema('accounting');
@@ -232,14 +234,15 @@ module.exports = function registerApChecks(app, { sendError, UUID }) {
       .filter((bill) => bill.amount > 0);
   };
 
-  const sendPlan = (res, bills, options, source) => {
+  const sendPlan = (res, bills, options, source, flags) => {
     const plan = planEarlyPayments(bills, { cash: options.cash, asOf: options.asOf, minAnnualRate: options.minAnnualRate });
+    const flagged = withFlags(plan.decisions, (flags || []).map((flag) => flag.bill_id));
     const extra = new Map(bills.map((bill) => [String(bill.id), bill]));
     res.json({
       source,
       currency: options.currency,
       ...plan,
-      decisions: plan.decisions.map((d) => {
+      decisions: flagged.map((d) => {
         const bill = extra.get(String(d.id)) || {};
         return { ...d, billNumber: bill.billNumber ?? null, vendor: bill.vendor ?? null, currency: bill.currency ?? null };
       }),
@@ -249,8 +252,8 @@ module.exports = function registerApChecks(app, { sendError, UUID }) {
   app.get('/ap/discount-plan', async (req, res) => {
     try {
       const options = parsePlanOptions(req.query || {});
-      const bills = await loadOpenBills(req, options.currency);
-      sendPlan(res, bills, options, 'accounting.bills');
+      const [bills, flags] = await Promise.all([loadOpenBills(req, options.currency), loadFlags(req)]);
+      sendPlan(res, bills, options, 'accounting.bills', flags);
     } catch (error) {
       sendError(res, error);
     }
@@ -262,20 +265,92 @@ module.exports = function registerApChecks(app, { sendError, UUID }) {
       const body = req.body || {};
       const options = parsePlanOptions(body);
       const given = rowsFromBody(body.bills, 'bills');
-      const bills = given
-        ? given.map((row) => ({
-          id: row?.id,
-          billNumber: row?.bill_number ?? null,
-          vendor: row?.vendor ?? null,
-          currency: row?.currency ?? null,
-          amount: row?.amount,
-          billDate: row?.bill_date,
-          terms: row?.terms ?? (row?.discount_pct !== undefined
-            ? { discountPct: row.discount_pct, discountDays: row.discount_days, netDays: row.net_days }
-            : null),
-        }))
-        : await loadOpenBills(req, options.currency);
-      sendPlan(res, bills, options, given ? 'request' : 'accounting.bills');
+      const [bills, flags] = await Promise.all([
+        given
+          ? given.map((row) => ({
+            id: row?.id,
+            billNumber: row?.bill_number ?? null,
+            vendor: row?.vendor ?? null,
+            currency: row?.currency ?? null,
+            amount: row?.amount,
+            billDate: row?.bill_date,
+            terms: row?.terms ?? (row?.discount_pct !== undefined
+              ? { discountPct: row.discount_pct, discountDays: row.discount_days, netDays: row.net_days }
+              : null),
+          }))
+          : loadOpenBills(req, options.currency),
+        loadFlags(req),
+      ]);
+      sendPlan(res, bills, options, given ? 'request' : 'accounting.bills', flags);
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // ---------- early-payment flag (one-click accountant action; never moves money) ----------
+  // Flagging a bill just marks it "take the discount, pay this early" for the accountant to action in
+  // the normal bill-pay flow. It has no effect on accounting.bills and makes no payment itself.
+
+  const loadFlags = async (req) => {
+    const { data, error } = await schema(req).from('ap_early_payment_flags').select('*')
+      .eq('tenant_id', req.tenantId)
+      .order('created_at', { ascending: false })
+      .limit(MAX_ROWS);
+    if (error) throw error;
+    return data || [];
+  };
+
+  app.get('/ap/discount-plan/flags', async (req, res) => {
+    try {
+      res.json(await loadFlags(req));
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  app.post('/ap/discount-plan/flag', async (req, res) => {
+    try {
+      const { bill_id: billId, note } = req.body || {};
+      if (!UUID.test(billId || '')) throw badRequest('bill_id must be a valid id');
+      if (note !== undefined && note !== null && (typeof note !== 'string' || note.length > FLAG_NOTE_MAX)) {
+        throw badRequest(`Note must be text up to ${FLAG_NOTE_MAX} characters`);
+      }
+
+      const { data: billRows, error: billError } = await schema(req).from('bills')
+        .select('id, status')
+        .eq('id', billId)
+        .eq('tenant_id', req.tenantId)
+        .limit(1);
+      if (billError) throw billError;
+      if (!billRows.length) return res.status(404).json({ error: 'Bill not found' });
+      if (!FLAGGABLE_STATUSES.includes(billRows[0].status)) throw badRequest('Only open or partially paid bills can be flagged for early payment');
+
+      const { data, error } = await schema(req).from('ap_early_payment_flags')
+        .upsert([{
+          tenant_id: req.tenantId,
+          bill_id: billId,
+          note: note ? note.trim() : null,
+          updated_at: new Date().toISOString(),
+        }], { onConflict: 'tenant_id,bill_id' })
+        .select();
+      if (error) throw error;
+      res.status(201).json(data[0]);
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  app.delete('/ap/discount-plan/flag/:billId', async (req, res) => {
+    try {
+      if (!UUID.test(req.params.billId)) throw badRequest('Invalid bill id');
+      const { data, error } = await schema(req).from('ap_early_payment_flags')
+        .delete()
+        .eq('bill_id', req.params.billId)
+        .eq('tenant_id', req.tenantId)
+        .select('id');
+      if (error) throw error;
+      if (!data.length) return res.status(404).json({ error: 'Flag not found' });
+      res.json({ success: true });
     } catch (error) {
       sendError(res, error);
     }

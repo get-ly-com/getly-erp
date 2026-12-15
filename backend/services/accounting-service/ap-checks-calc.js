@@ -272,6 +272,17 @@ const planEarlyPayments = (bills, options = {}) => {
   };
 };
 
+// Mark each discount-plan decision as already flagged for early payment, given the ids an accountant
+// has flagged (accounting.ap_early_payment_flags). Ids are compared as strings, so a bare uuid and one
+// read back from the database still match. No side effects, no money moves either way.
+const withFlags = (decisions, flaggedIds) => {
+  const flagged = new Set((Array.isArray(flaggedIds) ? flaggedIds : [])
+    .filter((id) => id !== null && id !== undefined)
+    .map((id) => String(id)));
+  return (Array.isArray(decisions) ? decisions : [])
+    .map((decision) => ({ ...decision, flagged: decision.id !== null && flagged.has(String(decision.id)) }));
+};
+
 module.exports = {
   DECISION_MESSAGES,
   SCORES,
@@ -282,4 +293,5 @@ module.exports = {
   parseTerms,
   annualisedRate,
   planEarlyPayments,
+  withFlags,
 };
