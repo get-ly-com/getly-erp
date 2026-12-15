@@ -11,6 +11,7 @@ import SupplierDelayImpact from '@/components/SupplierDelayImpact';
 import SupplierBackups from '@/components/SupplierBackups';
 import SupplierDependencyMap from '@/components/SupplierDependencyMap';
 import SupplierLeadTimeDrift from '@/components/SupplierLeadTimeDrift';
+import SupplierRejectRate from '@/components/SupplierRejectRate';
 import { pct, qty } from '@/components/OpsKit';
 import { money } from '@/lib/api';
 import { toast } from '@/components/Toast';
@@ -107,6 +108,7 @@ function SupplierPerformanceApp() {
       </p>
 
       <SupplierLeadTimeDrift />
+      <SupplierRejectRate />
 
       {error && <ErrorNotice title="Could not load suppliers" message={error} onRetry={loadData} />}
 
