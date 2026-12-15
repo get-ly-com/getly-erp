@@ -8,6 +8,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import PurchasePriceVariance from '@/components/PurchasePriceVariance';
 
 // Price Creep Alarm (migration 5330): every stock item whose supplier price rose since the purchase before,
 // what it cost over the last 90 days of buying, the margin hit, and a cheaper supplier you already used.
@@ -134,6 +135,7 @@ function PriceRisesApp() {
         </>
       )}
       <ServiceRises minPct={pct} />
+      <PurchasePriceVariance />
     </div>
   );
 }
