@@ -17,6 +17,7 @@ import StockLedgerCard from '@/components/StockLedgerCard';
 import MissedRecurringJournals from '@/components/MissedRecurringJournals';
 import DepreciationGapsCard from '@/components/DepreciationGapsCard';
 import UnpostedDocuments from '@/components/UnpostedDocuments';
+import MonthEndCutoff from '@/components/MonthEndCutoff';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -126,6 +127,7 @@ function MonthEndClose() {
       <UnpostedDocuments />
       <CloseChecklist month={month} />
       {tenantId && <DeferredRevenueRelease tenant={tenantId} />}
+      <MonthEndCutoff month={month} />
 
       {period && !closed && (tasksLeft > 0 || recsLeft > 0 || fluxLeft > 0 || stale > 0) && (
         <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
