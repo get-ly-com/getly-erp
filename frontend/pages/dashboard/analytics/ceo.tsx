@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import ApprovalBottlenecks from '@/components/ApprovalBottlenecks';
 import AnalyticsNav, { Attention, AttentionItem, Delta } from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { AskWhy, WhyAnswers } from '@/components/CeoAskWhy';
@@ -227,6 +228,8 @@ function CeoApp() {
       <CeoStrategy />
 
       <DecisionDiary />
+
+      <ApprovalBottlenecks />
 
       <WhatIf m={m} base={base} />
 
