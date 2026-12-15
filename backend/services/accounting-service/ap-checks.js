@@ -198,6 +198,13 @@ module.exports = function registerApChecks(app, { sendError, UUID }) {
       .order('created_at', { ascending: false });
     if (termError) throw termError;
 
+    // AP automation terms (098) win over payment_terms for the discount, as in payment_run_prep (1658); they have no net days.
+    const { data: apTermRows, error: apTermError } = await schema(req).from('ap_vendor_terms')
+      .select('vendor_id, discount_pct, discount_days')
+      .eq('tenant_id', req.tenantId);
+    if (apTermError) throw apTermError;
+    const apTermByVendor = new Map((apTermRows || []).map((row) => [row.vendor_id, row]));
+
     const termByVendor = new Map();
     (termRows || []).forEach((row) => {
       if (row.payment_term && row.payment_term.is_active !== false && !termByVendor.has(row.vendor_id)) termByVendor.set(row.vendor_id, row.payment_term);
@@ -205,7 +212,11 @@ module.exports = function registerApChecks(app, { sendError, UUID }) {
 
     return (billRows || [])
       .map((row) => {
-        const term = termByVendor.get(row.vendor_id);
+        const listed = termByVendor.get(row.vendor_id);
+        const ap = apTermByVendor.get(row.vendor_id);
+        const term = ap && Number(ap.discount_pct) > 0
+          ? { discount_percent: ap.discount_pct, discount_days: ap.discount_days, net_days: listed?.net_days }
+          : listed;
         const netDays = term?.net_days ?? daysBetween(row.bill_date, row.due_date);
         return {
           id: row.id,
