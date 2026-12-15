@@ -1926,6 +1926,7 @@ require('./consolidation')(app, { sendError, UUID });
 require('./ap-fraud')(app, { sendError, UUID });
 require('./ar-dunning')(app, { sendError, UUID });
 require('./supplier-portal')(app, { sendError, UUID });
+require('./target-costing')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
