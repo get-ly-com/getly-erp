@@ -1916,6 +1916,10 @@ require('./audit-sampling')(app, { sendError, UUID });
 require('./project-schedule')(app, { sendError, UUID });
 require('./rolling-budget')(app, { sendError, UUID });
 require('./revenue-forecast')(app, { sendError, UUID });
+require('./bill-capture')(app, { sendError, UUID });
+require('./consolidation')(app, { sendError, UUID });
+require('./ap-fraud')(app, { sendError, UUID });
+require('./ar-dunning')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
