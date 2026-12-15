@@ -623,6 +623,7 @@ require('./wave-planning')(app, { sendError, UUID });
 require('./labour-plan')(app, { sendError, UUID });
 require('./demand-forecast')(app, { sendError, UUID });
 require('./tms')(app, { sendError, UUID });
+require('./returns')(app, { sendError, UUID });
 require('./cross-docking')(app, { sendError });
 require('./slotting')(app, { sendError });
 require('./dock-scheduling')(app, { sendError });

@@ -1912,6 +1912,9 @@ require('./contracts')(app, { sendError, UUID });
 require('./ap-checks')(app, { sendError, UUID });
 require('./ar-credit')(app, { sendError, UUID });
 require('./cost-alloc')(app, { sendError, UUID });
+require('./audit-sampling')(app, { sendError, UUID });
+require('./project-schedule')(app, { sendError, UUID });
+require('./rolling-budget')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
