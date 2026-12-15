@@ -11,6 +11,7 @@ export const SECTIONS = [
   { name: 'Clauses and templates', path: '/dashboard/docs/contracts/templates' },
   { name: 'E-sign', path: '/dashboard/docs/sign' },
   { name: 'Requests', path: '/dashboard/docs/requests' },
+  { name: 'Controls', path: '/dashboard/docs/controls' },
   { name: 'Search everything', path: '/dashboard/docs/search' }
 ];
 
