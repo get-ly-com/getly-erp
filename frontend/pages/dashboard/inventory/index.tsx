@@ -31,6 +31,7 @@ import { confirmDialog } from '@/components/ConfirmDialog';
 import DuplicateItems from '@/components/DuplicateItems';
 import { OriginBadge, useOrigins } from '@/components/OriginBadge';
 import CountCoach from '@/components/CountCoach';
+import ItemDataGaps from '@/components/ItemDataGaps';
 
 const blankItem = {
   sku: '', name: '', barcode: '', unit: 'units', category_id: '', vendor_id: '',
@@ -219,6 +220,7 @@ function InventoryApp() {
         </div>
       </div>
       <InventoryNav />
+      <ItemDataGaps tenant={account?.tenantId || ''} />
 
       <ErrorNotice title="Could not load inventory" message={error} onRetry={() => load()} />
       <p className="sr-only" role="status" aria-live="polite">{loading ? `Loading ${itemsWord}` : `${visible.length} ${visible.length === 1 ? itemWord : itemsWord} shown`}</p>
