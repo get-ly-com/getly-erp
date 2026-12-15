@@ -6,6 +6,7 @@ import EmptyState from '@/components/EmptyState';
 import ShopNav, { Attention, amount, cents } from '@/components/ShopNav';
 import PosSalesReport from '@/components/PosSalesReport';
 import DrawerVariance from '@/components/DrawerVariance';
+import CashNotBanked from '@/components/CashNotBanked';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -164,6 +165,7 @@ function ShiftsApp() {
 
       <DrawerVariance tenant={account?.tenantId || ''} />
 
+      {account?.isManager && account.tenantId && <CashNotBanked tenant={account.tenantId} />}
       <PosSalesReport />
     </div>
   );
