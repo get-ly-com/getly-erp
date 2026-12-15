@@ -11,6 +11,7 @@ import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import CloseChecklist from '@/components/CloseChecklist';
 import SelfClose from '@/components/SelfClose';
+import MissedRecurringJournals from '@/components/MissedRecurringJournals';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -112,6 +113,7 @@ function MonthEndClose() {
       {error && <ErrorNotice message={error} onRetry={load} />}
 
       <SelfClose />
+      <MissedRecurringJournals />
       <CloseChecklist month={month} />
 
       {period && !closed && (tasksLeft > 0 || recsLeft > 0 || fluxLeft > 0 || stale > 0) && (
