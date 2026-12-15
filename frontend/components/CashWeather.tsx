@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
@@ -104,7 +105,7 @@ export default function CashWeather() {
   const trouble = r.gap > 0;
 
   return (
-    <Card title="Cash weather" aside={<span className="muted small">next 13 weeks</span>}>
+    <Card title={<><NewTag />Cash weather</>} aside={<span className="muted small">next 13 weeks</span>}>
       <Headline r={r} />
       <div className={s.strip}>
         {r.weeks.map((w) => (

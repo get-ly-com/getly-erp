@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { toast } from '@/components/Toast';
@@ -64,7 +65,7 @@ export default function SelfClose() {
   return (
     <section id="self-close" className="card" style={{ marginBottom: 16 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <h3 style={{ margin: 0 }}>Self-closing books</h3>
+        <h3 style={{ margin: 0 }}><NewTag />Self-closing books</h3>
         <span className="muted small">
           {v.settings.enabled && v.next_run ? `Next run ${formatDate(v.next_run)}` : 'Off'}
           {v.settings.set_by ? ` · set by ${v.settings.set_by}` : ''}

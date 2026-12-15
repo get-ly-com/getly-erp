@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -67,7 +68,7 @@ export default function PriceAutopilot() {
 
   return (
     <div id="autopilot">
-      <Card title="Price autopilot" aside={<span className="muted small">{v.leash.set_at ? `set by ${v.leash.set_by} on ${day(v.leash.set_at)}` : 'not set up'}</span>}>
+      <Card title={<><NewTag />Price autopilot</>} aside={<span className="muted small">{v.leash.set_at ? `set by ${v.leash.set_by} on ${day(v.leash.set_at)}` : 'not set up'}</span>}>
         <p className="muted" style={{ marginTop: 0 }}>
           Let suggested prices apply themselves, within limits you set. Every change is logged with its reason and can be undone in one tap.
         </p>

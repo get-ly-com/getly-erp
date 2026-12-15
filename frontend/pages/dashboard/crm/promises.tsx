@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -48,7 +49,7 @@ function PromisesApp() {
 
   const head = (
     <div className="page-head"><div>
-      <h1>Promises</h1>
+      <h1><NewTag />Promises</h1>
       <p className="muted">Every date you gave a customer, from quotes, field jobs, repairs and projects, in one list. Late ones come first, so nothing slips quietly.</p>
     </div></div>
   );
