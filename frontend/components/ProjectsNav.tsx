@@ -8,6 +8,7 @@ export const SECTIONS = [
   { name: 'My tasks', path: '/dashboard/projects/my-tasks' },
   { name: 'Timesheet', path: '/dashboard/projects/timesheet' },
   { name: 'Workload', path: '/dashboard/projects/workload' },
+  { name: 'Portfolio', path: '/dashboard/projects/portfolio' },
   { name: 'Approvals', path: '/dashboard/projects/approvals' },
   { name: 'Contracts', path: '/dashboard/projects/contracts' },
   { name: 'Change orders', path: '/dashboard/projects/change-orders' },
