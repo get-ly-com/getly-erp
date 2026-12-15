@@ -9,6 +9,7 @@ import { money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import Drawer from '@/components/Drawer';
+import MissedEarlyPay from '@/components/MissedEarlyPay';
 import k from '@/styles/accounting.module.css';
 
 interface EarlyPayOpportunity {
@@ -88,6 +89,8 @@ function EarlyPayDiscountsApp() {
       />
 
       {error && <ErrorNotice message={error} onRetry={loadData} />}
+
+      <MissedEarlyPay />
 
       {!loading && opportunities.length > 0 && (
         <>
