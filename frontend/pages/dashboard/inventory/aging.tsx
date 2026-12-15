@@ -5,6 +5,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import DiscontinuedStock from '@/components/DiscontinuedStock';
 import { BarChart } from '@/components/ui/DataViz';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
@@ -102,6 +103,8 @@ function AgingApp() {
           )}
         </>
       )}
+
+      <DiscontinuedStock />
 
       <div className={styles.toolbar}>
         <SearchBox value={search} onChange={setSearch} label="Search items" placeholder="Name, SKU or category" />
