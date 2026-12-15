@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { money } from '@/lib/api';
@@ -33,7 +34,7 @@ export default function RepScoreboard() {
   const t = b.totals;
   return (
     <section className="card" id="rep-scoreboard" aria-labelledby="rep-scoreboard-title">
-      <h2 id="rep-scoreboard-title" style={{ marginTop: 0 }}>How each salesperson is doing</h2>
+      <h2 id="rep-scoreboard-title" style={{ marginTop: 0 }}><NewTag />How each salesperson is doing</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Deals won in the last {b.window_days} days by the person who owns them, with this month&apos;s wins against each person&apos;s own
         target. Set targets on the <Link href="/dashboard/crm/forecast">Forecast page</Link>.

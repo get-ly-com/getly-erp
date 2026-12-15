@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAccount } from '@/components/AppShell';
@@ -59,7 +60,7 @@ export default function BudgetAutopilot() {
 
   return (
     <div id="budget">
-      <Card title="Budget autopilot" aside={<Link href="/dashboard/accounting/budgets" className="muted small">Budgets</Link>}>
+      <Card title={<><NewTag />Budget autopilot</>} aside={<Link href="/dashboard/accounting/budgets" className="muted small">Budgets</Link>}>
         {showDraft && (
           <div className="stack" style={{ gap: 8 }}>
             <p style={{ margin: 0 }}><strong>Your {c.next_year} budget can be drafted now.</strong> It is built from your last 12 months, with growth where the year before shows it and the same busy and quiet months.</p>

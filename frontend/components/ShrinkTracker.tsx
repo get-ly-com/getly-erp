@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -38,7 +39,7 @@ export default function ShrinkTracker({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="shrink" aria-label="Waste and shrink tracker">
-      <span className="muted">Waste and shrink, last {s.months} months</span>
+      <span><NewTag /><span className="muted">Waste and shrink, last {s.months} months</span></span>
       <strong style={{ fontSize: 28, color: rising ? 'var(--danger, #b42318)' : undefined }}>{m(s.total.loss)}</strong>
       <span className="muted" style={{ margin: 0 }}>
         lost{s.total.pct_of_sales != null ? `, ${pct(s.total.pct_of_sales)} of sales` : ''}

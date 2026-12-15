@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { formatDate, money } from '@/lib/api';
@@ -45,7 +46,7 @@ export default function CountVariance({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="count-variance" aria-label="Stock count variance cost">
-      <span className="muted">Stock count variance cost, last {v.months} months</span>
+      <span><NewTag /><span className="muted">Stock count variance cost, last {v.months} months</span></span>
       <strong style={{ fontSize: 28, color: up ? 'var(--danger, #b42318)' : undefined }}>{money(t.lost)}</strong>
       <span className="muted" style={{ margin: 0 }}>
         lost in counts{t.gained > 0 ? ` · ${money(t.gained)} found over` : ''} · net {money(t.net)}

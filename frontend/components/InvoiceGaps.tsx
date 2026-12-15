@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 // Invoice number gaps (migration 6010): missing, duplicate and out-of-order document numbers, and voids with no reason,
 // for invoices, credit notes and till/shop receipts, on the Tax returns page. Owners, admins and accountants only;
 // for anyone else, or before 6010 is applied, nothing is drawn.
@@ -39,7 +40,7 @@ export default function InvoiceGaps({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="invoice-gaps" aria-label="Invoice number gaps">
-      <h3 style={{ marginTop: 0 }}>
+      <h3 style={{ marginTop: 0 }}><NewTag />
         Invoice numbers{' '}
         <span className="muted small">
           {open ? `${open} to look at` : 'No gaps, duplicates or out-of-order dates'} in the last {r.days} days. Auditors read numbers in order.

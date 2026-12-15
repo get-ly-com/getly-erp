@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney, count } from '@/lib/format';
@@ -37,7 +38,7 @@ export default function NegativeStockWatch({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="negative-stock" aria-label="Negative stock watch">
-      <span className="muted">Negative stock watch</span>
+      <span><NewTag /><span className="muted">Negative stock watch</span></span>
       <strong style={{ fontSize: 28, color: 'var(--danger, #b42318)' }}>
         {count(t.items)} {t.items === 1 ? 'item' : 'items'} went below zero
       </strong>

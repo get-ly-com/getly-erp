@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -73,7 +74,7 @@ export default function LeaseClock({ tenant }: { tenant: string }) {
 
   return (
     <div id="leaseclock">
-      <Card title="Rent and lease clock" aside={<span className="muted small">
+      <Card title={<><NewTag />Rent and lease clock</>} aside={<span className="muted small">
         {v.due > 0 ? `${v.due} ${v.due === 1 ? 'lease needs' : 'leases need'} a decision` : 'Nothing due now'}
       </span>}>
         <p style={{ marginTop: 0 }}>{v.sentence}</p>

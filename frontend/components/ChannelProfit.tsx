@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { money, monthLabel } from '@/lib/planning';
 import { rpc } from '@/lib/db';
@@ -55,7 +56,7 @@ export default function ChannelProfit() {
 
   return (
     <section className="card stack" id="channel-profit" aria-label="Profit by sales channel">
-      <h3 style={{ margin: 0 }}>Profit by sales channel</h3>
+      <h3 style={{ margin: 0 }}><NewTag />Profit by sales channel</h3>
       <p className="muted small" style={{ margin: 0 }}>
         Last 12 months, after cost of goods, payment and marketplace fees, discounts and returns.
         {r.sentence ? ` ${r.sentence}` : ''}

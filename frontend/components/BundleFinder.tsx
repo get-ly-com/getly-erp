@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { amount } from '@/components/ShopNav';
@@ -44,7 +45,7 @@ export default function BundleFinder() {
 
   return (
     <section className="card" id="bundle-finder" aria-labelledby="bundle-finder-h">
-      <h2 id="bundle-finder-h" className={s.title}>
+      <h2 id="bundle-finder-h" className={s.title}><NewTag />
         Bundle finder
         <span className="muted small">{d.baskets} sales looked at, last {r.window_days} days</span>
       </h2>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney, count } from '@/lib/format';
@@ -47,7 +48,7 @@ export default function ReturnsAnalyzer({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="returns" aria-label="Returns analyzer">
-      <span className="muted">Returns, last {r.days} days</span>
+      <span><NewTag /><span className="muted">Returns, last {r.days} days</span></span>
       <strong style={{ fontSize: 28 }}>{pct(r.rate_pct)} of sales came back</strong>
       <p style={{ margin: 0 }}>
         {m(r.returned)} returned in {count(r.events)} {r.events === 1 ? 'return' : 'returns'}, costing you {m(r.net_cost)} after stock put back{trend}.

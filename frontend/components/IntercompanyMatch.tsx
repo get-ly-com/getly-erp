@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { formatDate } from '@/lib/api';
@@ -29,7 +30,7 @@ export default function IntercompanyMatch() {
 
   return (
     <div id="intercompany-match">
-      <Card title="Intercompany match" aside={<span className="muted small">
+      <Card title={<><NewTag />Intercompany match</>} aside={<span className="muted small">
         {v.differing ? `${v.differing} of ${v.pair_count} pair${v.pair_count === 1 ? '' : 's'} do not agree` : 'All pairs agree'}
       </span>}>
         <p className="muted" style={{ marginTop: 0 }}>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { money } from '@/lib/api';
@@ -22,7 +23,7 @@ export default function PriceFit() {
 
   return (
     <section className="card" id="price-fit">
-      <h3 style={{ marginTop: 0 }}>Price fit per customer</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Price fit per customer</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         How safely each regular customer could take a rise, from how they buy, how fast they pay and how big they are to you.
         Customers with fewer than 3 orders, or who have stopped buying, are left out.

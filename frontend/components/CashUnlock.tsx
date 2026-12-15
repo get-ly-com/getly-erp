@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
@@ -44,7 +45,7 @@ export default function CashUnlock() {
 
   return (
     <section className="card" id="cash-unlock">
-      <h3 style={{ marginTop: 0 }}>Cash unlock</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Cash unlock</h3>
       {r.moves.length === 0 ? (
         <p className="muted">Nothing stuck right now: no slow stock to clear, no overdue invoices and no suppliers you pay early.</p>
       ) : (

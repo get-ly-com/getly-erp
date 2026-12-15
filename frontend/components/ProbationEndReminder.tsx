@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -32,7 +33,7 @@ export default function ProbationEndReminder({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="probation" aria-label="Probation end reminder">
-      <span className="muted">Probation end reminder</span>
+      <span><NewTag /><span className="muted">Probation end reminder</span></span>
       <p style={{ margin: 0 }}>{r.sentence}</p>
       <table>
         <tbody>

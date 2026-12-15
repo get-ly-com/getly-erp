@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -41,9 +42,9 @@ export default function LateOrders({ tenant }: { tenant: string }) {
   return (
     <section className="card stack" id="late-orders" aria-label="Late order predictor">
       <strong>Likely late</strong>
-      <span className="muted" style={{ margin: 0 }}>
+      <span><NewTag /><span className="muted" style={{ margin: 0 }}>
         {d.late} likely late{d.order_by ? `, ${d.order_by} to order this week` : ''}{d.overdue ? `, ${d.overdue} already past their date` : ''}
-      </span>
+      </span></span>
       {rows.map((r) => (
         <div key={`${r.kind}${r.id}`} style={{ borderTop: '1px solid var(--border, #e4e7ec)', paddingTop: 8 }}>
           <Link href={r.link}><strong>{r.ref}</strong></Link> · {r.customer} · due {r.due}

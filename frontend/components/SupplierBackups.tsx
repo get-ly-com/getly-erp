@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
@@ -34,7 +35,7 @@ export default function SupplierBackups() {
 
   return (
     <section className="card" id="backups">
-      <h3 style={{ marginTop: 0 }}>Backups, credit notes and price rises</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Backups, credit notes and price rises</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         Last 12 months. Backups are other suppliers who billed you for the same items, best score first.
         You get a warning when a supplier turns red or loses 15 points.

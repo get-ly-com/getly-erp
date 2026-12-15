@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -65,7 +66,7 @@ export default function OrderCombiner() {
   const fine = v.vendors.length - shown.length;
   return (
     <div id="order-combiner">
-      <Card title="Order combiner" aside={<span className="muted small">
+      <Card title={<><NewTag />Order combiner</>} aside={<span className="muted small">
         {v.actions > 0 ? `${v.actions} supplier${v.actions === 1 ? '' : 's'} to look at` : 'Nothing to combine'}
         {v.net_saving_total > 0 ? ` · saves about ${m(v.net_saving_total)}` : ''}
       </span>}>

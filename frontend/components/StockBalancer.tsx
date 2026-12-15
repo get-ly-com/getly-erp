@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { rpc } from '@/lib/db';
@@ -52,7 +53,7 @@ export default function StockBalancer({ canEdit = true }: { canEdit?: boolean })
   return (
     <section className="card stack" id="stock-balance" aria-label="Stock balancer">
       <div className="row-actions" style={{ justifyContent: 'space-between' }}>
-        <span className="muted">Stock balancer</span>
+        <span><NewTag /><span className="muted">Stock balancer</span></span>
         <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}>{open ? 'Hide' : 'Show'} {plural(b.transfer_count, 'move')}</button>
       </div>
       <p style={{ margin: 0 }}><strong>{b.sentence}</strong> Worth {money(b.value)} at cost.</p>

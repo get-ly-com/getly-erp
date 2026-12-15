@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -46,7 +47,7 @@ export default function PettyCashControl({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="petty-control" aria-label="Petty cash control">
-      <span className="muted">Petty cash and till floats, last {c.days} days</span>
+      <span><NewTag /><span className="muted">Petty cash and till floats, last {c.days} days</span></span>
       <strong style={{ fontSize: 20, color: ok ? undefined : 'var(--warn, #b54708)' }}>
         {ok ? 'Nothing unusual' : `${c.flagged} ${c.flagged === 1 ? 'place needs' : 'places need'} a look`}
       </strong>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 
@@ -37,7 +38,7 @@ export default function ApprovalLag({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="approval-lag" aria-label="Approval bottlenecks">
-      <span className="muted">Approval bottlenecks</span>
+      <span><NewTag /><span className="muted">Approval bottlenecks</span></span>
       <strong style={{ fontSize: 28, color: late ? 'var(--danger, #b42318)' : undefined }}>
         {late ? `${d.stuck_count} stuck over ${d.stuck_days} days` : 'Nothing stuck'}
       </strong>

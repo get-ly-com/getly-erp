@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -39,7 +40,7 @@ export default function TaxIdGaps() {
 
   return (
     <section className="card" id="tax-id-gaps" aria-labelledby="tax-id-gaps-title">
-      <h2 id="tax-id-gaps-title" style={{ marginTop: 0 }}>Customers with a tax number gap</h2>
+      <h2 id="tax-id-gaps-title" style={{ marginTop: 0 }}><NewTag />Customers with a tax number gap</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Business customers invoiced since {formatDate(g.from)} whose tax number is missing, is not a real number, or does not fit the
         format used in their country. Many tax offices and e-invoicing systems reject invoices with a bad buyer number.

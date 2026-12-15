@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -58,7 +59,7 @@ export default function CustomerPaymentHabit() {
   const days = (v: number | null) => (v === null || v === undefined ? '-' : `${Math.round(v)} days`);
   return (
     <section className="card" id="pay-habit" aria-labelledby="pay-habit-title">
-      <h2 id="pay-habit-title" style={{ marginTop: 0 }}>How customers really pay</h2>
+      <h2 id="pay-habit-title" style={{ marginTop: 0 }}><NewTag />How customers really pay</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Average days from invoice to payment over the last 12 months, counting bigger payments for more, against each customer&apos;s terms.
         A trend needs 2 payments in each of the last two 3-month periods.

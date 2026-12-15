@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { FormEvent, useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -66,7 +67,7 @@ export default function VatThresholdWatch({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="vat-threshold" aria-label="VAT registration threshold watch">
-      <span className="muted">{w.tax_name || 'VAT'} registration limit</span>
+      <span><NewTag /><span className="muted">{w.tax_name || 'VAT'} registration limit</span></span>
       {!notSet && w.mandatory != null && (
         <>
           <strong style={{ fontSize: 28, color: hot ? 'var(--danger, #b42318)' : undefined }}>

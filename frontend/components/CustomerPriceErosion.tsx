@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { formatDate } from '@/lib/api';
@@ -42,7 +43,7 @@ export default function CustomerPriceErosion() {
 
   return (
     <div id="price-erosion">
-      <Card title="Customers paying less per item than before" aside={<span className="muted">{m(v.lost)} lost in {v.days} days</span>}>
+      <Card title={<><NewTag />Customers paying less per item than before</>} aside={<span className="muted">{m(v.lost)} lost in {v.days} days</span>}>
         {v.sentence && <p style={{ margin: 0 }}>{v.sentence}</p>}
         <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0' }}>
           {rows.map((c) => (

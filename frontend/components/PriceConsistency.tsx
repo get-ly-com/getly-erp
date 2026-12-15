@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -52,7 +53,7 @@ export default function PriceConsistency() {
 
   return (
     <div id="price-consistency">
-      <Card title="Price list consistency" aside={<span className="muted small">{v.items_checked} items checked</span>}>
+      <Card title={<><NewTag />Price list consistency</>} aside={<span className="muted small">{v.items_checked} items checked</span>}>
         <p style={{ marginTop: 0 }}>{v.sentence}</p>
         <p className="muted small">
           A difference is left alone when a customer group list, a dated list, a shop sale or a marketplace commission explains it

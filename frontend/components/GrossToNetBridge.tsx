@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { money, monthLabel } from '@/lib/planning';
 import { rpc } from '@/lib/db';
@@ -49,7 +50,7 @@ export default function GrossToNetBridge() {
 
   return (
     <section className="card stack" id="gross-to-net" aria-label="Gross to net revenue bridge">
-      <h3 style={{ margin: 0 }}>From list price to cash</h3>
+      <h3 style={{ margin: 0 }}><NewTag />From list price to cash</h3>
       <p className="muted small" style={{ margin: 0 }}>
         Last 12 months, step by step. Each step sits in the month it happened.{r.sentence ? ` ${r.sentence}` : ''}
       </p>

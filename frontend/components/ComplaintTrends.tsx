@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 
@@ -38,7 +39,7 @@ export default function ComplaintTrends({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="complaints" aria-label="Complaint trends">
-      <span className="muted">Complaint trends, last {r.days} days</span>
+      <span><NewTag /><span className="muted">Complaint trends, last {r.days} days</span></span>
       <strong style={{ fontSize: 28 }}>{r.complaints} {r.complaints === 1 ? 'complaint' : 'complaints'}</strong>
       <p className="muted" style={{ margin: 0 }}>
         {change === 0 ? 'Same as the' : `${Math.abs(change)} ${change > 0 ? 'more' : 'fewer'} than the`} {r.days} days before ({r.prior_complaints}).{' '}

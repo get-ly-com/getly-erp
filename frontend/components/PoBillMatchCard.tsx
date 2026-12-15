@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
@@ -86,7 +87,7 @@ export default function PoBillMatchCard() {
 
   return (
     <section className="card" id="po-match">
-      <h3 style={{ marginTop: 0 }}>Bills above the purchase order</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Bills above the purchase order</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         Supplier bills that charge more than the order says: a higher unit price or more units than ordered, on bills that are paid and unpaid.
         Tolerance: {r.tolerance.price_pct}% on price, {r.tolerance.qty_pct}% on quantity{r.tolerance.amount > 0 ? `, and nothing under ${r.tolerance.amount}` : ''} (set in Procurement settings).

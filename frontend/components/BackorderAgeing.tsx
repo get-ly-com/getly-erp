@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { cur } from '@/lib/revenue';
@@ -35,7 +36,7 @@ export default function BackorderAgeing({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="backorders" aria-label="Backorder ageing">
-      <span className="muted">Backorder ageing</span>
+      <span><NewTag /><span className="muted">Backorder ageing</span></span>
       <strong style={{ fontSize: 24 }}>{money(b.value)} still owed</strong>
       <p style={{ margin: 0 }}>{b.sentence}</p>
       <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} aria-label="Orders by age">

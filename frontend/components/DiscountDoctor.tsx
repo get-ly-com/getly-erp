@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -45,7 +46,7 @@ export default function DiscountDoctor() {
   const bn = d.bought_nothing;
   return (
     <section className="card stack" id="discount-doctor" aria-label="Discount Doctor">
-      <h2 style={{ margin: 0 }}>Discount Doctor</h2>
+      <h2 style={{ margin: 0 }}><NewTag />Discount Doctor</h2>
       <p style={{ margin: 0 }}>{d.sentence} <span className="muted">Last {d.days} days.</span></p>
       {d.margin_known.below_cost_lines > 0 && (
         <p style={{ margin: 0, color: 'var(--danger, #b42318)' }}>

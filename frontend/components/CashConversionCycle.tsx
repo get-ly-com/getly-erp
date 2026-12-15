@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -37,7 +38,7 @@ export default function CashConversionCycle({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="ccc" aria-label="Cash conversion cycle">
-      <span className="muted">Cash conversion cycle</span>
+      <span><NewTag /><span className="muted">Cash conversion cycle</span></span>
       <strong style={{ fontSize: 28 }}>{c.now.ccc == null ? 'Not yet' : `${d1(c.now.ccc)} days`}</strong>
       <p style={{ margin: 0 }}>{c.sentence}</p>
       {c.now.ccc != null && (

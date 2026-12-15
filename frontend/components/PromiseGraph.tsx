@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
@@ -32,7 +33,7 @@ export default function PromiseGraph({ days }: { days: number }) {
 
   return (
     <section className="card" id="graph">
-      <h3 style={{ marginTop: 0 }}>What you promised others</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />What you promised others</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         Supplier bills and pay day, checked against your cash forecast. A promise is at risk when the forecast says cash on that day is below zero.
       </p>

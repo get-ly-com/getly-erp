@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -35,7 +36,7 @@ export default function TaxSetAsideJar({ tenant }: { tenant?: string }) {
   return (
     <section className="card stack" id="tax-jar" aria-label="Tax set-aside jar" role={short ? 'alert' : undefined}
       style={short ? { borderColor: 'var(--danger, #b42318)' } : undefined}>
-      <span className="muted">Tax set-aside jar</span>
+      <span><NewTag /><span className="muted">Tax set-aside jar</span></span>
       <strong style={{ fontSize: 28, color: short ? 'var(--danger, #b42318)' : undefined }}>{m(j.total_owed)} owed</strong>
       <span className="muted" style={{ margin: 0 }}>
         {n ? `Next date: ${n.title}, ${formatDate(n.due_on)}${n.days_left < 0 ? ` (${-n.days_left} days late)` : n.days_left === 0 ? ' (today)' : ` (in ${n.days_left} days)`}` : 'No open tax date on file'}

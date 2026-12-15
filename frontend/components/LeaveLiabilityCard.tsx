@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -32,7 +33,7 @@ export default function LeaveLiabilityCard({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="leave-liability" aria-label="Leave liability">
-      <span className="muted">Leave liability</span>
+      <span><NewTag /><span className="muted">Leave liability</span></span>
       <strong style={{ fontSize: 28 }}>{m(d.total_value)}</strong>
       <span className="muted" style={{ margin: 0 }}>
         {Number(d.total_days)} unused paid days across {d.people} {d.people === 1 ? 'person' : 'people'}

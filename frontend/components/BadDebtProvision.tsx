@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -33,7 +34,7 @@ export default function BadDebtProvision({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="bad-debt" aria-label="Bad debt provision">
-      <span className="muted">Bad debt provision</span>
+      <span><NewTag /><span className="muted">Bad debt provision</span></span>
       <strong style={{ fontSize: 28, color: short ? 'var(--danger, #b42318)' : undefined }}>
         {short ? `${m(p.to_book)} more to set aside` : m(p.provision_needed)}
       </strong>

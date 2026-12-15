@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -30,7 +31,7 @@ export default function HolidayImpact() {
 
   return (
     <section className="card stack" id="holiday-impact" aria-label="Holiday impact planner">
-      <span className="muted">Holiday impact, next 60 days</span>
+      <span><NewTag /><span className="muted">Holiday impact, next 60 days</span></span>
       <p style={{ margin: 0 }}>{p.sentence}</p>
       {s && (s.premium_cost > 0 || s.extra_staff_cost > 0) && (
         <p className="muted" style={{ margin: 0 }}>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
@@ -28,7 +29,7 @@ export default function EarlyDiscountTaker() {
 
   return (
     <section className="card" id="early-discount">
-      <h3 style={{ marginTop: 0 }}>Early-payment discounts</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Early-payment discounts</h3>
       <p className="small" style={{ marginTop: 0 }}>
         {r.take_count > 0
           ? <>Take {r.take_count} {r.take_count === 1 ? 'discount' : 'discounts'} to save <b>{money(r.take_discount, cur)}</b> by paying {money(r.take_pay, cur)} early

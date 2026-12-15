@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { useAccount } from '@/components/AppShell';
 import { rpc } from '@/lib/db';
@@ -34,7 +35,7 @@ export default function IdleAssetFinder() {
 
   return (
     <section className="card stack" id="idleassets" aria-label="Idle assets">
-      <span className="muted">Idle assets</span>
+      <span><NewTag /><span className="muted">Idle assets</span></span>
       <strong style={{ fontSize: 28 }}>{m(f.idle_book_value)} sitting unused</strong>
       <p style={{ margin: 0 }}>{f.sentence}</p>
       <ul style={{ margin: 0, paddingLeft: 18 }}>

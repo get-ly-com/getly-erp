@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney, plural } from '@/lib/format';
@@ -41,7 +42,7 @@ export default function QuoteLab({ tenant }: { tenant: string }) {
     if (lab.answered === 0 && lab.open_quotes === 0) return null;
     return (
       <section className="card stack" id="quote-lab" aria-label="Quote win and loss lab">
-        <span className="muted">Quote win/loss lab</span>
+        <span><NewTag /><span className="muted">Quote win/loss lab</span></span>
         <p className="muted" style={{ margin: 0 }}>
           Needs {lab.min_answered} answered quotes in the last {lab.days} days to find patterns. You have {lab.answered} so far.
         </p>

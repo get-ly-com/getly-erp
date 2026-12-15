@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { api, money } from '@/lib/api';
@@ -63,7 +64,7 @@ export default function PipelineHygiene() {
 
   return (
     <section className="card" id="pipeline-hygiene" aria-labelledby="pipeline-hygiene-title">
-      <h2 id="pipeline-hygiene-title" style={{ marginTop: 0 }}>Pipeline clean-up</h2>
+      <h2 id="pipeline-hygiene-title" style={{ marginTop: 0 }}><NewTag />Pipeline clean-up</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         <b>{t.score ?? 0}%</b> of your {t.open_deals} open deals are clean. {t.flagged > 0
           ? <>{t.flagged} need attention, worth {money(t.value_flagged)}.</> : 'Nothing needs attention.'}

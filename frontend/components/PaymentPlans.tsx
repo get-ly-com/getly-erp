@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useMemo, useState } from 'react';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
@@ -68,7 +69,7 @@ export default function PaymentPlans({ rows }: { rows: ChaseRow[] }) {
       {data.plans.map((p) => (
         <div key={p.id} className="stack" style={{ borderTop: '1px solid var(--border, #e4e7ec)', paddingTop: 8 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-            <span><strong>{p.customer}</strong> <span className="muted">{p.invoices.join(', ')}</span></span>
+            <span><strong>{p.customer}</strong> <span><NewTag /><span className="muted">{p.invoices.join(', ')}</span></span></span>
             <span style={{ color: p.status === 'broken' ? 'var(--danger, #b42318)' : undefined }}>
               {PLAN_LABEL[p.status]} · {money(p.paid, cur)} of {money(p.total, cur)}
             </span>

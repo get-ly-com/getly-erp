@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -37,7 +38,7 @@ export default function StoredValueLiability({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="stored-value" aria-label="Gift cards, store credit and points owed">
-      <span className="muted">Owed to customers as gift cards, store credit and points</span>
+      <span><NewTag /><span className="muted">Owed to customers as gift cards, store credit and points</span></span>
       <strong style={{ fontSize: 28 }}>{m(d.total_owed)}</strong>
       <p style={{ margin: 0 }}>{d.sentence}</p>
       {!!d.sources.length && (

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -96,7 +97,7 @@ export default function PostDatedCheques({ tenant }: { tenant: string }) {
               <div key={w.week} title={`${day(w.start)} to ${day(w.end)}: in ${m(w.in)}, out ${m(w.out)}`} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%', fontSize: 11, textAlign: 'center' }}>
                 <div style={{ height: `${Math.round((w.in / peak) * 60)}px`, background: 'var(--ok, #067647)' }} />
                 <div style={{ height: `${Math.round((w.out / peak) * 60)}px`, background: 'var(--warn, #b54708)' }} />
-                <span className="muted">{day(w.start)}</span>
+                <span><NewTag /><span className="muted">{day(w.start)}</span></span>
               </div>
             ))}
           </div>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 
@@ -52,7 +53,7 @@ export default function TurnoverRadar() {
 
   return (
     <section className="card" id="turnover">
-      <h3 style={{ marginTop: 0 }}>Staff turnover</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Staff turnover</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         Who left in the last 12 months, where, and who shows signs of leaving next. Contractors are not counted.
       </p>

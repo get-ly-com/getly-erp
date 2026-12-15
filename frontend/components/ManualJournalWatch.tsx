@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -32,7 +33,7 @@ export default function ManualJournalWatch() {
 
   return (
     <section className="card stack" id="manual-journals" aria-label="Manual journal watch">
-      <h2 style={{ margin: 0 }}>Manual journal watch</h2>
+      <h2 style={{ margin: 0 }}><NewTag />Manual journal watch</h2>
       <p style={{ margin: 0 }}>{w.sentence}</p>
       {w.flagged_count > 0 && (
         <p className="muted" style={{ margin: 0 }}>

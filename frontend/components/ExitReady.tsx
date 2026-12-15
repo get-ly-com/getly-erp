@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { money } from '@/lib/api';
@@ -25,7 +26,7 @@ export default function ExitReady() {
 
   return (
     <section className="card no-print" id="exit-ready">
-      <h3 style={{ marginTop: 0 }}>Exit-ready file <span className="muted small">· {x.score}/100 ready</span></h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Exit-ready file <span className="muted small">· {x.score}/100 ready</span></h3>
       <p className="muted" style={{ marginTop: 0 }}>
         What a buyer, bank or investor would check first, kept up to date every day, and a rough value range with the reasoning behind it.
       </p>

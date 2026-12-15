@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -32,7 +33,7 @@ export default function ExpenseClaimDelay({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="claim-delay" aria-label="Expense claim delay">
-      <span className="muted">Claims waiting too long</span>
+      <span><NewTag /><span className="muted">Claims waiting too long</span></span>
       <strong style={{ fontSize: 28, color: late ? 'var(--danger, #b42318)' : undefined }}>{late ? `${d.late_count} late` : 'On time'}</strong>
       <p style={{ margin: 0 }}>{d.sentence}</p>
       <p className="muted" style={{ margin: 0 }}>

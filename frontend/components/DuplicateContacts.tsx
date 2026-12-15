@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -45,7 +46,7 @@ function PairTable({ title, kind, docWord, cur, page }: { title: string; kind: K
   const rows = all ? kind.rows : kind.rows.slice(0, SHOWN);
   return (
     <div style={{ marginBottom: 12 }}>
-      <h3 style={{ marginBottom: 4 }}>{title} <span className="muted small">{kind.pairs} possible pair{kind.pairs === 1 ? '' : 's'}</span></h3>
+      <h3 style={{ marginBottom: 4 }}><NewTag />{title} <span className="muted small">{kind.pairs} possible pair{kind.pairs === 1 ? '' : 's'}</span></h3>
       <div className="table-wrap"><table>
         <thead><tr><th>One record</th><th>Other record</th><th>Why they look the same</th></tr></thead>
         <tbody>{rows.map((p) => (

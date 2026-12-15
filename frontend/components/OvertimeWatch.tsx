@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -57,7 +58,7 @@ export default function OvertimeWatch() {
 
   return (
     <section className="card" id="overtime-watch">
-      <h3 style={{ marginTop: 0 }}>Overtime cost watch</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Overtime cost watch</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         Overtime pay by team over the last 8 weeks, against the cost of one more person at the team&apos;s average pay.
         Bars are weeks (oldest first); the dashed line is one week of a new hire; lighter bars are estimated from the clock, not yet paid through payroll.

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -31,7 +32,7 @@ export default function UnappliedCash({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="unapplied-cash" aria-label="Unapplied cash">
-      <span className="muted">Unapplied cash</span>
+      <span><NewTag /><span className="muted">Unapplied cash</span></span>
       <strong style={{ fontSize: 28, color: old ? 'var(--danger, #b42318)' : undefined }}>{m(r.total)}</strong>
       <p style={{ margin: 0 }}>{r.sentence}</p>
       {r.count > 0 && (

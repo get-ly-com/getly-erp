@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -66,7 +67,7 @@ export default function IdleCashSweep({ tenant, marketRate, sofr }: { tenant: st
 
   return (
     <section className="card stack" id="idle-cash" aria-label="Idle cash sweep">
-      <span className="muted">Idle cash sweep</span>
+      <span><NewTag /><span className="muted">Idle cash sweep</span></span>
       <strong style={{ fontSize: 28 }}>{idle ? m(r.idle) : 'None idle'}</strong>
       <p style={{ margin: 0 }}>{r.sentence}</p>
       <table className="table small" aria-label="How idle cash is worked out">

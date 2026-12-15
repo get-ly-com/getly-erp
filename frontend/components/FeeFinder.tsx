@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -46,7 +47,7 @@ export default function FeeFinder({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="fee-finder" aria-labelledby="fee-finder-title">
-      <h2 id="fee-finder-title" style={{ margin: 0 }}>What moving your money costs</h2>
+      <h2 id="fee-finder-title" style={{ margin: 0 }}><NewTag />What moving your money costs</h2>
       <p style={{ margin: 0 }}>{f.sentence}</p>
 
       <div className="table-wrap"><table>

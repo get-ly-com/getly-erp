@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -49,7 +50,7 @@ export default function CustomerValueMap() {
 
   return (
     <section className="card" id="customer-value" aria-labelledby="customer-value-title">
-      <h2 id="customer-value-title" style={{ marginTop: 0 }}>What each customer is worth</h2>
+      <h2 id="customer-value-title" style={{ marginTop: 0 }}><NewTag />What each customer is worth</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Sales so far, margin over the last 12 months, and what they are projected to be worth from how often they order and
         how long they have been with you. Tiers rank customers by that projected value.

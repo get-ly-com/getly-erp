@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -50,7 +51,7 @@ export default function ChurnRadar() {
   const rows = all ? v.customers : v.customers.slice(0, SHOWN);
   return (
     <div id="churn">
-      <Card title="Churn radar" aside={<span className="muted small">
+      <Card title={<><NewTag />Churn radar</>} aside={<span className="muted small">
         {v.total} {v.total === 1 ? 'customer' : 'customers'} · {money(v.at_risk, v.base)} a year at risk
       </span>}>
         <p className="muted" style={{ marginTop: 0 }}>

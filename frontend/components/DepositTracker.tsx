@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -34,7 +35,7 @@ export default function DepositTracker({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="deposits" aria-label="Customer deposits held">
-      <span className="muted">Customer deposits held</span>
+      <span><NewTag /><span className="muted">Customer deposits held</span></span>
       <strong style={{ fontSize: 28 }}>{m(d.total_held)}</strong>
       <p style={{ margin: 0 }}>{d.sentence}</p>
       {d.unapplied > 0 && (

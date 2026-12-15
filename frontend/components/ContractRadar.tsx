@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
@@ -62,7 +63,7 @@ export default function ContractRadar() {
 
   return (
     <div id="contracts">
-      <Card title="Contract renewals" aside={<span className="muted small">
+      <Card title={<><NewTag />Contract renewals</>} aside={<span className="muted small">
         {v.total} {v.total === 1 ? 'contract needs' : 'contracts need'} a decision
       </span>}>
         <p className="muted" style={{ marginTop: 0 }}>

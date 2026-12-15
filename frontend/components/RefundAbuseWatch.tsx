@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { formatDate } from '@/lib/api';
@@ -37,7 +38,7 @@ export default function RefundAbuseWatch() {
 
   return (
     <div id="refund-abuse">
-      <Card title="Refund abuse watch" aside={<span className="muted small">Last {v.days} days · {v.refunds} refunds · {m(v.refund_amount)}</span>}>
+      <Card title={<><NewTag />Refund abuse watch</>} aside={<span className="muted small">Last {v.days} days · {v.refunds} refunds · {m(v.refund_amount)}</span>}>
         <p className="muted" style={{ marginTop: 0 }}>
           {v.sentence} Normal here is {v.company_share_pct ?? 0}% of sales refunded. A flag is a reason to look, not proof.
         </p>
