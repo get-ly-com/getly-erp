@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import LateInterestGaps from '@/components/LateInterestGaps';
 
 // Receive one customer payment across many invoices, keep what is left as credit on account,
 // spend that credit later, and charge late fees on overdue invoices (migration 871).
@@ -119,6 +120,8 @@ function ReceivePaymentApp() {
         <Stat label="Late charges to review" value={money(data.stats.fees_suggested, cur)} tone={toReview ? 'warn' : undefined}
           note={data.settings?.fee_enabled ? `${toReview} suggested, ${money(data.stats.fees_charged_12m, cur)} charged in 12 months` : 'Late fees are off'} />
       </div>
+
+      {account?.tenantId && <LateInterestGaps tenant={account.tenantId} />}
 
       <Tabs<Tab> value={tab} onChange={setTab} options={[
         { id: 'receive', label: 'Receive a payment' },
