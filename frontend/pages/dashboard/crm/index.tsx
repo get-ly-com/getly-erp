@@ -13,6 +13,7 @@ import RepScoreboard from '@/components/RepScoreboard';
 import PipelineHygiene from '@/components/PipelineHygiene';
 import ServeCostCard from '@/components/ServeCostCard';
 import SecondOrderCard from '@/components/SecondOrderCard';
+import ReorderDue from '@/components/ReorderDue';
 import { BarChart } from '@/components/ui/DataViz';
 import { ActivityChecklist, Bars, ChecklistSkeleton, RecordDrawer, StatTile, openInDrawer } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
@@ -124,6 +125,7 @@ function TodayApp() {
           <ChurnRadar />
           <ContractRadar />
           <ContactGaps />
+          <ReorderDue />
 
           <section className="card todo" ref={box} aria-labelledby="mine-title">
             <div className="section-head">
