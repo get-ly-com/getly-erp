@@ -16,6 +16,7 @@ import CreditTermsAdvisor from '@/components/CreditTermsAdvisor';
 import PaymentPlans from '@/components/PaymentPlans';
 import CustomerPaymentHabit from '@/components/CustomerPaymentHabit';
 import CreditLimitAdvisor from '@/components/CreditLimitAdvisor';
+import BadDebtProvision from '@/components/BadDebtProvision';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -29,6 +30,7 @@ function CollectionsApp() {
   const [selectedCustomerId, setSelectedCustomerId] = useState('');
   const [error, setError] = useState('');
   const [company, setCompany] = useState('');
+  const [tenantId, setTenantId] = useState('');
   const [showModal, setShowModal] = useState('');
   const [attempt, setAttempt] = useState(0);
 
@@ -42,6 +44,7 @@ function CollectionsApp() {
 
       const me = await api.get('/api/me');
       setCompany(me.tenant.name);
+      setTenantId(me.tenant.id || '');
 
       setError('');
     } catch (err: any) {
@@ -89,6 +92,8 @@ function CollectionsApp() {
       </PageHead>
 
       {error && <ErrorNotice message={error} onRetry={() => setAttempt(a => a + 1)} />}
+
+      {tenantId && <BadDebtProvision tenant={tenantId} />}
 
       <div className={k.tabsHeader}>
         <button
