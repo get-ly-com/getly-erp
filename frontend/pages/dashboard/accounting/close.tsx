@@ -11,6 +11,7 @@ import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import CloseChecklist from '@/components/CloseChecklist';
 import SelfClose from '@/components/SelfClose';
+import MonthEndCutoff from '@/components/MonthEndCutoff';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -113,6 +114,7 @@ function MonthEndClose() {
 
       <SelfClose />
       <CloseChecklist month={month} />
+      <MonthEndCutoff month={month} />
 
       {period && !closed && (tasksLeft > 0 || recsLeft > 0 || fluxLeft > 0 || stale > 0) && (
         <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
