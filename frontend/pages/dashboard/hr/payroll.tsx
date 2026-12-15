@@ -26,7 +26,6 @@ export default function Payroll() {
 function PayrollApp() {
   const account = useAccount();
   const tenant = account?.tenantId || '';
-  const tenant = useAccount()?.tenantId || '';
   const [runs, setRuns] = useState<any[] | null>(null);
   const [payroll, setPayroll] = useState<boolean | null>(null);
   const [creating, setCreating] = useState(false);
