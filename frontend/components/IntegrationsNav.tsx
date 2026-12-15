@@ -11,6 +11,8 @@ export const SECTIONS = [
   { name: 'Webhooks', path: '/dashboard/integrations' },
   { name: 'Workflows', path: '/dashboard/integrations/workflows' },
   { name: 'Connectors', path: '/dashboard/integrations/connectors' },
+  { name: 'Data sync', path: '/dashboard/integrations/sync' },
+  { name: 'Sync history', path: '/dashboard/integrations/sync-log' },
   { name: 'Import wizard', path: '/dashboard/integrations/import' },
   { name: 'Incoming webhooks', path: '/dashboard/integrations/inbound' },
   { name: 'API keys', path: '/dashboard/integrations/keys' },

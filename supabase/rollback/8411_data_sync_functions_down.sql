@@ -1,0 +1,14 @@
+select cron.unschedule('data-sync-tick') where exists (select 1 from cron.job where jobname = 'data-sync-tick');
+drop function if exists planning.sync_tick();
+drop function if exists planning.sync_record_result(uuid, jsonb);
+drop function if exists planning.sync_retry_action(uuid, uuid, text);
+drop function if exists planning.sync_conflicts_apply_rules(uuid);
+drop function if exists planning.sync_conflict_resolve(uuid, uuid, text);
+drop function if exists planning.sync_log(uuid, uuid);
+drop function if exists planning.sync_run_now(uuid, uuid);
+drop function if exists planning.sync_job_delete(uuid, uuid);
+drop function if exists planning.sync_job_save(uuid, jsonb);
+drop function if exists planning.sync_hub(uuid);
+drop function if exists planning.sync_conflict_pick(text, timestamptz, timestamptz);
+drop function if exists planning.sync_next_run(text, int, timestamptz);
+drop function if exists planning.sync_role(uuid);
