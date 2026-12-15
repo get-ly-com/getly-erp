@@ -12,6 +12,7 @@ import PayrollConfidenceNotice from '@/components/PayrollConfidenceNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import PayRunFiles from '@/components/PayRunFiles';
+import PayrollChangeBridge from '@/components/PayrollChangeBridge';
 import FilingSheets from '@/components/FilingSheets';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -167,6 +168,8 @@ function PayRunApp() {
       )}
 
       {run.status !== 'void' && <HandoffCard handoff={run.handoff} draft={draft} />}
+
+      {run.status !== 'void' && <PayrollChangeBridge runId={run.id} />}
 
       {run.lines.length === 0 ? (
         <div className="card">
