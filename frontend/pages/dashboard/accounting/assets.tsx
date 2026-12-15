@@ -6,6 +6,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import LeaseClock from '@/components/LeaseClock';
 import EmptyState from '@/components/EmptyState';
+import IdleAssetFinder from '@/components/IdleAssetFinder';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -95,6 +96,8 @@ function AssetsApp() {
         </div>
         <div className="form-actions"><button disabled={!through || busy} onClick={depreciate}>Run depreciation</button></div>
       </div>
+
+      <IdleAssetFinder />
 
       {loading ? <SkeletonTable rows={4} columns={7} /> : assets.length === 0 ? (
         <div className="card">
