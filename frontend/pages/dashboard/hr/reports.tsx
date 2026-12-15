@@ -8,6 +8,7 @@ import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import AbsencePatterns from '@/components/AbsencePatterns';
 
 // People reports for HR (hr.people_report, migration 882). Any cut of fewer than 5 people is hidden on the server,
 // so nobody can be picked out of a department, tenure band or gender group.
@@ -166,6 +167,8 @@ function ReportsApp() {
           </div>
         )}
       </div>
+
+      <AbsencePatterns />
 
       <div className="grid-2" style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
         <div className="card">
