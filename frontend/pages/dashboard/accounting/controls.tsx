@@ -14,6 +14,7 @@ import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import AfterHoursWatch from '@/components/AfterHoursWatch';
 import ManualJournalWatch from '@/components/ManualJournalWatch';
+import WriteOffWatch from '@/components/WriteOffWatch';
 
 const TABLE_NAMES: Record<string, string> = {
   invoices: 'Invoice',
@@ -162,6 +163,7 @@ function ControlsApp() {
       )}
 
       {loaded && manager && <ManualJournalWatch />}
+      {loaded && manager && <WriteOffWatch />}
 
       {!loaded ? (
         <>
