@@ -8,6 +8,7 @@ import HrNav from '@/components/HrNav';
 import PeakHourStaffing from '@/components/PeakHourStaffing';
 import { addDays, hoursText, weekStart } from '@/components/HrWork';
 import Icon from '@/components/Icon';
+import SalesPerStaffHour from '@/components/SalesPerStaffHour';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { today } from '@/lib/api';
@@ -181,6 +182,7 @@ function RotaApp() {
       )}
 
       {planner && <PeakHourStaffing />}
+      {planner && <SalesPerStaffHour />}
 
       {pendingClaims.length > 0 && (
         <div className="card">
