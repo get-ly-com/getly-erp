@@ -1,0 +1,10 @@
+select cron.unschedule('one-order-customers-daily') where exists (select 1 from cron.job where jobname = 'one-order-customers-daily');
+drop function if exists analytics.fo6980_tick(uuid);
+drop function if exists analytics.fo6980_task(uuid, uuid);
+drop function if exists analytics.fo6980_mark(uuid, uuid, text, int, text);
+drop function if exists analytics.one_order_customers(uuid, int);
+drop function if exists analytics.fo6980_scan(uuid);
+drop function if exists analytics.fo6980_stats(uuid);
+drop function if exists analytics.fo6980_days(uuid);
+drop function if exists analytics.fo6980_rules();
+drop table if exists analytics.fo6980_marks;
