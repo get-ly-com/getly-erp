@@ -7,6 +7,8 @@ export const SECTIONS = [
   { name: 'Contracts', path: '/dashboard/revenue' },
   { name: 'Waterfall', path: '/dashboard/revenue/waterfall' },
   { name: 'Orders', path: '/dashboard/revenue/orders' },
+  { name: 'Order desk', path: '/dashboard/revenue/order-desk' },
+  { name: 'Order rules', path: '/dashboard/revenue/order-rules' },
   { name: 'Fulfilment', path: '/dashboard/revenue/fulfilment' },
   { name: 'Returns', path: '/dashboard/revenue/returns' },
   { name: 'Selling prices', path: '/dashboard/revenue/selling-prices' },
