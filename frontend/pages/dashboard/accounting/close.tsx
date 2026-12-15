@@ -13,6 +13,7 @@ import CloseChecklist from '@/components/CloseChecklist';
 import SelfClose from '@/components/SelfClose';
 import AssetLedgerCard from '@/components/AssetLedgerCard';
 import DeferredRevenueRelease from '@/components/DeferredRevenueRelease';
+import StockLedgerCard from '@/components/StockLedgerCard';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -116,6 +117,7 @@ function MonthEndClose() {
 
       <SelfClose />
       <AssetLedgerCard />
+      <StockLedgerCard />
       <CloseChecklist month={month} />
       {tenantId && <DeferredRevenueRelease tenant={tenantId} />}
 
