@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -37,7 +38,7 @@ export default function BreakEvenClock({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="breakeven" aria-label="Break-even clock">
-      <span className="muted">Break-even clock</span>
+      <span><NewTag /><span className="muted">Break-even clock</span></span>
       <strong style={{ fontSize: 28, color: late ? 'var(--danger, #b42318)' : undefined }}>{big}</strong>
       <span className="muted" style={{ margin: 0 }}>{label}</span>
       <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Share of fixed costs covered"

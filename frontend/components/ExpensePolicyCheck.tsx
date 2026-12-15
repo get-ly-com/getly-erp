@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
@@ -56,7 +57,7 @@ export default function ExpensePolicyCheck({ refresh }: { refresh?: unknown }) {
   return (
     <section className="card stack" id="policy-check" aria-label="Expense policy check">
       <div className="page-head">
-        <h2>Policy check {r.open_flagged > 0 && <span className="count-pill">{r.open_flagged}</span>}</h2>
+        <h2><NewTag />Policy check {r.open_flagged > 0 && <span className="count-pill">{r.open_flagged}</span>}</h2>
         {r.can_edit && <button className="small" onClick={() => { setDraft(s); setEditing(!editing); }}>{editing ? 'Close rules' : 'Rules'}</button>}
       </div>
       {!s.is_on && <p className="muted">The check is switched off for this company.{r.can_edit ? ' Turn it on under Rules.' : ''}</p>}

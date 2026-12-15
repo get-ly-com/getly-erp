@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
@@ -34,7 +35,7 @@ function PlaceTable({ title, rows, currency, known }: { title: string; rows: Pla
   if (rows.length === 0) return null;
   return (
     <div>
-      <h4 style={{ margin: '0 0 4px' }}>{title}</h4>
+      <h4 style={{ margin: '0 0 4px' }}><NewTag />{title}</h4>
       <div className="table-wrap"><table>
         <thead><tr><th>Place</th><th className="num">Suppliers</th><th className="num">Spend</th><th className="num">Share</th></tr></thead>
         <tbody>{rows.map((p) => (

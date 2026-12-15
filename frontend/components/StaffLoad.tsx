@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -28,7 +29,7 @@ export default function StaffLoad() {
 
   return (
     <section className="card" id="staff-load">
-      <h3 style={{ marginTop: 0 }}>Staff load</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Staff load</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         Hours, days in a row, overtime and leave over the last two weeks. A high score means burnout risk; below it we say who has room to help.
       </p>

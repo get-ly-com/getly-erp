@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { formatDate } from '@/lib/api';
@@ -63,7 +64,7 @@ export default function SubscriptionLeak({ tenant }: { tenant: string }) {
 
   return (
     <div id="subscription-leak">
-      <Card title="Subscriptions" aside={<span className="muted small">{s.subscriptions ? `${m(s.per_year)} a year across ${s.subscriptions}` : 'None being charged now'}</span>}>
+      <Card title={<><NewTag />Subscriptions</>} aside={<span className="muted small">{s.subscriptions ? `${m(s.per_year)} a year across ${s.subscriptions}` : 'None being charged now'}</span>}>
         <p className="muted" style={{ marginTop: 0 }}>
           Software and services charged every month, quarter or year, from supplier bills, expenses and company cards. Check what each one is still used for.
         </p>

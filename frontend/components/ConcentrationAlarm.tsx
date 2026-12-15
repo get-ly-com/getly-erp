@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -60,7 +61,7 @@ export default function ConcentrationAlarm() {
 
   return (
     <section className="card stack" id="concentration" aria-label="Concentration alarm">
-      <span className="muted">Concentration alarm, last 12 months</span>
+      <span><NewTag /><span className="muted">Concentration alarm, last 12 months</span></span>
       {a.warnings.map((w) => <p key={w} role="alert" style={{ margin: 0, color: 'var(--danger, #b42318)' }}>{w}</p>)}
       {!a.warnings.length && <p style={{ margin: 0 }}>No single customer or supplier is above its limit.</p>}
       <SideBlock title="Biggest customer, share of sales" noun="sales" s={a.customers} cur={a.currency} />

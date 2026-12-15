@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -36,7 +37,7 @@ export default function SupplierCreditChaser({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="credit-chaser" aria-label="Supplier credit notes to chase">
-      <span className="muted">Supplier credit notes to chase</span>
+      <span><NewTag /><span className="muted">Supplier credit notes to chase</span></span>
       <strong style={{ fontSize: 28, color: late ? 'var(--danger, #b42318)' : undefined }}>{m(c.totals.waiting)} waiting</strong>
       <p style={{ margin: 0 }}>{c.sentence}</p>
       {!!rows.length && (

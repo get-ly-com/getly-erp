@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
@@ -85,7 +86,7 @@ export default function DuplicatePayStopper() {
 
   return (
     <section className="card" id="duplicates">
-      <h3 style={{ marginTop: 0 }}>Duplicate payment stopper</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Duplicate payment stopper</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         Bills and payments that look like the same thing twice: same supplier and amount, the same invoice number written differently, or the same reference.
         These are reasons to look, not proof. It warns, it does not block a payment.

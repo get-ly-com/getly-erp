@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -53,7 +54,7 @@ export default function ContactGaps() {
   const rows = all ? v.customers : v.customers.slice(0, SHOWN);
   return (
     <div id="relationship-gaps">
-      <Card title="Relationship gaps" aside={<span className="muted small">
+      <Card title={<><NewTag />Relationship gaps</>} aside={<span className="muted small">
         {v.total} {v.total === 1 ? 'customer' : 'customers'} · {money(v.exposed, v.base)} a year with no recent contact
       </span>}>
         <p className="muted" style={{ marginTop: 0 }}>

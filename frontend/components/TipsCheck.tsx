@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -39,7 +40,7 @@ export default function TipsCheck({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="tips-check" aria-label="Tips check">
-      <h2 style={{ margin: 0 }}>Tips check</h2>
+      <h2 style={{ margin: 0 }}><NewTag />Tips check</h2>
       <p style={{ margin: 0 }}>{c.sentence}</p>
       <div className="table-wrap">
         <table>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -35,7 +36,7 @@ export default function HireOrNot() {
 
   return (
     <section className="card" id="hire-or-not">
-      <h3 style={{ marginTop: 0 }}>Hire or not</h3>
+      <h3 style={{ marginTop: 0 }}><NewTag />Hire or not</h3>
       <p className="muted" style={{ marginTop: 0 }}>
         For each team: what overtime and declined work cost a month over the last 3 months, against the full cost of one more person.
         Hiring pays when the first is bigger than the second, month after month.

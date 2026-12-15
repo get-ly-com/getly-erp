@@ -8,6 +8,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import PriceAutopilot from '@/components/PriceAutopilot';
+import PriceFit from '@/components/PriceFit';
 import PriceElasticity from '@/components/PriceElasticity';
 import SuggestedPrices from '@/components/SuggestedPrices';
 import SegmentPrices from '@/components/SegmentPrices';
@@ -60,6 +61,7 @@ function Pricing() {
       {account?.tenantId && <BelowCostSales tenant={account.tenantId} />}
       {account?.tenantId && <SuggestedPrices canApply={!!account?.isManager} />}
       {account?.tenantId && <PriceAutopilot />}
+      {account?.tenantId && <PriceFit />}
       {account?.tenantId && <PriceElasticity />}
       {account?.tenantId && <SegmentPrices canApply={!!account?.isManager} />}
       {account?.tenantId && <PriceConsistency />}

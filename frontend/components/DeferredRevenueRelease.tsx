@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { rpc } from '@/lib/db';
@@ -37,7 +38,7 @@ export default function DeferredRevenueRelease({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="deferred-revenue" aria-label="Deferred revenue release">
-      <span className="muted">Deferred revenue release</span>
+      <span><NewTag /><span className="muted">Deferred revenue release</span></span>
       <strong style={{ fontSize: 28 }}>{m(r.deferred)}</strong>
       <span className="muted" style={{ margin: 0 }}>
         still to defer today, from {r.invoices} {r.invoices === 1 ? 'invoice' : 'invoices'} booked fully as revenue on the invoice date

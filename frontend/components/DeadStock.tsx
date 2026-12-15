@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { rpc } from '@/lib/db';
@@ -39,7 +40,7 @@ export default function DeadStock() {
   return (
     <section className="card stack" id="dead-stock" aria-label="Dead stock clearance">
       <div className="row-actions" style={{ justifyContent: 'space-between' }}>
-        <span className="muted">Dead stock clearance</span>
+        <span><NewTag /><span className="muted">Dead stock clearance</span></span>
         {d.items.length > SHOWN && (
           <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all}>{all ? 'Show less' : `Show all ${d.items.length}`}</button>
         )}

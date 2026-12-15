@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -39,7 +40,7 @@ export default function UtilityCost({ tenant }: { tenant: string }) {
   return (
     <section className="card stack" id="utility-cost" aria-label="Utility cost per location">
       <div>
-        <h2 style={{ margin: 0 }}>Utility cost per location</h2>
+        <h2 style={{ margin: 0 }}><NewTag />Utility cost per location</h2>
         <span className="muted">{monthName(v.month)}: electricity, water, gas, internet and phone</span>
       </div>
       <p style={{ margin: 0 }}>{v.sentence}</p>

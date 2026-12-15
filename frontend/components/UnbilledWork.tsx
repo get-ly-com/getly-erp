@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -37,7 +38,7 @@ export default function UnbilledWork({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="unbilled" aria-label="Unbilled work">
-      <span className="muted">Unbilled work</span>
+      <span><NewTag /><span className="muted">Unbilled work</span></span>
       <strong style={{ fontSize: 28, color: r.late_count > 0 ? 'var(--warn, #b54708)' : undefined }}>{m(r.total)}</strong>
       <p style={{ margin: 0 }}>{r.sentence}</p>
       <p className="muted" style={{ margin: 0 }}>

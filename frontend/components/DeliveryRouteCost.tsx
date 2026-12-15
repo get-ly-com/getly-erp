@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { amount } from '@/components/ShopNav';
@@ -61,7 +62,7 @@ export default function DeliveryRouteCost({ tenant, canEdit }: { tenant: string;
 
   return (
     <section className="card stack" id="delivery-cost" aria-label="Delivery cost against delivery fee">
-      <span className="muted">Delivery cost, last {c.days} days</span>
+      <span><NewTag /><span className="muted">Delivery cost, last {c.days} days</span></span>
       <strong style={{ fontSize: 28, color: t.gap < 0 ? 'var(--danger, #b42318)' : undefined }}>
         {c.status === 'needs_cost' ? 'Cost not set' : `${t.gap < 0 ? 'Losing ' : 'Keeping '}${amount(Math.abs(t.gap), cur)}`}
       </strong>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -31,7 +32,7 @@ export default function FreeGoodsCost({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="free-goods" aria-label="Free goods and samples cost">
-      <span className="muted">Free goods and samples, last {r.days} days</span>
+      <span><NewTag /><span className="muted">Free goods and samples, last {r.days} days</span></span>
       <strong style={{ fontSize: 28 }}>{m(r.totals.cost)}</strong>
       <span className="muted" style={{ margin: 0 }}>Stock cost of {r.totals.lines} free line{r.totals.lines === 1 ? '' : 's'}, worth {m(r.totals.retail)} at list price</span>
       <p style={{ margin: 0 }}>{r.sentence}</p>

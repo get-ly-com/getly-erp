@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -37,7 +38,7 @@ export default function AfterHoursWatch({ tenant }: { tenant?: string }) {
 
   return (
     <div className="card stack" id="after-hours" aria-label="After-hours activity">
-      <h2>After-hours activity</h2>
+      <h2><NewTag />After-hours activity</h2>
       <p style={{ margin: 0 }}>{w.sentence}</p>
       {!!w.people.length && (
         <div className="table-wrap">

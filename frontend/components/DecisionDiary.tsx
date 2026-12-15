@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -69,7 +70,7 @@ export default function DecisionDiary() {
 
   return (
     <div id="diary">
-      <Card title="Decision diary" aside={<span className="muted small">
+      <Card title={<><NewTag />Decision diary</>} aside={<span className="muted small">
         {r.reviewed ? `${r.worked} of ${r.reviewed} looked-back decisions worked` : 'Write down a decision, look back later'}
       </span>}>
         <p className="muted" style={{ marginTop: 0 }}>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -42,7 +43,7 @@ export default function StockCostDrift() {
   return (
     <section className="card stack" id="cost-drift" aria-label="Stock cost drift">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <strong>Stock cost drift</strong>
+        <NewTag /><strong>Stock cost drift</strong>
         <label className="muted small">Flag a difference of{' '}
           <select value={pct} onChange={(e) => setPct(Number(e.target.value))} aria-label="Cost difference to flag">
             {THRESHOLDS.map((t) => <option key={t} value={t}>{t}% or more</option>)}

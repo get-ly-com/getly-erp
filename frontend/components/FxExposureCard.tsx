@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -34,7 +35,7 @@ export default function FxExposureCard({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="fx-exposure" aria-label="FX exposure">
-      <h2>FX exposure</h2>
+      <h2><NewTag />FX exposure</h2>
       <p style={{ margin: 0, color: x.material ? 'var(--danger, #b42318)' : undefined }}>{x.sentence}</p>
       <div role="group" aria-label="Size of the rate move">
         {SHOCKS.map((s) => (

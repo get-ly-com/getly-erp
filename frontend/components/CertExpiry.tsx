@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { formatDate } from '@/lib/api';
@@ -34,7 +35,7 @@ export default function CertExpiry({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="certs" aria-label="Training and certificate expiry">
-      <span className="muted">Training and certificate expiry</span>
+      <span><NewTag /><span className="muted">Training and certificate expiry</span></span>
       <p style={{ margin: 0, color: bad ? 'var(--danger, #b42318)' : undefined }}>{d.sentence}</p>
 
       <div className="stats">

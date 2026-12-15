@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -62,7 +63,7 @@ export default function SecondOrderCard() {
   const current = SPLITS.find((s) => s.key === split)!;
   return (
     <div id="second-order">
-      <Card title="Second orders" aside={<span className="muted small">
+      <Card title={<><NewTag />Second orders</>} aside={<span className="muted small">
         {v.new_customers} new {v.new_customers === 1 ? 'customer' : 'customers'} in 12 months
         {v.rate !== null ? ` · ${Math.round(v.rate)}% came back` : ''}
       </span>}>

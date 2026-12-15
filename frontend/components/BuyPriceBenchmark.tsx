@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
@@ -41,7 +42,7 @@ export default function BuyPriceBenchmark() {
 
   return (
     <section className="card stack" id="buy-price" aria-label="Purchase price benchmark">
-      <h3 style={{ margin: 0 }}>Same item, different supplier prices</h3>
+      <h3 style={{ margin: 0 }}><NewTag />Same item, different supplier prices</h3>
       {s.items_flagged === 0 ? (
         <p className="muted" style={{ margin: 0 }}>
           {s.items_compared} item{s.items_compared === 1 ? '' : 's'} bought from more than one supplier in the last 12 months, and the prices are within 2% of each other.

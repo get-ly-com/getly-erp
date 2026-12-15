@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { rpc } from '@/lib/db';
@@ -37,7 +38,7 @@ export default function AuditReadiness({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="audit-ready" aria-label="Audit readiness">
-      <span className="muted">Audit readiness</span>
+      <span><NewTag /><span className="muted">Audit readiness</span></span>
       <strong style={{ fontSize: 28, color: late ? 'var(--danger, #b42318)' : undefined }}>{d.score} out of 100</strong>
       <span className="muted" style={{ margin: 0 }}>
         {d.grade}

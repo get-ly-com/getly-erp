@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
@@ -55,7 +56,7 @@ export default function LawRadar() {
   return (
     <section id="radar" className="card">
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <strong>Tax and law radar</strong>
+        <strong><NewTag />Tax and law radar</strong>
         <span className="muted small">{mine.length ? `${mine.length} coming that applies to you` : 'Nothing coming that applies to you'}</span>
       </div>
       <p className="muted" style={{ marginTop: 4 }}>

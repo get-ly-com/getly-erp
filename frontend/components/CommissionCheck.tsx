@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -39,7 +40,7 @@ export default function CommissionCheck({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="commission-check" aria-label="Commission check">
-      <span className="muted">Commission check · statements since {formatDate(c.from)}</span>
+      <span><NewTag /><span className="muted">Commission check · statements since {formatDate(c.from)}</span></span>
       <strong style={{ fontSize: 22, color: bad ? 'var(--danger, #b42318)' : 'var(--ok, #067647)' }}>
         {bad ? 'Paid commission does not match the rules' : 'Statements match the rules'}
       </strong>

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { rpc } from '@/lib/db';
@@ -34,7 +35,7 @@ export default function OwnerPayPlanner() {
 
   return (
     <div id="owner-pay">
-      <Card title="Owner pay planner" aside={<span className="muted small">Only you can see this</span>}>
+      <Card title={<><NewTag />Owner pay planner</>} aside={<span className="muted small">Only you can see this</span>}>
         <div className="stack">
           <div>
             <span className="muted small">Safe to take out this month</span>

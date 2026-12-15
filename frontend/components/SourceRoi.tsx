@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -39,7 +40,7 @@ export default function SourceRoi() {
 
   return (
     <section className="card" id="source-roi" aria-labelledby="source-roi-title">
-      <h2 id="source-roi-title" style={{ marginTop: 0 }}>Which lead sources pay</h2>
+      <h2 id="source-roi-title" style={{ marginTop: 0 }}><NewTag />Which lead sources pay</h2>
       <p style={{ marginTop: 0 }}>{d.sentence}</p>
       <p className="muted small">
         Leads from the last 12 months, followed to the money their customers have paid. Customers you already had before the lead

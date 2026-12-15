@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -47,7 +48,7 @@ export default function CreditLimitAdvisor({ onApplied }: { onApplied?: () => vo
 
   return (
     <section className="card" id="credit-limit" aria-labelledby="credit-limit-title">
-      <h2 id="credit-limit-title" style={{ marginTop: 0 }}>Suggested credit limits</h2>
+      <h2 id="credit-limit-title" style={{ marginTop: 0 }}><NewTag />Suggested credit limits</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Sized from each customer&apos;s monthly sales and how long they really take to pay. Customers need at least 3 payments in
         the last 12 months before a limit is suggested. Applying changes the credit limit only.

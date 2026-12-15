@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
@@ -74,7 +75,7 @@ export default function WeeklyLetter() {
 
   return (
     <div id="letter">
-      <Card title="Your weekly letter" aside={<span className="muted small">
+      <Card title={<><NewTag />Your weekly letter</>} aside={<span className="muted small">
         {shown ? `Week of ${formatDate(shown.week_start)}` : 'Arrives every Monday'}
       </span>}>
         {!shown ? (

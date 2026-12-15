@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -41,7 +42,7 @@ export default function VatReclaimFinder({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="vat-reclaim" aria-label="VAT reclaim finder">
-      <span className="muted">VAT reclaim finder</span>
+      <span><NewTag /><span className="muted">VAT reclaim finder</span></span>
       <strong style={{ fontSize: 28 }}>{m(f.total_at_stake ?? 0)} at stake</strong>
       <span className="muted" style={{ margin: 0 }}>
         {f.from ? `${formatDate(f.from)} to ${formatDate(f.to ?? f.from)}` : 'Last 3 months'}{f.rate ? `, usual rate ${f.rate}%` : ''}

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -34,7 +35,7 @@ export default function AssetLedgerCard({ tenant = '' }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="asset-ledger" aria-label="Asset register against the ledger">
-      <span className="muted">Asset register against the ledger</span>
+      <span><NewTag /><span className="muted">Asset register against the ledger</span></span>
       <strong style={{ color: bad ? 'var(--danger, #b42318)' : 'var(--ok, #067647)' }}>
         {bad ? `${r.differing_classes} of ${r.class_count} asset classes differ` : 'Register and ledger agree'}
       </strong>

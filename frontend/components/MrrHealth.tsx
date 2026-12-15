@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 // Recurring revenue health (migration 5970): MRR by month with new, expansion, contraction and churn, failed payments,
 // net revenue retention and the biggest recent cancellations. Built from the subscription ledger (billing.events).
 // Owners, admins and accountants only. Hides itself for anyone else, for a company with no subscriptions,
@@ -47,7 +48,7 @@ export default function MrrHealth() {
   return (
     <section className="card" id="mrr-health" aria-labelledby="mrr-health-title" style={{ display: 'grid', gap: 12 }}>
       <div className={s.panelHead}>
-        <h2 id="mrr-health-title" style={{ margin: 0, fontSize: 'var(--text-md)' }}>Recurring revenue health</h2>
+        <h2 id="mrr-health-title" style={{ margin: 0, fontSize: 'var(--text-md)' }}><NewTag />Recurring revenue health</h2>
         <span className="muted small">Month by month, from every subscription change, including subscribe and save</span>
       </div>
       <p style={{ margin: 0 }}>{d.sentence}</p>

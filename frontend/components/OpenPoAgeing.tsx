@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { rpc } from '@/lib/db';
@@ -44,7 +45,7 @@ export default function OpenPoAgeing() {
 
   return (
     <section className="card stack" id="open-po-ageing" aria-label="Open purchase order ageing">
-      <strong>Open orders past their date</strong>
+      <NewTag /><strong>Open orders past their date</strong>
       <p className="muted small" style={{ margin: 0 }}>
         Approved orders that are past the date the supplier promised (or the expected date) and not fully received. Value is what is
         still outstanding at the order price, before tax. Orders with no date are listed once they have been open for over 30 days.

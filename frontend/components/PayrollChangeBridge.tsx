@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/api';
@@ -60,7 +61,7 @@ export default function PayrollChangeBridge({ runId }: { runId: string }) {
       )}
       {b.movers.length > 0 && (
         <>
-          <span className="muted">People whose pay moved most</span>
+          <span><NewTag /><span className="muted">People whose pay moved most</span></span>
           <ul style={{ margin: 0, paddingLeft: 18 }}>
             {b.movers.slice(0, 5).map((m) => (
               <li key={m.employee_id}>{m.name || 'Unnamed'}: {signed(Number(m.change), cur)} <span className="muted">({REASON[m.reason] || m.reason})</span></li>

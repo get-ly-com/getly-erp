@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -45,7 +46,7 @@ export default function CreditNoteRatio({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="credit-note-ratio" aria-label="Credit note ratio">
-      <span className="muted">Credit note ratio, last {d.days} days</span>
+      <span><NewTag /><span className="muted">Credit note ratio, last {d.days} days</span></span>
       <strong style={{ fontSize: 28, color: d.flagged > 0 ? 'var(--danger, #b42318)' : undefined }}>
         {d.ratio_pct != null ? `${d.ratio_pct}%` : 'n/a'}
       </strong>

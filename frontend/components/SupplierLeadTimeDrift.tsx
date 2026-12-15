@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 
@@ -36,7 +37,7 @@ export default function SupplierLeadTimeDrift() {
 
   return (
     <section className="card stack" id="lead-time" aria-label="Supplier lead time drift">
-      <strong>Supplier lead time drift</strong>
+      <NewTag /><strong>Supplier lead time drift</strong>
       <p className="muted small" style={{ margin: 0 }}>
         Real days from order to first delivery over the last 90 days, against the lead time set on the supplier (or, if none is set,
         their deliveries from 3 to 12 months ago). Needs 3 recent deliveries and a gap of 2 days and 20% or more.

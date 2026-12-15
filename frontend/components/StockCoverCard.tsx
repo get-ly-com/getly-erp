@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAccount } from '@/components/AppShell';
@@ -42,7 +43,7 @@ export default function StockCoverCard() {
 
   return (
     <section className="card stack" id="stock-cover" aria-label="Stock cover days">
-      <span className="muted">Stock cover days</span>
+      <span><NewTag /><span className="muted">Stock cover days</span></span>
       <p style={{ margin: 0 }}>{c.sentence}</p>
 
       {c.running_out.length > 0 && (

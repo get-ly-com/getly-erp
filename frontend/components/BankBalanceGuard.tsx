@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -60,7 +61,7 @@ export default function BankBalanceGuard({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="bank-guard" aria-label="Bank balance guard">
-      <span className="muted">Bank balance guard</span>
+      <span><NewTag /><span className="muted">Bank balance guard</span></span>
       <strong style={{ fontSize: 18, color: bad ? 'var(--danger, #b42318)' : undefined }}>{g.headline}</strong>
 
       {!!g.transfers.length && (

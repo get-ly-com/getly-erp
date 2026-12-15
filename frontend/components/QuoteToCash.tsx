@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 
@@ -60,7 +61,7 @@ export default function QuoteToCash() {
   const slowName = d.slowest ? NAMES[d.slowest.step] : null;
   return (
     <section className="card" id="quote-to-cash" aria-labelledby="quote-to-cash-title">
-      <h2 id="quote-to-cash-title" style={{ marginTop: 0 }}>How fast a won quote turns into cash</h2>
+      <h2 id="quote-to-cash-title" style={{ marginTop: 0 }}><NewTag />How fast a won quote turns into cash</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Median days for each step, over the {t.won} quotes won in the last {d.months} months. A quote counts in a step only when both ends
         are recorded (a quote with no order or no delivery skips those steps). A trend compares steps finished in the last {d.window_days} days

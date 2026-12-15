@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -41,7 +42,7 @@ export default function PeakHourStaffing({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="peak-staff" aria-label="Peak hour staffing">
-      <h3 style={{ margin: 0 }}>Peak hour staffing</h3>
+      <h3 style={{ margin: 0 }}><NewTag />Peak hour staffing</h3>
       <p style={{ margin: 0 }}>{p.sentence}</p>
       <p className="muted small" style={{ margin: 0 }}>
         Average of the last {p.weeks} weeks ({p.from} to {p.to}). Sales are register sales; people are rostered shifts. The company averages {m(p.avg_sales_per_staff_hour)} of sales per staff hour.

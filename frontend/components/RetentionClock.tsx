@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
@@ -62,7 +63,7 @@ export default function RetentionClock() {
                     </span>
                   ) : (
                     <>
-                      {r.years == null ? <span className="muted">Not set</span> : <strong>{r.years} years</strong>}
+                      {r.years == null ? <span><NewTag /><span className="muted">Not set</span></span> : <strong>{r.years} years</strong>}
                       {r.source === 'company' && <span className="muted small"> (your setting{r.country_years ? `, country rule ${r.country_years}` : ''})</span>}
                       {r.basis && <div className="muted small">{r.basis}</div>}
                       <div className="small">

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -36,7 +37,7 @@ export default function SeasonPrep({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="season-prep" aria-label="Season prep">
-      <span className="muted">Season prep</span>
+      <span><NewTag /><span className="muted">Season prep</span></span>
       <strong style={{ fontSize: 22 }}>
         {p.status === 'in_season' ? 'Busy stretch on now' : `Busy stretch from ${day(p.window.start)}`}
       </strong>

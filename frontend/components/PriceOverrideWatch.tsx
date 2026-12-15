@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -30,7 +31,7 @@ export default function PriceOverrideWatch({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="price-overrides" aria-label="Price override watch">
-      <span className="muted">Price override watch · last {w.days} days</span>
+      <span><NewTag /><span className="muted">Price override watch · last {w.days} days</span></span>
       <strong style={{ fontSize: 28 }}>{m(w.given)} given away</strong>
       <p style={{ margin: 0 }}>{w.sentence}</p>
       {!!w.by_user.length && (

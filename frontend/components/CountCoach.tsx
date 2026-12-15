@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -57,7 +58,7 @@ export default function CountCoach({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="count-coach" aria-label="Stock count coach">
-      <span className="muted">Stock count coach</span>
+      <span><NewTag /><span className="muted">Stock count coach</span></span>
       <strong style={{ fontSize: 22 }}>{plan.listed === 0 ? 'Nothing to count today' : `Count ${plan.listed} ${plan.listed === 1 ? 'item' : 'items'} today`}</strong>
       <p style={{ margin: 0 }}>{c.sentence}</p>
 

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { rpc } from '@/lib/db';
@@ -53,7 +54,7 @@ export default function LabourCostPct() {
 
   return (
     <div id="labour-pct">
-      <Card title="Labour cost by location" aside={<span className="muted small">staff cost as % of sales, last 12 months</span>}>
+      <Card title={<><NewTag />Labour cost by location</>} aside={<span className="muted small">staff cost as % of sales, last 12 months</span>}>
         <p style={{ marginTop: 0 }}>
           Whole company, last 3 months: <b>{v.company.last3_pct ?? '-'}%</b> of sales goes on staff
           {v.company.prior3_pct != null ? <span className="muted"> (the 3 months before: {v.company.prior3_pct}%)</span> : null}.

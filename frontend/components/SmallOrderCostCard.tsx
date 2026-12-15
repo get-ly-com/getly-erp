@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 
@@ -49,7 +50,7 @@ export default function SmallOrderCostCard({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="small-orders" aria-label="Small order cost">
-      <span className="muted">Small order cost · last {d.days} days</span>
+      <span><NewTag /><span className="muted">Small order cost · last {d.days} days</span></span>
       <strong style={{ fontSize: 24, color: t.losing_orders > 0 ? 'var(--danger, #b42318)' : undefined }}>
         {t.losing_orders > 0 ? `${m(t.margin_lost)} lost on ${t.losing_orders} small orders` : 'No order lost money on handling'}
       </strong>

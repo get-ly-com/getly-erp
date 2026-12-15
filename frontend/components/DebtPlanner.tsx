@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { money, shortDay } from '@/lib/treasury';
@@ -47,7 +48,7 @@ export default function DebtPlanner({ tenant, sofr }: { tenant: string; sofr: nu
 
   return (
     <section className="card stack" id="debt-plan" aria-label="Debt payoff planner">
-      <span className="muted">Debt payoff planner</span>
+      <span><NewTag /><span className="muted">Debt payoff planner</span></span>
       <p style={{ margin: 0 }}><strong>{r.sentence}</strong></p>
       <div className="table-wrap">
         <table>

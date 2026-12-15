@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -55,7 +56,7 @@ export default function ServeCostCard() {
 
   return (
     <section className="card" id="serve-cost" aria-labelledby="serve-cost-title">
-      <h2 id="serve-cost-title" style={{ marginTop: 0 }}>What each customer earns after service</h2>
+      <h2 id="serve-cost-title" style={{ marginTop: 0 }}><NewTag />What each customer earns after service</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Last 12 months. Margin at list price, minus discounts, returns, support tickets, delivery, waiting for payment and written-off
         debt. Shared overheads are not split across customers here.

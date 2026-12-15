@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 // Project Profit Guard (migration 5860): active projects whose cost is running ahead of the work done, with the driver.
 // Rules only, no AI. Managers only (it shows costs); hides itself for anyone else, before 5860 is applied, or when
 // every project is on track or cannot be judged.
@@ -36,7 +37,7 @@ export default function ProjectProfitGuard({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="profit-guard" aria-label="Project profit guard">
-      <span className="muted">Project profit guard</span>
+      <span><NewTag /><span className="muted">Project profit guard</span></span>
       <strong style={{ fontSize: 20 }}>
         {flagged ? `${flagged} project${flagged === 1 ? '' : 's'} spending faster than the work is getting done` : `${g.counts.watch} to watch, none at risk`}
       </strong>

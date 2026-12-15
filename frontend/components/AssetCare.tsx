@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -40,7 +41,7 @@ export default function AssetCare({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="assetcare" aria-label="Asset care">
-      <span className="muted">Asset care</span>
+      <span><NewTag /><span className="muted">Asset care</span></span>
       <p style={{ margin: 0 }}>{c.sentence}</p>
 
       {!!c.due.length && (

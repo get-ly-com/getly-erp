@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
@@ -37,7 +38,7 @@ export default function PayrollWatchCard({ tenant, runId, link }: { tenant: stri
   return (
     <section className="card stack" id="payroll-watch" aria-label="Payroll watch">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <strong>Payroll watch</strong>
+        <NewTag /><strong>Payroll watch</strong>
         <label className="muted">Flag pay changes over{' '}
           <select value={pct} onChange={(e) => setPct(Number(e.target.value))} aria-label="Pay change limit in percent">
             {LIMITS.map((l) => <option key={l} value={l}>{l}%</option>)}

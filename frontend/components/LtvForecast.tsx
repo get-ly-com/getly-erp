@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -40,7 +41,7 @@ export default function LtvForecast() {
 
   return (
     <section className="card" id="ltv-forecast" aria-labelledby="ltv-forecast-title">
-      <h2 id="ltv-forecast-title" style={{ marginTop: 0 }}>What your customers will bring in over the next 12 months</h2>
+      <h2 id="ltv-forecast-title" style={{ marginTop: 0 }}><NewTag />What your customers will bring in over the next 12 months</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         From {formatDate(f.from)} to {formatDate(f.to)}, worked out per customer from how often they order, how much they spend each
         time and how long it has been since their last order. It counts the customers you already have, so anything on top has to come

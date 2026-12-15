@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
@@ -57,7 +58,7 @@ export default function WhatsAppDoor() {
 
   return (
     <section className="card stack" id="whatsapp">
-      <h3 style={{ margin: 0 }}>Run jobs from WhatsApp</h3>
+      <h3 style={{ margin: 0 }}><NewTag />Run jobs from WhatsApp</h3>
       <p className="muted" style={{ margin: 0 }}>
         Send a WhatsApp to the company number and the job updates itself: time on site, parts from your van, the invoice draft.
         Messages from phones that aren’t linked are ignored.

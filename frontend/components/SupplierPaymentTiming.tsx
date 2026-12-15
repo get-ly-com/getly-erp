@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -37,7 +38,7 @@ export default function SupplierPaymentTiming() {
   const day = (v: number | null) => (v === null || v === undefined ? '-' : `${Math.round(v)} day${Math.round(v) === 1 ? '' : 's'}`);
   return (
     <section className="card" id="pay-timing" aria-labelledby="pay-timing-title">
-      <h2 id="pay-timing-title" style={{ marginTop: 0 }}>When we pay suppliers</h2>
+      <h2 id="pay-timing-title" style={{ marginTop: 0 }}><NewTag />When we pay suppliers</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Payments in the last {t.window_days} days against each bill&apos;s due date. &quot;Early&quot; means {t.early_days} or more days
         before the due date (payments inside a supplier&apos;s early-payment discount window are not counted).

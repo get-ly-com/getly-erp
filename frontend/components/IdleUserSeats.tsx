@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -26,7 +27,7 @@ export default function IdleUserSeats({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="idle-seats" aria-label="Idle user seats">
-      <span className="muted">Idle user seats</span>
+      <span><NewTag /><span className="muted">Idle user seats</span></span>
       <strong style={{ fontSize: 20 }}>
         {d.remove_count > 0 ? `${d.remove_count} ${d.remove_count === 1 ? 'person' : 'people'} could be removed` : 'Nobody needs removing yet'}
       </strong>

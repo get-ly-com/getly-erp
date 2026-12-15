@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { rpc } from '@/lib/db';
@@ -55,7 +56,7 @@ export default function RevenuePerEmployee() {
 
   return (
     <div id="revenue-per-employee">
-      <Card title="Revenue per employee" aside={<span className="muted small">per head per month, last 12 months</span>}>
+      <Card title={<><NewTag />Revenue per employee</>} aside={<span className="muted small">per head per month, last 12 months</span>}>
         <p style={{ marginTop: 0 }}>
           Whole company, last 3 months: <b>{m(co.last3_rev_per_head)}</b> revenue and <b>{m(co.last3_gp_per_head)}</b> gross profit per head a month
           {co.prior3_rev_per_head != null ? <span className="muted"> (the 3 months before: {m(co.prior3_rev_per_head)}, {pct(co.change_pct)})</span> : null}.

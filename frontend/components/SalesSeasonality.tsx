@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -45,7 +46,7 @@ export default function SalesSeasonality({ tenant }: { tenant?: string }) {
 
   return (
     <section className="card stack" id="seasonality" aria-label="Sales seasonality index">
-      <span className="muted">Sales seasonality by category</span>
+      <span><NewTag /><span className="muted">Sales seasonality by category</span></span>
       <strong style={{ fontSize: 18 }}>{r.sentence}</strong>
       <div style={{ overflowX: 'auto' }}>
         <table className="table" style={{ width: '100%' }}>

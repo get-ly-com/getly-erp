@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -31,7 +32,7 @@ export default function MissingMonthlyBills({ tenant }: { tenant: string }) {
 
   return (
     <section className="card stack" id="missing-bills" aria-label="Missing monthly bills">
-      <span className="muted">Missing monthly bills</span>
+      <span><NewTag /><span className="muted">Missing monthly bills</span></span>
       <strong style={{ fontSize: 22 }}>{d.count} supplier{d.count === 1 ? '' : 's'} not billed yet, about {m(d.expected_total)}</strong>
       <p className="muted" style={{ margin: 0 }}>{d.sentence} Enter them, or note them for month-end, so costs are not understated.</p>
       <ul style={{ margin: 0, paddingLeft: 18 }}>

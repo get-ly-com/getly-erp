@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { api, formatDate, today } from '@/lib/api';
@@ -62,7 +63,7 @@ export default function QuoteChase({ tenant }: { tenant: string }) {
   return (
     <section className="card stack" id="quote-chase" aria-label="Quote follow-up timer">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
-        <span className="muted">Quote follow-up timer</span>
+        <span><NewTag /><span className="muted">Quote follow-up timer</span></span>
         <Segmented label="Days without a follow-up" value={n} onChange={setN} size="sm"
           options={DAYS.map((d) => ({ value: String(d), label: `${d} days` }))} />
       </div>

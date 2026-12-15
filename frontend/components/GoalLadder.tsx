@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -58,7 +59,7 @@ export default function GoalLadder() {
 
   return (
     <div id="goal-ladder">
-      <Card title="Goal ladder" aside={<span className="muted small">A yearly goal, split into months and weeks</span>}>
+      <Card title={<><NewTag />Goal ladder</>} aside={<span className="muted small">A yearly goal, split into months and weeks</span>}>
         <p className="muted" style={{ marginTop: 0 }}>
           Set what you want for the year. We split it into monthly and weekly targets and tell you early if you are behind pace.
         </p>

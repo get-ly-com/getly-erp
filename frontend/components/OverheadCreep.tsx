@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { rpc } from '@/lib/db';
@@ -36,7 +37,7 @@ export default function OverheadCreep() {
 
   return (
     <div id="overhead-creep">
-      <Card title="Overhead creep" aside={<span className="muted small">Last 12 months against the 12 before</span>}>
+      <Card title={<><NewTag />Overhead creep</>} aside={<span className="muted small">Last 12 months against the 12 before</span>}>
         <div className="stack" style={{ gap: 8 }}>
           {c.creep_count > 0 && (
             <strong style={{ fontSize: 28, color: 'var(--danger, #b42318)' }}>{m(c.creep_gap)} <span className="muted small" style={{ fontWeight: 400 }}>more than sales growth explains</span></strong>

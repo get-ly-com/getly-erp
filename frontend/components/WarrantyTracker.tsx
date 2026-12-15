@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -45,7 +46,7 @@ export default function WarrantyTracker({ tenant }: { tenant?: string }) {
     <section className="card stack" id="warranty" aria-label="Warranty tracker">
       <div className="section-head">
         <div>
-          <h2 style={{ margin: 0 }}>Warranty tracker</h2>
+          <h2 style={{ margin: 0 }}><NewTag />Warranty tracker</h2>
           <p className="muted" style={{ margin: 0 }}>{t.sentence}</p>
         </div>
       </div>

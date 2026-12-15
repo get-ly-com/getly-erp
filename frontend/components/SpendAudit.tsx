@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -86,7 +87,7 @@ export default function SpendAudit() {
 
   return (
     <div id="spend">
-      <Card title="Repeating costs" aside={<span className="muted small">
+      <Card title={<><NewTag />Repeating costs</>} aside={<span className="muted small">
         {s.items ? `${money(s.per_year, v.base)} a year across ${s.items}` : 'Nothing repeating found yet'}
       </span>}>
         <p className="muted" style={{ marginTop: 0 }}>

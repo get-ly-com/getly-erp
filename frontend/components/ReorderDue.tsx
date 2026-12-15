@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { Card } from '@/components/PlanningKit';
 import { toast } from '@/components/Toast';
@@ -49,7 +50,7 @@ export default function ReorderDue() {
   const rows = all ? v.customers : v.customers.slice(0, SHOWN);
   return (
     <div id="reorder-due">
-      <Card title="Customers due to reorder" aside={<span className="muted small">
+      <Card title={<><NewTag />Customers due to reorder</>} aside={<span className="muted small">
         {v.total} {v.total === 1 ? 'customer' : 'customers'} · about {money(v.at_risk, v.base)} waiting
       </span>}>
         <p className="muted" style={{ marginTop: 0 }}>

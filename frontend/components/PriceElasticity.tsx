@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { formatDate, money } from '@/lib/api';
@@ -35,7 +36,7 @@ export default function PriceElasticity() {
   const rows = all ? d.can_rise : d.can_rise.slice(0, SHOWN);
   return (
     <section className="card stack" id="elasticity" aria-label="Price elasticity finder">
-      <h2 style={{ margin: 0 }}>Which items can take a price rise</h2>
+      <h2 style={{ margin: 0 }}><NewTag />Which items can take a price rise</h2>
       <p style={{ margin: 0 }}>{d.sentence}</p>
       <p className="muted" style={{ margin: 0 }}>
         Units a week in the {d.rules.weeks} weeks before each price change against the {d.rules.weeks} weeks after, last 24 months. A reading needs at least{' '}

@@ -1,3 +1,4 @@
+import NewTag from '@/components/NewTag';
 import { useCallback, useEffect, useState } from 'react';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -51,7 +52,7 @@ export default function CreditTermsAdvisor({ onApplied }: { onApplied?: () => vo
 
   return (
     <section className="card" id="credit-terms" aria-labelledby="credit-terms-title">
-      <h2 id="credit-terms-title" style={{ marginTop: 0 }}>Suggested credit terms and limits</h2>
+      <h2 id="credit-terms-title" style={{ marginTop: 0 }}><NewTag />Suggested credit terms and limits</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Based on how each customer has actually paid over the last two years. Customers need at least 3 paid invoices before a
         suggestion is made. Applying changes the customer&apos;s payment terms and credit limit only.
