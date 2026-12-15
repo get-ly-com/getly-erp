@@ -296,6 +296,11 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', service: 'accounting-service' });
 });
 
+// Supplier portal, vendor-token side: a vendor has no tenant_members row and no signed-in user, so
+// these routes sit before the tenant-auth middleware below and authenticate via their own token
+// (see supplier-portal.js and migration 6341's accounting.vendor_portal_* functions).
+require('./supplier-portal').registerSupplierPortalPublic(app);
+
 // Only the gateway reaches this service, and it sets the tenant
 app.use((req, res, next) => {
   req.tenantId = req.headers['x-tenant-id'];
@@ -1915,6 +1920,7 @@ require('./cost-alloc')(app, { sendError, UUID });
 require('./audit-sampling')(app, { sendError, UUID });
 require('./project-schedule')(app, { sendError, UUID });
 require('./rolling-budget')(app, { sendError, UUID });
+require('./supplier-portal')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
