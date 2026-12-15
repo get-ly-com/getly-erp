@@ -163,6 +163,7 @@ function MobileAppScreen() {
             {supported && !onHere && <button className="primary" onClick={turnOn} disabled={busy || !status.company_enabled || !status.platform_ready || status.is_demo}>Turn on for this device</button>}
             {onHere && <button onClick={test} disabled={busy}>Send a test</button>}
             {onHere && <button className="ghost" onClick={turnOff} disabled={busy}>Turn off for this device</button>}
+            <Link href="/dashboard/setup/phone-alerts" className="button ghost">Choose what buzzes and quiet hours</Link>
             {account?.isManager && !status.is_demo && <button className="ghost" onClick={() => setCompany(!status.company_enabled)} disabled={busy}>{status.company_enabled ? 'Switch off for everyone' : 'Switch on for the company'}</button>}
           </div>
           {status.devices.length > 0 && (

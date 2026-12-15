@@ -122,6 +122,7 @@ function Wizard() {
           <Link href="/dashboard/setup/documents" className="button ghost">Documents and branding</Link>
           <Link href="/dashboard/setup/email-sending" className="button ghost">Email sending</Link>
           <Link href="/dashboard/setup/notifications" className="button ghost">Notifications</Link>
+          <Link href="/dashboard/setup/phone-alerts" className="button ghost">Phone alerts</Link>
           <Link href="/dashboard/setup/messages" className="button ghost">Messages (SMS, WhatsApp, email)</Link>
           <Link href="/dashboard/setup/audit" className="button ghost">Audit trail</Link>
           <Link href="/dashboard/setup/recycle-bin" className="button ghost">Recycle bin</Link>
