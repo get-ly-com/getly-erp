@@ -1,14 +1,16 @@
-// Returns management endpoints: RMAs with lines, inspection with rule-based disposition, refund proposals a person
-// approves, and return-reason analytics. The rules are in ./returns-calc.js; tables are in migration 6310.
-// Nothing here moves money. Stock moves only through the explicit apply-disposition endpoint, which reuses the
-// existing inventory.adjust_stock function (the same one behind POST /items/:id/adjust).
-const crypto = require('crypto');
+// Customer returns (RMAs) on top of the LIVE inventory.rmas / inventory.rma_lines tables.
+// The RMA life cycle and every stock movement go through the existing database functions:
+//   inventory.rma_create -> rma_decide (authorise / reject / cancel) -> rma_receive -> rma_dispose -> closed
+// (rma_dispose restocks or refurbishes through inventory.adjust_stock, so there is one stock path).
+// This module adds, from migration 6310: inspection grading with a rule-based disposition suggestion,
+// restocking-fee rules, refund proposals a manager approves, return-window settings and return-reason analytics.
+// The live RMA tables are SELECT-only for signed-in users; this module never writes them directly.
+// Nothing here moves money. The rules are in ./returns-calc.js.
 const {
   DISPOSITIONS,
   DEFAULT_WINDOW_DAYS,
   checkCondition,
   checkReason,
-  checkLineQuantities,
   chooseDisposition,
   normaliseDispositionRule,
   normaliseFeeRule,
@@ -19,8 +21,7 @@ const {
 } = require('./returns-calc');
 const { sendPlanError } = require('./warehouse-route-errors');
 
-const MAX_LIST = 500;
-const MAX_LINES = 200;
+const MAX_LINES = 100; // inventory.rma_create accepts up to 100 lines
 const MAX_RULES = 1000;
 const PAGE = 1000;
 const MAX_ANALYTICS_ROWS = 50000;
@@ -28,19 +29,17 @@ const MAX_ANALYTICS_DAYS = 3660;
 const DEFAULT_ANALYTICS_DAYS = 90;
 const IN_CHUNK = 300;
 const MONEY_MAX = 1e12;
-const RESTOCK = ['restock_new', 'restock_open_box'];
-// Returns from these sources restock and credit through their own flows (revenue / commerce RPCs).
-const APPLY_SOURCES = ['manual'];
-const EDITABLE = ['open', 'inspected', 'proposed'];
-const SOURCE_TYPES = ['manual', 'sales_return', 'shop_request', 'invoice'];
-const STATUSES = ['open', 'inspected', 'proposed', 'approved', 'cancelled'];
+const LIVE_STATUSES = ['requested', 'authorised', 'received', 'closed', 'rejected', 'cancelled'];
+const DECISIONS = ['authorise', 'reject', 'cancel'];
 
-const RMA_COLUMNS = 'id, number, source_type, source_id, customer_id, customer_name, sold_on, received_on, status, notes, created_at, updated_at';
-const LINE_COLUMNS = 'id, rma_id, item_id, description, reason, qty_sold, qty_returned, already_returned_qty, unit_price, amount_paid, '
-  + 'already_refunded, condition, missing_parts_deduction, disposition, disposition_rule_id, disposition_overridden, '
-  + 'inspection_notes, inspected_by, inspected_at, applied_by, applied_at, applied_location_id, created_at';
-const PROPOSAL_COLUMNS = 'id, rma_id, lines, warnings, total_gross, total_fees, total_deductions, total_paid, total_refund, status, '
-  + 'approved_total, decision_note, decided_by, decided_at, created_at';
+const RMA_COLUMNS = 'id, number, customer_id, invoice_id, order_id, reason, status, location_id, decision_note, '
+  + 'authorised_by, authorised_at, received_at, closed_at, created_by, created_at';
+const LINE_COLUMNS = 'id, rma_id, item_id, description, quantity, received, unit_cost, disposition, disposition_location_id, '
+  + 'vendor_id, stock_change, stock_value, movement_id, note, disposed_by, disposed_at, created_at';
+const INSPECTION_COLUMNS = 'line_id, rma_id, condition, return_reason, sold_on, unit_price, amount_paid, already_refunded, '
+  + 'missing_parts_deduction, suggested_disposition, disposition_rule_id, notes, inspected_by, inspected_at';
+const PROPOSAL_COLUMNS = 'id, rma_id, lines, warnings, return_window_days, total_gross, total_fees, total_deductions, total_paid, '
+  + 'total_refund, status, approved_total, decision_note, decided_by, decided_at, created_by, created_at';
 const DISPOSITION_RULE_COLUMNS = 'id, condition, category_id, min_days, max_days, disposition, priority, created_at, updated_at';
 const FEE_RULE_COLUMNS = 'id, condition, category_id, min_days, max_days, fee_pct, priority, created_at, updated_at';
 
@@ -49,6 +48,8 @@ const notFound = () => Object.assign(new Error('Not found'), { status: 404 });
 const conflict = (message) => Object.assign(new Error(message), { status: 409 });
 
 const todayUtc = () => new Date().toISOString().slice(0, 10);
+const dateOf = (timestamp) => (timestamp ? new Date(timestamp).toISOString().slice(0, 10) : null);
+const rmaLabel = (rma) => `RMA-${rma.number}`;
 
 const optionalText = (value, label, max = 500) => {
   if (value == null || value === '') return null;
@@ -68,21 +69,34 @@ const readMoney = (value, label, fallback = 0) => {
   if (value == null || value === '') return fallback;
   const n = Number(value);
   if (!Number.isFinite(n) || n < 0 || n > MONEY_MAX) throw userError(`${label} must be an amount of 0 or more`);
-  return Math.round(n * 100) / 100;
+  return Math.round(n * 10000) / 10000;
 };
 
 const chunks = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
 
 module.exports = function register(app, { sendError, UUID }) {
   const fail = (res, error) => sendPlanError(res, sendError, error);
-  const inv = (req, table) => req.db.schema('inventory').from(table);
+  const schema = (req) => req.db.schema('inventory');
+  const inv = (req, table) => schema(req).from(table);
+  const rpc = async (req, name, args) => {
+    const { data, error } = await schema(req).rpc(name, { p_tenant: req.tenantId, ...args });
+    if (error) throw error;
+    return data;
+  };
   const optionalId = (value, label) => {
     if (value == null || value === '') return null;
-    if (!UUID.test(value)) throw userError(`Choose a valid ${label}`);
+    if (typeof value !== 'string' || !UUID.test(value)) throw userError(`Choose a valid ${label}`);
     return value;
   };
   const checkId = (id) => {
     if (!UUID.test(id || '')) throw notFound();
+  };
+  const handle = (fn) => async (req, res) => {
+    try {
+      await fn(req, res);
+    } catch (error) {
+      fail(res, error);
+    }
   };
 
   // ---------------------------------------------------------------- loaders
@@ -101,6 +115,7 @@ module.exports = function register(app, { sendError, UUID }) {
     return data || [];
   };
 
+  // Live tables: read-only for signed-in users, row access by tenant
   const loadRma = async (req, id) => {
     checkId(id);
     const { data, error } = await inv(req, 'rmas').select(RMA_COLUMNS).eq('id', id).eq('tenant_id', req.tenantId).maybeSingle();
@@ -111,26 +126,50 @@ module.exports = function register(app, { sendError, UUID }) {
 
   const loadLines = async (req, rmaId) => {
     const { data, error } = await inv(req, 'rma_lines').select(LINE_COLUMNS)
-      .eq('rma_id', rmaId).eq('tenant_id', req.tenantId).order('created_at').limit(MAX_LINES);
+      .eq('rma_id', rmaId).eq('tenant_id', req.tenantId).order('created_at').order('id').limit(MAX_LINES);
     if (error) throw error;
     return data || [];
   };
 
-  const loadItems = async (req, ids, columns = 'id, name, category_id, vendor_id') => {
+  const loadInspections = async (req, rmaId) => {
+    const { data, error } = await inv(req, 'rma_line_inspections').select(INSPECTION_COLUMNS)
+      .eq('rma_id', rmaId).eq('tenant_id', req.tenantId).limit(MAX_LINES);
+    if (error) throw error;
+    return new Map((data || []).map((row) => [row.line_id, row]));
+  };
+
+  const loadProposals = async (req, rmaId) => {
+    const { data, error } = await inv(req, 'rma_refund_proposals').select(PROPOSAL_COLUMNS)
+      .eq('rma_id', rmaId).eq('tenant_id', req.tenantId).order('created_at', { ascending: false }).limit(50);
+    if (error) throw error;
+    return data || [];
+  };
+
+  const loadItems = async (req, ids, columns = 'id, name, price, category_id, vendor_id') => {
     const unique = [...new Set(ids.filter(Boolean))];
     const results = await Promise.all(chunks(unique, IN_CHUNK).map(async (part) => {
-      const { data, error } = await req.db.schema('inventory').from('items').select(columns)
-        .eq('tenant_id', req.tenantId).in('id', part);
+      const { data, error } = await inv(req, 'items').select(columns).eq('tenant_id', req.tenantId).in('id', part);
       if (error) throw error;
       return data || [];
     }));
     return new Map(results.flat().map((item) => [item.id, item]));
   };
 
-  const setRmaStatus = async (req, id, status) => {
-    const { error } = await inv(req, 'rmas').update({ status, updated_at: new Date().toISOString() })
-      .eq('id', id).eq('tenant_id', req.tenantId);
-    if (error) throw error;
+  // Sale date for the return window: the linked invoice, else the linked sales order, else the day the RMA was raised
+  const saleDate = async (req, rma) => {
+    if (rma.invoice_id) {
+      const { data, error } = await req.db.schema('accounting').from('invoices').select('invoice_date')
+        .eq('id', rma.invoice_id).eq('tenant_id', req.tenantId).maybeSingle();
+      if (error) throw error;
+      if (data?.invoice_date) return data.invoice_date;
+    }
+    if (rma.order_id) {
+      const { data, error } = await req.db.schema('revenue').from('orders').select('order_date')
+        .eq('id', rma.order_id).eq('tenant_id', req.tenantId).maybeSingle();
+      if (error) throw error;
+      if (data?.order_date) return data.order_date;
+    }
+    return dateOf(rma.created_at);
   };
 
   const supersedeOpenProposals = async (req, rmaId) => {
@@ -139,129 +178,78 @@ module.exports = function register(app, { sendError, UUID }) {
     if (error) throw error;
   };
 
-  // ---------------------------------------------------------------- body -> rows
-
-  const lineRow = (body, index) => {
-    const label = `Line ${index + 1}`;
-    if (!body || typeof body !== 'object') throw userError(`${label} is missing`);
-    let quantities;
-    try {
-      quantities = checkLineQuantities(body);
-      checkReason(body.reason);
-    } catch (error) {
-      throw userError(`${label}: ${error.message}`);
-    }
-    const itemId = optionalId(body.item_id, 'item');
-    const description = optionalText(body.description, `${label} description`, 300);
-    if (!itemId && !description) throw userError(`${label} needs an item or a description`);
-    const unitPrice = readMoney(body.unit_price, `${label} unit price`, null);
-    if (unitPrice == null) throw userError(`${label} needs a unit price`);
+  const rmaDetail = async (req, rma) => {
+    const [lines, inspections, proposals, settings] = await Promise.all([
+      loadLines(req, rma.id), loadInspections(req, rma.id), loadProposals(req, rma.id), loadSettings(req)
+    ]);
+    const receivedOn = dateOf(rma.received_at) || todayUtc();
     return {
-      item_id: itemId,
-      description,
-      reason: body.reason,
-      ...quantities,
-      unit_price: unitPrice,
-      amount_paid: readMoney(body.amount_paid, `${label} amount paid`, Math.round(unitPrice * quantities.qty_sold * 100) / 100),
-      already_refunded: readMoney(body.already_refunded, `${label} already refunded`)
-    };
-  };
-
-  const rmaRow = (body) => {
-    const soldOn = readDate(body.sold_on, 'Sale date');
-    if (!soldOn) throw userError('Enter the sale date');
-    const receivedOn = readDate(body.received_on, 'Received date') || todayUtc();
-    if (receivedOn < soldOn) throw userError('Received date cannot be before the sale date');
-    if (receivedOn > todayUtc()) throw userError('Received date cannot be in the future');
-    const sourceType = body.source_type || 'manual';
-    if (!SOURCE_TYPES.includes(sourceType)) throw userError(`Source must be one of: ${SOURCE_TYPES.join(', ')}`);
-    const sourceId = optionalId(body.source_id, 'source record');
-    if (sourceType !== 'manual' && !sourceId) throw userError('Choose the source record for this return');
-    return {
-      number: optionalText(body.number, 'RMA number', 40) || `RMA-${receivedOn.replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
-      source_type: sourceType,
-      source_id: sourceId,
-      customer_id: optionalId(body.customer_id, 'customer'),
-      customer_name: optionalText(body.customer_name, 'Customer name', 200),
-      sold_on: soldOn,
-      received_on: receivedOn,
-      notes: optionalText(body.notes, 'Notes', 2000)
+      ...rma,
+      label: rmaLabel(rma),
+      return_window_days: settings.return_window_days,
+      lines: lines.map((line) => {
+        const inspection = inspections.get(line.id) || null;
+        const days = inspection?.sold_on ? daysBetween(inspection.sold_on, receivedOn) : null;
+        return {
+          ...line,
+          inspection,
+          days_since_sale: days,
+          outside_window: days == null ? null : days > settings.return_window_days
+        };
+      }),
+      proposals
     };
   };
 
   // ---------------------------------------------------------------- settings
 
-  app.get('/returns/settings', async (req, res) => {
-    try {
-      res.json(await loadSettings(req));
-    } catch (error) {
-      fail(res, error);
-    }
-  });
+  app.get('/returns/settings', handle(async (req, res) => {
+    res.json(await loadSettings(req));
+  }));
 
-  app.put('/returns/settings', async (req, res) => {
-    try {
-      const days = Number(req.body?.return_window_days);
-      if (!Number.isInteger(days) || days < 0 || days > 36500) throw userError('Return window must be a whole number of days');
-      const { data, error } = await inv(req, 'rma_settings')
-        .upsert({ tenant_id: req.tenantId, return_window_days: days, updated_at: new Date().toISOString() }, { onConflict: 'tenant_id' })
-        .select('return_window_days, updated_at').single();
-      if (error) throw error;
-      res.json(data);
-    } catch (error) {
-      fail(res, error);
-    }
-  });
+  app.put('/returns/settings', handle(async (req, res) => {
+    const days = Number(req.body?.return_window_days);
+    if (!Number.isInteger(days) || days < 0 || days > 36500) throw userError('Return window must be a whole number of days');
+    const { data, error } = await inv(req, 'rma_settings')
+      .upsert({ tenant_id: req.tenantId, return_window_days: days, updated_at: new Date().toISOString() }, { onConflict: 'tenant_id' })
+      .select('return_window_days, updated_at').single();
+    if (error) throw error;
+    res.json(data);
+  }));
 
   // ---------------------------------------------------------------- rules (disposition and fee)
 
   const registerRules = (path, table, columns, normalise) => {
-    app.get(path, async (req, res) => {
-      try {
-        res.json(await loadRules(req, table, columns));
-      } catch (error) {
-        fail(res, error);
-      }
-    });
+    app.get(path, handle(async (req, res) => {
+      res.json(await loadRules(req, table, columns));
+    }));
 
-    app.post(path, async (req, res) => {
-      try {
-        const row = normalise(req.body || {});
-        optionalId(row.category_id, 'category');
-        const { data, error } = await inv(req, table).insert({ ...row, tenant_id: req.tenantId }).select(columns).single();
-        if (error) throw error;
-        res.status(201).json(data);
-      } catch (error) {
-        fail(res, error);
-      }
-    });
+    app.post(path, handle(async (req, res) => {
+      const row = normalise(req.body || {});
+      optionalId(row.category_id, 'category');
+      const { data, error } = await inv(req, table).insert({ ...row, tenant_id: req.tenantId }).select(columns).single();
+      if (error) throw error;
+      res.status(201).json(data);
+    }));
 
-    app.put(`${path}/:id`, async (req, res) => {
-      try {
-        checkId(req.params.id);
-        const row = normalise(req.body || {});
-        optionalId(row.category_id, 'category');
-        const { data, error } = await inv(req, table).update({ ...row, updated_at: new Date().toISOString() })
-          .eq('id', req.params.id).eq('tenant_id', req.tenantId).select(columns).maybeSingle();
-        if (error) throw error;
-        if (!data) throw notFound();
-        res.json(data);
-      } catch (error) {
-        fail(res, error);
-      }
-    });
+    app.put(`${path}/:id`, handle(async (req, res) => {
+      checkId(req.params.id);
+      const row = normalise(req.body || {});
+      optionalId(row.category_id, 'category');
+      const { data, error } = await inv(req, table).update({ ...row, updated_at: new Date().toISOString() })
+        .eq('id', req.params.id).eq('tenant_id', req.tenantId).select(columns).maybeSingle();
+      if (error) throw error;
+      if (!data) throw notFound();
+      res.json(data);
+    }));
 
-    app.delete(`${path}/:id`, async (req, res) => {
-      try {
-        checkId(req.params.id);
-        const { data, error } = await inv(req, table).delete().eq('id', req.params.id).eq('tenant_id', req.tenantId).select('id');
-        if (error) throw error;
-        if (!data?.length) throw notFound();
-        res.status(204).end();
-      } catch (error) {
-        fail(res, error);
-      }
-    });
+    app.delete(`${path}/:id`, handle(async (req, res) => {
+      checkId(req.params.id);
+      const { data, error } = await inv(req, table).delete().eq('id', req.params.id).eq('tenant_id', req.tenantId).select('id');
+      if (error) throw error;
+      if (!data?.length) throw notFound();
+      res.status(204).end();
+    }));
   };
 
   registerRules('/returns/disposition-rules', 'rma_disposition_rules', DISPOSITION_RULE_COLUMNS, normaliseDispositionRule);
@@ -289,325 +277,316 @@ module.exports = function register(app, { sendError, UUID }) {
     return { from, to };
   };
 
-  // Counts and value (price x qty returned) by reason, item, supplier and month, plus top return-rate items.
+  // Returns raised in the period (live RMAs, not rejected or cancelled) by reason code, item, supplier and month,
+  // plus top return-rate items. Quantity is what came back (or what was asked for, before receipt).
+  // Value = quantity x inspected sale price, else the line's unit cost. Lines not yet inspected count as 'not_inspected'.
   // Sold quantity = stock that left on an invoice (inventory.movements with invoice_id and a negative change) in the period.
-  app.get('/returns/analytics', async (req, res) => {
-    try {
-      const { from, to } = analyticsRange(req.query);
-      const top = req.query.top == null ? 10 : Number(req.query.top);
-      if (!Number.isInteger(top) || top < 1 || top > 500) throw userError('Top must be a whole number from 1 to 500');
-      const toExclusive = new Date(Date.parse(`${to}T00:00:00Z`) + 86400000).toISOString();
+  app.get('/returns/analytics', handle(async (req, res) => {
+    const { from, to } = analyticsRange(req.query);
+    const top = req.query.top == null ? 10 : Number(req.query.top);
+    if (!Number.isInteger(top) || top < 1 || top > 500) throw userError('Top must be a whole number from 1 to 500');
+    const toExclusive = new Date(Date.parse(`${to}T00:00:00Z`) + 86400000).toISOString();
 
-      const [returnedPage, soldPage] = await Promise.all([
-        pageAll(() => inv(req, 'rma_lines')
-          .select('id, item_id, reason, qty_returned, unit_price, rmas!inner(received_on, status)')
-          .eq('tenant_id', req.tenantId)
-          .gte('rmas.received_on', from).lte('rmas.received_on', to).neq('rmas.status', 'cancelled')
-          .order('id')),
-        pageAll(() => inv(req, 'movements').select('id, item_id, change')
-          .eq('tenant_id', req.tenantId).lt('change', 0).not('invoice_id', 'is', null)
-          .gte('created_at', `${from}T00:00:00Z`).lt('created_at', toExclusive)
-          .order('id'))
-      ]);
+    const [linePage, inspectionPage, soldPage] = await Promise.all([
+      pageAll(() => inv(req, 'rma_lines')
+        .select('id, item_id, quantity, received, unit_cost, rmas!inner(created_at, status)')
+        .eq('tenant_id', req.tenantId)
+        .gte('rmas.created_at', `${from}T00:00:00Z`).lt('rmas.created_at', toExclusive)
+        .not('rmas.status', 'in', '(rejected,cancelled)')
+        .order('id')),
+      pageAll(() => inv(req, 'rma_line_inspections').select('line_id, return_reason, unit_price')
+        .eq('tenant_id', req.tenantId).order('line_id')),
+      pageAll(() => inv(req, 'movements').select('id, item_id, change')
+        .eq('tenant_id', req.tenantId).lt('change', 0).not('invoice_id', 'is', null)
+        .gte('created_at', `${from}T00:00:00Z`).lt('created_at', toExclusive)
+        .order('id'))
+    ]);
 
-      const items = await loadItems(req, returnedPage.rows.map((r) => r.item_id));
-      const returned = returnedPage.rows.map((r) => ({
-        reason: r.reason,
+    const inspections = new Map(inspectionPage.rows.map((row) => [row.line_id, row]));
+    const items = await loadItems(req, linePage.rows.map((r) => r.item_id));
+    const returned = linePage.rows.map((r) => {
+      const inspection = inspections.get(r.id);
+      const qty = Number(r.received) > 0 ? Number(r.received) : Number(r.quantity);
+      const price = inspection?.unit_price != null ? Number(inspection.unit_price) : Number(r.unit_cost || 0);
+      return {
+        reason: inspection?.return_reason ?? 'not_inspected',
         item_id: r.item_id,
         supplier_id: items.get(r.item_id)?.vendor_id ?? null,
-        date: r.rmas?.received_on,
-        qty: r.qty_returned,
-        value: Math.round(Number(r.unit_price) * r.qty_returned * 100) / 100
-      }));
-      const sold = soldPage.rows.map((m) => ({ item_id: m.item_id, qty: -Number(m.change) }));
-      const result = returnAnalytics({ returned, sold, top });
+        date: dateOf(r.rmas?.created_at),
+        qty,
+        value: Math.round(price * qty * 100) / 100
+      };
+    });
+    const sold = soldPage.rows.map((m) => ({ item_id: m.item_id, qty: -Number(m.change) }));
+    const result = returnAnalytics({ returned, sold, top });
 
-      const vendorIds = [...new Set(returned.map((r) => r.supplier_id).filter(Boolean))];
-      const vendors = new Map();
-      await Promise.all(chunks(vendorIds, IN_CHUNK).map(async (part) => {
-        const { data, error } = await req.db.schema('accounting').from('vendors').select('id, name')
-          .eq('tenant_id', req.tenantId).in('id', part);
-        if (error) throw error;
-        (data || []).forEach((v) => vendors.set(v.id, v.name));
-      }));
-      const itemName = (id) => items.get(id)?.name ?? null;
-
-      res.json({
-        from,
-        to,
-        ...result,
-        by_item: result.by_item.map((r) => ({ ...r, name: itemName(r.key) })),
-        by_supplier: result.by_supplier.map((r) => ({ ...r, name: r.key ? vendors.get(r.key) ?? null : null })),
-        top_return_rate: result.top_return_rate.map((r) => ({ ...r, name: itemName(r.item_id) })),
-        truncated: returnedPage.truncated || soldPage.truncated
-      });
-    } catch (error) {
-      fail(res, error);
-    }
-  });
-
-  // ---------------------------------------------------------------- RMAs
-
-  app.get('/returns', async (req, res) => {
-    try {
-      let query = inv(req, 'rmas').select(RMA_COLUMNS).eq('tenant_id', req.tenantId);
-      if (req.query.status) {
-        if (!STATUSES.includes(req.query.status)) throw userError(`Status must be one of: ${STATUSES.join(', ')}`);
-        query = query.eq('status', req.query.status);
-      }
-      const from = readDate(req.query.from, 'From date');
-      const to = readDate(req.query.to, 'To date');
-      if (from) query = query.gte('received_on', from);
-      if (to) query = query.lte('received_on', to);
-      const { data, error } = await query.order('received_on', { ascending: false }).order('created_at', { ascending: false }).limit(MAX_LIST);
+    const vendorIds = [...new Set(returned.map((r) => r.supplier_id).filter(Boolean))];
+    const vendors = new Map();
+    await Promise.all(chunks(vendorIds, IN_CHUNK).map(async (part) => {
+      const { data, error } = await req.db.schema('accounting').from('vendors').select('id, name')
+        .eq('tenant_id', req.tenantId).in('id', part);
       if (error) throw error;
-      res.json(data || []);
-    } catch (error) {
-      fail(res, error);
-    }
-  });
+      (data || []).forEach((v) => vendors.set(v.id, v.name));
+    }));
+    const itemName = (id) => items.get(id)?.name ?? null;
 
-  app.post('/returns', async (req, res) => {
-    try {
-      const body = req.body || {};
-      const header = rmaRow(body);
-      if (!Array.isArray(body.lines) || body.lines.length === 0) throw userError('Add at least one line');
-      if (body.lines.length > MAX_LINES) throw userError(`A return can have at most ${MAX_LINES} lines`);
-      const lines = body.lines.map(lineRow);
-      const items = await loadItems(req, lines.map((l) => l.item_id), 'id, name');
-      const unknown = lines.findIndex((l) => l.item_id && !items.has(l.item_id));
-      if (unknown >= 0) throw userError(`Line ${unknown + 1}: item not found`);
+    res.json({
+      from,
+      to,
+      ...result,
+      by_item: result.by_item.map((r) => ({ ...r, name: itemName(r.key) })),
+      by_supplier: result.by_supplier.map((r) => ({ ...r, name: r.key ? vendors.get(r.key) ?? null : null })),
+      top_return_rate: result.top_return_rate.map((r) => ({ ...r, name: itemName(r.item_id) })),
+      truncated: linePage.truncated || inspectionPage.truncated || soldPage.truncated
+    });
+  }));
 
-      const { data: rma, error } = await inv(req, 'rmas').insert({ ...header, tenant_id: req.tenantId }).select(RMA_COLUMNS).single();
-      if (error) throw error;
-      const rows = lines.map((l) => ({ ...l, description: l.description || items.get(l.item_id).name, tenant_id: req.tenantId, rma_id: rma.id }));
-      const { data: saved, error: lineError } = await inv(req, 'rma_lines').insert(rows).select(LINE_COLUMNS);
-      if (lineError) {
-        // No transaction across two inserts: remove the header so a half-made RMA is not left behind.
-        await inv(req, 'rmas').delete().eq('id', rma.id).eq('tenant_id', req.tenantId);
-        throw lineError;
+  // ---------------------------------------------------------------- RMAs (live functions)
+
+  // GET /returns?status= -> inventory.rma_overview (latest 300 RMAs with lines, plus pick lists)
+  app.get('/returns', handle(async (req, res) => {
+    const status = req.query.status;
+    if (status != null && !LIVE_STATUSES.includes(status)) throw userError(`Status must be one of: ${LIVE_STATUSES.join(', ')}`);
+    const overview = await rpc(req, 'rma_overview', {});
+    const rmas = (overview?.rmas || []).filter((r) => !status || r.status === status);
+    res.json({ ...overview, rmas });
+  }));
+
+  // POST /returns -> inventory.rma_create
+  // body { customer_id, invoice_id?, order_id?, location_id?, reason, lines: [{ item_id, quantity, unit_cost?, description? }] }
+  app.post('/returns', handle(async (req, res) => {
+    const body = req.body || {};
+    if (!Array.isArray(body.lines) || body.lines.length === 0) throw userError('Add at least one line');
+    if (body.lines.length > MAX_LINES) throw userError(`A return can have at most ${MAX_LINES} lines`);
+    const data = {
+      customer_id: optionalId(body.customer_id, 'customer'),
+      invoice_id: optionalId(body.invoice_id, 'invoice'),
+      order_id: optionalId(body.order_id, 'sales order'),
+      location_id: optionalId(body.location_id, 'warehouse'),
+      reason: optionalText(body.reason, 'Reason', 300),
+      lines: body.lines.map((line, index) => {
+        if (!line || typeof line !== 'object') throw userError(`Line ${index + 1} is missing`);
+        const quantity = Number(line.quantity);
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 9999999) {
+          throw userError(`Line ${index + 1}: quantity must be a whole number above 0`);
+        }
+        return {
+          item_id: optionalId(line.item_id, 'item'),
+          quantity: String(quantity),
+          unit_cost: line.unit_cost == null || line.unit_cost === '' ? '' : String(readMoney(line.unit_cost, `Line ${index + 1} unit cost`)),
+          description: optionalText(line.description, `Line ${index + 1} description`, 200) || ''
+        };
+      })
+    };
+    const created = await rpc(req, 'rma_create', { p_data: data });
+    res.status(201).json(await rmaDetail(req, await loadRma(req, created.id)));
+  }));
+
+  app.get('/returns/:id', handle(async (req, res) => {
+    res.json(await rmaDetail(req, await loadRma(req, req.params.id)));
+  }));
+
+  // POST /returns/:id/decide  body { action: 'authorise' | 'reject' | 'cancel', note? } -> inventory.rma_decide
+  app.post('/returns/:id/decide', handle(async (req, res) => {
+    const body = req.body || {};
+    if (!DECISIONS.includes(body.action)) throw userError(`Action must be one of: ${DECISIONS.join(', ')}`);
+    const rma = await loadRma(req, req.params.id);
+    await rpc(req, 'rma_decide', { p_rma: rma.id, p_action: body.action, p_note: optionalText(body.note, 'Note', 500) });
+    res.json(await rmaDetail(req, await loadRma(req, rma.id)));
+  }));
+
+  // POST /returns/:id/receive  body { lines: [{ id, received }] } -> inventory.rma_receive
+  app.post('/returns/:id/receive', handle(async (req, res) => {
+    const lines = req.body?.lines;
+    if (!Array.isArray(lines) || lines.length === 0 || lines.length > MAX_LINES) throw userError('Enter what came back on each line');
+    const payload = lines.map((line, index) => {
+      checkIdOrBad(line?.id, `Line ${index + 1}`);
+      const received = Number(line.received);
+      if (!Number.isInteger(received) || received < 0 || received > 9999999) {
+        throw userError(`Line ${index + 1}: received must be a whole number of 0 or more`);
       }
-      res.status(201).json({ ...rma, lines: saved || [], proposals: [] });
-    } catch (error) {
-      fail(res, error);
-    }
-  });
+      return { id: line.id, received: String(received) };
+    });
+    const rma = await loadRma(req, req.params.id);
+    await rpc(req, 'rma_receive', { p_rma: rma.id, p_lines: payload });
+    res.json(await rmaDetail(req, await loadRma(req, rma.id)));
+  }));
 
-  app.get('/returns/:id', async (req, res) => {
-    try {
-      const rma = await loadRma(req, req.params.id);
-      const [lines, proposals] = await Promise.all([
-        loadLines(req, rma.id),
-        inv(req, 'rma_refund_proposals').select(PROPOSAL_COLUMNS).eq('rma_id', rma.id).eq('tenant_id', req.tenantId)
-          .order('created_at', { ascending: false }).limit(50)
-          .then(({ data, error }) => {
-            if (error) throw error;
-            return data || [];
-          })
-      ]);
-      res.json({ ...rma, lines, proposals });
-    } catch (error) {
-      fail(res, error);
-    }
-  });
-
-  app.post('/returns/:id/cancel', async (req, res) => {
-    try {
-      const rma = await loadRma(req, req.params.id);
-      if (!EDITABLE.includes(rma.status)) throw conflict(`This return is ${rma.status} and cannot be cancelled`);
-      const lines = await loadLines(req, rma.id);
-      if (lines.some((l) => l.applied_at)) throw conflict('Stock has already been moved for this return; it cannot be cancelled');
-      await supersedeOpenProposals(req, rma.id);
-      await setRmaStatus(req, rma.id, 'cancelled');
-      res.json({ ...rma, status: 'cancelled' });
-    } catch (error) {
-      fail(res, error);
-    }
-  });
+  function checkIdOrBad(id, label) {
+    if (typeof id !== 'string' || !UUID.test(id)) throw userError(`${label}: choose a valid line`);
+  }
 
   // ---------------------------------------------------------------- inspection
 
-  // Grade one line. The disposition comes from the company's rules (condition x days since sale x category),
-  // unless the inspector names one; then it is kept and marked as overridden.
-  app.put('/returns/:id/lines/:lineId/inspect', async (req, res) => {
-    try {
-      const body = req.body || {};
-      const rma = await loadRma(req, req.params.id);
-      checkId(req.params.lineId);
-      if (!EDITABLE.includes(rma.status)) throw conflict(`This return is ${rma.status}; inspection is closed`);
-      const condition = checkCondition(body.condition);
-      if (body.disposition != null && !DISPOSITIONS.includes(body.disposition)) {
-        throw userError(`Disposition must be one of: ${DISPOSITIONS.join(', ')}`);
+  // PUT /returns/:id/lines/:lineId/inspect
+  // body { condition, return_reason, sold_on?, unit_price?, amount_paid?, already_refunded?, missing_parts_deduction?, notes? }
+  // Grades a received line and stores the rule-based disposition suggestion (condition x days since sale x category).
+  // The goods must be received and the line not yet disposed of; the database guard checks both again.
+  app.put('/returns/:id/lines/:lineId/inspect', handle(async (req, res) => {
+    const body = req.body || {};
+    const rma = await loadRma(req, req.params.id);
+    checkId(req.params.lineId);
+    if (rma.status !== 'received') throw conflict('Receive the goods before inspecting them');
+    const condition = checkCondition(body.condition);
+    const returnReason = checkReason(body.return_reason);
+
+    const line = (await loadLines(req, rma.id)).find((l) => l.id === req.params.lineId);
+    if (!line) throw notFound();
+    if (line.disposition) throw conflict('This line has already been dealt with');
+
+    const [rules, items, inspections] = await Promise.all([
+      loadRules(req, 'rma_disposition_rules', DISPOSITION_RULE_COLUMNS),
+      loadItems(req, [line.item_id]),
+      loadInspections(req, rma.id)
+    ]);
+    const previous = inspections.get(line.id);
+    const soldOn = readDate(body.sold_on, 'Sale date') || previous?.sold_on || await saleDate(req, rma);
+    const receivedOn = dateOf(rma.received_at) || todayUtc();
+    if (soldOn > receivedOn) throw userError('Sale date cannot be after the goods came back');
+    const days = daysBetween(soldOn, receivedOn);
+    const item = items.get(line.item_id);
+    const decided = chooseDisposition({ condition, days, category_id: item?.category_id ?? null }, rules);
+
+    const row = {
+      line_id: line.id,
+      tenant_id: req.tenantId,
+      rma_id: rma.id,
+      condition,
+      return_reason: returnReason,
+      sold_on: soldOn,
+      unit_price: readMoney(body.unit_price, 'Unit price', previous?.unit_price ?? (item?.price != null ? Number(item.price) : null)),
+      amount_paid: readMoney(body.amount_paid, 'Amount paid', previous?.amount_paid ?? null),
+      already_refunded: readMoney(body.already_refunded, 'Already refunded', previous?.already_refunded ?? 0),
+      missing_parts_deduction: readMoney(body.missing_parts_deduction, 'Missing parts deduction', 0),
+      suggested_disposition: decided.disposition,
+      disposition_rule_id: decided.rule_id,
+      notes: optionalText(body.notes, 'Inspection notes', 2000)
+    };
+    const { data, error } = await inv(req, 'rma_line_inspections').upsert(row, { onConflict: 'line_id' })
+      .select(INSPECTION_COLUMNS).single();
+    if (error) throw error;
+
+    // Any earlier refund proposal no longer matches the inspection
+    await supersedeOpenProposals(req, rma.id);
+    res.json({ line_id: line.id, inspection: data, days_since_sale: days, suggested_disposition: decided.disposition });
+  }));
+
+  // ---------------------------------------------------------------- disposal (live stock path)
+
+  // POST /returns/:id/dispose  body { lines: [{ id, disposition?, location_id?, vendor_id?, note? }] }
+  // A line without a disposition takes its inspection's suggestion. Runs inventory.rma_dispose, which restocks or
+  // refurbishes through inventory.adjust_stock and closes the RMA once every line is done.
+  app.post('/returns/:id/dispose', handle(async (req, res) => {
+    const lines = req.body?.lines;
+    if (!Array.isArray(lines) || lines.length === 0 || lines.length > MAX_LINES) throw userError('Choose what to do with each line');
+    const rma = await loadRma(req, req.params.id);
+    const inspections = await loadInspections(req, rma.id);
+    const payload = lines.map((line, index) => {
+      checkIdOrBad(line?.id, `Line ${index + 1}`);
+      const disposition = line.disposition == null || line.disposition === ''
+        ? inspections.get(line.id)?.suggested_disposition
+        : line.disposition;
+      if (!DISPOSITIONS.includes(disposition)) {
+        throw userError(`Line ${index + 1}: choose ${DISPOSITIONS.join(', ')} (or inspect it first to use the suggestion)`);
       }
-
-      const lines = await loadLines(req, rma.id);
-      const line = lines.find((l) => l.id === req.params.lineId);
-      if (!line) throw notFound();
-      if (line.applied_at) throw conflict('Stock has already been moved for this line; it cannot be inspected again');
-
-      const [rules, items] = await Promise.all([
-        loadRules(req, 'rma_disposition_rules', DISPOSITION_RULE_COLUMNS),
-        loadItems(req, [line.item_id])
-      ]);
-      const days = daysBetween(rma.sold_on, rma.received_on);
-      const decided = chooseDisposition({ condition, days, category_id: items.get(line.item_id)?.category_id ?? null }, rules);
-      const overridden = body.disposition != null && body.disposition !== decided.disposition;
-
-      const { data, error } = await inv(req, 'rma_lines').update({
-        condition,
-        missing_parts_deduction: readMoney(body.missing_parts_deduction, 'Missing parts deduction'),
-        disposition: overridden ? body.disposition : decided.disposition,
-        disposition_rule_id: overridden ? null : decided.rule_id,
-        disposition_overridden: overridden,
-        inspection_notes: optionalText(body.notes, 'Inspection notes', 2000),
-        inspected_at: new Date().toISOString()
-      }).eq('id', line.id).eq('tenant_id', req.tenantId).is('applied_at', null).select(LINE_COLUMNS).maybeSingle();
-      if (error) throw error;
-      if (!data) throw conflict('This line changed while you were inspecting it; reload and try again');
-
-      // Any earlier refund proposal no longer matches the inspection.
-      await supersedeOpenProposals(req, rma.id);
-      const allInspected = lines.every((l) => (l.id === line.id ? true : Boolean(l.condition)));
-      const status = allInspected ? 'inspected' : 'open';
-      if (status !== rma.status) await setRmaStatus(req, rma.id, status);
-      res.json({ line: data, days_since_sale: days, suggested_disposition: decided.disposition, rma_status: status });
-    } catch (error) {
-      fail(res, error);
-    }
-  });
+      const out = { id: line.id, disposition };
+      const locationId = optionalId(line.location_id, 'warehouse');
+      const vendorId = optionalId(line.vendor_id, 'supplier');
+      const note = optionalText(line.note, `Line ${index + 1} note`, 300);
+      if (locationId) out.location_id = locationId;
+      if (vendorId) out.vendor_id = vendorId;
+      if (note) out.note = note;
+      return out;
+    });
+    const result = await rpc(req, 'rma_dispose', { p_rma: rma.id, p_lines: payload });
+    const followed = payload.map((p) => ({
+      id: p.id,
+      suggested: inspections.get(p.id)?.suggested_disposition ?? null,
+      followed_suggestion: inspections.has(p.id) ? inspections.get(p.id).suggested_disposition === p.disposition : null
+    }));
+    res.json({ ...result, suggestions: followed });
+  }));
 
   // ---------------------------------------------------------------- refund proposal
 
-  app.post('/returns/:id/refund-proposal', async (req, res) => {
-    try {
-      const rma = await loadRma(req, req.params.id);
-      if (!['inspected', 'proposed'].includes(rma.status)) throw conflict('Inspect every line before proposing a refund');
-      const [lines, settings, feeRules] = await Promise.all([
-        loadLines(req, rma.id),
-        loadSettings(req),
-        loadRules(req, 'rma_fee_rules', FEE_RULE_COLUMNS)
-      ]);
-      const items = await loadItems(req, lines.map((l) => l.item_id));
-      const proposal = proposeRefund({
-        lines: lines.map((l) => ({
-          ...l,
-          unit_price: Number(l.unit_price),
-          amount_paid: Number(l.amount_paid),
-          already_refunded: Number(l.already_refunded),
-          missing_parts_deduction: Number(l.missing_parts_deduction),
-          sold_on: rma.sold_on,
+  app.post('/returns/:id/refund-proposal', handle(async (req, res) => {
+    const rma = await loadRma(req, req.params.id);
+    if (!['received', 'closed'].includes(rma.status)) throw conflict('Receive the goods before proposing a refund');
+    const [lines, inspections, settings, feeRules] = await Promise.all([
+      loadLines(req, rma.id),
+      loadInspections(req, rma.id),
+      loadSettings(req),
+      loadRules(req, 'rma_fee_rules', FEE_RULE_COLUMNS)
+    ]);
+    const missing = lines.filter((l) => Number(l.received) > 0 && !inspections.has(l.id));
+    if (missing.length) throw conflict(`Inspect every received line first (${missing.length} left)`);
+    const noPrice = lines.filter((l) => Number(l.received) > 0 && inspections.get(l.id).unit_price == null);
+    if (noPrice.length) throw conflict('Enter the sale price on every inspected line');
+    const items = await loadItems(req, lines.map((l) => l.item_id));
+    const proposal = proposeRefund({
+      lines: lines.map((l) => {
+        const inspection = inspections.get(l.id);
+        return {
+          id: l.id,
+          item_id: l.item_id,
+          received: Number(l.received),
+          condition: inspection?.condition ?? null,
+          reason: inspection?.return_reason ?? null,
+          unit_price: inspection ? Number(inspection.unit_price) : 0,
+          amount_paid: inspection?.amount_paid == null ? null : Number(inspection.amount_paid),
+          already_refunded: Number(inspection?.already_refunded ?? 0),
+          missing_parts_deduction: Number(inspection?.missing_parts_deduction ?? 0),
+          sold_on: inspection?.sold_on ?? dateOf(rma.created_at),
           category_id: items.get(l.item_id)?.category_id ?? null
-        })),
-        settings,
-        feeRules,
-        receivedOn: rma.received_on
-      });
+        };
+      }),
+      settings,
+      feeRules,
+      receivedOn: dateOf(rma.received_at) || todayUtc()
+    });
 
-      await supersedeOpenProposals(req, rma.id);
-      const { data, error } = await inv(req, 'rma_refund_proposals').insert({
-        tenant_id: req.tenantId,
-        rma_id: rma.id,
-        lines: proposal.lines,
-        warnings: proposal.warnings,
-        total_gross: proposal.total_gross,
-        total_fees: proposal.total_fees,
-        total_deductions: proposal.total_deductions,
-        total_paid: proposal.total_paid,
-        total_refund: proposal.total_refund
-      }).select(PROPOSAL_COLUMNS).single();
-      if (error) throw error;
-      if (rma.status !== 'proposed') await setRmaStatus(req, rma.id, 'proposed');
-      res.status(201).json({ ...data, return_window_days: proposal.return_window_days });
-    } catch (error) {
-      fail(res, error);
+    await supersedeOpenProposals(req, rma.id);
+    const { data, error } = await inv(req, 'rma_refund_proposals').insert({
+      tenant_id: req.tenantId,
+      rma_id: rma.id,
+      lines: proposal.lines,
+      warnings: proposal.warnings,
+      return_window_days: proposal.return_window_days,
+      total_gross: proposal.total_gross,
+      total_fees: proposal.total_fees,
+      total_deductions: proposal.total_deductions,
+      total_paid: proposal.total_paid,
+      total_refund: proposal.total_refund
+    }).select(PROPOSAL_COLUMNS).single();
+    if (error) throw error;
+    res.status(201).json(data);
+  }));
+
+  // Approve / reject: owners and admins only (enforced by the database guard). Records the decision only;
+  // paying the refund or raising the credit note stays in Accounting.
+  const decideProposal = (decision) => handle(async (req, res) => {
+    const body = req.body || {};
+    const rma = await loadRma(req, req.params.id);
+    checkId(req.params.proposalId);
+    const { data: proposal, error: readError } = await inv(req, 'rma_refund_proposals').select(PROPOSAL_COLUMNS)
+      .eq('id', req.params.proposalId).eq('rma_id', rma.id).eq('tenant_id', req.tenantId).maybeSingle();
+    if (readError) throw readError;
+    if (!proposal) throw notFound();
+    if (proposal.status !== 'proposed') throw conflict(`This proposal is already ${proposal.status}`);
+
+    const change = { status: decision, decision_note: optionalText(body.note, 'Note', 2000) };
+    if (decision === 'approved') {
+      const approved = readMoney(body.approved_total, 'Approved amount', Number(proposal.total_refund));
+      if (approved > Number(proposal.total_paid)) throw userError(`The refund cannot be more than ${proposal.total_paid} paid`);
+      change.approved_total = Math.round(approved * 100) / 100;
     }
+    const { data, error } = await inv(req, 'rma_refund_proposals').update(change)
+      .eq('id', proposal.id).eq('tenant_id', req.tenantId).eq('status', 'proposed').select(PROPOSAL_COLUMNS).maybeSingle();
+    if (error) throw error;
+    if (!data) throw conflict('This proposal was changed by someone else; reload and try again');
+    res.json(data);
   });
 
-  const decideProposal = (decision) => async (req, res) => {
-    try {
-      const body = req.body || {};
-      const rma = await loadRma(req, req.params.id);
-      checkId(req.params.proposalId);
-      const { data: proposal, error: readError } = await inv(req, 'rma_refund_proposals').select(PROPOSAL_COLUMNS)
-        .eq('id', req.params.proposalId).eq('rma_id', rma.id).eq('tenant_id', req.tenantId).maybeSingle();
-      if (readError) throw readError;
-      if (!proposal) throw notFound();
-      if (proposal.status !== 'proposed') throw conflict(`This proposal is already ${proposal.status}`);
-
-      const change = {
-        status: decision,
-        decision_note: optionalText(body.note, 'Note', 2000),
-        decided_at: new Date().toISOString()
-      };
-      if (decision === 'approved') {
-        const approved = readMoney(body.approved_total, 'Approved amount', Number(proposal.total_refund));
-        if (approved > Number(proposal.total_paid)) throw userError(`The refund cannot be more than ${proposal.total_paid} paid`);
-        change.approved_total = approved;
-      }
-      const { data, error } = await inv(req, 'rma_refund_proposals').update(change)
-        .eq('id', proposal.id).eq('tenant_id', req.tenantId).eq('status', 'proposed').select(PROPOSAL_COLUMNS).maybeSingle();
-      if (error) throw error;
-      if (!data) throw conflict('This proposal was changed by someone else; reload and try again');
-      await setRmaStatus(req, rma.id, decision === 'approved' ? 'approved' : 'inspected');
-      res.json(data);
-    } catch (error) {
-      fail(res, error);
-    }
-  };
-
-  // Approval records the decision only. Paying the refund / raising the credit note stays in Accounting or the shop.
   app.post('/returns/:id/refund-proposals/:proposalId/approve', decideProposal('approved'));
   app.post('/returns/:id/refund-proposals/:proposalId/reject', decideProposal('rejected'));
-
-  // ---------------------------------------------------------------- apply disposition (explicit stock movement)
-
-  // Put a restock line back on the shelf through inventory.adjust_stock. Needs confirm: true, runs once per line,
-  // and only for manual returns (sales-order and shop returns restock through their own flows).
-  app.post('/returns/:id/lines/:lineId/apply-disposition', async (req, res) => {
-    try {
-      const body = req.body || {};
-      if (body.confirm !== true) throw userError('Send confirm: true to move stock for this line');
-      const rma = await loadRma(req, req.params.id);
-      checkId(req.params.lineId);
-      if (rma.status === 'cancelled') throw conflict('This return is cancelled');
-      if (!APPLY_SOURCES.includes(rma.source_type)) {
-        throw conflict('This return came from another module, which restocks it there; nothing was moved');
-      }
-      const locationId = optionalId(body.location_id, 'place');
-      const line = (await loadLines(req, rma.id)).find((l) => l.id === req.params.lineId);
-      if (!line) throw notFound();
-      if (!line.disposition) throw conflict('Inspect this line first');
-      if (!RESTOCK.includes(line.disposition)) {
-        throw conflict(`Disposition ${line.disposition} does not put stock back; nothing to apply`);
-      }
-      if (!line.item_id) throw conflict('This line has no stock item');
-      if (line.applied_at) throw conflict('Stock was already moved for this line');
-
-      // Claim the line first so two clicks cannot move stock twice; release it if the stock move fails.
-      const { data: claimed, error: claimError } = await inv(req, 'rma_lines').update({
-        applied_at: new Date().toISOString(), applied_location_id: locationId
-      }).eq('id', line.id).eq('tenant_id', req.tenantId).is('applied_at', null).select('id').maybeSingle();
-      if (claimError) throw claimError;
-      if (!claimed) throw conflict('Stock was already moved for this line');
-
-      const label = line.disposition === 'restock_open_box' ? 'open box' : 'as new';
-      const { data, error } = await req.db.schema('inventory').rpc('adjust_stock', {
-        p_tenant: req.tenantId,
-        p_item: line.item_id,
-        p_change: line.qty_returned,
-        p_reason: `Return ${rma.number}: restock ${label}`,
-        p_unit_cost: null,
-        p_opening: false,
-        p_location: locationId
-      });
-      if (error) {
-        await inv(req, 'rma_lines').update({ applied_at: null, applied_by: null, applied_location_id: null })
-          .eq('id', line.id).eq('tenant_id', req.tenantId);
-        throw error;
-      }
-      res.json({ line_id: line.id, moved_qty: line.qty_returned, disposition: line.disposition, item: data });
-    } catch (error) {
-      fail(res, error);
-    }
-  });
 };

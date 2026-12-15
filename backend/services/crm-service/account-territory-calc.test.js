@@ -4,9 +4,10 @@ const {
   checkParentLink,
   buildAccountTree,
   ultimateParentId,
-  sizeBand,
-  parseTerritory,
-  assignTerritories,
+  sizeBandRange,
+  toLiveRules,
+  toSaveTerritoryPayload,
+  withAliases,
   rebalanceReport
 } = require('./account-territory-calc');
 
@@ -106,104 +107,100 @@ test('ultimateParentId returns the account itself when it has no parent, and nul
   assert.equal(ultimateParentId([acct('a')], 'x'), null);
 });
 
-// ---------- territories ----------
+// ---------- territories (mapping to the live crm.save_territory payload) ----------
 
-test('sizeBand maps employee counts to fixed bands', () => {
-  assert.equal(sizeBand(0), '1-10');
-  assert.equal(sizeBand(10), '1-10');
-  assert.equal(sizeBand(11), '11-50');
-  assert.equal(sizeBand(200), '51-200');
-  assert.equal(sizeBand(1000), '201-1000');
-  assert.equal(sizeBand(1001), '1001+');
-  assert.equal(sizeBand(null), null);
+const ID = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const isId = (v) => /^[0-9a-f-]{36}$/.test(v);
+
+test('sizeBandRange turns a size band into staff numbers', () => {
+  assert.deepEqual(sizeBandRange('1-10'), { size_min: 0, size_max: 10 });
+  assert.deepEqual(sizeBandRange('11-50'), { size_min: 11, size_max: 50 });
+  assert.deepEqual(sizeBandRange('1001+'), { size_min: 1001, size_max: null });
+  assert.equal(sizeBandRange('huge'), null);
 });
 
-test('parseTerritory validates and normalises rules', () => {
-  const t = parseTerritory({
-    name: ' North ', priority: 2,
-    rules: { countries: ['gb', 'GB'], postcode_prefixes: ['m1 '], industries: ['Retail'], size_bands: ['11-50'] }
+test('toLiveRules accepts the live list shape and checks each rule', () => {
+  const rules = toLiveRules([
+    { kind: 'country', value: ' GB ' },
+    { kind: 'size', size_min: 10 },
+    { kind: 'account', company_id: ID(1) }
+  ], { isId });
+  assert.deepEqual(rules, [
+    { kind: 'country', value: 'GB' },
+    { kind: 'size', size_min: 10, size_max: null },
+    { kind: 'account', company_id: ID(1) }
+  ]);
+  assert.throws(() => toLiveRules([{ kind: 'planet', value: 'x' }]), /kind/);
+  assert.throws(() => toLiveRules([{ kind: 'size' }]), /size/i);
+  assert.throws(() => toLiveRules([{ kind: 'size', size_min: 9, size_max: 3 }]), /smallest/);
+  assert.throws(() => toLiveRules([{ kind: 'postcode', value: '--' }]), /postcode/i);
+  assert.throws(() => toLiveRules([{ kind: 'region', value: 'x'.repeat(101) }]), /100/);
+  assert.throws(() => toLiveRules([{ kind: 'account', company_id: 'nope' }], { isId }), /company/);
+});
+
+test('toLiveRules turns the grouped shape into live rules and drops duplicates', () => {
+  const rules = toLiveRules({
+    countries: ['gb', 'GB'], postcode_prefixes: ['M1'], industries: ['Retail'], size_bands: ['11-50'], account_ids: [ID(2)]
+  }, { isId });
+  assert.deepEqual(rules, [
+    { kind: 'country', value: 'GB' },
+    { kind: 'postcode', value: 'M1' },
+    { kind: 'industry', value: 'Retail' },
+    { kind: 'size', size_min: 11, size_max: 50 },
+    { kind: 'account', company_id: ID(2) }
+  ]);
+  assert.throws(() => toLiveRules({ size_bands: ['huge'] }), /size band/i);
+  assert.throws(() => toLiveRules('x'), /list or an object/);
+});
+
+test('toSaveTerritoryPayload builds a new territory and maps the older field names', () => {
+  const payload = toSaveTerritoryPayload({
+    name: ' North ', notes: 'Main patch', is_active: false, assign_mode: 'owner', owner_id: ID(9),
+    rules: { countries: ['GB'], catch_all: true }
+  }, null, { isId });
+  assert.deepEqual(payload, {
+    name: 'North', parent_id: null, description: 'Main patch', assign_mode: 'owner', owner_id: ID(9), manager_id: null,
+    is_default: true, active: false, rules: [{ kind: 'country', value: 'GB' }], reps: []
   });
-  assert.equal(t.name, 'North');
-  assert.deepEqual(t.rules.countries, ['GB']);
-  assert.deepEqual(t.rules.postcode_prefixes, ['M1']);
-  assert.deepEqual(t.rules.industries, ['retail']);
-  assert.throws(() => parseTerritory({ name: '', priority: 1, rules: {} }), /name/i);
-  assert.throws(() => parseTerritory({ name: 'x', priority: -1, rules: {} }), /priority/i);
-  assert.throws(() => parseTerritory({ name: 'x', priority: 1, rules: { size_bands: ['huge'] } }), /size band/i);
-  assert.throws(() => parseTerritory({ name: 'x', priority: 1, rules: { account_ids: ['not-a-uuid'] } }, { isId: (v) => v.length === 36 }), /account/i);
+  assert.equal('id' in payload, false);
 });
 
-const territories = [
-  { id: 't-uk', name: 'UK', priority: 2, owner_id: 'u1', is_active: true, rules: { countries: ['GB'] } },
-  { id: 't-mcr', name: 'Manchester', priority: 1, owner_id: 'u2', is_active: true, rules: { countries: ['GB'], postcode_prefixes: ['M'] } },
-  { id: 't-named', name: 'Named', priority: 5, owner_id: 'u3', is_active: true, rules: { account_ids: ['acme'] } }
-];
-
-test('assignTerritories picks the first matching territory by priority', () => {
-  const { matched, unmatched } = assignTerritories(territories, [
-    { id: 'x', kind: 'account', country: 'gb', postcode: 'm1 2ab' },
-    { id: 'y', kind: 'account', country: 'GB', postcode: 'SW1A 1AA' }
-  ]);
-  assert.equal(matched.find((m) => m.record_id === 'x').territory_id, 't-mcr');
-  assert.deepEqual(matched.find((m) => m.record_id === 'x').also_matched, ['t-uk']);
-  assert.equal(matched.find((m) => m.record_id === 'y').territory_id, 't-uk');
-  assert.equal(matched.find((m) => m.record_id === 'y').owner_id, 'u1');
-  assert.deepEqual(unmatched, []);
+test('toSaveTerritoryPayload enforces the live rules for names, modes and reps', () => {
+  assert.throws(() => toSaveTerritoryPayload({ name: '' }), /name/);
+  assert.throws(() => toSaveTerritoryPayload({ name: 'x'.repeat(101), assign_mode: 'queue' }), /name/);
+  assert.throws(() => toSaveTerritoryPayload({ name: 'x', assign_mode: 'random' }), /assign_mode/);
+  assert.throws(() => toSaveTerritoryPayload({ name: 'x', assign_mode: 'owner' }), /owner/);
+  // round_robin is the live default and needs reps
+  assert.throws(() => toSaveTerritoryPayload({ name: 'x' }), /rep/);
+  const ok = toSaveTerritoryPayload({ name: 'x', reps: [ID(3), { user_id: ID(4) }, ID(3)] }, null, { isId });
+  assert.deepEqual(ok.reps, [ID(3), ID(4)]);
+  assert.equal(ok.assign_mode, 'round_robin');
+  assert.throws(() => toSaveTerritoryPayload({ name: 'x', assign_mode: 'queue', is_active: 'yes' }), /active/);
 });
 
-test('postcode prefix matching ignores case and spaces and does not match the middle', () => {
-  const ts = [{ id: 't', name: 'T', priority: 1, is_active: true, rules: { postcode_prefixes: ['EC1'] } }];
-  assert.equal(assignTerritories(ts, [{ id: 'a', postcode: 'ec1a 1bb' }]).matched.length, 1);
-  assert.equal(assignTerritories(ts, [{ id: 'b', postcode: 'SE C1' }]).matched.length, 0);
-  assert.equal(assignTerritories(ts, [{ id: 'c', postcode: null }]).matched.length, 0);
+test('toSaveTerritoryPayload merges a partial update with the saved territory, keeping rules and reps', () => {
+  const existing = {
+    id: ID(5), name: 'UK', parent_id: null, description: 'Old', assign_mode: 'round_robin', owner_id: null, manager_id: ID(8),
+    is_default: false, active: true, next_turn: 2,
+    rules: [{ id: ID(6), kind: 'country', value: 'GB', size_min: null, size_max: null, company_id: null, company: null }],
+    reps: [ID(3)]
+  };
+  const payload = toSaveTerritoryPayload({ notes: 'New' }, existing, { isId });
+  assert.deepEqual(payload, {
+    id: ID(5), name: 'UK', parent_id: null, description: 'New', assign_mode: 'round_robin', owner_id: null, manager_id: ID(8),
+    is_default: false, active: true, rules: [{ kind: 'country', value: 'GB' }], reps: [ID(3)]
+  });
+  assert.throws(() => toSaveTerritoryPayload({ parent_id: ID(5) }, existing, { isId }), /itself/);
+  assert.throws(() => toSaveTerritoryPayload({ reps: [] }, existing, { isId }), /rep/);
 });
 
-test('named accounts match by id even without other attributes', () => {
-  const { matched } = assignTerritories(territories, [{ id: 'acme', kind: 'account' }]);
-  assert.equal(matched[0].territory_id, 't-named');
-  assert.equal(matched[0].matched_by, 'named_account');
-});
-
-test('named accounts do not match leads', () => {
-  const { unmatched } = assignTerritories(territories, [{ id: 'acme', kind: 'lead' }]);
-  assert.deepEqual(unmatched.map((u) => u.record_id), ['acme']);
-});
-
-test('priority ties are broken by name then id and reported', () => {
-  const ts = [
-    { id: 'b', name: 'Zeta', priority: 1, is_active: true, rules: { countries: ['AE'] } },
-    { id: 'a', name: 'Alpha', priority: 1, is_active: true, rules: { countries: ['AE'] } }
-  ];
-  const { matched, priority_ties } = assignTerritories(ts, [{ id: 'r', country: 'AE' }]);
-  assert.equal(matched[0].territory_id, 'a');
-  assert.deepEqual(priority_ties, [{ priority: 1, territory_ids: ['a', 'b'] }]);
-});
-
-test('no territories leaves every record unmatched', () => {
-  const { matched, unmatched } = assignTerritories([], [{ id: 'a', country: 'GB' }, { id: 'b' }]);
-  assert.deepEqual(matched, []);
-  assert.deepEqual(unmatched.map((u) => u.record_id), ['a', 'b']);
-});
-
-test('all given rule dimensions must match; inactive and empty-rule territories never match', () => {
-  const ts = [
-    { id: 'off', name: 'Off', priority: 0, is_active: false, rules: { countries: ['GB'] } },
-    { id: 'empty', name: 'Empty', priority: 0, is_active: true, rules: {} },
-    { id: 'big-retail', name: 'Big retail', priority: 1, is_active: true, rules: { industries: ['retail'], size_bands: ['201-1000', '1001+'], regions: ['Dubai'] } },
-    { id: 'rest', name: 'Rest', priority: 9, is_active: true, rules: { catch_all: true } }
-  ];
-  const { matched } = assignTerritories(ts, [
-    { id: 'a', industry: 'Retail', employee_count: 500, region: ' dubai ' },
-    { id: 'b', industry: 'Retail', employee_count: 20, region: 'Dubai' },
-    { id: 'c', country: 'GB' }
-  ]);
-  const by = Object.fromEntries(matched.map((m) => [m.record_id, m.territory_id]));
-  assert.deepEqual(by, { a: 'big-retail', b: 'rest', c: 'rest' });
+test('withAliases adds is_active and notes next to the live names', () => {
+  assert.deepEqual(withAliases({ id: 't', active: false, description: 'd' }), { id: 't', active: false, description: 'd', is_active: false, notes: 'd' });
 });
 
 // ---------- rebalance ----------
 
-test('rebalanceReport totals accounts and open pipeline per territory and owner', () => {
+test('rebalanceReport totals accounts and open pipeline per territory and per record owner', () => {
   const assignments = [
     { record_id: 'a1', kind: 'account', territory_id: 't1', owner_id: 'u1' },
     { record_id: 'a2', kind: 'account', territory_id: 't1', owner_id: 'u1' },
@@ -231,7 +228,24 @@ test('rebalanceReport totals accounts and open pipeline per territory and owner'
   const u1 = report.owners.find((o) => o.owner_id === 'u1');
   assert.equal(u1.open_pipeline, 300);
   assert.equal(u1.status, 'over');
-  assert.equal(report.owners.find((o) => o.owner_id === 'u2').status, 'under');
+  assert.deepEqual(u1.territories, ['t1']);
+  const u2 = report.owners.find((o) => o.owner_id === 'u2');
+  assert.equal(u2.status, 'under');
+  assert.equal(u2.leads, 1);
+});
+
+test('rebalanceReport counts work by the record owner, so reps sharing a territory each get their own row', () => {
+  const ts = [{ id: 't1', name: 'One', owner_id: 'boss', assign_mode: 'round_robin' }];
+  const assignments = [
+    { record_id: 'a1', kind: 'account', territory_id: 't1', owner_id: 'r1' },
+    { record_id: 'a2', kind: 'account', territory_id: 't1', owner_id: 'r2' },
+    { record_id: 'a3', kind: 'account', territory_id: 't1', owner_id: null }
+  ];
+  const deals = [{ company_id: 'a1', value: 100, stage_kind: 'open' }, { company_id: 'a2', value: 100, stage_kind: 'open' }];
+  const report = rebalanceReport(ts, assignments, deals, []);
+  assert.deepEqual(report.owners.map((o) => [o.owner_id, o.accounts, o.status]), [['r1', 1, 'balanced'], ['r2', 1, 'balanced']]);
+  assert.equal(report.territories[0].accounts, 3);
+  assert.equal(report.territories[0].assign_mode, 'round_robin');
 });
 
 test('rebalanceReport with nothing assigned returns zeros, not NaN', () => {

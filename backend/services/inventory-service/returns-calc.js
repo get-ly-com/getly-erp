@@ -1,16 +1,19 @@
-// Returns rules: inspection disposition, restocking fee, refund proposal and return-reason analytics.
+// Returns rules on top of the live RMA tables (inventory.rmas / rma_lines): inspection disposition suggestion,
+// restocking fee, refund proposal and return-reason analytics.
+// Dispositions use the live vocabulary that inventory.rma_dispose accepts, so a suggestion can be applied as is.
 // Pure functions, no database and no AI. Bad input throws TypeError (shown to the caller as a 400).
 // Money is worked in whole cents so totals never drift.
 
 const CONDITIONS = ['new', 'opened', 'damaged', 'defective', 'missing_parts'];
-const DISPOSITIONS = ['restock_new', 'restock_open_box', 'refurbish', 'return_to_vendor', 'scrap'];
+// Same values and order as the live check rma_lines_disposition_check / inventory.rma_dispose
+const DISPOSITIONS = ['restock', 'scrap', 'refurbish', 'return_to_vendor'];
 const REASONS = ['defective', 'wrong_item', 'damaged_in_transit', 'not_as_described', 'changed_mind', 'no_longer_needed', 'other'];
 // Reasons (or the defective grade) where the fault is ours or the maker's: no restocking fee.
 const FEE_WAIVED_REASONS = ['defective', 'wrong_item'];
 
 const DEFAULT_DISPOSITION = {
-  new: 'restock_new',
-  opened: 'restock_open_box',
+  new: 'restock',
+  opened: 'restock',
   damaged: 'refurbish',
   defective: 'return_to_vendor',
   missing_parts: 'refurbish'
@@ -19,7 +22,7 @@ const DEFAULT_FEE_PCT = { new: 0, opened: 15, damaged: 25, defective: 0, missing
 const DEFAULT_WINDOW_DAYS = 30;
 const DEFAULT_PRIORITY = 100;
 const MAX_DAYS = 36500;
-const MAX_QTY = 1e9;
+const MAX_QTY = 9999999; // live rma_create/rma_receive accept up to 7 digits
 const MAX_MONEY = 1e12;
 const DAY_MS = 86400000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -137,23 +140,19 @@ const restockingFeePct = ({ condition, days, reason, category_id: categoryId = n
 
 // ---------------------------------------------------------------- quantities
 
-const checkLineQuantities = ({ qty_sold: sold, qty_returned: returned, already_returned_qty: already = 0 }) => {
-  const s = Number(sold);
-  const r = Number(returned);
-  const a = Number(already ?? 0);
-  if (!Number.isInteger(s) || s < 1 || s > MAX_QTY) throw bad('Quantity sold must be a whole number above 0');
-  if (!Number.isInteger(r) || r < 1 || r > MAX_QTY) throw bad('Quantity returned must be a whole number above 0');
-  if (!Number.isInteger(a) || a < 0) throw bad('Quantity already returned must be a whole number of 0 or more');
-  if (r + a > s) throw bad(`Only ${Math.max(0, s - a)} of ${s} sold can still be returned`);
-  return { qty_sold: s, qty_returned: r, already_returned_qty: a };
+// What can be refunded is what physically came back (rma_lines.received, set by inventory.rma_receive)
+const receivedQty = (line) => {
+  const n = Number(line.received);
+  if (!Number.isInteger(n) || n < 0 || n > MAX_QTY) throw bad('Received quantity must be a whole number of 0 or more');
+  return n;
 };
 
 // ---------------------------------------------------------------- refund
 
 // One line's refund. Nothing is paid here: the result is a proposal a person approves.
 const refundLine = (line, { windowDays, feeRules, receivedOn }) => {
-  if (!line.condition) throw bad('Inspect every line before proposing a refund');
-  const { qty_returned: qty } = checkLineQuantities(line);
+  if (!line.condition) throw bad('Inspect every received line before proposing a refund');
+  const qty = receivedQty(line);
   const days = daysBetween(line.sold_on, receivedOn);
   const outsideWindow = days > windowDays;
   const fee = restockingFeePct({ condition: line.condition, days, reason: line.reason, category_id: line.category_id }, feeRules);
@@ -161,7 +160,9 @@ const refundLine = (line, { windowDays, feeRules, receivedOn }) => {
   const grossC = toCents(money(line.unit_price, 'Unit price')) * qty;
   const feeC = Math.round((grossC * fee.fee_pct) / 100);
   const deductionC = toCents(money(line.missing_parts_deduction, 'Missing parts deduction'));
-  const paidLeftC = Math.max(0, toCents(money(line.amount_paid, 'Amount paid')) - toCents(money(line.already_refunded, 'Already refunded')));
+  // Amount paid defaults to the price of what came back when the sale record is not known
+  const paidC = line.amount_paid == null || line.amount_paid === '' ? grossC : toCents(money(line.amount_paid, 'Amount paid'));
+  const paidLeftC = Math.max(0, paidC - toCents(money(line.already_refunded, 'Already refunded')));
 
   const beforeCapC = Math.max(0, grossC - feeC - deductionC);
   const refundC = outsideWindow ? 0 : Math.min(beforeCapC, paidLeftC);
@@ -170,7 +171,7 @@ const refundLine = (line, { windowDays, feeRules, receivedOn }) => {
     item_id: line.item_id ?? null,
     condition: line.condition,
     reason: line.reason ?? null,
-    qty_returned: qty,
+    qty_received: qty,
     days_since_sale: days,
     outside_window: outsideWindow,
     gross: fromCents(grossC),
@@ -189,7 +190,10 @@ const proposeRefund = ({ lines, settings = {}, feeRules = [], receivedOn }) => {
   if (!Array.isArray(lines) || lines.length === 0) throw bad('A return needs at least one line');
   parseDate(receivedOn, 'Received date');
   const windowDays = wholeDays(settings.return_window_days, 'Return window', DEFAULT_WINDOW_DAYS);
-  const out = lines.map((line) => refundLine(line, { windowDays, feeRules, receivedOn }));
+  // Lines where nothing came back have nothing to refund
+  const counted = lines.filter((line) => receivedQty(line) > 0);
+  if (counted.length === 0) throw bad('Nothing was received on this return');
+  const out = counted.map((line) => refundLine(line, { windowDays, feeRules, receivedOn }));
   const name = (l, i) => (l.line_id ? `Line ${l.line_id}` : `Line ${i + 1}`);
   const warnings = [
     ...out.map((l, i) => (l.outside_window
@@ -281,7 +285,7 @@ module.exports = {
   daysBetween,
   checkCondition,
   checkReason,
-  checkLineQuantities,
+  receivedQty,
   chooseDisposition,
   restockingFeePct,
   normaliseDispositionRule,

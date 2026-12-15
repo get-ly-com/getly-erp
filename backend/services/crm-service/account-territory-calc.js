@@ -1,4 +1,4 @@
-// Account hierarchy and territory assignment. Pure and deterministic: no database, no clock, no randomness.
+// Account hierarchy, territory request mapping and workload report. Pure and deterministic: no database, no clock.
 // Money is summed in whole cents so roll-ups do not drift.
 
 const SIZE_BANDS = [
@@ -9,8 +9,10 @@ const SIZE_BANDS = [
   { name: '1001+', max: Infinity }
 ];
 const SIZE_BAND_NAMES = SIZE_BANDS.map((band) => band.name);
-const MAX_RULE_VALUES = 500;
-const MAX_PRIORITY = 100000;
+const MAX_RULES = 500; // crm.save_territory accepts up to 500 rules
+const MAX_REPS = 100; // and up to 100 reps
+const ASSIGN_MODES = ['owner', 'round_robin', 'least_loaded', 'queue'];
+const RULE_KINDS = ['country', 'region', 'postcode', 'industry', 'size', 'account'];
 const REBALANCE_TOLERANCE = 0.2; // an owner more than 20% above or below the mean is flagged
 
 const toCents = (value) => {
@@ -188,155 +190,177 @@ const findNode = (roots, id) => {
   return null;
 };
 
+
 // ---------- territories ----------
+// Matching, routing and owner picking live in the database (crm.territory_match, crm.route_facts,
+// crm.territory_owner, crm.save_territory). This section only turns request bodies into the
+// crm.save_territory payload and reads crm.territories_overview back in a friendly shape.
 
-const sizeBand = (employeeCount) => {
-  if (employeeCount === null || employeeCount === undefined || employeeCount === '') return null;
-  const count = Number(employeeCount);
-  if (!Number.isFinite(count) || count < 0) return null;
-  return SIZE_BANDS.find((band) => count <= band.max).name;
+const sizeBandRange = (name) => {
+  const index = SIZE_BAND_NAMES.indexOf(name);
+  if (index < 0) return null;
+  const min = index === 0 ? 0 : SIZE_BANDS[index - 1].max + 1;
+  const max = SIZE_BANDS[index].max === Infinity ? null : SIZE_BANDS[index].max;
+  return { size_min: min, size_max: max };
 };
 
-const normText = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
-const normCountry = (value) => (typeof value === 'string' ? value.trim().toUpperCase() : '');
-const normPostcode = (value) => (typeof value === 'string' ? value.replace(/\s+/g, '').toUpperCase() : '');
+const cleanText = (value, label) => {
+  if (typeof value !== 'string' || !value.trim() || value.trim().length > 100) {
+    throw new Error(`${label} must be text of up to 100 characters`);
+  }
+  return value.trim();
+};
 
-const stringList = (value, label, normalise) => {
+const listOf = (value, label) => {
   if (value === undefined || value === null) return [];
-  if (!Array.isArray(value) || value.length > MAX_RULE_VALUES) throw new Error(`${label} must be a list of up to ${MAX_RULE_VALUES}`);
-  const out = [];
-  for (const item of value) {
-    if (typeof item !== 'string' || item.length > 200) throw new Error(`${label} must be text`);
-    const normalised = normalise(item);
-    if (normalised && !out.includes(normalised)) out.push(normalised);
-  }
-  return out;
+  if (!Array.isArray(value)) throw new Error(`${label} must be a list`);
+  return value;
 };
 
-const parseRules = (rules, { isId } = {}) => {
-  if (rules === undefined || rules === null) rules = {};
-  if (typeof rules !== 'object' || Array.isArray(rules)) throw new Error('rules must be an object');
-  const sizeBands = stringList(rules.size_bands, 'size_bands', (v) => v.trim());
-  for (const band of sizeBands) {
-    if (!SIZE_BAND_NAMES.includes(band)) throw new Error(`Unknown size band ${band}. Use ${SIZE_BAND_NAMES.join(', ')}`);
-  }
-  const accountIds = stringList(rules.account_ids, 'account_ids', (v) => v.trim().toLowerCase());
-  if (isId && accountIds.some((id) => !isId(id))) throw new Error('account_ids must be account ids');
-  if (rules.catch_all !== undefined && typeof rules.catch_all !== 'boolean') throw new Error('catch_all must be true or false');
-  return {
-    countries: stringList(rules.countries, 'countries', normCountry),
-    regions: stringList(rules.regions, 'regions', normText),
-    postcode_prefixes: stringList(rules.postcode_prefixes, 'postcode_prefixes', normPostcode),
-    industries: stringList(rules.industries, 'industries', normText),
-    size_bands: sizeBands,
-    account_ids: accountIds,
-    catch_all: rules.catch_all === true
-  };
+const sizeNumber = (value) => {
+  if (value === undefined || value === null || value === '') return null;
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 0) throw new Error('Company sizes must be whole numbers of staff');
+  return n;
 };
 
-// Validates a territory body. partial=true allows missing fields (for updates).
-const parseTerritory = (body, { isId, partial = false } = {}) => {
+// One rule in the live crm.territory_rules shape: { kind, value?, size_min?, size_max?, company_id? }
+const liveRule = (rule, isId) => {
+  if (!rule || typeof rule !== 'object' || Array.isArray(rule)) throw new Error('Each rule must be an object');
+  if (!RULE_KINDS.includes(rule.kind)) throw new Error(`Rule kind must be one of ${RULE_KINDS.join(', ')}`);
+  if (rule.kind === 'account') {
+    if (typeof rule.company_id !== 'string' || (isId && !isId(rule.company_id))) throw new Error('Choose a company for each named account');
+    return { kind: 'account', company_id: rule.company_id };
+  }
+  if (rule.kind === 'size') {
+    const min = sizeNumber(rule.size_min);
+    const max = sizeNumber(rule.size_max);
+    if (min === null && max === null) throw new Error('Enter the smallest or largest company size');
+    if (min !== null && max !== null && min > max) throw new Error('The smallest company size must not be above the largest');
+    return { kind: 'size', size_min: min, size_max: max };
+  }
+  const value = cleanText(rule.value, `${rule.kind} rule`);
+  if (rule.kind === 'postcode' && !/[A-Za-z0-9]/.test(value)) throw new Error('Enter a postcode prefix with letters or numbers');
+  return { kind: rule.kind, value };
+};
+
+// Accepts the live list shape, or the grouped shape
+// { countries[], regions[], postcode_prefixes[], industries[], size_bands[], account_ids[] } and turns it into the list.
+const toLiveRules = (rules, { isId } = {}) => {
+  if (rules === undefined || rules === null) return [];
+  let list;
+  if (Array.isArray(rules)) {
+    list = rules.map((rule) => liveRule(rule, isId));
+  } else if (typeof rules === 'object') {
+    list = [];
+    for (const v of listOf(rules.countries, 'countries')) list.push(liveRule({ kind: 'country', value: typeof v === 'string' ? v.toUpperCase() : v }, isId));
+    for (const v of listOf(rules.regions, 'regions')) list.push(liveRule({ kind: 'region', value: v }, isId));
+    for (const v of listOf(rules.postcode_prefixes, 'postcode_prefixes')) list.push(liveRule({ kind: 'postcode', value: v }, isId));
+    for (const v of listOf(rules.industries, 'industries')) list.push(liveRule({ kind: 'industry', value: v }, isId));
+    for (const band of listOf(rules.size_bands, 'size_bands')) {
+      const range = sizeBandRange(band);
+      if (!range) throw new Error(`Unknown size band ${band}. Use ${SIZE_BAND_NAMES.join(', ')}`);
+      list.push({ kind: 'size', ...range });
+    }
+    for (const id of listOf(rules.account_ids, 'account_ids')) list.push(liveRule({ kind: 'account', company_id: id }, isId));
+  } else {
+    throw new Error('rules must be a list or an object');
+  }
+  // Drop exact duplicates so the saved list stays tidy
+  const seen = new Set();
+  const unique = list.filter((rule) => {
+    const key = JSON.stringify([rule.kind, String(rule.value ?? '').toLowerCase(), rule.size_min ?? null, rule.size_max ?? null, rule.company_id ?? null]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  if (unique.length > MAX_RULES) throw new Error(`Add up to ${MAX_RULES} rules`);
+  return unique;
+};
+
+const toReps = (reps, isId) => {
+  const list = listOf(reps, 'reps').map((rep) => (rep && typeof rep === 'object' ? rep.user_id : rep));
+  if (list.some((id) => typeof id !== 'string' || (isId && !isId(id)))) throw new Error('reps must be user ids');
+  const unique = [...new Set(list)];
+  if (unique.length > MAX_REPS) throw new Error(`Add up to ${MAX_REPS} reps`);
+  return unique;
+};
+
+const optionalId = (value, label, isId) => {
+  if (value === '' || value === null) return null;
+  if (typeof value !== 'string' || (isId && !isId(value))) throw new Error(`${label} must be an id`);
+  return value;
+};
+
+// Builds the crm.save_territory payload. existing (from crm.territories_overview) is merged in for updates,
+// because save_territory rewrites every field, rule and rep it is given.
+// Aliases kept for older callers: is_active -> active, notes -> description, catch_all -> is_default.
+const toSaveTerritoryPayload = (body, existing = null, { isId } = {}) => {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('territory must be an object');
-  const out = {};
-  if (!partial || body.name !== undefined) {
-    if (typeof body.name !== 'string' || !body.name.trim() || body.name.length > 200) throw new Error('Territory name is required');
+  const pickField = (name, alias) => (body[name] !== undefined ? body[name] : alias !== undefined ? body[alias] : undefined);
+  const base = existing
+    ? {
+      id: existing.id, name: existing.name, parent_id: existing.parent_id ?? null, description: existing.description ?? null,
+      assign_mode: existing.assign_mode, owner_id: existing.owner_id ?? null, manager_id: existing.manager_id ?? null,
+      is_default: existing.is_default === true, active: existing.active !== false,
+      rules: (existing.rules || []).map((r) => liveRule(r)), reps: [...(existing.reps || [])]
+    }
+    : { name: undefined, parent_id: null, description: null, assign_mode: 'round_robin', owner_id: null, manager_id: null,
+      is_default: false, active: true, rules: [], reps: [] };
+  const out = { ...base };
+
+  if (body.name !== undefined || !existing) {
+    if (typeof body.name !== 'string' || !body.name.trim() || body.name.trim().length > 100) {
+      throw new Error('Enter a territory name (up to 100 characters)');
+    }
     out.name = body.name.trim();
   }
-  if (!partial || body.priority !== undefined) {
-    const priority = Number(body.priority);
-    if (!Number.isInteger(priority) || priority < 0 || priority > MAX_PRIORITY) {
-      throw new Error(`priority must be a whole number from 0 to ${MAX_PRIORITY}`);
+  const description = pickField('description', 'notes');
+  if (description !== undefined) {
+    if (description !== null && (typeof description !== 'string' || description.length > 2000)) {
+      throw new Error('Keep the description under 2,000 characters');
     }
-    out.priority = priority;
+    out.description = description === null || !description.trim() ? null : description.trim();
   }
-  if (!partial || body.rules !== undefined) out.rules = parseRules(body.rules, { isId });
-  if (body.owner_id !== undefined) {
-    const owner = body.owner_id === '' ? null : body.owner_id;
-    if (owner !== null && (typeof owner !== 'string' || (isId && !isId(owner)))) throw new Error('owner_id must be a user id');
-    out.owner_id = owner;
+  if (body.assign_mode !== undefined) {
+    if (!ASSIGN_MODES.includes(body.assign_mode)) throw new Error(`assign_mode must be one of ${ASSIGN_MODES.join(', ')}`);
+    out.assign_mode = body.assign_mode;
   }
-  if (body.is_active !== undefined) {
-    if (typeof body.is_active !== 'boolean') throw new Error('is_active must be true or false');
-    out.is_active = body.is_active;
+  for (const field of ['parent_id', 'owner_id', 'manager_id']) {
+    if (body[field] !== undefined) out[field] = optionalId(body[field], field, isId);
   }
-  if (body.notes !== undefined) {
-    if (body.notes !== null && (typeof body.notes !== 'string' || body.notes.length > 2000)) throw new Error('notes must be text');
-    out.notes = body.notes;
+  const active = pickField('active', 'is_active');
+  if (active !== undefined) {
+    if (typeof active !== 'boolean') throw new Error('active must be true or false');
+    out.active = active;
   }
+  let isDefault = body.is_default;
+  if (isDefault === undefined && body.rules && !Array.isArray(body.rules) && body.rules.catch_all !== undefined) {
+    isDefault = body.rules.catch_all;
+  }
+  if (isDefault !== undefined) {
+    if (typeof isDefault !== 'boolean') throw new Error('is_default must be true or false');
+    out.is_default = isDefault;
+  }
+  if (body.rules !== undefined) out.rules = toLiveRules(body.rules, { isId });
+  if (body.reps !== undefined) out.reps = toReps(body.reps, isId);
+  if (existing && out.id && out.parent_id === out.id) throw new Error('A territory cannot sit under itself');
+  if (out.assign_mode === 'owner' && !out.owner_id) throw new Error('Choose the territory owner');
+  if (['round_robin', 'least_loaded'].includes(out.assign_mode) && !out.reps.length) {
+    throw new Error('Add at least one rep to take turns');
+  }
+  if (!existing) delete out.id;
   return out;
 };
 
-const hasCriteria = (rules) =>
-  rules.countries.length || rules.regions.length || rules.postcode_prefixes.length ||
-  rules.industries.length || rules.size_bands.length;
-
-// Returns how the record matches, or null. Named account wins first; then every given dimension must match.
-const matchReason = (rules, record) => {
-  const kind = record.kind || 'account';
-  if (kind === 'account' && rules.account_ids.includes(String(record.id).toLowerCase())) return 'named_account';
-  if (hasCriteria(rules)) {
-    if (rules.countries.length && !rules.countries.includes(normCountry(record.country))) return null;
-    if (rules.regions.length && !rules.regions.includes(normText(record.region))) return null;
-    if (rules.postcode_prefixes.length) {
-      const postcode = normPostcode(record.postcode);
-      if (!postcode || !rules.postcode_prefixes.some((prefix) => postcode.startsWith(prefix))) return null;
-    }
-    if (rules.industries.length && !rules.industries.includes(normText(record.industry))) return null;
-    if (rules.size_bands.length && !rules.size_bands.includes(sizeBand(record.employee_count))) return null;
-    return 'rules';
-  }
-  return rules.catch_all ? 'catch_all' : null;
-};
-
-const orderTerritories = (territories) =>
-  territories
-    .filter((t) => t.is_active !== false)
-    .map((t) => ({ ...t, rules: parseRules(t.rules) }))
-    .sort((a, b) => (a.priority - b.priority) || byNameThenId(a, b));
-
-// territories: [{ id, name, priority, owner_id, is_active, rules }]
-// records: [{ id, kind: 'account'|'lead', country, region, postcode, industry, employee_count }]
-const assignTerritories = (territories, records) => {
-  const ordered = orderTerritories(territories);
-  const matched = [];
-  const unmatched = [];
-  for (const record of records) {
-    const hits = [];
-    for (const territory of ordered) {
-      const reason = matchReason(territory.rules, record);
-      if (reason) hits.push({ territory, reason });
-    }
-    const kind = record.kind || 'account';
-    if (!hits.length) {
-      unmatched.push({ record_id: record.id, kind });
-      continue;
-    }
-    const [first, ...rest] = hits;
-    matched.push({
-      record_id: record.id,
-      kind,
-      territory_id: first.territory.id,
-      territory_name: first.territory.name,
-      owner_id: first.territory.owner_id ?? null,
-      matched_by: first.reason,
-      also_matched: rest.map((hit) => hit.territory.id)
-    });
-  }
-  // Same priority on more than one active territory: order then falls back to name, so flag it
-  const byPriority = new Map();
-  for (const territory of ordered) {
-    if (!byPriority.has(territory.priority)) byPriority.set(territory.priority, []);
-    byPriority.get(territory.priority).push(territory.id);
-  }
-  const priorityTies = [...byPriority.entries()]
-    .filter(([, ids]) => ids.length > 1)
-    .map(([priority, ids]) => ({ priority, territory_ids: ids }));
-  return { matched, unmatched, priority_ties: priorityTies };
-};
+// Adds the older field names next to the live ones so either reads correctly
+const withAliases = (territory) => ({ ...territory, is_active: territory.active !== false, notes: territory.description ?? null });
 
 // ---------- rebalance ----------
+// Workload per territory and per record owner (owners come from the records, because round-robin and
+// least-loaded territories spread work across reps, not only the territory owner).
 
-// assignments: [{ record_id, kind, territory_id }] deals: [{ company_id, value, stage_kind }]
+// assignments: [{ record_id, kind, territory_id, owner_id }] deals: [{ company_id, value, stage_kind }]
 // unassignedAccountIds: accounts with no territory
 const rebalanceReport = (territories, assignments, deals, unassignedAccountIds = []) => {
   const dealsByAccount = new Map();
@@ -356,8 +380,15 @@ const rebalanceReport = (territories, assignments, deals, unassignedAccountIds =
 
   const sortedTerritories = [...territories].sort(byNameThenId);
   const perTerritory = new Map(sortedTerritories.map((t) => [t.id, blank()]));
+  const perOwner = new Map();
   for (const assignment of assignments) {
-    if (perTerritory.has(assignment.territory_id)) add(perTerritory.get(assignment.territory_id), assignment);
+    if (!perTerritory.has(assignment.territory_id)) continue;
+    add(perTerritory.get(assignment.territory_id), assignment);
+    if (!assignment.owner_id) continue;
+    if (!perOwner.has(assignment.owner_id)) perOwner.set(assignment.owner_id, { ...blank(), territories: new Set() });
+    const owner = perOwner.get(assignment.owner_id);
+    add(owner, assignment);
+    owner.territories.add(assignment.territory_id);
   }
   const unassigned = blank();
   for (const id of unassignedAccountIds) add(unassigned, { record_id: id, kind: 'account' });
@@ -367,15 +398,6 @@ const rebalanceReport = (territories, assignments, deals, unassignedAccountIds =
     open_pipeline: fromCents(bucket.open), won_revenue: fromCents(bucket.won)
   });
 
-  const perOwner = new Map();
-  for (const territory of sortedTerritories) {
-    if (!territory.owner_id) continue;
-    if (!perOwner.has(territory.owner_id)) perOwner.set(territory.owner_id, { ...blank(), territories: [] });
-    const owner = perOwner.get(territory.owner_id);
-    const bucket = perTerritory.get(territory.id);
-    owner.accounts += bucket.accounts; owner.leads += bucket.leads; owner.open += bucket.open;
-    owner.won += bucket.won; owner.openDeals += bucket.openDeals; owner.territories.push(territory.id);
-  }
   const ownerIds = [...perOwner.keys()].sort();
   const meanOpen = ownerIds.length ? ownerIds.reduce((sum, id) => sum + perOwner.get(id).open, 0) / ownerIds.length : 0;
   const status = (open) => {
@@ -394,12 +416,15 @@ const rebalanceReport = (territories, assignments, deals, unassignedAccountIds =
   return {
     territories: sortedTerritories.map((t) => {
       const bucket = perTerritory.get(t.id);
-      return { territory_id: t.id, name: t.name, owner_id: t.owner_id ?? null, ...shape(bucket), pipeline_share_pct: share(bucket.open) };
+      return {
+        territory_id: t.id, name: t.name, owner_id: t.owner_id ?? null, assign_mode: t.assign_mode ?? null,
+        ...shape(bucket), pipeline_share_pct: share(bucket.open)
+      };
     }),
     owners: ownerIds.map((id) => {
       const owner = perOwner.get(id);
       return {
-        owner_id: id, territories: owner.territories, ...shape(owner),
+        owner_id: id, territories: [...owner.territories].sort(), ...shape(owner),
         pipeline_share_pct: share(owner.open), status: status(owner.open)
       };
     }),
@@ -414,13 +439,14 @@ const rebalanceReport = (territories, assignments, deals, unassignedAccountIds =
 
 module.exports = {
   SIZE_BAND_NAMES,
+  ASSIGN_MODES,
   checkParentLink,
   buildAccountTree,
   findNode,
   ultimateParentId,
-  sizeBand,
-  parseRules,
-  parseTerritory,
-  assignTerritories,
+  sizeBandRange,
+  toLiveRules,
+  toSaveTerritoryPayload,
+  withAliases,
   rebalanceReport
 };

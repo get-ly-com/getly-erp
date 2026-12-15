@@ -9,7 +9,8 @@ const {
   returnAnalytics,
   normaliseDispositionRule,
   normaliseFeeRule,
-  checkLineQuantities
+  receivedQty,
+  DISPOSITIONS
 } = require('./returns-calc');
 
 const line = (overrides = {}) => ({
@@ -17,9 +18,8 @@ const line = (overrides = {}) => ({
   item_id: 'i1',
   reason: 'changed_mind',
   condition: 'new',
-  qty_sold: 2,
-  qty_returned: 1,
-  already_returned_qty: 0,
+  quantity: 2,
+  received: 1,
   unit_price: 50,
   amount_paid: 100,
   already_refunded: 0,
@@ -40,9 +40,13 @@ test('daysBetween counts whole days and never goes negative', () => {
 
 // ---------------------------------------------------------------- disposition
 
+test('dispositions are exactly the values the live inventory.rma_dispose accepts', () => {
+  assert.deepEqual([...DISPOSITIONS].sort(), ['refurbish', 'restock', 'return_to_vendor', 'scrap']);
+});
+
 test('default disposition by condition', () => {
-  assert.equal(chooseDisposition({ condition: 'new', days: 5 }, []).disposition, 'restock_new');
-  assert.equal(chooseDisposition({ condition: 'opened', days: 5 }, []).disposition, 'restock_open_box');
+  assert.equal(chooseDisposition({ condition: 'new', days: 5 }, []).disposition, 'restock');
+  assert.equal(chooseDisposition({ condition: 'opened', days: 5 }, []).disposition, 'restock');
   assert.equal(chooseDisposition({ condition: 'damaged', days: 5 }, []).disposition, 'refurbish');
   assert.equal(chooseDisposition({ condition: 'defective', days: 5 }, []).disposition, 'return_to_vendor');
   assert.equal(chooseDisposition({ condition: 'missing_parts', days: 5 }, []).disposition, 'refurbish');
@@ -62,8 +66,8 @@ test('tenant rule beats default; category rule beats generic; narrower day band 
 
 test('day band edges are inclusive and priority breaks ties', () => {
   const rules = [
-    { id: 'b', condition: 'new', min_days: 0, max_days: 14, disposition: 'restock_open_box', priority: 20 },
-    { id: 'a', condition: 'new', min_days: 0, max_days: 14, disposition: 'restock_new', priority: 10 }
+    { id: 'b', condition: 'new', min_days: 0, max_days: 14, disposition: 'refurbish', priority: 20 },
+    { id: 'a', condition: 'new', min_days: 0, max_days: 14, disposition: 'restock', priority: 10 }
   ];
   assert.equal(chooseDisposition({ condition: 'new', days: 14 }, rules).rule_id, 'a');
   assert.equal(chooseDisposition({ condition: 'new', days: 15 }, rules).rule_id, null);
@@ -78,6 +82,7 @@ test('rule normalisers validate input', () => {
     condition: 'opened', category_id: null, min_days: 0, max_days: 10, disposition: 'refurbish', priority: 100
   });
   assert.throws(() => normaliseDispositionRule({ condition: 'opened', disposition: 'burn' }), TypeError);
+  assert.throws(() => normaliseDispositionRule({ condition: 'opened', disposition: 'restock_open_box' }), TypeError);
   assert.throws(() => normaliseDispositionRule({ condition: 'opened', disposition: 'scrap', min_days: 10, max_days: 5 }), TypeError);
   assert.deepEqual(normaliseFeeRule({ condition: 'opened', fee_pct: 12.5 }), {
     condition: 'opened', category_id: null, min_days: 0, max_days: null, fee_pct: 12.5, priority: 100
@@ -115,7 +120,7 @@ test('tenant fee rule by days since sale', () => {
 
 test('refund = price x qty - fee - deduction', () => {
   const result = proposeRefund({
-    lines: [line({ condition: 'opened', qty_returned: 2, missing_parts_deduction: 4 })],
+    lines: [line({ condition: 'opened', received: 2, missing_parts_deduction: 4 })],
     settings,
     feeRules: [],
     receivedOn: '2026-12-05'
@@ -131,7 +136,7 @@ test('refund = price x qty - fee - deduction', () => {
 
 test('refund never exceeds amount paid (less already refunded)', () => {
   const result = proposeRefund({
-    lines: [line({ unit_price: 80, qty_returned: 2, amount_paid: 120, already_refunded: 30 })],
+    lines: [line({ unit_price: 80, received: 2, amount_paid: 120, already_refunded: 30 })],
     settings,
     feeRules: [],
     receivedOn: '2026-12-05'
@@ -195,22 +200,34 @@ test('uninspected lines cannot be proposed', () => {
   }), TypeError);
 });
 
-test('quantity returned above quantity sold is rejected', () => {
-  assert.throws(() => checkLineQuantities({ qty_sold: 2, qty_returned: 3, already_returned_qty: 0 }), TypeError);
-  assert.throws(() => checkLineQuantities({ qty_sold: 2, qty_returned: 2, already_returned_qty: 1 }), TypeError);
-  assert.throws(() => checkLineQuantities({ qty_sold: 2, qty_returned: 0 }), TypeError);
-  assert.throws(() => checkLineQuantities({ qty_sold: 2, qty_returned: 1.5 }), TypeError);
-  assert.doesNotThrow(() => checkLineQuantities({ qty_sold: 2, qty_returned: 2, already_returned_qty: 0 }));
+test('only what was received is refunded; lines with nothing received are left out', () => {
+  assert.equal(receivedQty({ received: 3 }), 3);
+  assert.throws(() => receivedQty({ received: -1 }), TypeError);
+  assert.throws(() => receivedQty({ received: 1.5 }), TypeError);
+  const result = proposeRefund({
+    lines: [line({ id: 'got', received: 1 }), line({ id: 'none', received: 0, condition: null })],
+    settings, feeRules: [], receivedOn: '2026-12-05'
+  });
+  assert.deepEqual(result.lines.map((l) => l.line_id), ['got']);
+  assert.equal(result.lines[0].qty_received, 1);
   assert.throws(() => proposeRefund({
-    lines: [line({ qty_returned: 5 })], settings, feeRules: [], receivedOn: '2026-12-05'
-  }), TypeError);
+    lines: [line({ received: 0 })], settings, feeRules: [], receivedOn: '2026-12-05'
+  }), /Nothing was received/);
+});
+
+test('amount paid defaults to the price of what came back', () => {
+  const result = proposeRefund({
+    lines: [line({ unit_price: 12.5, received: 2, amount_paid: null })], settings, feeRules: [], receivedOn: '2026-12-05'
+  });
+  assert.equal(result.lines[0].paid_remaining, 25);
+  assert.equal(result.lines[0].refund, 25);
 });
 
 test('rounds to cents without float drift', () => {
   const result = proposeRefund({
     lines: [
-      line({ id: 'a', unit_price: 0.1, qty_sold: 3, qty_returned: 3, amount_paid: 0.3 }),
-      line({ id: 'b', condition: 'opened', unit_price: 19.99, qty_sold: 3, qty_returned: 3, amount_paid: 59.97 })
+      line({ id: 'a', unit_price: 0.1, quantity: 3, received: 3, amount_paid: 0.3 }),
+      line({ id: 'b', condition: 'opened', unit_price: 19.99, quantity: 3, received: 3, amount_paid: 59.97 })
     ],
     settings,
     feeRules: [],
