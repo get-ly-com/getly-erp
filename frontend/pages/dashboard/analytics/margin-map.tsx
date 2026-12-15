@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell';
 import DiscountDoctor from '@/components/DiscountDoctor';
 import ErrorNotice from '@/components/ErrorNotice';
 import RepMargin from '@/components/RepMargin';
+import SalesMixShift from '@/components/SalesMixShift';
 import { SkeletonTable } from '@/components/Skeleton';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -104,6 +105,7 @@ function MarginMapApp() {
 
       <DiscountDoctor />
       <RepMargin />
+      <SalesMixShift />
 
       <section className="card row" style={{ gap: 12, flexWrap: 'wrap' }}>
         <Link className="button" href="/dashboard/inventory/profit">Profit per product</Link>
