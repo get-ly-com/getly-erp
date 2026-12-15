@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import DeleteAccountCard from '@/components/DeleteAccountCard';
+import IdleUserSeats from '@/components/IdleUserSeats';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -140,6 +141,8 @@ function TeamApp() {
       {manager && expiring.length > 0 && (
         <p className="notice" role="status">{expiring.length === 1 ? `The invite for ${expiring[0].email} expires` : `${expiring.length} invites expire`} within 3 days. Remind them to sign up, or invite them again after it lapses.</p>
       )}
+
+      {manager && <IdleUserSeats />}
 
       <ErrorNotice message={error} />
       {notice && <p className="notice" role="status">{notice}</p>}
