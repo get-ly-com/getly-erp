@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { KeyboardEvent, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import LeaveNotTaken from '@/components/LeaveNotTaken';
 import MyYearEnd from '@/components/MyYearEnd';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
 import Icon from '@/components/Icon';
@@ -41,6 +42,7 @@ const payText = (pay: any) => {
 };
 
 function PeopleApp() {
+  const account = useAccount();
   const [overview, setOverview] = useState<any>(null);
   const [me, setMe] = useState<any>(null);
   const [people, setPeople] = useState<any[]>([]);
@@ -160,6 +162,8 @@ function PeopleApp() {
           )}
         </section>
       )}
+
+      {!loading && manager && account?.tenantId && <LeaveNotTaken tenant={account.tenantId} />}
 
       {!overview && loading ? <SkeletonStats count={4} /> : overview && (
         <div className="stats">
