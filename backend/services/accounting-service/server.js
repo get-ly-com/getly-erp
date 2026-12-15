@@ -1915,6 +1915,7 @@ require('./cost-alloc')(app, { sendError, UUID });
 require('./audit-sampling')(app, { sendError, UUID });
 require('./project-schedule')(app, { sendError, UUID });
 require('./rolling-budget')(app, { sendError, UUID });
+require('./revenue-forecast')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
