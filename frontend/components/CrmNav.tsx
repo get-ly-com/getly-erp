@@ -9,10 +9,13 @@ export const SECTIONS = [
   { name: 'Today', path: '/dashboard/crm' },
   { name: 'Pipeline', path: '/dashboard/crm/pipeline' },
   { name: 'Forecast', path: '/dashboard/crm/forecast' },
+  { name: 'Win chances', path: '/dashboard/crm/deal-scores' },
   { name: 'Territories', path: '/dashboard/crm/territories' },
   { name: 'Leads', path: '/dashboard/crm/leads' },
   { name: 'Contacts', path: '/dashboard/crm/contacts' },
   { name: 'Companies', path: '/dashboard/crm/companies' },
+  { name: 'Company families', path: '/dashboard/crm/account-tree' },
+  { name: 'Target accounts', path: '/dashboard/crm/abm' },
   { name: 'Account plans', path: '/dashboard/crm/account-plans' },
   { name: 'Customer health', path: '/dashboard/crm/health' }, // label is swapped for the industry's word at render time
   { name: 'Quotes', path: '/dashboard/crm/quotes' },
