@@ -6,6 +6,7 @@ import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CashForecast13w from '@/components/CashForecast13w';
 import CashWeather from '@/components/CashWeather';
+import SalesSeasonality from '@/components/SalesSeasonality';
 import BusinessSimulator from '@/components/BusinessSimulator';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -235,6 +236,7 @@ function ForecastApp() {
       </Card>
 
       <div id="cash-weather"><CashWeather /></div>
+      {account?.isManager && <SalesSeasonality />}
       <CashForecast13w />
       <div id="simulator"><BusinessSimulator canEdit={!!account?.canEdit} /></div>
 
