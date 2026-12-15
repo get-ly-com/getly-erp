@@ -11,6 +11,7 @@ import AccountingNav from '@/components/AccountingNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import DuplicatePayStopper from '@/components/DuplicatePayStopper';
 import ErrorNotice from '@/components/ErrorNotice';
+import PoBillMatchCard from '@/components/PoBillMatchCard';
 import CurrencyFields from '@/components/CurrencyFields';
 import Drawer from '@/components/Drawer';
 import Attachments from '@/components/Attachments';
@@ -248,6 +249,7 @@ function BillsApp() {
 
       <DuplicatePayStopper />
       <EarlyDiscountTaker />
+      <PoBillMatchCard />
 
       {!loading && bills.length > 0 && (
         <InsightsRow>
