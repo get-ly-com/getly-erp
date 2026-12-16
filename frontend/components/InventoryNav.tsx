@@ -71,6 +71,8 @@ export const GROUPS = [
     name: 'Planning',
     sections: [
       { name: 'Demand forecast', path: '/dashboard/inventory/forecast' },
+      { name: 'Forecast lab', path: '/dashboard/inventory/forecast-lab' },
+      { name: 'Monthly plan review', path: '/dashboard/inventory/sop' },
       { name: 'Replenishment plan', path: '/dashboard/inventory/replenishment' },
       { name: 'ABC classification', path: '/dashboard/inventory/abc' },
       { name: 'Stock aging', path: '/dashboard/inventory/aging' },
