@@ -42,7 +42,9 @@ export const GROUPS = [
       { name: 'Landed costs', path: '/dashboard/inventory/landed-costs' },
       { name: 'Letters of credit', path: '/dashboard/inventory/letters-of-credit' },
       { name: 'HS customs codes', path: '/dashboard/inventory/hs-codes' },
-      { name: 'Suppliers', path: '/dashboard/inventory/suppliers' }
+      { name: 'Suppliers', path: '/dashboard/inventory/suppliers' },
+      { name: 'Supplier onboarding', path: '/dashboard/inventory/supplier-onboarding' },
+      { name: 'Supplier outlook', path: '/dashboard/inventory/supplier-outlook' }
     ]
   },
   {
