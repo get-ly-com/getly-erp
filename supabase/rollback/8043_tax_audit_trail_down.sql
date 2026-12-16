@@ -1,0 +1,10 @@
+drop function if exists accounting.tax_audit_trail(uuid, date, date, text);
+drop trigger if exists tr8043_tax_rates on accounting.tax_rates;
+drop trigger if exists tr8043_authority_links on accounting.tax_authority_links;
+drop trigger if exists tr8043_authority_submissions on accounting.tax_authority_submissions;
+drop trigger if exists tr8043_tp_policies on accounting.tp_policies;
+drop trigger if exists tr8043_tp_deals on accounting.tp_deals;
+drop trigger if exists tr8043_customs_tariffs on accounting.customs_tariffs;
+drop trigger if exists tr8043_customs_entries on accounting.customs_entries;
+drop function if exists accounting.tc8043_log();
+drop table if exists accounting.tax_audit_log;
