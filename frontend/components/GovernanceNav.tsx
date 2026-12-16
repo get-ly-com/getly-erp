@@ -13,7 +13,9 @@ export const GROUPS = [
     sections: [
       { name: 'Frameworks', path: '/dashboard/governance/compliance' },
       { name: 'Controls and evidence', path: '/dashboard/governance/controls' },
+      { name: 'Obligations and calendar', path: '/dashboard/governance/obligations' },
       { name: 'Policies', path: '/dashboard/governance/policies' },
+      { name: 'Attestations', path: '/dashboard/governance/attestations' },
       { name: 'Privacy requests', path: '/dashboard/governance/privacy' },
       { name: 'Records retention', path: '/dashboard/governance/retention' },
       { name: 'Processing register', path: '/dashboard/governance/processing' }
@@ -36,7 +38,10 @@ export const GROUPS = [
   },
   {
     name: 'Audit',
-    sections: [{ name: 'Audits', path: '/dashboard/governance/audits' }]
+    sections: [
+      { name: 'Audits', path: '/dashboard/governance/audits' },
+      { name: 'Control failures (SOX)', path: '/dashboard/governance/deficiencies' }
+    ]
   },
   {
     name: 'Board and entities',
