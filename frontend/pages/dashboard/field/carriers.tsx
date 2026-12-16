@@ -47,7 +47,7 @@ function Shop({ hasRates, onAdd }: { hasRates: boolean; onAdd: () => void }) {
   const { busy, run } = useSubmit();
   if (!hasRates) {
     return <EmptyState icon="field" title="No rate cards yet" line="Add each carrier's prices first, then compare them here."
-      action={<button className="primary" onClick={onAdd}>Add a rate card</button>} />;
+      action={{ label: 'Add a rate card', onClick: onAdd }} />;
   }
   const submit = (e: FormEvent) => {
     e.preventDefault();
