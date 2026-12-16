@@ -31,6 +31,9 @@ export const SECTIONS = [
   { name: 'Recruitment', path: '/dashboard/hr/recruitment' },
   { name: 'Job requisitions', path: '/dashboard/hr/requisitions' },
   { name: 'Candidate matching', path: '/dashboard/hr/recruit-match' },
+  { name: 'Hiring manager review', path: '/dashboard/hr/recruitment/manager-review' },
+  { name: 'Background and reference checks', path: '/dashboard/hr/recruitment/checks' },
+  { name: 'Diversity in hiring', path: '/dashboard/hr/recruitment/diversity' },
   { name: 'Learning', path: '/dashboard/hr/learning' },
   { name: 'Learning paths', path: '/dashboard/hr/learning/paths' },
   { name: 'Training matrix', path: '/dashboard/hr/learning/matrix' },
@@ -57,6 +60,7 @@ export const SECTIONS = [
 // A record's own page belongs to its section, for example a job to Recruitment
 const sectionOf = (pathname: string) => {
   if (pathname === '/dashboard/hr/patrol') return '/dashboard/hr/security';
+  if (['/dashboard/hr/recruitment/manager-review', '/dashboard/hr/recruitment/checks', '/dashboard/hr/recruitment/diversity'].includes(pathname)) return pathname;
   if (pathname.startsWith('/dashboard/hr/recruitment')) return '/dashboard/hr/recruitment';
   if (pathname === '/dashboard/hr/learning/paths' || pathname === '/dashboard/hr/learning/matrix') return pathname;
   if (pathname.startsWith('/dashboard/hr/learning')) return '/dashboard/hr/learning';
