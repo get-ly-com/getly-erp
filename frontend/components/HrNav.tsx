@@ -40,6 +40,9 @@ export const SECTIONS = [
   { name: 'Learning', path: '/dashboard/hr/learning' },
   { name: 'Learning paths', path: '/dashboard/hr/learning/paths' },
   { name: 'Training matrix', path: '/dashboard/hr/learning/matrix' },
+  { name: 'Skills and suggestions', path: '/dashboard/hr/learning/skills' },
+  { name: 'Learning analytics', path: '/dashboard/hr/learning/analytics' },
+  { name: 'Training budget', path: '/dashboard/hr/learning/budget' },
   { name: 'Goals', path: '/dashboard/hr/goals' },
   { name: 'OKRs', path: '/dashboard/hr/okrs' },
   { name: 'Appraisals', path: '/dashboard/hr/appraisals' },
@@ -68,7 +71,8 @@ const sectionOf = (pathname: string) => {
   if (pathname === '/dashboard/hr/patrol') return '/dashboard/hr/security';
   if (['/dashboard/hr/recruitment/manager-review', '/dashboard/hr/recruitment/checks', '/dashboard/hr/recruitment/diversity'].includes(pathname)) return pathname;
   if (pathname.startsWith('/dashboard/hr/recruitment')) return '/dashboard/hr/recruitment';
-  if (pathname === '/dashboard/hr/learning/paths' || pathname === '/dashboard/hr/learning/matrix') return pathname;
+  if (['/dashboard/hr/learning/paths', '/dashboard/hr/learning/matrix', '/dashboard/hr/learning/skills',
+    '/dashboard/hr/learning/analytics', '/dashboard/hr/learning/budget'].includes(pathname)) return pathname;
   if (pathname.startsWith('/dashboard/hr/learning')) return '/dashboard/hr/learning';
   if (pathname.startsWith('/dashboard/hr/payroll/') || pathname.startsWith('/dashboard/hr/payslip')) return '/dashboard/hr/payroll';
   return pathname;
