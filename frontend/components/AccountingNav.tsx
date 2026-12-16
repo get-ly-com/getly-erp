@@ -12,6 +12,8 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Customers', path: '/dashboard/accounting/customers' },
       { name: 'Follow-ups', path: '/dashboard/accounting/follow-ups' },
       { name: 'Collections', path: '/dashboard/accounting/collections' },
+      { name: 'Customer credit scores', path: '/dashboard/accounting/credit-scores' },
+      { name: 'Cash and sales forecast', path: '/dashboard/accounting/cash-forecast' },
       { name: 'Automatic reminders', path: '/dashboard/accounting/reminders' },
       { name: 'Auto-chase', path: '/dashboard/accounting/auto-chase' },
       { name: 'Receive payment', path: '/dashboard/accounting/receive-payment' },
