@@ -25,6 +25,7 @@ export const GROUPS = [
     name: 'Risk and ethics',
     sections: [
       { name: 'Risk register', path: '/dashboard/governance/risks' },
+      { name: 'Risk watch', path: '/dashboard/governance/risk-watch' },
       { name: 'Incident log', path: '/dashboard/governance/incidents' },
       { name: 'Safety risk assessments', path: '/dashboard/governance/safety' },
       { name: 'Speak-up reports', path: '/dashboard/governance/speak-up' },
