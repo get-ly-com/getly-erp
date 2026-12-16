@@ -24,6 +24,7 @@ export const SECTIONS = [
   { name: 'Performance', path: '/dashboard/marketing/performance' },
   { name: 'Reports', path: '/dashboard/marketing/reports-builder' },
   { name: 'Attribution', path: '/dashboard/marketing/attribution' },
+  { name: 'Campaign advisor', path: '/dashboard/marketing/advisor' },
   { name: 'Unsubscribes', path: '/dashboard/marketing/audience' },
   { name: 'Customer portal', path: '/dashboard/marketing/portal' },
   { name: 'Settings', path: '/dashboard/marketing/settings' }
