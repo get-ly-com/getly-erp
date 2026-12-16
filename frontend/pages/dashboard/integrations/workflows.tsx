@@ -8,6 +8,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import DescribeWorkflow, { describeAvailable } from '@/components/DescribeWorkflow';
+import { WORKFLOW_TEMPLATES } from '@/lib/workflowTemplates';
 import { Labels, WorkflowTestRun, WorkflowVersions, untestedSinceChange, workflowSafetyAvailable } from '@/components/WorkflowSafety';
 
 // Workflows: "when this happens, and these hold, do this". Runs in the database on every event; rules only.
@@ -170,6 +171,20 @@ function Workflows() {
             <button type="button" className="ghost" onClick={() => setDraft(null)}>Cancel</button>
           </div>
         </form>
+      )}
+
+      {!draft && (
+        <div className="card" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <strong>Start from a template</strong>
+          <select aria-label="Template" value="" onChange={(e) => {
+            const t = WORKFLOW_TEMPLATES.find((x) => x.key === e.target.value);
+            if (t) setDraft({ ...NEW, name: t.name, event_type: t.event_type, conditions: t.conditions, actions: t.actions, is_active: false });
+          }}>
+            <option value="">Choose a ready-made workflow…</option>
+            {WORKFLOW_TEMPLATES.map((t) => <option key={t.key} value={t.key}>{t.group}: {t.name}. {t.why}</option>)}
+          </select>
+          <span className="muted small">Opens switched off so you can check it first.</span>
+        </div>
       )}
 
       <div className="card table-wrap">
