@@ -6,6 +6,7 @@ export const SECTIONS = [
   { name: 'Users & roles', path: '/dashboard/platform/users' },
   { name: 'Company setup', path: '/dashboard/platform/company' },
   { name: 'Integrations', path: '/dashboard/platform/integrations' },
+  { name: 'Distribution', path: '/dashboard/platform/distribution' },
   { name: 'Screen audit', path: '/dashboard/platform/screen-audit' },
   { name: 'SSO setup', path: '/dashboard/platform/sso-setup' }
 ];

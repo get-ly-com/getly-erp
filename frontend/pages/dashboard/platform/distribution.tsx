@@ -1,0 +1,172 @@
+import { useCallback, useEffect, useState } from 'react';
+import AppShell from '@/components/AppShell';
+import PlatformNav from '@/components/PlatformNav';
+import { rpc } from '@/lib/db';
+
+// Platform admin: worldwide distribution network. Distributors sign in on their own portal.
+type Tier = { code: string; name: string; commission_pct: number; recurring_pct: number; min_annual_revenue: number; min_active_customers: number };
+type Distributor = { id: string; company_name: string; email: string; home_country: string; tier: string; status: string; countries: string[]; open_leads: number; won: number; last_activity_at: string | null };
+type Settings = { enabled: boolean; feed_signups: boolean; route_leads: boolean; rescue_stale_days: number; dormant_days: number; auto_tier: boolean; accrue_commissions: boolean };
+type Overview = {
+  kpis: Record<string, number>;
+  tiers: Tier[];
+  settings: Settings;
+  distributors: Distributor[];
+  recruit_targets: { country: string; leads: number }[];
+  log: { ran_at: string; action: string; detail: Record<string, unknown> }[];
+};
+
+const call = <T,>(name: string, params: Record<string, unknown> = {}) => rpc<T>('distribution', name, params, false);
+const money = (n: number) => Number(n || 0).toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const EMPTY = { company_name: '', email: '', home_country: '', contact_name: '', tier: 'referral' };
+
+export default function DistributionPage() {
+  return <AppShell><PlatformNav /><Distribution /></AppShell>;
+}
+
+function Distribution() {
+  const [data, setData] = useState<Overview | null>(null);
+  const [error, setError] = useState('');
+  const [note, setNote] = useState('');
+  const [form, setForm] = useState(EMPTY);
+  const [territory, setTerritory] = useState<Record<string, string>>({});
+
+  const load = useCallback(async () => {
+    try { setData(await call<Overview>('admin_overview')); setError(''); }
+    catch (e: any) { setError(e.message || 'Could not load the distribution network'); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const act = async (fn: () => Promise<unknown>, done: string) => {
+    try { await fn(); setNote(done); await load(); }
+    catch (e: any) { setError(e.message || 'That did not work'); }
+  };
+
+  if (error && !data) return <main className="page"><p role="alert">{error}</p></main>;
+  if (!data) return <main className="page"><p>Loading…</p></main>;
+  const k = data.kpis;
+
+  return (
+    <main className="page">
+      <h1>Distribution network</h1>
+      <p className="muted">Resellers and distributors selling ErpJoy worldwide. The autopilot routes leads, rescues stale ones, moves tiers and accrues commission every day at 03:15 UTC.</p>
+      {error && <p role="alert">{error}</p>}
+      {note && <p role="status">{note}</p>}
+
+      <section className="kpis" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
+        <Kpi label="Active distributors" value={k.active} />
+        <Kpi label="Countries covered" value={k.countries} />
+        <Kpi label="Waiting to approve" value={k.applied} />
+        <Kpi label="Dormant" value={k.dormant} />
+        <Kpi label="Leads not routed" value={k.unrouted} />
+        <Kpi label="Open pipeline" value={money(k.pipeline)} />
+        <Kpi label="Won, last 12 months" value={money(k.won_12m)} />
+        <Kpi label="Commission owed" value={money(k.owed)} />
+      </section>
+
+      <section>
+        <h2>Autopilot</h2>
+        <Autopilot settings={data.settings} onSave={(s) => act(() => call('admin_save_settings', { p: s }), 'Autopilot settings saved')} />
+        <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+          <button onClick={() => act(async () => {
+            const r = await call<Record<string, number>>('run_autopilot', { p_force: true });
+            setNote(`Ran now: ${r.routed} routed, ${r.rescued} rescued, ${r.dormant} dormant, ${r.tier_changes} tier changes, ${r.commissions} commissions`);
+          }, 'Autopilot ran')}>Run now</button>
+          <button onClick={() => act(() => call('admin_build_payouts'), 'Draft payouts built')}>Build payouts</button>
+        </div>
+      </section>
+
+      {data.recruit_targets.length > 0 && (
+        <section>
+          <h2>Where to recruit next</h2>
+          <p className="muted">Countries with leads waiting and no active distributor.</p>
+          <ul>{data.recruit_targets.map((r) => <li key={r.country}><b>{r.country}</b> — {r.leads} leads waiting</li>)}</ul>
+        </section>
+      )}
+
+      <section>
+        <h2>Distributors</h2>
+        <table>
+          <thead><tr><th>Company</th><th>Home</th><th>Tier</th><th>Status</th><th>Territories</th><th>Open leads</th><th>Won</th><th /></tr></thead>
+          <tbody>
+            {data.distributors.length === 0 && <tr><td colSpan={8}>No distributors yet. Add the first one below.</td></tr>}
+            {data.distributors.map((d) => (
+              <tr key={d.id}>
+                <td>{d.company_name}<br /><small className="muted">{d.email}</small></td>
+                <td>{d.home_country}</td>
+                <td>{data.tiers.find((t) => t.code === d.tier)?.name || d.tier}</td>
+                <td>{d.status}</td>
+                <td>
+                  {d.countries.join(', ') || '—'}
+                  <form onSubmit={(e) => { e.preventDefault(); act(() => call('admin_add_territory', { p_distributor: d.id, p_country: territory[d.id] || '', p_exclusive: false }), 'Territory added'); }}>
+                    <input aria-label="Add country" placeholder="AE" maxLength={2} size={3} value={territory[d.id] || ''} onChange={(e) => setTerritory({ ...territory, [d.id]: e.target.value.toUpperCase() })} />
+                    <button type="submit">Add</button>
+                  </form>
+                </td>
+                <td>{d.open_leads}</td>
+                <td>{money(d.won)}</td>
+                <td>
+                  {d.status !== 'active' && <button onClick={() => act(() => call('admin_set_status', { p_id: d.id, p_status: 'active' }), `${d.company_name} is active`)}>Approve</button>}
+                  {d.status === 'active' && <button onClick={() => act(() => call('admin_set_status', { p_id: d.id, p_status: 'paused' }), `${d.company_name} paused`)}>Pause</button>}
+                  {['applied', 'vetting'].includes(d.status) && <button onClick={() => act(() => call('admin_set_status', { p_id: d.id, p_status: 'rejected' }), `${d.company_name} rejected`)}>Reject</button>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Add a distributor</h2>
+        <form onSubmit={(e) => { e.preventDefault(); act(() => call('admin_save_distributor', { p: form }), 'Distributor added').then(() => setForm(EMPTY)); }}
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 8 }}>
+          <label>Company<input required value={form.company_name} onChange={(e) => setForm({ ...form, company_name: e.target.value })} /></label>
+          <label>Contact<input value={form.contact_name} onChange={(e) => setForm({ ...form, contact_name: e.target.value })} /></label>
+          <label>Email<input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
+          <label>Home country<input required maxLength={2} placeholder="GB" value={form.home_country} onChange={(e) => setForm({ ...form, home_country: e.target.value.toUpperCase() })} /></label>
+          <label>Tier<select value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })}>{data.tiers.map((t) => <option key={t.code} value={t.code}>{t.name}</option>)}</select></label>
+          <button type="submit" style={{ alignSelf: 'end' }}>Add</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Tiers</h2>
+        <table>
+          <thead><tr><th>Tier</th><th>First-year commission</th><th>Recurring</th><th>Needs revenue (12m)</th><th>Needs customers</th></tr></thead>
+          <tbody>{data.tiers.map((t) => (
+            <tr key={t.code}><td>{t.name}</td><td>{t.commission_pct}%</td><td>{t.recurring_pct}%</td><td>{money(t.min_annual_revenue)}</td><td>{t.min_active_customers}</td></tr>
+          ))}</tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Autopilot log</h2>
+        <ul>{data.log.map((l, i) => <li key={i}><small>{new Date(l.ran_at).toLocaleString()}</small> — {l.action.replace('_', ' ')} {l.action === 'run' ? JSON.stringify(l.detail) : ''}</li>)}</ul>
+      </section>
+    </main>
+  );
+}
+
+function Kpi({ label, value }: { label: string; value: number | string }) {
+  return <div className="card" style={{ padding: 12 }}><div className="muted" style={{ fontSize: 12 }}>{label}</div><div style={{ fontSize: 22, fontWeight: 600 }}>{value ?? 0}</div></div>;
+}
+
+function Autopilot({ settings, onSave }: { settings: Settings; onSave: (s: Settings) => void }) {
+  const [s, setS] = useState(settings);
+  useEffect(() => setS(settings), [settings]);
+  const flag = (key: keyof Settings, label: string) => (
+    <label><input type="checkbox" checked={Boolean(s[key])} onChange={(e) => setS({ ...s, [key]: e.target.checked })} /> {label}</label>
+  );
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); onSave(s); }} style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
+      {flag('enabled', 'Autopilot on')}
+      {flag('route_leads', 'Route leads')}
+      {flag('auto_tier', 'Move tiers')}
+      {flag('accrue_commissions', 'Accrue commission')}
+      {flag('feed_signups', 'Send new sign-ups to distributors')}
+      <label>Rescue leads after <input type="number" min={1} style={{ width: 60 }} value={s.rescue_stale_days} onChange={(e) => setS({ ...s, rescue_stale_days: Number(e.target.value) })} /> days</label>
+      <label>Dormant after <input type="number" min={7} style={{ width: 60 }} value={s.dormant_days} onChange={(e) => setS({ ...s, dormant_days: Number(e.target.value) })} /> days</label>
+      <button type="submit">Save</button>
+    </form>
+  );
+}
