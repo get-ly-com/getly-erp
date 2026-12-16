@@ -62,7 +62,7 @@ function AuditPlanApp() {
       </div>
       {data.items.length === 0 ? (
         <EmptyState title={`No plan for ${year} yet`} line="Add the areas you might audit: buying, payroll, cash, stock, system access. The score tells you where to start."
-          action={data.can_edit ? <button className="primary" onClick={() => setEditing('new')}>Add an area</button> : undefined} />
+          action={data.can_edit ? { label: 'Add an area', onClick: () => setEditing('new') } : undefined} />
       ) : (
         <Card title={`Plan for ${year}`} aside="Highest score first">
           <div className="table-wrap"><table>

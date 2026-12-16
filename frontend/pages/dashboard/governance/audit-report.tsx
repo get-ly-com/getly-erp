@@ -44,7 +44,7 @@ function ReportApp() {
     return (
       <GovPage title={TITLE} line={LINE}>
         {audits.data.audits.length === 0
-          ? <EmptyState title="No audits yet" line="Create an audit and record its fieldwork first." action={<Link className="button primary" href="/dashboard/governance/audits">Go to audits</Link>} />
+          ? <EmptyState title="No audits yet" line="Create an audit and record its fieldwork first." action={{ label: 'Go to audits', href: '/dashboard/governance/audits' }} />
           : <Card title="Pick an audit"><ul>{audits.data.audits.map((a) => (
               <li key={a.id}><Link href={`/dashboard/governance/audit-report?audit=${a.id}`}>{a.title}</Link></li>))}</ul></Card>}
       </GovPage>
