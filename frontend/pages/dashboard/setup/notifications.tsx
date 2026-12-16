@@ -99,7 +99,7 @@ function Settings() {
         <h1>Notifications</h1>
         <p className="muted">Choose which alerts show in the app and which ones reach you by email. These choices are just for you, in this company.</p>
       </div>
-      <div className="actions"><Link href="/dashboard/setup" className="button ghost">Back to setup</Link></div>
+      <div className="actions"><Link href="/dashboard/setup/phone-alerts" className="button ghost">Phone alerts</Link><Link href="/dashboard/setup" className="button ghost">Back to setup</Link></div>
     </div>
   );
 
