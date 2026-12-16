@@ -103,7 +103,7 @@ function Pricing() {
           <p><strong>{data.totals.inside}</strong> of {data.totals.deals} deals are fair. <strong>{data.totals.outside}</strong> are outside the range
             {data.totals.outside > 0 && <> (prices would need to move by {money(data.totals.adjustment)} in total)</>}.
             {data.totals.unknown > 0 && <> {data.totals.unknown} cannot be checked.</>}</p>
-          <FilterPills label="Show" value={filter} onChange={setFilter} options={[
+          <FilterPills label="Show" value={filter} onChange={(v) => setFilter(v as Filter)} options={[
             { id: 'all', label: 'All', count: data.totals.deals }, { id: 'outside', label: 'Outside the range', count: data.totals.outside },
             { id: 'inside', label: 'Fair', count: data.totals.inside }]} />
           <div className="table-wrap">
