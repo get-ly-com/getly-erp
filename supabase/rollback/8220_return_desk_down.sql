@@ -1,0 +1,11 @@
+drop function if exists revenue.rd_policy_save(uuid, jsonb);
+drop function if exists revenue.rd_inspect(uuid, uuid, jsonb);
+drop function if exists revenue.rd_credit(uuid, uuid, date);
+drop function if exists revenue.rd_track(uuid, uuid, jsonb);
+drop function if exists revenue.rd_list(uuid);
+drop function if exists revenue.rd_fee(uuid, uuid, text);
+drop function if exists revenue.rd_reason_group(text);
+drop function if exists revenue.rd_policy(uuid);
+drop table if exists revenue.return_inspections;
+drop table if exists revenue.return_tracking;
+drop table if exists revenue.return_policy;

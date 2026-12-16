@@ -11,6 +11,7 @@ export const SECTIONS = [
   { name: 'Order rules', path: '/dashboard/revenue/order-rules' },
   { name: 'Fulfilment', path: '/dashboard/revenue/fulfilment' },
   { name: 'Returns', path: '/dashboard/revenue/returns' },
+  { name: 'Return desk', path: '/dashboard/revenue/return-desk' },
   { name: 'Selling prices', path: '/dashboard/revenue/selling-prices' },
   { name: 'Usage', path: '/dashboard/revenue/usage' }
 ];
