@@ -1,0 +1,25 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+// Links between the security screens
+const LINKS = [
+  { href: '/dashboard/access', label: 'Roles and access' },
+  { href: '/dashboard/security/permission-audit', label: 'Permission audit' },
+  { href: '/dashboard/security/permissions', label: 'Permission levels' },
+  { href: '/dashboard/security/audit-trail', label: 'Access decisions' },
+  { href: '/dashboard/security/encryption', label: 'Encryption' },
+  { href: '/dashboard/security/secrets-vault', label: 'Secrets vault' }
+];
+
+export default function SecurityNav() {
+  const { pathname } = useRouter();
+  return (
+    <nav aria-label="Security" className="pills" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {LINKS.map((l) => (
+        <Link key={l.href} href={l.href} className={`btn ${pathname === l.href ? 'primary' : 'ghost'}`} aria-current={pathname === l.href ? 'page' : undefined}>
+          {l.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
