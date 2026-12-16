@@ -16,6 +16,8 @@ export const GROUPS = [
       { name: 'Stock counts', path: '/dashboard/inventory/counts' },
       { name: 'Expiry dates', path: '/dashboard/inventory/expiry' },
       { name: 'Serial numbers', path: '/dashboard/inventory/serials' },
+      { name: 'RFID tags', path: '/dashboard/inventory/rfid' },
+      { name: 'Stock reserves', path: '/dashboard/inventory/reserves' },
       { name: 'Client assets', path: '/dashboard/inventory/assets' },
       { name: 'Client-owned stock', path: '/dashboard/inventory/client-stock' },
       { name: 'Warehouse receipts', path: '/dashboard/inventory/commodity' },
