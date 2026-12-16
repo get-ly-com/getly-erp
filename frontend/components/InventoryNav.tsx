@@ -53,6 +53,8 @@ export const GROUPS = [
   {
     name: 'Warehouse',
     sections: [
+      { name: 'Warehouse dashboard', path: '/dashboard/inventory/warehouse-dashboard' },
+      { name: 'Pick on a phone', path: '/dashboard/inventory/pick-mobile' },
       { name: 'When can we deliver?', path: '/dashboard/inventory/promise-dates' },
       { name: 'Pick waves', path: '/dashboard/inventory/waves' },
       { name: 'Staff needed', path: '/dashboard/inventory/labour' },
