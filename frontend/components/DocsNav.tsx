@@ -9,6 +9,8 @@ export const SECTIONS = [
   { name: 'Contracts', path: '/dashboard/docs/contracts' },
   { name: 'Renewals', path: '/dashboard/docs/contracts/renewals' },
   { name: 'Clauses and templates', path: '/dashboard/docs/contracts/templates' },
+  { name: 'Contract insights', path: '/dashboard/docs/contracts/insights' },
+  { name: 'Compliance', path: '/dashboard/docs/contracts/compliance' },
   { name: 'E-sign', path: '/dashboard/docs/sign' },
   { name: 'Requests', path: '/dashboard/docs/requests' },
   { name: 'Search everything', path: '/dashboard/docs/search' }
