@@ -7,7 +7,9 @@ export const SECTIONS = [
   { name: 'Equity', path: '/dashboard/compensation/equity' },
   { name: 'Benefits', path: '/dashboard/compensation/benefits' },
   { name: 'Enrolment', path: '/dashboard/compensation/enrolment' },
-  { name: 'Total rewards', path: '/dashboard/compensation/total-rewards' }
+  { name: 'Total rewards', path: '/dashboard/compensation/total-rewards' },
+  { name: 'Pay analytics', path: '/dashboard/compensation/analytics' },
+  { name: 'Pay scenarios', path: '/dashboard/compensation/scenarios' }
 ];
 
 export default function CompNav() {
