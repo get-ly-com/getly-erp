@@ -33,6 +33,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Bills', path: '/dashboard/accounting/bills' },
       { name: 'Bill inbox', path: '/dashboard/accounting/bill-inbox' },
       { name: 'Bill approvals', path: '/dashboard/accounting/bill-approvals' },
+      { name: 'Bill fraud checks', path: '/dashboard/accounting/bill-fraud-checks' },
       { name: 'Payment runs', path: '/dashboard/accounting/payment-runs' },
       { name: 'Purchase orders', path: '/dashboard/accounting/purchase-orders' },
       { name: 'Rebates', path: '/dashboard/accounting/rebates' },
