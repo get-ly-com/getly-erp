@@ -14,6 +14,7 @@ export const SECTIONS = [
   { name: 'Import wizard', path: '/dashboard/integrations/import' },
   { name: 'Incoming webhooks', path: '/dashboard/integrations/inbound' },
   { name: 'API keys', path: '/dashboard/integrations/keys' },
+  { name: 'Rate limits', path: '/dashboard/integrations/rate-limits' },
   { name: 'API guide', path: '/dashboard/integrations/api' },
   { name: 'Sandbox', path: '/dashboard/integrations/sandbox' },
   { name: 'Single sign-on', path: '/dashboard/integrations/sso' },
