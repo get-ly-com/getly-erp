@@ -1,0 +1,12 @@
+drop function if exists hr.role_skill_save(uuid, uuid, uuid, int, boolean, boolean);
+drop function if exists hr.employee_skill_remove(uuid, uuid, uuid);
+drop function if exists hr.employee_skill_save(uuid, uuid, uuid, int, boolean);
+drop function if exists hr.skills_fill_from_roles(uuid);
+drop function if exists hr.skill_delete(uuid, uuid);
+drop function if exists hr.skill_save(uuid, jsonb);
+drop function if exists hr.skills_overview(uuid);
+drop function if exists hr.sk_role_of(uuid, uuid);
+drop function if exists hr.sk_my_employee(uuid);
+drop table if exists hr.role_skills;
+drop table if exists hr.employee_skills;
+drop table if exists hr.skills;
