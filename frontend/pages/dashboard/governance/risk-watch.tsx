@@ -64,7 +64,7 @@ function RiskWatchApp() {
         <Stat label="Risks above appetite" value={data.breaches.length} tone={data.breaches.length ? 'bad' : 'good'} note={data.appetite.length ? undefined : 'Set limits to check this'} />
         <Stat label="Readings overdue" value={stale} tone={stale ? 'warn' : 'good'} />
       </div>
-      <Tabs value={tab} onChange={setTab} options={[
+      <Tabs value={tab} onChange={(id) => setTab(id as Tab)} options={[
         { id: 'indicators', label: `Key risk indicators (${data.kris.length})` },
         { id: 'appetite', label: `Risk appetite (${data.breaches.length} above)` },
         { id: 'incidents', label: `Incident links (${data.incident_pressure.length})` }
