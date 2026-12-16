@@ -2,11 +2,11 @@ import { ChangeEvent, FormEvent, KeyboardEvent, ReactNode, useCallback, useEffec
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 
-// Comments and @mentions on an invoice, bill, purchase order or inventory item. Migration 917.
+// Comments and @mentions on an invoice, bill, purchase order, inventory item or quote. Migrations 917 and 8260.
 // You see the comments if you can see the record; anyone who can edit the record can comment. Mentioning someone
 // rings their bell, and only people who can see the record can be mentioned.
-export type CommentRecordType = 'invoice' | 'bill' | 'purchase_order' | 'item';
-export const COMMENT_RECORD_TYPES: readonly string[] = ['invoice', 'bill', 'purchase_order', 'item'];
+export type CommentRecordType = 'invoice' | 'bill' | 'purchase_order' | 'item' | 'quote';
+export const COMMENT_RECORD_TYPES: readonly string[] = ['invoice', 'bill', 'purchase_order', 'item', 'quote'];
 
 type Person = { id: string; name: string };
 type Comment = {
