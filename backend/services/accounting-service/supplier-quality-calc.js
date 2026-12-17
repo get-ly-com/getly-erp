@@ -1,14 +1,16 @@
 // Supplier quality management (Quality Management gap register, MEDIUM priority).
 //
-// What this adds, and why it is narrow: the live database has no procure.supplier_scorecard or
-// supplier_360 (see the note at the top of migration 6380_supplier_quality.sql for the full
-// findings). The quality-inspection module (accounting-service/quality-inspection.js, live) is a
+// What this adds, and why it is narrow: procure.supplier_scorecard/supplier_360 ARE already live
+// (confirmed directly; they're functions, not tables, which an earlier check missed) and already
+// give on-time/quality/price scoring and a full per-vendor drill-down (see the note at the top of
+// migration 6390_supplier_quality.sql for the full findings). Neither tracks a corrective-action
+// lifecycle. The quality-inspection module (accounting-service/quality-inspection.js, live) is a
 // generic lot/SPC sampling tool with no supplier link at all. So the one genuine gap this file
 // covers is: a corrective action request (CAPA) raised against a specific supplier, and a record
 // of supplier quality audits/certifications. Everything else a "supplier scorecard" would show
-// (on-time %, return value) is left where it already lives (core_automation.supplier_performance,
-// inventory.supplier_returns) -- accounting.supplier_quality_summary (see the migration) reads the
-// returns signal rather than copying it.
+// (on-time %, return value) is left where it already lives (procure.supplier_scorecard,
+// core_automation.supplier_performance, inventory.supplier_returns) -- accounting.supplier_quality_summary
+// (see the migration) reads the returns signal rather than copying it.
 //
 // This file only holds client-side input validation, so the API returns a friendly 400 before a
 // round trip to the database. The database (RLS + CHECK constraints) remains the source of truth

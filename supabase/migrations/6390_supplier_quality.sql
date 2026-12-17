@@ -1,9 +1,13 @@
 -- Quality Management gap register: supplier quality management (MEDIUM priority).
--- Migration 6380.
+-- migration 6390.
 --
--- Context (read before touching this file): the live database has no procure.supplier_scorecard
--- or supplier_360 view -- that did not exist when this migration was written, despite an earlier
--- note claiming otherwise. What IS live: core_automation.supplier_performance (an aggregate
+-- Context (read before touching this file): procure.supplier_scorecard(uuid) and
+-- procure.supplier_360(uuid,uuid) ARE live -- they are functions, not tables or views, which is
+-- why an earlier check of this migration (looking only at information_schema tables/views) missed
+-- them and wrongly concluded they didn't exist. Verified directly: both functions exist. They give
+-- on-time/quality/price scoring and a full per-vendor drill-down, but neither one tracks a
+-- corrective-action lifecycle or a quality-certification record, which is the gap this migration
+-- actually closes. Also live: core_automation.supplier_performance (an aggregate
 -- quality_score per supplier, currently unused by any backend route) and inventory.supplier_returns
 -- / supplier_return_lines (vendor returns, also unwired). The quality schema (inspection_plans /
 -- inspections / plan_characteristics / inspection_measurements, wired live via

@@ -1,7 +1,7 @@
 -- Person-level resource matching: a person-aware layer on top of project-schedule.js's existing
 -- capacity-based resource LEVELLING (migration 6320, POST /project-schedule/projects/:id/level), which
 -- only ever knew anonymous "resource" units (e.g. { "crane": 1 }) and nothing about real people.
--- Migration 6380. Gap register items: "AI resource matching" and "Resource optimization" (Resource
+-- migration 6389. Gap register items: "AI resource matching" and "Resource optimization" (Resource
 -- Planning, HIGH) -- built as deterministic rules, not AI/ML.
 --
 -- Already live and reused as-is, nothing new needed for them:
