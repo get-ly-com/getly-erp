@@ -298,6 +298,10 @@ app.get('/health', (req, res) => {
 // (see supplier-portal.js and migration 6341's accounting.vendor_portal_* functions).
 require('./supplier-portal').registerSupplierPortalPublic(app);
 
+// Customer portal, customer-token side: same reasoning as the supplier portal above, mirrored onto
+// AR (see customer-portal.js and migration 6401's accounting.customer_portal_* functions).
+require('./customer-portal').registerCustomerPortalPublic(app);
+
 // Only the gateway reaches this service, and it sets the tenant
 app.use((req, res, next) => {
   req.tenantId = req.headers['x-tenant-id'];
@@ -1929,6 +1933,7 @@ require('./consolidation')(app, { sendError, UUID });
 require('./ap-fraud')(app, { sendError, UUID });
 require('./ar-dunning')(app, { sendError, UUID });
 require('./supplier-portal')(app, { sendError, UUID });
+require('./customer-portal')(app, { sendError, UUID });
 require('./tax-authority')(app, { sendError, UUID });
 require('./segment-reporting')(app, { sendError, UUID });
 require('./transfer-pricing')(app, { sendError, UUID });
