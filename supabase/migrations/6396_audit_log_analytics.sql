@@ -66,10 +66,11 @@ begin
         where a.tenant_id = p_tenant and a.created_at >= v_from and a.created_at < v_to + 1
         group by a.user_id, a.user_email) u), '[]'::jsonb),
     'by_table', coalesce((select jsonb_agg(jsonb_build_object('table_name', t.table_name, 'total', t.total)
-        order by t.total desc, t.table_name limit 20) from (
+        order by t.total desc, t.table_name) from (
       select coalesce(a.table_name, '(unknown)') as table_name, count(*) as total from accounting.audit_log a
         where a.tenant_id = p_tenant and a.created_at >= v_from and a.created_at < v_to + 1
-        group by coalesce(a.table_name, '(unknown)')) t), '[]'::jsonb)
+        group by coalesce(a.table_name, '(unknown)')
+        order by count(*) desc limit 20) t), '[]'::jsonb)
   );
 end;
 $function$;
