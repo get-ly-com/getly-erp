@@ -1961,6 +1961,7 @@ require('./sync-dashboard')(app, { sendError });
 require('./sync-quality')(app, { sendError });
 require('./mobile-sync')(app, { sendError, UUID });
 require('./portfolio')(app, { sendError, UUID });
+require('./workflows')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
