@@ -26,6 +26,8 @@ test('registerSupplierPortalPublic registers the vendor-token routes', () => {
   assert.ok(paths.includes('post /supplier-portal/public/invoices'));
   assert.ok(paths.includes('get /supplier-portal/public/bills/:billId/messages'));
   assert.ok(paths.includes('post /supplier-portal/public/bills/:billId/messages'));
+  assert.ok(paths.includes('get /supplier-portal/public/messages'));
+  assert.ok(paths.includes('post /supplier-portal/public/messages'));
   // No public route bypasses the token: every one of them is under /supplier-portal/public
   app.routes.forEach((r) => assert.match(r.path, /^\/supplier-portal\/public\//));
 });
@@ -45,6 +47,8 @@ test('registerSupplierPortal (default export) registers the internal admin route
   assert.ok(paths.includes('post /supplier-portal/submissions/:id/reject'));
   assert.ok(paths.includes('get /supplier-portal/bills/:id/messages'));
   assert.ok(paths.includes('post /supplier-portal/bills/:id/messages'));
+  assert.ok(paths.includes('get /supplier-portal/vendors/:id/messages'));
+  assert.ok(paths.includes('post /supplier-portal/vendors/:id/messages'));
   // None of the internal routes live under the public, vendor-token prefix
   app.routes.forEach((r) => assert.doesNotMatch(r.path, /\/public\//));
 });

@@ -2016,6 +2016,7 @@ require('./project-schedule')(app, { sendError, UUID });
 require('./resource-match')(app, { sendError, UUID });
 require('./rolling-budget')(app, { sendError, UUID });
 require('./revenue-forecast')(app, { sendError, UUID });
+require('./bill-capture-extract')(app, { sendError, UUID });
 require('./bill-capture')(app, { sendError, UUID });
 require('./consolidation')(app, { sendError, UUID });
 require('./ap-fraud')(app, { sendError, UUID });
@@ -2039,10 +2040,14 @@ require('./risk-heatmap')(app, { sendError, UUID });
 require('./regulatory-library')(app, { sendError });
 require('./risk-scenario')(app, { sendError, UUID });
 require('./access-certification')(app, { sendError, UUID });
+require('./attestations')(app, { sendError, UUID });
 require('./sod-access')(app, { sendError });
 require('./audit-export')(app, { ledger, sendError });
 require('./sync-dashboard')(app, { sendError });
 require('./sync-quality')(app, { sendError });
+require('./mobile-sync')(app, { sendError, UUID });
+require('./portfolio')(app, { sendError, UUID });
+require('./workflows')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);

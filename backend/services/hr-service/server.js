@@ -3,6 +3,7 @@ const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const holidays = require('./holidays');
 const projectsRouter = require('./projects');
+const { accrualRuleFields, parseMonth } = require('./leave-accrual-calc');
 
 const app = express();
 const PORT = process.env.PORT || 3007;
@@ -345,6 +346,39 @@ app.post('/leave/:id/decide', callHr('decide_leave', (req) => ({
 
 app.post('/leave/:id/cancel', callHr('cancel_leave', (req) => ({ p_request: id(req.params.id, 'Request') })));
 
+// Leave accrual. Rules say how leave builds up over time (e.g. "1.5 days a month, up to 5 days carry
+// over"); hr.leave_accrual_rule_save/_delete already validate and store them, hr.leave_accrual_run
+// already posts due accruals for a month (capped at each rule's max_balance, so an over-cap amount is
+// never silently kept) and feeds the real balance via hr.leave_adjustments, and a monthly cron
+// (leave-accrual-monthly) already calls hr.leave_accrual_run_all for every tenant with an active
+// rule. These routes are the only piece that was missing: a way to reach that from the app. Database
+// policies (hr.require_leave_admin) let only owners and admins manage rules or trigger a run/undo.
+const ACCRUAL_FIELDS = '*, employee:employees(id, first_name, last_name), rule:leave_accrual_rules(id, name, leave_type_id)';
+
+app.get('/leave-accrual/overview', callHr('leave_accrual_overview', () => ({})));
+
+app.post('/leave-accrual/rules', callHr('leave_accrual_rule_save', (req) => ({ p_data: accrualRuleFields(req.body) }), 201));
+app.put('/leave-accrual/rules/:id', callHr('leave_accrual_rule_save', (req) => ({
+  p_data: accrualRuleFields({ ...req.body, id: id(req.params.id, 'Rule') })
+})));
+app.delete('/leave-accrual/rules/:id', callHr('leave_accrual_rule_delete', (req) => ({ p_id: id(req.params.id, 'Rule') })));
+
+app.post('/leave-accrual/run', callHr('leave_accrual_run', (req) => ({
+  p_month: parseMonth(req.body.month),
+  p_dry_run: Boolean(req.body.dry_run)
+})));
+app.post('/leave-accrual/undo', callHr('leave_accrual_undo', (req) => ({ p_month: parseMonth(req.body.month) })));
+
+// Posting history. Owners, admins, accountants and viewers see every posting (reporting access);
+// everyone else sees only the postings for employees they can already see (themselves, or their
+// direct reports), the same split hr.leave_requests uses -- the database RLS policy decides this,
+// not this route.
+app.get('/leave-accrual/postings', handle((req) => {
+  let query = hr(req).from('leave_accrual_postings').select(ACCRUAL_FIELDS).eq('tenant_id', req.tenantId);
+  if (req.query.employee_id) query = query.eq('employee_id', id(req.query.employee_id, 'Employee'));
+  return rows(query.order('period_start', { ascending: false }).limit(500));
+}));
+
 // Payroll. Owners and admins only.
 app.get('/pay-runs', handle((req) =>
   rows(hr(req).from('pay_runs').select('*').eq('tenant_id', req.tenantId).order('period_start', { ascending: false }).limit(120))));
@@ -655,6 +689,14 @@ require('./garnishments')(app, { sendError, UUID });
 require('./market-benchmarking')(app, { sendError, UUID });
 require('./diversity')(app, { sendError, UUID });
 require('./succession')(app, { sendError, UUID });
+require('./benefits-enrollment')(app, { sendError, UUID });
+require('./benefits-cost')(app, { sendError, UUID });
+require('./erisa-compliance')(app, { sendError, UUID });
+require('./talent-marketplace')(app, { sendError, UUID });
+require('./engagement-surveys')(app, { sendError, UUID });
+require('./interview-feedback')(app, { sendError, UUID });
+require('./coaching-feedback')(app, { sendError, UUID });
+require('./calibration')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
