@@ -6,6 +6,9 @@ const SPC_RUN_LENGTH = 7;
 
 const badInput = (message) => Object.assign(new Error(message), { status: 400 });
 
+// Where in the goods flow a plan applies: receiving, mid-production, or the finished item/lot.
+const STAGES = ['incoming', 'in_process', 'finished'];
+
 const isBlank = (value) => typeof value !== 'string' || value.trim() === '';
 
 const toLimit = (value, label) => {
@@ -47,6 +50,16 @@ const assertNoOverlap = (bands) => {
   }
 };
 
+// A plan's optional stage: which point in the goods flow it inspects. null means unspecified (legacy plans).
+const normalizeStage = (raw) => {
+  if (raw === null || raw === undefined || raw === '') return null;
+  if (!STAGES.includes(raw)) throw badInput(`Stage must be one of ${STAGES.join(', ')}`);
+  return raw;
+};
+
+// A plan's optional product link. null means the plan is not tied to one item (legacy plans, or a generic plan).
+const normalizeItemId = (raw) => (raw === null || raw === undefined || raw === '' ? null : raw);
+
 // Returns a clean plan: trimmed name, every characteristic checked, sampling bands sorted and non-overlapping.
 function validatePlan(input) {
   if (isBlank(input?.name)) throw badInput('Plan name is required');
@@ -59,6 +72,8 @@ function validatePlan(input) {
   assertNoOverlap(sampling);
   return {
     name: input.name.trim(),
+    itemId: normalizeItemId(input.itemId),
+    stage: normalizeStage(input.stage),
     characteristics: characteristics.map(normalizeCharacteristic),
     sampling,
   };
@@ -183,6 +198,7 @@ module.exports = {
   findSamplingRule,
   decideLot,
   evaluateSpc,
+  STAGES,
   SPC_SIGMA,
   SPC_RUN_LENGTH,
 };
