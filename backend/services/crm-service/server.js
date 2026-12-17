@@ -17,6 +17,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ACTIVITY_KINDS = ['note', 'call', 'email', 'meeting', 'task'];
 
 const crm = (req) => req.db.schema('crm');
+const analyticsSchema = (req) => req.db.schema('analytics');
 const contacts = (req) => crm(req).from('contacts');
 const companies = (req) => crm(req).from('companies');
 const deals = (req) => crm(req).from('deals');
@@ -199,6 +200,17 @@ const remove = (table, label) => async (req, res) => {
 const callCrm = (name, params) => async (req, res) => {
   try {
     const { data, error } = await crm(req).rpc(name, { p_tenant: req.tenantId, ...params(req) });
+    if (error) throw error;
+    res.json(data ?? { success: true });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+// Same as callCrm, for the analytics-schema functions (quote expiry status/sweep)
+const callAnalytics = (name, params) => async (req, res) => {
+  try {
+    const { data, error } = await analyticsSchema(req).rpc(name, { p_tenant: req.tenantId, ...params(req) });
     if (error) throw error;
     res.json(data ?? { success: true });
   } catch (error) {
@@ -583,6 +595,8 @@ app.post('/quotes/:id/status', callCrm('set_quote_status', (req) => ({ p_quote: 
 app.post('/quotes/:id/accept', callCrm('accept_quote', (req) => ({ p_quote: req.params.id })));
 app.post('/quotes/:id/invoice', callCrm('reinvoice_quote', (req) => ({ p_quote: req.params.id })));
 app.delete('/quotes/:id', callCrm('delete_quote', (req) => ({ p_quote: req.params.id })));
+app.get('/quotes/expiring', callAnalytics('quote_expiry_status', () => ({})));
+app.post('/quotes/expiring/alerts/run', callAnalytics('quote_expiry_alerts_run', () => ({})));
 
 app.get('/billing', callCrm('billing', (req) => ({
   p_company: req.query.company_id || null,
