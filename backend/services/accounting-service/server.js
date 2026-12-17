@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const stripe = require('./stripe');
+const { svcClient } = require('./svc-client');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -159,23 +160,19 @@ const parseBillLines = (lineItems) => {
 
 // ---- Online payments (Stripe Checkout), public part ----
 // The gateway forwards the customer's pay page and Stripe's webhook here with no signed-in user.
-// A payment link is found by its secret token. These steps use the service role key, which only
-// this service holds, so the public anon key can never mark an invoice paid. Stripe's webhook is
+// A payment link is found by its secret token. These steps use this service's own key (SERVER_KEY_ACCOUNTING)
+// through public.svc_call, which only runs the pay_* functions on the accounting allow-list (migration 3214), so
+// the public anon key alone can never mark an invoice paid. There is no service-role key. Stripe's webhook is
 // trusted only after its signature checks out against STRIPE_WEBHOOK_SECRET.
 const PAY_TOKEN = /^[0-9a-f]{64}$/;
 const PAYMENTS_NOT_READY = 'Online payments aren’t set up yet';
 
 let payDb = null;
 const servicePayDb = () => {
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
-  if (!payDb) {
-    payDb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    }).schema('accounting');
-  }
+  if (!payDb) payDb = svcClient('SERVER_KEY_ACCOUNTING')?.schema('accounting') || null;
   return payDb;
 };
-const onlinePaymentsReady = () => Boolean(process.env.STRIPE_SECRET_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const onlinePaymentsReady = () => Boolean(process.env.STRIPE_SECRET_KEY && servicePayDb());
 
 // Only our own messages reach the customer, never database details
 const payReply = (res, error, fallback) => {
