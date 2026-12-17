@@ -643,6 +643,19 @@ app.post('/public-holidays/import', callHr('import_holidays', (req) => {
   return { p_days: chosen };
 }, 201));
 
+require('./recruit-match')(app, { sendError, UUID });
+require('./okr-360')(app, { sendError, UUID });
+require('./competency-certs')(app, { sendError, UUID });
+require('./career-path')(app, { sendError, UUID });
+require('./pay-equity')(app, { sendError, UUID });
+require('./retention-risk')(app, { sendError, UUID });
+require('./equity')(app, { sendError, UUID });
+require('./payroll-tax')(app, { sendError, UUID });
+require('./garnishments')(app, { sendError, UUID });
+require('./market-benchmarking')(app, { sendError, UUID });
+require('./diversity')(app, { sendError, UUID });
+require('./succession')(app, { sendError, UUID });
+
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   // Bad JSON and too-large bodies are the sender's mistake, not ours

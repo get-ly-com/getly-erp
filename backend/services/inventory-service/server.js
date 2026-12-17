@@ -628,6 +628,21 @@ app.post('/reorder', async (req, res) => {
   }
 });
 
+require('./atp')(app, { sendError, UUID });
+require('./wave-planning')(app, { sendError, UUID });
+require('./labour-plan')(app, { sendError, UUID });
+// Registered before demand-forecast so its literal /forecast/accuracy path is never read as the
+// item id by demand-forecast's GET /forecast/:itemId.
+require('./demand-forecast-bias')(app, { sendError, UUID });
+require('./demand-forecast')(app, { sendError, UUID });
+require('./sop')(app, { sendError, UUID });
+require('./tms')(app, { sendError, UUID });
+require('./freight-audit')(app, { sendError, UUID });
+require('./returns')(app, { sendError, UUID });
+require('./cross-docking')(app, { sendError });
+require('./slotting')(app, { sendError });
+require('./dock-scheduling')(app, { sendError });
+
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   // Bad JSON and too-large bodies are the sender's mistake, not ours

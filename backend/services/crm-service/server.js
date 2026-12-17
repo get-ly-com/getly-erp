@@ -17,6 +17,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ACTIVITY_KINDS = ['note', 'call', 'email', 'meeting', 'task'];
 
 const crm = (req) => req.db.schema('crm');
+const analyticsSchema = (req) => req.db.schema('analytics');
 const contacts = (req) => crm(req).from('contacts');
 const companies = (req) => crm(req).from('companies');
 const deals = (req) => crm(req).from('deals');
@@ -207,6 +208,17 @@ const remove = (table, label) => async (req, res) => {
 const callCrm = (name, params) => async (req, res) => {
   try {
     const { data, error } = await crm(req).rpc(name, { p_tenant: req.tenantId, ...params(req) });
+    if (error) throw error;
+    res.json(data ?? { success: true });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+// Same as callCrm, for the analytics-schema functions (quote expiry status/sweep)
+const callAnalytics = (name, params) => async (req, res) => {
+  try {
+    const { data, error } = await analyticsSchema(req).rpc(name, { p_tenant: req.tenantId, ...params(req) });
     if (error) throw error;
     res.json(data ?? { success: true });
   } catch (error) {
@@ -584,6 +596,8 @@ app.get('/quotes', list((req) => {
     .order('created_at', { ascending: false });
   return req.query.deal_id ? query.eq('deal_id', req.query.deal_id) : query;
 }));
+app.get('/quotes/expiring', callAnalytics('quote_expiry_status', () => ({})));
+app.post('/quotes/expiring/alerts/run', callAnalytics('quote_expiry_alerts_run', () => ({})));
 app.get('/quotes/:id', one((req) => crm(req).from('quotes').select(QUOTE_FIELDS), 'Quote'));
 app.post('/quotes', callCrm('save_quote', (req) => ({
   p_quote: req.body.id || null,
@@ -750,6 +764,11 @@ app.post('/email-templates', create(templates, '*', (body) => {
 }));
 app.put('/email-templates/:id', update(templates, '*', (body) => ({ ...templateFields(body), updated_at: new Date().toISOString() }), 'Template'));
 app.delete('/email-templates/:id', remove(templates, 'Template'));
+
+require('./lead-nurture')(app, { sendError, UUID });
+require('./account-territory')(app, { sendError, UUID });
+require('./win-loss')(app, { sendError, UUID });
+require('./pipeline-health')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);

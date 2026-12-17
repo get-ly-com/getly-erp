@@ -298,6 +298,15 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', service: 'accounting-service' });
 });
 
+// Supplier portal, vendor-token side: a vendor has no tenant_members row and no signed-in user, so
+// these routes sit before the tenant-auth middleware below and authenticate via their own token
+// (see supplier-portal.js and migration 6341's accounting.vendor_portal_* functions).
+require('./supplier-portal').registerSupplierPortalPublic(app);
+
+// Customer portal, customer-token side: same reasoning as the supplier portal above, mirrored onto
+// AR (see customer-portal.js and migration 6401's accounting.customer_portal_* functions).
+require('./customer-portal').registerCustomerPortalPublic(app);
+
 // Only the gateway reaches this service, and it sets the tenant
 app.use((req, res, next) => {
   req.tenantId = req.headers['x-tenant-id'];
@@ -1982,10 +1991,59 @@ app.delete('/bank/rules/:id', (req, res) => callLedger(req, res, 'delete_bank_ru
 })));
 
 require('./bank-feeds')(app, { ledger, sendError, UUID });
-require('./bill-capture')(app, { sendError, UUID });
+require('./bill-capture-extract')(app, { sendError, UUID });
 require('./migration-import')(app, { sendError });
 
 // Error handler
+require('./sox-controls')(app, { sendError, UUID });
+require('./sox-dashboard')(app, { sendError });
+require('./quality-inspection')(app, { sendError, UUID });
+require('./billing-usage')(app, { sendError, UUID });
+require('./revenue-schedule')(app, { sendError, UUID });
+require('./abc-costing')(app, { sendError, UUID });
+require('./contract-risk')(app, { sendError, UUID });
+require('./encryption-keys')(app, { sendError });
+require('./contracts')(app, { sendError, UUID });
+require('./ap-checks')(app, { sendError, UUID });
+require('./ar-credit')(app, { sendError, UUID });
+require('./cost-alloc')(app, { sendError, UUID });
+require('./audit-sampling')(app, { sendError, UUID });
+require('./audit-analytics')(app, { sendError });
+require('./evidence')(app, { sendError, UUID });
+require('./audit-comments')(app, { sendError, UUID });
+require('./audit-templates')(app, { sendError, UUID });
+require('./project-schedule')(app, { sendError, UUID });
+require('./resource-match')(app, { sendError, UUID });
+require('./rolling-budget')(app, { sendError, UUID });
+require('./revenue-forecast')(app, { sendError, UUID });
+require('./bill-capture')(app, { sendError, UUID });
+require('./consolidation')(app, { sendError, UUID });
+require('./ap-fraud')(app, { sendError, UUID });
+require('./ar-dunning')(app, { sendError, UUID });
+require('./supplier-portal')(app, { sendError, UUID });
+require('./customer-portal')(app, { sendError, UUID });
+require('./tax-authority')(app, { sendError, UUID });
+require('./segment-reporting')(app, { sendError, UUID });
+require('./transfer-pricing')(app, { sendError, UUID });
+require('./target-costing')(app, { sendError, UUID });
+require('./profitability')(app, { sendError, UUID });
+require('./einvoice-compliance')(app, { sendError, UUID });
+require('./vendor-compliance')(app, { sendError, UUID });
+require('./compliance-gap')(app, { sendError, UUID });
+require('./xbrl')(app, { sendError, UUID });
+require('./spend-analysis')(app, { ledger, sendError, UUID });
+require('./vendor-risk')(app, { sendError, UUID });
+require('./procurement-contracts')(app, { sendError, UUID });
+require('./supplier-quality')(app, { sendError, UUID });
+require('./risk-heatmap')(app, { sendError, UUID });
+require('./regulatory-library')(app, { sendError });
+require('./risk-scenario')(app, { sendError, UUID });
+require('./access-certification')(app, { sendError, UUID });
+require('./sod-access')(app, { sendError });
+require('./audit-export')(app, { ledger, sendError });
+require('./sync-dashboard')(app, { sendError });
+require('./sync-quality')(app, { sendError });
+
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   // Bad JSON and too-large bodies are the sender's mistake, not ours
