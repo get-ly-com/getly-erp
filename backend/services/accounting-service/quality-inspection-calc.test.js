@@ -32,6 +32,27 @@ test('validatePlan accepts a well formed plan and sorts sampling bands by lot si
   assert.equal(plan.sampling[1].lotMin, 51);
 });
 
+test('validatePlan defaults itemId and stage to null when not given', () => {
+  const plan = validBasePlan();
+
+  assert.equal(plan.itemId, null);
+  assert.equal(plan.stage, null);
+});
+
+test('validatePlan keeps a given itemId and stage', () => {
+  const plan = validatePlan({ ...basePlan(), itemId: 'a1b2c3d4-0000-0000-0000-000000000000', stage: 'incoming' });
+
+  assert.equal(plan.itemId, 'a1b2c3d4-0000-0000-0000-000000000000');
+  assert.equal(plan.stage, 'incoming');
+});
+
+test('validatePlan rejects a stage outside incoming, in_process or finished', () => {
+  const plan = basePlan();
+  plan.stage = 'warehouse';
+
+  assert.throws(() => validatePlan(plan), /Stage must be one of/);
+});
+
 test('validatePlan rejects a characteristic with no limits', () => {
   const plan = basePlan();
   plan.characteristics[1] = { name: 'Weight', lsl: null, usl: null };
