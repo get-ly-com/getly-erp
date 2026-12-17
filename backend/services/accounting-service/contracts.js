@@ -13,6 +13,8 @@ const {
   resolveContractClauses,
   validateClause,
   validateContract,
+  validateStatusAction,
+  validateDecideNote,
 } = require('./contract-calc');
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -20,7 +22,9 @@ const KINDS = ['customer', 'vendor', 'nda', 'partner', 'employment', 'other'];
 const REPEATS = ['none', 'monthly', 'quarterly', 'yearly'];
 const PARTIES = ['us', 'them'];
 const CONTRACT_FIELDS = 'id, number, title, kind, counterparty, customer_id, vendor_id, deal_id, template_id, status, value, currency, '
-  + 'start_date, end_date, notice_days, auto_renew, renewal_months, alert_days, owner_id, signed_at, terminated_on, version, created_at, updated_at';
+  + 'start_date, end_date, notice_days, auto_renew, renewal_months, alert_days, owner_id, signed_at, terminated_on, termination_note, '
+  + 'renewed_count, version, created_at, updated_at';
+const MAX_APPROVERS = 10;
 const MAX_ALERT_DAYS = 365;
 const MAX_NOTICE_DAYS = 730;
 
@@ -272,6 +276,96 @@ module.exports = function registerContracts(app, { sendError, UUID }) {
       await loadContract(req, id);
       await callRpc(req, 'delete_contract', { p_id: id });
       res.status(204).end();
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // ---- Approval workflow ----
+
+  // Sends a draft for approval. With no approvers, the first owner/admin to act decides it.
+  app.post('/contracts/:id/submit', async (req, res) => {
+    try {
+      const id = requireId(req.params.id, 'contract');
+      const approversInput = req.body?.approvers;
+      if (approversInput !== undefined && !Array.isArray(approversInput)) {
+        throw badRequest('approvers must be an array of user ids');
+      }
+      const approvers = approversInput || [];
+      if (approvers.length > MAX_APPROVERS) throw badRequest(`approvers can have at most ${MAX_APPROVERS} people`);
+      const approverIds = approvers.map((value) => requireId(value, 'approver'));
+      await loadContract(req, id);
+      await callRpc(req, 'submit_contract', { p_id: id, p_approvers: approverIds });
+      const row = await loadContract(req, id);
+      res.json(withDateStatus([row], todayIso())[0]);
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // The current approver accepts or rejects the pending round.
+  app.post('/contracts/:id/decide', async (req, res) => {
+    try {
+      const id = requireId(req.params.id, 'contract');
+      const approve = Boolean(req.body?.approve);
+      const note = asBadRequest(() => validateDecideNote(approve, req.body?.note));
+      await loadContract(req, id);
+      await callRpc(req, 'decide_contract', { p_id: id, p_approve: approve, p_note: note || null });
+      const row = await loadContract(req, id);
+      res.json(withDateStatus([row], todayIso())[0]);
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // Lifecycle actions once approved: draft (undo), link_signature (attach an e-sign
+  // request from docs.sign_requests, which then syncs status automatically), signed
+  // (mark signed outside the e-sign flow), terminate, renew.
+  app.post('/contracts/:id/status', async (req, res) => {
+    try {
+      const id = requireId(req.params.id, 'contract');
+      const body = req.body || {};
+      const checked = asBadRequest(() => validateStatusAction(body.action, body));
+      const data = { note: checked.note, date: checked.date };
+      if (checked.action === 'link_signature') {
+        data.sign_request_id = requireId(body.sign_request_id, 'sign_request_id');
+      }
+      await loadContract(req, id);
+      await callRpc(req, 'set_contract_status', { p_id: id, p_action: checked.action, p_data: data });
+      const row = await loadContract(req, id);
+      res.json(withDateStatus([row], todayIso())[0]);
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // ---- Version history ----
+
+  app.get('/contracts/:id/versions', async (req, res) => {
+    try {
+      const id = requireId(req.params.id, 'contract');
+      await loadContract(req, id);
+      const { data, error } = await revenue(req).from('contract_versions')
+        .select('version, title, note, created_by, created_at')
+        .eq('tenant_id', req.tenantId).eq('contract_id', id)
+        .order('version', { ascending: false });
+      if (error) throw error;
+      res.json(data || []);
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // Restoring copies an old version's wording into a new version; only drafts can be restored.
+  app.post('/contracts/:id/versions/:version/restore', async (req, res) => {
+    try {
+      const id = requireId(req.params.id, 'contract');
+      const version = Number(req.params.version);
+      if (!Number.isInteger(version) || version < 1) throw badRequest('version must be a whole number of 1 or more');
+      await loadContract(req, id);
+      await callRpc(req, 'restore_contract_version', { p_id: id, p_version: version });
+      const row = await loadContract(req, id);
+      res.json(withDateStatus([row], todayIso())[0]);
     } catch (error) {
       sendError(res, error);
     }

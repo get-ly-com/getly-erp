@@ -171,8 +171,44 @@ function nextClausePosition(links) {
   return links.reduce((max, link) => Math.max(max, Number(link.position) || 0), 0) + 1;
 }
 
+// Actions for revenue.set_contract_status: move back to draft, link an e-sign request,
+// mark signed outside the e-sign flow, end the contract, or extend it on renewal.
+const STATUS_ACTIONS = ['draft', 'link_signature', 'signed', 'terminate', 'renew'];
+
+// Validates an optional YYYY-MM-DD date, returning it unchanged (or undefined if absent).
+function validateOptionalDate(value, label) {
+  if (value === undefined || value === null || value === '') return undefined;
+  parseDay(value, label);
+  return value;
+}
+
+// Shapes and checks the body for POST /contracts/:id/status before it reaches the database.
+function validateStatusAction(action, data = {}) {
+  if (!STATUS_ACTIONS.includes(action)) {
+    throw new Error(`action must be one of ${STATUS_ACTIONS.join(', ')}`);
+  }
+  const takesDate = action === 'signed' || action === 'terminate';
+  const takesNote = action === 'draft' || action === 'terminate';
+  return {
+    action,
+    date: takesDate ? validateOptionalDate(data.date, 'date') : undefined,
+    note: takesNote && typeof data.note === 'string' ? (data.note.trim() || undefined) : undefined,
+  };
+}
+
+// A rejection must say what needs to change; an approval note is optional. Mirrors the
+// database's own check so the caller gets a 400 instead of an opaque database error.
+function validateDecideNote(approve, note) {
+  const trimmed = typeof note === 'string' ? note.trim() : '';
+  if (!approve && !trimmed) {
+    throw new Error('Say what needs to change');
+  }
+  return trimmed || undefined;
+}
+
 module.exports = {
   DATE_STATUSES,
+  STATUS_ACTIONS,
   parseWindowDays,
   parseAsOf,
   withDateStatus,
@@ -182,4 +218,7 @@ module.exports = {
   obligationWindow,
   resolveContractClauses,
   validateClause,
+  validateOptionalDate,
+  validateStatusAction,
+  validateDecideNote,
 };

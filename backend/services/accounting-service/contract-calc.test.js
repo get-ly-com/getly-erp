@@ -10,6 +10,8 @@ const {
   parseAsOf,
   withDateStatus,
   nextClausePosition,
+  validateStatusAction,
+  validateDecideNote,
 } = require('./contract-calc');
 
 const AS_OF = '2026-12-15';
@@ -246,4 +248,39 @@ test('withDateStatus rejects an unknown status filter', () => {
 test('nextClausePosition is one past the highest position, or 1 for none', () => {
   assert.equal(nextClausePosition([]), 1);
   assert.equal(nextClausePosition([{ position: 2 }, { position: 5 }, { position: 3 }]), 6);
+});
+
+test('validateStatusAction rejects an unknown action', () => {
+  assert.throws(() => validateStatusAction('cancel', {}), /action must be one of/);
+});
+
+test('validateStatusAction carries an optional date for signed and terminate', () => {
+  assert.deepEqual(validateStatusAction('signed', { date: '2026-12-01' }),
+    { action: 'signed', date: '2026-12-01', note: undefined });
+  assert.deepEqual(validateStatusAction('terminate', { date: '2026-12-01', note: ' done ' }),
+    { action: 'terminate', date: '2026-12-01', note: 'done' });
+});
+
+test('validateStatusAction ignores date and note for link_signature and renew', () => {
+  assert.deepEqual(validateStatusAction('link_signature', { date: '2026-12-01', note: 'x' }),
+    { action: 'link_signature', date: undefined, note: undefined });
+  assert.deepEqual(validateStatusAction('renew', {}), { action: 'renew', date: undefined, note: undefined });
+});
+
+test('validateStatusAction rejects a malformed date', () => {
+  assert.throws(() => validateStatusAction('signed', { date: '12/01/2026' }), /date must be YYYY-MM-DD/);
+});
+
+test('validateDecideNote requires a note when rejecting', () => {
+  assert.throws(() => validateDecideNote(false, ''), /Say what needs to change/);
+  assert.throws(() => validateDecideNote(false, '   '), /Say what needs to change/);
+});
+
+test('validateDecideNote allows an empty note when approving', () => {
+  assert.equal(validateDecideNote(true, ''), undefined);
+  assert.equal(validateDecideNote(true, '  looks good  '), 'looks good');
+});
+
+test('validateDecideNote trims a rejection note', () => {
+  assert.equal(validateDecideNote(false, '  needs a new price  '), 'needs a new price');
 });
