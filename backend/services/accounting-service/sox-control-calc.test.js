@@ -4,9 +4,11 @@ const assert = require('node:assert/strict');
 const {
   KEY_CONTROLS,
   MIN_SAMPLE_SIZE,
+  FREQUENCY_CYCLE_DAYS,
   validateControl,
   evaluateSample,
   testControl,
+  rankOverdue,
 } = require('./sox-control-calc');
 
 const PERIOD = { start: '2026-10-01', end: '2026-12-31' };
@@ -160,4 +162,48 @@ test('maps a unique-violation database error to a 409 conflict', () => {
   assert.match(conflict.message, /already exists/);
   assert.equal(conflictFromDatabaseError({ code: '42P01' }), null);
   assert.equal(conflictFromDatabaseError(null), null);
+});
+
+// ---- rankOverdue (control testing automation: compliance.sox_control_overdue's read side) ----
+
+test('every scheduled frequency has a calendar cycle length, per_event does not', () => {
+  for (const frequency of ['daily', 'weekly', 'monthly', 'quarterly', 'annually']) {
+    assert.ok(FREQUENCY_CYCLE_DAYS[frequency] > 0, `${frequency} needs a cycle length`);
+  }
+  assert.equal(FREQUENCY_CYCLE_DAYS.per_event, undefined);
+});
+
+test('rankOverdue orders the most overdue control first', () => {
+  const rows = [
+    { code: 'R2R-02', next_due: '2026-12-01' },
+    { code: 'P2P-03', next_due: '2026-11-01' },
+    { code: 'ITGC-01', next_due: '2026-12-10' },
+  ];
+  const ranked = rankOverdue(rows, '2026-12-15');
+  assert.deepEqual(ranked.map((row) => row.code), ['P2P-03', 'R2R-02', 'ITGC-01']);
+  assert.equal(ranked[0].days_overdue, 44);
+  assert.equal(ranked[2].days_overdue, 5);
+});
+
+test('rankOverdue breaks ties by control code', () => {
+  const rows = [
+    { code: 'R2R-02', next_due: '2026-12-01' },
+    { code: 'ITGC-01', next_due: '2026-12-01' },
+  ];
+  const ranked = rankOverdue(rows, '2026-12-15');
+  assert.deepEqual(ranked.map((row) => row.code), ['ITGC-01', 'R2R-02']);
+});
+
+test('rankOverdue drops rows with a missing or malformed next_due instead of throwing', () => {
+  const rows = [
+    { code: 'A', next_due: null },
+    { code: 'B', next_due: 'not-a-date' },
+    { code: 'C', next_due: '2026-12-01' },
+  ];
+  const ranked = rankOverdue(rows, '2026-12-15');
+  assert.deepEqual(ranked.map((row) => row.code), ['C']);
+});
+
+test('rankOverdue rejects a malformed asOf', () => {
+  assert.throws(() => rankOverdue([], 'bad-date'), /asOf/i);
 });

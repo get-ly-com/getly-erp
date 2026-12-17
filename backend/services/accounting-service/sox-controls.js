@@ -6,9 +6,11 @@ const {
   conflictFromDatabaseError,
   validateControl,
   testControl,
+  rankOverdue,
 } = require('./sox-control-calc');
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const todayIso = () => new Date().toISOString().slice(0, 10);
 
 module.exports = function registerSoxControls(app, { sendError, UUID }) {
   const schema = (req) => req.db.schema('compliance');
@@ -17,6 +19,23 @@ module.exports = function registerSoxControls(app, { sendError, UUID }) {
 
   const badRequest = (message) => Object.assign(new Error(message), { status: 400 });
   const notFound = () => Object.assign(new Error('Control not found'), { status: 404 });
+
+  // compliance.*'s own gate functions raise plain messages (see migration 6391): a role refusal and a
+  // missing row both come back as Postgres error P0001. Treat "not found" as 404 and anything else
+  // (role refusals) as 400, mirroring procurement-contracts.js's fromRpcError.
+  const fromRpcError = (error) => {
+    if (error?.code === 'P0001') {
+      const status = /not found$/i.test(error.message || '') ? 404 : 400;
+      return Object.assign(new Error(error.message), { status });
+    }
+    return error;
+  };
+
+  const callRpc = async (req, name, params = {}) => {
+    const { data, error } = await schema(req).rpc(name, { p_tenant: req.tenantId, ...params });
+    if (error) throw fromRpcError(error);
+    return data;
+  };
 
   const requireId = (value) => {
     if (!UUID.test(value || '')) throw badRequest('Invalid control id');
@@ -206,6 +225,33 @@ module.exports = function registerSoxControls(app, { sendError, UUID }) {
         .select();
       if (error) throw error;
       res.status(201).json({ ...result, runId: data[0].id });
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // Control testing automation, read side: which active, calendar-cadence controls are due for a
+  // fresh test right now (compliance.sox_control_overdue computes next_due from the latest passed-in
+  // sox_test_runs period, or the control's own created_at when it has never been tested). Ranked
+  // most-overdue-first in JS (rankOverdue) so a dashboard or the nightly notification can lead with
+  // the control that has gone longest without a test. per_event controls are event-driven, not
+  // calendar-driven, and are never listed here.
+  app.get('/sox-controls/overdue', async (req, res) => {
+    try {
+      const rows = await callRpc(req, 'sox_control_overdue');
+      res.json(rankOverdue(rows || [], todayIso()));
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // Runs the overdue-control notification sweep for this tenant right now, instead of waiting for the
+  // nightly cron job (compliance.sox_control_alerts(), migration 6391). Gated to owner/admin/accountant
+  // inside compliance.sox_control_alerts_run() -- this route does not duplicate that check.
+  app.post('/sox-controls/overdue/alerts/run', async (req, res) => {
+    try {
+      const summary = await callRpc(req, 'sox_control_alerts_run');
+      res.json(summary);
     } catch (error) {
       sendError(res, error);
     }
