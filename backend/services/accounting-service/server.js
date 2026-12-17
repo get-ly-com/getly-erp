@@ -1916,6 +1916,7 @@ require('./billing-usage')(app, { sendError, UUID });
 require('./revenue-schedule')(app, { sendError, UUID });
 require('./abc-costing')(app, { sendError, UUID });
 require('./contract-risk')(app, { sendError, UUID });
+require('./encryption-keys')(app, { sendError });
 require('./contracts')(app, { sendError, UUID });
 require('./ap-checks')(app, { sendError, UUID });
 require('./ar-credit')(app, { sendError, UUID });
