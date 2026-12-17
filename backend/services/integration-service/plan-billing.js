@@ -2,8 +2,10 @@
 // own page, and is charged at once and then every month. No webhook is needed: after the card page
 // the app calls /plan-billing/confirm, and the server asks Stripe itself for the card and the charge
 // result. Cards stay at Stripe; only the brand and last 4 digits are stored.
-// Uses the same Stripe key and service-role database access as the Developer API billing.
-const { createClient } = require('@supabase/supabase-js');
+// Uses the same Stripe key and billing server key (SERVER_KEY_BILLING, via public.svc_call) as the
+// Developer API billing; no service-role key (migration 3214). The functions are on the billing
+// key's allow-list (migration 6830).
+const { svcClient } = require('./svc-client');
 
 const STRIPE_API = 'https://api.stripe.com/v1';
 const PRODUCT = 'erpjoy_plan';
@@ -15,20 +17,19 @@ const ORIGIN_OK = [
   /^http:\/\/localhost:\d{2,5}$/
 ];
 
-const ready = () => Boolean(process.env.STRIPE_SECRET_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY);
+let db = null;
+const serviceDb = () => {
+  if (!db) db = svcClient('SERVER_KEY_BILLING')?.schema('integrations') || null;
+  return db;
+};
+const ready = () => Boolean(process.env.STRIPE_SECRET_KEY && serviceDb());
 
 class PlanBillingError extends Error {
   constructor(message, status = 400) { super(message); this.status = status; }
 }
 
-let db = null;
 const rpc = async (name, args) => {
-  if (!db) {
-    db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    }).schema('integrations');
-  }
-  const { data, error } = await db.rpc(name, args);
+  const { data, error } = await serviceDb().rpc(name, args || {});
   if (error) throw error;
   return data;
 };
