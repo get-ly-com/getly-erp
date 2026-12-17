@@ -1,4 +1,4 @@
--- SOX gap register: "Control testing automation" (SOX Compliance, CRITICAL). Migration 6391.
+-- SOX gap register: "Control testing automation" (SOX Compliance, CRITICAL). Migration 6393.
 --
 -- Findings before writing a single line here (see the build report for the full detail):
 --   - compliance.sox_controls / sox_control_samples / sox_test_runs already exist live (migration

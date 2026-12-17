@@ -19,7 +19,7 @@
 -- a different register item, off the same grc.risks likelihood/impact/score columns): that work
 -- reads the existing likelihood/impact/score storage and does not touch risk_actions/risk_controls
 -- shape. This migration adds one new, additive table only and does not alter grc.risks or any
--- existing risk table, so there is nothing for the two to collide on. Migration number 6391 chosen
+-- existing risk table, so there is nothing for the two to collide on. Migration number 6392 chosen
 -- as the next free number after 6390; g9-risk-heatmap should take 6392 or higher.
 --
 -- What is genuinely missing, and added by this migration only:

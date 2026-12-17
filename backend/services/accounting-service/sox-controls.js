@@ -20,7 +20,7 @@ module.exports = function registerSoxControls(app, { sendError, UUID }) {
   const badRequest = (message) => Object.assign(new Error(message), { status: 400 });
   const notFound = () => Object.assign(new Error('Control not found'), { status: 404 });
 
-  // compliance.*'s own gate functions raise plain messages (see migration 6391): a role refusal and a
+  // compliance.*'s own gate functions raise plain messages (see migration 6393): a role refusal and a
   // missing row both come back as Postgres error P0001. Treat "not found" as 404 and anything else
   // (role refusals) as 400, mirroring procurement-contracts.js's fromRpcError.
   const fromRpcError = (error) => {
@@ -246,7 +246,7 @@ module.exports = function registerSoxControls(app, { sendError, UUID }) {
   });
 
   // Runs the overdue-control notification sweep for this tenant right now, instead of waiting for the
-  // nightly cron job (compliance.sox_control_alerts(), migration 6391). Gated to owner/admin/accountant
+  // nightly cron job (compliance.sox_control_alerts(), migration 6393). Gated to owner/admin/accountant
   // inside compliance.sox_control_alerts_run() -- this route does not duplicate that check.
   app.post('/sox-controls/overdue/alerts/run', async (req, res) => {
     try {

@@ -1,6 +1,6 @@
 // Route-load smoke test: a fake Express app records every route registered, with no real server or
 // database. Confirms sox-controls.js wires up the control library, sample and test routes, plus the
-// control-testing-automation overdue routes added in migration 6391, without throwing.
+// control-testing-automation overdue routes added in migration 6393, without throwing.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 

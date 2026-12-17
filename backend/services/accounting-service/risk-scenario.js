@@ -1,5 +1,5 @@
 // Risk scenario modeling routes: CRUD for grc.risk_scenarios (migration
-// 6391_risk_scenario_modeling.sql) plus a comparison endpoint that ranks a risk's saved scenarios
+// 6392_risk_scenario_modeling.sql) plus a comparison endpoint that ranks a risk's saved scenarios
 // by cost-effectiveness. The ranking math itself lives in ./risk-scenario-calc.js (no DB access
 // there, unit-testable on its own) -- this file only loads rows and calls it.
 //
