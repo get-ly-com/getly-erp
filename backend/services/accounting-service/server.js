@@ -1968,6 +1968,9 @@ require('./sync-quality')(app, { sendError });
 require('./mobile-sync')(app, { sendError, UUID });
 require('./portfolio')(app, { sendError, UUID });
 require('./workflows')(app, { sendError, UUID });
+require('./privacy-settings')(app, { sendError });
+require('./dpias')(app, { sendError, UUID });
+require('./privacy-requests')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
