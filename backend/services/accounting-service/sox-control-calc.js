@@ -24,6 +24,17 @@ const REASON_MESSAGES = {
   insufficient_sample_size: 'Fewer in-period samples than the minimum for this frequency',
 };
 
+// Calendar cadence for the overdue check (compliance.sox_control_overdue mirrors these day counts in
+// SQL for the nightly sweep). per_event has no calendar cadence -- it is due on the event, not the
+// clock, so it is never listed as overdue here.
+const FREQUENCY_CYCLE_DAYS = {
+  daily: 1,
+  weekly: 7,
+  monthly: 30,
+  quarterly: 91,
+  annually: 365,
+};
+
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isIsoDate = (value) => ISO_DATE.test(value || '') && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
@@ -206,6 +217,21 @@ const testControl = ({ control, samples = [], period }) => {
   };
 };
 
+// Takes the raw rows compliance.sox_control_overdue(p_tenant) returns (one per control due for a
+// fresh test, with its next_due date already computed in SQL) and ranks them for the "overdue
+// controls" screen/notification: most overdue first, ties broken by control code. A malformed
+// next_due is dropped rather than thrown, since this runs on whatever the database currently holds.
+const rankOverdue = (rows = [], asOf) => {
+  if (!isIsoDate(asOf)) throw new Error('asOf must be YYYY-MM-DD');
+  return rows
+    .filter((row) => isIsoDate(row?.next_due))
+    .map((row) => ({
+      ...row,
+      days_overdue: Math.round((Date.parse(`${asOf}T00:00:00Z`) - Date.parse(`${row.next_due}T00:00:00Z`)) / 86400000),
+    }))
+    .sort((a, b) => b.days_overdue - a.days_overdue || String(a.code).localeCompare(String(b.code)));
+};
+
 // Postgres unique_violation (23505) means the sample id already exists for this control.
 function conflictFromDatabaseError(error) {
   if (!error || error.code !== '23505') return null;
@@ -217,10 +243,12 @@ module.exports = {
   FREQUENCIES,
   CONTROL_TYPES,
   MIN_SAMPLE_SIZE,
+  FREQUENCY_CYCLE_DAYS,
   REASON_MESSAGES,
   KEY_CONTROLS,
   assertPeriod,
   validateControl,
   evaluateSample,
   testControl,
+  rankOverdue,
 };
