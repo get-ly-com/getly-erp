@@ -635,6 +635,7 @@ require('./okr-360')(app, { sendError, UUID });
 require('./competency-certs')(app, { sendError, UUID });
 require('./career-path')(app, { sendError, UUID });
 require('./pay-equity')(app, { sendError, UUID });
+require('./retention-risk')(app, { sendError, UUID });
 require('./payroll-tax')(app, { sendError, UUID });
 require('./garnishments')(app, { sendError, UUID });
 
