@@ -625,7 +625,11 @@ require('./labour-plan')(app, { sendError, UUID });
 // item id by demand-forecast's GET /forecast/:itemId.
 require('./demand-forecast-bias')(app, { sendError, UUID });
 require('./demand-forecast')(app, { sendError, UUID });
-require('./sop')(app, { sendError, UUID });
+// require('./sop')(app, { sendError, UUID }); // DISABLED 2026-12-17: collides with the
+// already-live inventory.sop_cycles table (different schema: period/months/approved_by) and its
+// much richer sop_overview/sop_cycle_create/sop_step_save/sop_apply_consensus/scenario_save RPCs.
+// This module needs reworking onto the real live functions before it can be registered.
+// See migration 6373's header and the g7-sop build report.
 require('./tms')(app, { sendError, UUID });
 require('./returns')(app, { sendError, UUID });
 require('./cross-docking')(app, { sendError });
