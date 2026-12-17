@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
+const { templateKey, fromTemplateFields } = require('./webhook-templates');
 
 const app = express();
 const PORT = process.env.PORT || 3011;
@@ -79,6 +80,14 @@ app.use((req, res, next) => {
 });
 
 app.get('/overview', call('overview', () => ({})));
+
+// Built-in webhook templates (Slack, Zapier, generic REST...): a small, fixed set of pre-filled
+// event choices a tenant can start a webhook from. The tenant still supplies their own URL.
+app.get('/webhook-templates', call('list_webhook_templates', () => ({})));
+app.post('/webhook-templates/:key/webhooks', call('create_webhook_from_template', (req) => ({
+  p_template: templateKey(req.params.key),
+  ...fromTemplateFields(req.body)
+}), 201));
 
 // Webhooks. A new webhook's signing secret comes back once, in the reply to the POST.
 app.post('/webhooks', call('save_webhook', (req) => ({ p_webhook: null, ...webhookFields(req.body) }), 201));
