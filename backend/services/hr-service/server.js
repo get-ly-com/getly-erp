@@ -643,6 +643,7 @@ require('./market-benchmarking')(app, { sendError, UUID });
 require('./diversity')(app, { sendError, UUID });
 require('./succession')(app, { sendError, UUID });
 require('./benefits-enrollment')(app, { sendError, UUID });
+require('./benefits-cost')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
