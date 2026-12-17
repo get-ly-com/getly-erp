@@ -753,6 +753,7 @@ require('./marketing')(app, { sendError, UUID });
 require('./ab-tests')(app, { sendError, UUID });
 require('./multi-channel-campaigns')(app, { sendError, UUID });
 require('./customer-360')(app, { sendError, UUID });
+require('./guided-selling')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
