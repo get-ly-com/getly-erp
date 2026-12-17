@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const apiBilling = require('./api-billing');
+const planBilling = require('./plan-billing');
 
 const app = express();
 const PORT = process.env.PORT || 3011;
@@ -86,6 +87,8 @@ app.get('/overview', call('overview', () => ({})));
 
 // Developer API card and monthly charges (Stripe)
 apiBilling.tenantRoutes(app);
+// ErpJoy plan: quoted monthly price, card on Stripe's page, charged here (migration 6828)
+planBilling.tenantRoutes(app);
 
 // Webhooks. A new webhook's signing secret comes back once, in the reply to the POST.
 app.post('/webhooks', call('save_webhook', (req) => ({ p_webhook: null, ...webhookFields(req.body) }), 201));
@@ -154,4 +157,5 @@ process.on('unhandledRejection', (reason) => console.error('Unhandled rejection:
 app.listen(PORT, () => {
   console.log(`Integration Service on ${PORT}`);
   apiBilling.startCharger();
+  planBilling.startPlanCharger();
 });
