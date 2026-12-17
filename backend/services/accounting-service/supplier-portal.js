@@ -159,6 +159,34 @@ function registerSupplierPortalPublic(app) {
       vendorError(res, error, 'Could not send that message right now');
     }
   });
+
+  // The vendor's one general thread: not tied to any bill, so it exists before a vendor's first
+  // bill (onboarding) and for anything that isn't about a bill (migration 6422).
+  app.get('/supplier-portal/public/messages', async (req, res) => {
+    try {
+      const { data, error } = await db().rpc('vendor_portal_messages_list_general', {
+        p_token_hash: hashToken(tokenFromRequest(req)),
+      });
+      if (error) throw error;
+      res.json(data || []);
+    } catch (error) {
+      vendorError(res, error, 'Could not load those messages right now');
+    }
+  });
+
+  app.post('/supplier-portal/public/messages', async (req, res) => {
+    try {
+      const body = normalizeMessageBody(req.body?.body);
+      const { data, error } = await db().rpc('vendor_portal_messages_post_general', {
+        p_token_hash: hashToken(tokenFromRequest(req)),
+        p_body: body,
+      });
+      if (error) throw error;
+      res.status(201).json({ id: data });
+    } catch (error) {
+      vendorError(res, error, 'Could not send that message right now');
+    }
+  });
 }
 
 // ---------- internal, tenant-member routes ----------
@@ -357,6 +385,53 @@ module.exports = function registerSupplierPortal(app, { sendError, UUID }) {
           tenant_id: req.tenantId,
           bill_id: req.params.id,
           vendor_id: billRows.vendor_id,
+          author_type: 'internal',
+          body,
+        }])
+        .select();
+      if (error) throw error;
+      res.status(201).json(data[0]);
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  // Internal side of a vendor's one general thread: not tied to any bill (migration 6422), so it
+  // works before a vendor's first bill exists and for anything that isn't about a bill. RLS does
+  // the access control (owner/admin/accountant write, any member read) once bill_id accepts NULL.
+  app.get('/supplier-portal/vendors/:id/messages', async (req, res) => {
+    try {
+      if (!UUID.test(req.params.id)) throw badRequest('Choose a vendor');
+      const { data, error } = await messages(req)
+        .select('*')
+        .eq('tenant_id', req.tenantId)
+        .eq('vendor_id', req.params.id)
+        .is('bill_id', null)
+        .order('created_at');
+      if (error) throw error;
+      res.json(data || []);
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  app.post('/supplier-portal/vendors/:id/messages', async (req, res) => {
+    try {
+      if (!UUID.test(req.params.id)) throw badRequest('Choose a vendor');
+      const body = normalizeMessageBody(req.body?.body);
+      const { data: vendorRows, error: vendorLookupError } = await req.db.schema('accounting').from('vendors')
+        .select('id')
+        .eq('id', req.params.id)
+        .eq('tenant_id', req.tenantId)
+        .maybeSingle();
+      if (vendorLookupError) throw vendorLookupError;
+      if (!vendorRows) return res.status(404).json({ error: 'Vendor not found' });
+
+      const { data, error } = await messages(req)
+        .insert([{
+          tenant_id: req.tenantId,
+          bill_id: null,
+          vendor_id: req.params.id,
           author_type: 'internal',
           body,
         }])
