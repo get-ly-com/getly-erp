@@ -1950,6 +1950,7 @@ require('./regulatory-library')(app, { sendError });
 require('./risk-scenario')(app, { sendError, UUID });
 require('./access-certification')(app, { sendError, UUID });
 require('./sod-access')(app, { sendError });
+require('./audit-export')(app, { ledger, sendError });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
