@@ -92,14 +92,14 @@ function ContactLimitsApp() {
         {locked && <p className="muted small">Only owners and admins can change these.</p>}
         <form onSubmit={save} className={m.fields}>
           <fieldset disabled={locked || busy} style={{ border: 0, padding: 0, margin: 0 }}>
-            <label className="check"><input type="checkbox" checked={form.enabled} onChange={(e) => set('enabled', e.target.checked)} /> Turn contact limits on</label>
+            <label className={`check ${m.check}`}><input type="checkbox" checked={form.enabled} onChange={(e) => set('enabled', e.target.checked)} /> Turn contact limits on</label>
             <div className="form-grid">
               <label>Most messages per person per day
                 <input type="number" min={1} max={10} required value={form.max_per_day} onChange={(e) => set('max_per_day', Number(e.target.value))} /></label>
               <label>Most messages per person per week
                 <input type="number" min={1} max={50} required value={form.max_per_week} onChange={(e) => set('max_per_week', Number(e.target.value))} /></label>
             </div>
-            <label className="check"><input type="checkbox" checked={form.quiet_on} onChange={(e) => set('quiet_on', e.target.checked)} /> Quiet hours: hold messages overnight and send them in the morning</label>
+            <label className={`check ${m.check}`}><input type="checkbox" checked={form.quiet_on} onChange={(e) => set('quiet_on', e.target.checked)} /> Quiet hours: hold messages overnight and send them in the morning</label>
             {form.quiet_on && (
               <div className="form-grid">
                 <label>Quiet from
