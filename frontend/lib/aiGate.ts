@@ -4,7 +4,8 @@
 // our provider cost, with a hard monthly cap). Every call checks the choice and cap first and meters after.
 // Features that have a rule-based path keep using rules and never come here.
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'crypto';
-import { send, textOf, type Reply } from '@/lib/claude';
+import { send, textOf, type GuardOptions, type Reply } from '@/lib/claude';
+import { AiGuardBlocked, DEFAULT_GUARD, type GuardSettings } from '@/lib/aiGuard';
 import { RouteError } from '@/lib/serverDb';
 import { createClient } from '@supabase/supabase-js';
 
@@ -96,15 +97,38 @@ export async function aiFor(db: any, tenant: string, feature: string): Promise<A
   }
   // Opt-in passed (1633 gate); now the company's model routing (3000), which may still refuse
   const route = await routeFor(db, tenant, feature);
+  const guard = await guardFor(db, tenant, feature, 'ai_guard_settings_get', 'ai_guard_record');
   return opened(gate, feature, route, async (model, input, output) => {
     const { error: e } = await db.schema('core').rpc('ai_record', { p_tenant: tenant, p_feature: feature, p_model: model, p_input: input, p_output: output });
     if (e) console.error('AI meter failed:', feature, e.message);
-  });
+  }, guard);
+}
+
+// The company's AI guard switches (migration 8610) and a logger for what the guard flags or blocks.
+// Before 8610 is applied the functions do not exist: the guard still runs with its safe defaults, unlogged.
+async function guardFor(db: any, tenant: string, feature: string, getFn: string, recordFn: string): Promise<GuardOptions> {
+  let settings: GuardSettings = DEFAULT_GUARD;
+  const { data, error } = await db.rpc(getFn, { p_tenant: tenant });
+  if (!error && data) {
+    settings = { enabled: data.enabled !== false, block_injection: data.block_injection !== false, mask_pii: data.mask_pii !== false };
+  } else if (error && error.code !== 'PGRST202' && error.code !== '42883') {
+    console.error('AI guard settings failed:', feature, error.message);
+  }
+  return {
+    settings,
+    onEvent: async (ev) => {
+      const { error: e } = await db.rpc(recordFn, {
+        p_tenant: tenant, p_feature: feature, p_verdict: ev.verdict, p_masked: ev.masked,
+        p_reasons: ev.findings.map((f) => ({ rule: f.rule, label: f.label, severity: f.severity, sample: f.sample }))
+      });
+      if (e && e.code !== 'PGRST202' && e.code !== '42883') console.error('AI guard log failed:', feature, e.message);
+    }
+  };
 }
 
 // An allowed gate answer -> a metered caller (the company's own key, or ErpJoy AI on our key)
 function opened(gate: any, feature: string, route: { model: string | null; task: string | null },
-  record: (model: string, input: number, output: number) => Promise<void>): AiGate {
+  record: (model: string, input: number, output: number) => Promise<void>, guard: GuardOptions): AiGate {
   const mode = gate.mode as 'own_key' | 'getly';
   const key = mode === 'own_key' ? openKey(String(gate.key_cipher || '')) : process.env.ANTHROPIC_API_KEY;
   if (!key) throw new RouteError('ErpJoy AI isn’t available on this server right now. Use your own key in Settings → AI.', 503);
@@ -118,10 +142,11 @@ function opened(gate: any, feature: string, route: { model: string | null; task:
       // Haiku 5.5 thinks by default; keep these short tasks cheap unless a feature asks for more
       const req = { ...body, output_config: { effort: 'low', ...(body.output_config || {}) } };
       try {
-        const reply = await send(key, model, req, false, opts?.timeoutMs);
+        const reply = await send(key, model, req, false, opts?.timeoutMs, guard);
         await record(model, reply.usage.input_tokens, reply.usage.output_tokens);
         return reply;
       } catch (err: any) {
+        if (err instanceof AiGuardBlocked) throw new RouteError(err.message, 422);
         if (err?.usage) await record(model, err.usage.input_tokens, err.usage.output_tokens);
         throw err;
       }
@@ -142,11 +167,13 @@ export async function aiForServer(tenant: string, feature: string): Promise<AiGa
   const { data: gate, error } = await acc.rpc('ai_srv_begin', { p_tenant: tenant, p_feature: feature });
   if (error || !(gate as any)?.allowed) return null;
   try {
+    const pub = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
+    const guard = await guardFor(pub, tenant, feature, 'ai_guard_srv_settings', 'ai_guard_srv_record');
     // No signed-in person here, so core.ai_route (membership-checked) can't run: default model, Haiku 5.5 for ErpJoy AI
     return opened(gate, feature, { model: null, task: null }, async (model, input, output) => {
       const { error: e } = await acc.rpc('ai_srv_record', { p_tenant: tenant, p_feature: feature, p_model: model, p_input: input, p_output: output });
       if (e) console.error('AI meter failed:', feature, e.message);
-    });
+    }, guard);
   } catch {
     return null;
   }
