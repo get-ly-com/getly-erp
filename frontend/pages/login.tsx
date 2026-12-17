@@ -10,6 +10,16 @@ const SSO = process.env.NEXT_PUBLIC_ENABLE_SSO === 'true';
 
 const TITLES = { signin: 'Sign in', signup: 'Create your account', reset: 'Reset your password' };
 
+// Threat watch (migration 8600): note each sign-in attempt. Fire and forget, so it never slows or blocks sign-in.
+const recordSignIn = (email: string, success: boolean, token?: string) => {
+  fetch('/api/security/login-event', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify({ email, success }),
+    keepalive: true
+  }).catch(() => undefined);
+};
+
 export default function Login() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>('signin');
@@ -48,7 +58,8 @@ export default function Login() {
         const { data: sso } = await getSupabase().schema('integrations').rpc('sso_lookup', { p_email: email });
         if ((sso as any)?.enforced) { setBusy(false); await ssoSignIn(); return; }
       }
-      const { error } = await auth.signInWithPassword({ email, password });
+      const { data: signedIn, error } = await auth.signInWithPassword({ email, password });
+      recordSignIn(email, !error, signedIn?.session?.access_token);
       if (error) setError(error.message);
       else {
         // Each person lands where their role starts; two-factor users give their code first
