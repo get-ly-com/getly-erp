@@ -1955,6 +1955,7 @@ require('./access-certification')(app, { sendError, UUID });
 require('./sod-access')(app, { sendError });
 require('./audit-export')(app, { ledger, sendError });
 require('./sync-dashboard')(app, { sendError });
+require('./sync-quality')(app, { sendError });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
