@@ -28,6 +28,7 @@ module.exports = function registerAuditSampling(app, { sendError, UUID }) {
   const steps = (req) => schema(req).from('audit_engagement_steps');
   const samples = (req) => schema(req).from('audit_samples');
   const sampleItems = (req) => schema(req).from('audit_sample_items');
+  const engagementTemplates = (req) => schema(req).from('audit_engagement_templates');
   const ledger = (req) => req.db.schema('accounting');
 
   const badRequest = (message) => Object.assign(new Error(message), { status: 400 });
@@ -297,32 +298,56 @@ module.exports = function registerAuditSampling(app, { sendError, UUID }) {
     }
   });
 
-  // Creates an engagement; with template_key its checklist is filled from that template.
+  // Looks up a tenant's own saved template (compliance.audit_engagement_templates, migration 6391).
+  // Its steps are { title, area, test_type }, the same shape a built-in AUDIT_TEMPLATES step uses.
+  const loadEngagementTemplate = async (req, templateId) => {
+    requireId(templateId, 'template');
+    const { data, error } = await engagementTemplates(req).select('id, steps')
+      .eq('tenant_id', req.tenantId).eq('id', templateId).maybeSingle();
+    if (error) throw error;
+    if (!data) throw notFound('Template');
+    return data;
+  };
+
+  // Creates an engagement. template_key fills its checklist from a built-in AUDIT_TEMPLATES entry;
+  // template_id fills it from one of the tenant's own saved templates. Give at most one of the two.
   app.post('/audit-engagements', async (req, res) => {
     try {
       const body = req.body || {};
+      if (body.template_key && body.template_id) throw badRequest('Give either template_key or template_id, not both');
       const row = engagementFields(body, { creating: true });
       let template = null;
+      let savedTemplate = null;
       if (body.template_key) {
         template = AUDIT_TEMPLATES.find((entry) => entry.key === body.template_key);
         if (!template) throw badRequest(`Unknown template. Use one of: ${AUDIT_TEMPLATES.map((entry) => entry.key).join(', ')}`);
+      } else if (body.template_id) {
+        savedTemplate = await loadEngagementTemplate(req, body.template_id);
       }
       const { data, error } = await engagements(req)
-        .insert([{ ...row, tenant_id: req.tenantId, template_key: template ? template.key : null }])
+        .insert([{
+          ...row,
+          tenant_id: req.tenantId,
+          template_key: template ? template.key : null,
+          template_id: savedTemplate ? savedTemplate.id : null,
+        }])
         .select();
       if (error) throw error;
       const engagement = data[0];
 
+      const stepSource = template ? template.steps.map((step) => ({ title: step.title, area: step.area, test_type: step.testType }))
+        : savedTemplate ? savedTemplate.steps
+        : [];
       let stepRows = [];
-      if (template) {
+      if (stepSource.length) {
         const { data: created, error: stepError } = await steps(req)
-          .insert(template.steps.map((step, index) => ({
+          .insert(stepSource.map((step, index) => ({
             tenant_id: req.tenantId,
             engagement_id: engagement.id,
             position: index + 1,
             title: step.title,
             area: step.area || null,
-            test_type: step.testType || null,
+            test_type: step.test_type || null,
           })))
           .select();
         if (stepError) throw stepError;
