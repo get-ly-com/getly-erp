@@ -5,7 +5,6 @@ const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const { svcClient } = require('./svc-client');
 const stripe = require('./stripe');
-const { svcClient } = require('./svc-client');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
