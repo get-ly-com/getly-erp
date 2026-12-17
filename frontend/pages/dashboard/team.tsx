@@ -10,6 +10,7 @@ import { api, formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
+import PlanLimitNote, { atPlanCap } from '@/components/PlanLimitNote';
 import s from '@/styles/settings.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
@@ -109,6 +110,8 @@ function TeamApp() {
   }
 
   const manager = ['owner', 'admin'].includes(team.role);
+  const seatsUsed = team.members.length + team.invites.length;
+  const seatCapped = atPlanCap(team.plan, seatsUsed, team.users_limit);
   const soon = Date.now() + 3 * 86400000;
   const expiring = team.invites.filter((item: any) => new Date(item.expires_at).getTime() < soon);
   const details = new Map<string, any>((roster?.members || []).map((row: any) => [row.user_id, row]));
@@ -126,7 +129,7 @@ function TeamApp() {
           <Link className="button ghost" href="/dashboard/security"><Icon name="settings" size={16} />Security</Link>
           <Link className="button ghost" href="/dashboard/import"><Icon name="import" size={16} />Move your data in</Link>
           {manager && (
-            <button type="button" onClick={() => { const box = document.getElementById('invite-email') as HTMLInputElement | null; box?.scrollIntoView({ behavior: 'smooth', block: 'center' }); box?.focus({ preventScroll: true }); }}>
+            <button type="button" disabled={seatCapped} title={seatCapped ? 'Free plan: upgrade to invite more people' : undefined} onClick={() => { const box = document.getElementById('invite-email') as HTMLInputElement | null; box?.scrollIntoView({ behavior: 'smooth', block: 'center' }); box?.focus({ preventScroll: true }); }}>
               <Icon name="plus" size={16} />Invite someone
             </button>
           )}
@@ -138,6 +141,7 @@ function TeamApp() {
         <div className="card"><span className="muted">Owners and admins</span><strong>{team.members.filter((m: any) => ['owner', 'admin'].includes(m.role)).length}</strong></div>
         <div className="card"><span className="muted">Invites waiting</span><strong>{team.invites.length}</strong></div>
       </div>
+      <PlanLimitNote plan={team.plan} used={seatsUsed} limit={team.users_limit} thing="people (members plus invites waiting)" />
       {manager && expiring.length > 0 && (
         <p className="notice" role="status">{expiring.length === 1 ? `The invite for ${expiring[0].email} expires` : `${expiring.length} invites expire`} within 3 days. Remind them to sign up, or invite them again after it lapses.</p>
       )}
@@ -213,9 +217,11 @@ function TeamApp() {
                   </span>
                   <span className={s.rowActions}>
                     <span className={s.role}>{item.role}</span>
-                    {item.can_resend
-                      ? <button className="ghost small" disabled={busy} aria-label={`Invite ${item.email} again`} onClick={() => inviteAgain(item)}>Invite again</button>
-                      : <span className="muted">Only the owner can invite an admin</span>}
+                    {!item.can_resend
+                      ? <span className="muted">Only the owner can invite an admin</span>
+                      : seatCapped
+                        ? <span className="muted" title="Free plan: upgrade to invite more people">Plan is full</span>
+                        : <button className="ghost small" disabled={busy} aria-label={`Invite ${item.email} again`} onClick={() => inviteAgain(item)}>Invite again</button>}
                   </span>
                 </li>
               ))}
@@ -229,15 +235,19 @@ function TeamApp() {
               <h2>Invite someone</h2>
               <p>No email is sent yet. Tell them to sign up with this address, and they&apos;ll be offered your company. Invites last 14 days.</p>
             </div>
-            <form onSubmit={invite} className={s.inline}>
-              <label>Email<input id="invite-email" required type="email" placeholder="name@company.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
-              <label style={{ flex: '0 0 auto' }}>Role
-                <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
-                  {ROLES.map((role) => <option key={role} value={role}>{label(role)}</option>)}
-                </select>
-              </label>
-              <button disabled={busy} className="primary"><Icon name="plus" size={16} />Save invite</button>
-            </form>
+            {seatCapped ? (
+              <p className="muted small">The free plan is for one person. Upgrade to add more people to {team.members.length === 1 ? 'your company' : 'this company'}.</p>
+            ) : (
+              <form onSubmit={invite} className={s.inline}>
+                <label>Email<input id="invite-email" required type="email" placeholder="name@company.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
+                <label style={{ flex: '0 0 auto' }}>Role
+                  <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
+                    {ROLES.map((role) => <option key={role} value={role}>{label(role)}</option>)}
+                  </select>
+                </label>
+                <button disabled={busy} className="primary"><Icon name="plus" size={16} />Save invite</button>
+              </form>
+            )}
           </div>
         )}
 

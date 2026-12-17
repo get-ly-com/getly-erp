@@ -71,7 +71,8 @@ export default function Login() {
       const db = getSupabase();
       const { data } = await db.auth.getSession();
       if (!data.session) return;
-      await db.schema('integrations').rpc('sso_join');
+      const { error } = await db.schema('integrations').rpc('sso_join');
+      if (error) setError(error.message);
       router.replace(await afterSignIn(router.query.next));
     })();
   }, [router.query.sso]);

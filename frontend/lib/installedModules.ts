@@ -14,6 +14,9 @@ export type ModuleState = {
   pack: string | null;
   recommended: string[] | null;
   locked: string[];
+  plan?: string;
+  modules_limit?: number | null;
+  plan_free?: string[];
 };
 
 const cache = new Map<string, ModuleState | null>();

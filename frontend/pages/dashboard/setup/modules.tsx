@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import PlanLimitNote, { atPlanCap } from '@/components/PlanLimitNote';
 import { toast } from '@/components/Toast';
 import { SkeletonTable } from '@/components/Skeleton';
 import { BASICS, loadModules, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
@@ -47,9 +48,14 @@ function Modules() {
   const recommended = new Set(state.recommended || []);
   const changed = !same(draft, state.modules);
   const doesOf = (key: string) => MODULES.find((m) => m.key === key)?.does;
+  // Only business modules count toward the free plan; the basics every company gets are free (core.base_modules)
+  const planFree = new Set([...(state.plan_free || BASICS), ...locked]);
+  const draftUsed = draft.filter((k) => !planFree.has(k)).length;
+  const moduleCapped = atPlanCap(state.plan, draftUsed, state.modules_limit);
 
   const toggle = async (key: string) => {
     if (locked.has(key)) return;
+    if (!draft.includes(key) && moduleCapped) return;
     setDraft(await switchModule(key, draft));
   };
 
@@ -76,6 +82,7 @@ function Modules() {
       </div>
 
       {error && <ErrorNotice message={error} />}
+      <PlanLimitNote plan={state.plan} used={draftUsed} limit={state.modules_limit} thing="modules (not counting the always-on basics)" />
 
       {state.mode === 'all' && (
         <section className="card">
@@ -104,10 +111,11 @@ function Modules() {
           <div className="module-picker">
             {g.items.map((p) => {
               const on = draft.includes(p.key);
-              const hint = locked.has(p.key) ? 'Always on' : recommended.has(p.key) && !BASICS.has(p.key) ? 'Recommended' : '';
+              const capped = !on && moduleCapped;
+              const hint = locked.has(p.key) ? 'Always on' : capped ? 'Free plan is full' : recommended.has(p.key) && !BASICS.has(p.key) ? 'Recommended' : '';
               return (
-                <label key={p.key} className={on ? 'is-on' : ''} title={doesOf(p.key)}>
-                  <input type="checkbox" role="switch" checked={on} disabled={!manager || busy || locked.has(p.key)} onChange={() => toggle(p.key)} />
+                <label key={p.key} className={on ? 'is-on' : ''} title={capped ? 'Free plan: upgrade to turn on more modules' : doesOf(p.key)}>
+                  <input type="checkbox" role="switch" checked={on} disabled={!manager || busy || locked.has(p.key) || capped} onChange={() => toggle(p.key)} />
                   {p.name}
                   {hint && <span className="badge">{hint}</span>}
                 </label>

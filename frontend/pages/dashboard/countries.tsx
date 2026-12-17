@@ -1,4 +1,5 @@
 import ErrorNotice from '@/components/ErrorNotice';
+import PlanLimitNote, { atPlanCap } from '@/components/PlanLimitNote';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -56,13 +57,17 @@ function CountriesApp() {
   const account = useAccount();
   const canChange = !!account?.isManager;
   const [packs, setPacks] = useState<Pack[] | null>(null);
+  const [plan, setPlan] = useState<{ plan: string; countries_limit: number | null } | null>(null);
   const [error, setError] = useState('');
   const [region, setRegion] = useState('mine');
   const [search, setSearch] = useState('');
   const { busy, run } = useSubmit();
 
-  const load = () => rpc<Pack[]>('core', 'country_packs_for')
-    .then((rows) => { setPacks(rows || []); setError(''); })
+  const load = () => Promise.all([
+    rpc<Pack[]>('core', 'country_packs_for'),
+    rpc<{ plan: string; countries_limit: number | null }>('core', 'country_plan_for').catch(() => null)
+  ])
+    .then(([rows, planInfo]) => { setPacks(rows || []); setPlan(planInfo); setError(''); })
     .catch((err) => setError(err.message));
   useEffect(() => { load(); }, []);
 
@@ -83,6 +88,7 @@ function CountriesApp() {
   });
 
   const mine = (packs || []).filter((p) => p.active);
+  const countryCapped = atPlanCap(plan?.plan, mine.length, plan?.countries_limit);
   const regions = Array.from(new Set((packs || []).map((p) => p.region)));
   const view = (packs || [])
     .filter((p) => (region === 'mine' ? p.active : region === 'all' || p.region === region))
@@ -108,6 +114,7 @@ function CountriesApp() {
             <div className="card"><span className="stat-label">Still to set up</span><span className="stat-value">{gaps}</span><span className="muted">Tax, e-invoicing, payroll or per diems</span></div>
             <div className="card"><span className="stat-label">Countries with a pack</span><span className="stat-value">{packs.length}</span><span className="muted">More are added each release</span></div>
           </div>
+          {plan && <PlanLimitNote plan={plan.plan} used={mine.length} limit={plan.countries_limit} thing="countries" />}
 
           <CountryPackChanges variant="section" reloadKey={packs} />
 
@@ -171,7 +178,7 @@ function CountriesApp() {
                   <p className="muted small">Rates checked {formatDate(pack.checked_on)}. Confirm with your adviser before you file.</p>
                   {canChange && (
                     <div className={styles.actions}>
-                      {!pack.active && <button className="small primary" disabled={busy} onClick={() => change(pack, true, mine.length === 0)}>{mine.length === 0 ? 'Add as home country' : 'Add country'}</button>}
+                      {!pack.active && <button className="small primary" disabled={busy || countryCapped} title={countryCapped ? 'Free plan: upgrade to add more countries' : undefined} onClick={() => change(pack, true, mine.length === 0)}>{mine.length === 0 ? 'Add as home country' : 'Add country'}</button>}
                       {pack.active && !pack.is_home && <button className="small" disabled={busy} onClick={() => change(pack, true, true)}>Make home</button>}
                       {pack.active && <button className="small ghost" disabled={busy} onClick={async () => (await confirmDialog(`Remove ${pack.name}? Its tax and payroll rules stop applying to new records.`)) && change(pack, false)}>Remove</button>}
                     </div>

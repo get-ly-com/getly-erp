@@ -1,4 +1,5 @@
 import ErrorNotice from '@/components/ErrorNotice';
+import PlanLimitNote, { atPlanCap } from '@/components/PlanLimitNote';
 import Link from 'next/link';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -21,7 +22,7 @@ export default function Industries() {
 type Node = { c: string; p: string | null; l: number; n: string; i: string | null; k: string | null; pn: string | null; na: string | null; ne: string | null; is: string | null; x: boolean };
 type Dim = { dim: string; code: string; name: string; note: string | null; multi: boolean };
 type Mine = { primary_code: string | null; secondary: string[]; specializations: string[]; dims: Record<string, string | string[]>; updated_at: string };
-type Data = { nodes: Node[]; dims: Dim[]; mine: Mine | null };
+type Data = { nodes: Node[]; dims: Dim[]; mine: Mine | null; plan: string; trades_limit: number | null };
 
 const DIM_LABEL: Record<string, string> = {
   company_size: 'Company size', business_model: 'Business model', ownership: 'Ownership', legal_structure: 'Legal structure',
@@ -68,6 +69,8 @@ function IndustriesApp() {
     (data?.nodes || []).forEach((n) => { if (n.p) m.set(n.p, [...(m.get(n.p) || []), n]); });
     return m;
   }, [data]);
+  const tradesUsed = useMemo(() => new Set([primary, ...secondary].filter(Boolean) as string[]).size, [primary, secondary]);
+  const tradesCapped = atPlanCap(data?.plan, tradesUsed, data?.trades_limit);
   const sectors = (data?.nodes || []).filter((n) => n.l === 1);
   const subs = (data?.nodes || []).filter((n) => n.l === 3);
   const packCount = new Set(subs.map((s) => s.k).filter(Boolean)).size;
@@ -85,7 +88,12 @@ function IndustriesApp() {
     ? subs.filter((s) => pathText(s.c).toLowerCase().includes(q) || (s.pn || '').toLowerCase().includes(q) || (s.na || '').startsWith(q) || (s.ne || '').startsWith(q) || (s.is || '').startsWith(q)).slice(0, 60)
     : [];
 
-  const toggleSecondary = (code: string) => setSecondary((s) => (s.includes(code) ? s.filter((x) => x !== code) : s.length >= 20 ? s : [...s, code]));
+  const toggleSecondary = (code: string) => setSecondary((s) => {
+    if (s.includes(code)) return s.filter((x) => x !== code);
+    if (s.length >= 20) return s;
+    if (atPlanCap(data?.plan, tradesUsed, data?.trades_limit)) return s;
+    return [...s, code];
+  });
   const setDim = (dim: string, code: string, multi: boolean) => setDims((d) => {
     if (!multi) return { ...d, [dim]: d[dim] === code ? '' : code };
     const cur = Array.isArray(d[dim]) ? (d[dim] as string[]) : [];
@@ -100,8 +108,9 @@ function IndustriesApp() {
         p_primary: primary, p_secondary: secondary.filter((c) => c !== primary), p_specializations: specializations, p_dims: clean
       });
       if (installPack && res?.pack && primary) {
-        const out = await rpc<{ template_items?: number; template_accounts?: number; practices?: number }>('accounting', 'install_industry_template', { p_code: primary });
-        toast.success(`ErpJoy is set up for ${byCode.get(primary)?.n}`, { detail: `${out?.template_items || 0} starter products, ${out?.template_accounts || 0} accounts and ${out?.practices || 0} best practices added on top of the ${byCode.get(primary)?.pn} pack. See them on Today.` });
+        const out = await rpc<{ template_items?: number; template_accounts?: number; practices?: number; modules_capped?: boolean; modules_skipped?: number }>('accounting', 'install_industry_template', { p_code: primary });
+        const capNote = out?.modules_capped ? ` Your free plan turned on as many of this pack's modules as it allows; ${out.modules_skipped} stayed off. Upgrade for the rest, or switch them on yourself in Modules.` : '';
+        toast.success(`ErpJoy is set up for ${byCode.get(primary)?.n}`, { detail: `${out?.template_items || 0} starter products, ${out?.template_accounts || 0} accounts and ${out?.practices || 0} best practices added on top of the ${byCode.get(primary)?.pn} pack. See them on Today.${capNote}` });
       } else toast.success('Company profile saved');
       await load();
     } catch (err: any) { toast.error('Couldn’t save the industry', { detail: err.message }); }
@@ -118,7 +127,7 @@ function IndustriesApp() {
       {canChange && (
         <span className={styles.chips}>
           <button type="button" className={`small ${primary === s.c ? 'primary' : 'ghost'}`} aria-pressed={primary === s.c} onClick={() => setPrimary(primary === s.c ? null : s.c)}>{primary === s.c ? 'Main industry' : 'Make main'}</button>
-          {primary !== s.c && <button type="button" className={`small ${secondary.includes(s.c) ? 'primary' : 'ghost'}`} aria-pressed={secondary.includes(s.c)} onClick={() => toggleSecondary(s.c)}>{secondary.includes(s.c) ? 'Also in' : 'Also'}</button>}
+          {primary !== s.c && <button type="button" className={`small ${secondary.includes(s.c) ? 'primary' : 'ghost'}`} aria-pressed={secondary.includes(s.c)} disabled={!secondary.includes(s.c) && tradesCapped} title={!secondary.includes(s.c) && tradesCapped ? 'Free plan: upgrade to add more trades' : undefined} onClick={() => toggleSecondary(s.c)}>{secondary.includes(s.c) ? 'Also in' : 'Also'}</button>}
         </span>
       )}
     </li>
@@ -154,6 +163,7 @@ function IndustriesApp() {
             <Stat label="Also active in" value={secondary.length} note="Secondary industries, up to 20" />
             <Stat label="Sub-industries covered" value={subs.length.toLocaleString()} note={`Each runs on one of ${packCount} ready industry packs`} />
           </section>
+          <PlanLimitNote plan={data.plan} used={tradesUsed} limit={data.trades_limit} thing="trades (main plus secondary)" />
 
           {canChange && (
             <div className="card">
