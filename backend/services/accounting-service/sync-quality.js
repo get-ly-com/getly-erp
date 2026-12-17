@@ -1,6 +1,6 @@
 // Data sync quality-check routes (gap register category 52, "Data quality checks"). The actual rule
 // storage, per-record issue log and reporting rollup live in Postgres (migration
-// 6401_sync_data_quality_checks.sql: planning.sync_quality_rules / sync_quality_issues /
+// 6405_sync_data_quality_checks.sql: planning.sync_quality_rules / sync_quality_issues /
 // sync_quality_rule_save / sync_quality_rule_delete / sync_quality_summary); this file only validates
 // input and calls those RPCs, the same shape sox-controls.js already uses for compliance.sox_controls.
 const { validateRule } = require('./sync-quality-calc');

@@ -1,5 +1,5 @@
 // Access lifecycle calc (pure functions, no database).
-// public.tenant_member_lifecycle_events (migration 6396) records onboarding, role-change and
+// public.tenant_member_lifecycle_events (migration 6398) records onboarding, role-change and
 // offboarding events on public.tenant_members; public.stale_tenant_members reports members whose
 // access looks stale. server.js calls those RPCs directly (mirroring the thin wiring in
 // accounting-service/sox-controls.js) and uses this module to validate input and format rows for

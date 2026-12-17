@@ -233,7 +233,7 @@ app.put('/api/team/members/:id', requireUser, requireTenant, express.json(), (re
 app.delete('/api/team/members/:id', requireUser, requireTenant, (req, res) =>
   callFunction(req, res, 'remove_member', { p_tenant: req.tenantId, p_user: req.params.id }));
 
-// Access lifecycle (migration 6396): who was added, whose role changed, who was removed, and who
+// Access lifecycle (migration 6398): who was added, whose role changed, who was removed, and who
 // looks inactive but is still a member. Sensitive -- the database functions themselves refuse
 // anyone but an owner or admin, same as the other /api/team routes above.
 const { parseStaleThresholdDays } = require('./access-lifecycle-calc');

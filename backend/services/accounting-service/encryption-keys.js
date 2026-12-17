@@ -1,5 +1,5 @@
 // Encryption key rotation automation routes (gap register category 57 "Data Encryption", migration
-// 6401). security.enc_keys/enc_key_rotate/enc_key_save already existed but had no reachable route;
+// 6403). security.enc_keys/enc_key_rotate/enc_key_save already existed but had no reachable route;
 // this adds only the two routes the gap asks for (detect overdue, run the sweep now). Mirrors
 // sox-controls.js's /sox-controls/overdue pair for compliance.sox_control_overdue (migration 6393).
 const { rankOverdueKeys } = require('./encryption-keys-calc');
@@ -35,7 +35,7 @@ module.exports = function registerEncryptionKeys(app, { sendError }) {
   });
 
   // Runs the overdue-rotation notification sweep for this tenant right now, instead of waiting for
-  // the nightly cron job (security.enc_key_rotation_alerts(), migration 6401).
+  // the nightly cron job (security.enc_key_rotation_alerts(), migration 6403).
   app.post('/encryption-keys/rotation-overdue/alerts/run', async (req, res) => {
     try {
       const summary = await callRpc(req, 'enc_key_rotation_alerts_run');

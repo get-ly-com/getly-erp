@@ -1,4 +1,4 @@
-// Pure rules for the audit-collaboration layer (migration 6401, compliance.audit_comments).
+// Pure rules for the audit-collaboration layer (migration 6404, compliance.audit_comments).
 // A comment attaches to either a whole audit engagement or one of its steps; this module holds the
 // allowed subject types and the checks that do not need the database.
 const SUBJECT_TYPES = ['audit_engagement', 'audit_engagement_step'];

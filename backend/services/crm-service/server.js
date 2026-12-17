@@ -579,6 +579,8 @@ app.get('/quotes', list((req) => {
     .order('created_at', { ascending: false });
   return req.query.deal_id ? query.eq('deal_id', req.query.deal_id) : query;
 }));
+app.get('/quotes/expiring', callAnalytics('quote_expiry_status', () => ({})));
+app.post('/quotes/expiring/alerts/run', callAnalytics('quote_expiry_alerts_run', () => ({})));
 app.get('/quotes/:id', one((req) => crm(req).from('quotes').select(QUOTE_FIELDS), 'Quote'));
 app.post('/quotes', callCrm('save_quote', (req) => ({
   p_quote: req.body.id || null,
@@ -595,8 +597,6 @@ app.post('/quotes/:id/status', callCrm('set_quote_status', (req) => ({ p_quote: 
 app.post('/quotes/:id/accept', callCrm('accept_quote', (req) => ({ p_quote: req.params.id })));
 app.post('/quotes/:id/invoice', callCrm('reinvoice_quote', (req) => ({ p_quote: req.params.id })));
 app.delete('/quotes/:id', callCrm('delete_quote', (req) => ({ p_quote: req.params.id })));
-app.get('/quotes/expiring', callAnalytics('quote_expiry_status', () => ({})));
-app.post('/quotes/expiring/alerts/run', callAnalytics('quote_expiry_alerts_run', () => ({})));
 
 app.get('/billing', callCrm('billing', (req) => ({
   p_company: req.query.company_id || null,

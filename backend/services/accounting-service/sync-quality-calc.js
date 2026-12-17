@@ -1,6 +1,6 @@
 // Pure validation for data-sync quality rules (gap register category 52, "Data quality checks").
 // Rule storage and the actual per-record checking both live in Postgres (migration
-// 6401_sync_data_quality_checks.sql: planning.sync_quality_rules / sync_quality_issues /
+// 6405_sync_data_quality_checks.sql: planning.sync_quality_rules / sync_quality_issues /
 // sync_quality_rule_save / sync_quality_summary); this module only validates what a caller is about
 // to send to planning.sync_quality_rule_save, the same role sox-control-calc.js's validateControl
 // plays for POST /sox-controls.

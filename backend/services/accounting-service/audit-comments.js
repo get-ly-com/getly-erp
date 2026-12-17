@@ -1,4 +1,4 @@
-// Audit-collaboration routes (migration 6401, compliance.audit_comments). A row here is a dated,
+// Audit-collaboration routes (migration 6404, compliance.audit_comments). A row here is a dated,
 // attributed remark attached to either a whole audit engagement (compliance.audit_engagements) or
 // one of its steps (compliance.audit_engagement_steps, see ./audit-sampling.js) -- a running
 // discussion thread, not a file. Comments are append-only: there is no PUT/PATCH here, only a new

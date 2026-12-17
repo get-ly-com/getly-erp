@@ -1,6 +1,6 @@
 // Encryption key rotation automation (gap register category 57 "Data Encryption", item "Encryption
 // key rotation automation"). Pure functions, no database. The route file (./encryption-keys.js)
-// calls security.enc_key_overdue(p_tenant) (migration 6401) and ranks the result here, the same
+// calls security.enc_key_overdue(p_tenant) (migration 6403) and ranks the result here, the same
 // split sox-control-calc.js's rankOverdue uses for compliance.sox_control_overdue.
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;

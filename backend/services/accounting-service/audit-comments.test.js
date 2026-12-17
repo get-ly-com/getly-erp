@@ -1,4 +1,4 @@
-// Tests for the audit-comment routes (migration 6401). No real database: a fake supabase-style
+// Tests for the audit-comment routes (migration 6404). No real database: a fake supabase-style
 // query builder stands in, same pattern used by evidence.test.js.
 const test = require('node:test');
 const assert = require('node:assert/strict');
