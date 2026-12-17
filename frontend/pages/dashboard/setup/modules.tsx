@@ -102,7 +102,7 @@ function Modules() {
           <button type="button" className="button small primary always" disabled={busy} onClick={startTrial}>{busy ? 'Starting…' : 'Start free trial'}</button>
         </p>
       )}
-      {state.plan === 'free' && !state.trial?.active && (state.plan_locked || []).length > 0 && (
+      {state.plan === 'free' && state.trial && !state.trial.active && (state.plan_locked || []).length > 0 && (
         <p className="notice" role="status"><strong>Your free trial has ended.</strong> Switch your current module off and another on to change which one is free, or upgrade to keep them all.</p>
       )}
 

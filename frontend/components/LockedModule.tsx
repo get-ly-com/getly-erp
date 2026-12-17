@@ -37,7 +37,8 @@ export default function LockedModule({ tenantId, role, product, state, children 
   const name = product.name;
   const trial = state.trial || null;
   const trialActive = Boolean(trial?.active);
-  const ended = (state.plan_locked || []).includes(product.key);
+  // Only a company whose trial actually ran out is told so; one over the cap without a trial is offered one
+  const ended = Boolean(trial && !trial.active) && (state.plan_locked || []).includes(product.key);
   const current = businessModulesOn(state);
   const roomLeft = state.modules_limit == null || current.length < state.modules_limit;
 

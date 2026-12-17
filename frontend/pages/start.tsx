@@ -110,7 +110,8 @@ export default function Start() {
   const chosen = painList.filter((p) => pains.includes(p.key));
   // Shown on the right and on "Your ErpJoy": the trade's modules plus what the chosen problems need
   const offered = useMemo(() => {
-    const fromPains = chosen.flatMap((p) => p.modules).filter((k) => PRODUCTS.has(k));
+    // Only business modules: the basics (and Brain) are free for everyone, so they can't be the one free pick
+    const fromPains = chosen.flatMap((p) => p.modules).filter((k) => PRODUCTS.has(k) && !BASICS.has(k) && k !== 'brain');
     return Array.from(new Set([...fromPains, ...suggested]));
   }, [suggested, pains, painList]);
   // Like Odoo's "One App Free": one module is free for good, the rest they keep ticked start a 15-day trial
@@ -175,10 +176,12 @@ export default function Start() {
       }
     });
     // The free module goes on first: the trial remembers it as the one that stays when the trial ends
-    await task(`Switching on ${nameOf(freeKey)}, free for good`, async () => {
-      const { error: e } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, freeKey] });
-      if (e) throw e;
-    });
+    if (freeKey) {
+      await task(`Switching on ${nameOf(freeKey)}, free for good`, async () => {
+        const { error: e } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, freeKey] });
+        if (e) throw e;
+      });
+    }
     if (trialKeys.length) {
       await task(`Starting your 15-day free trial of ${trialKeys.length} more module${trialKeys.length === 1 ? '' : 's'}`, async () => {
         const { error: t } = await getSupabase().schema('public').rpc('start_trial', { p_tenant: id });

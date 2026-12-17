@@ -69,5 +69,33 @@ begin
 end;
 $function$;
 
+-- tenant_plan_status back to its 6825 body
+create or replace function public.tenant_plan_status(p_tenant uuid)
+returns jsonb language sql stable security definer set search_path to '' as $function$
+  select jsonb_build_object(
+    'plan', sysadmin.tenant_plan(p_tenant),
+    'users', jsonb_build_object(
+      'used', (select count(*) from public.tenant_members where tenant_id = p_tenant),
+      'limit', sysadmin.plan_limit(p_tenant, 'users')),
+    'trades', jsonb_build_object(
+      'used', (select count(distinct c) from
+                 unnest(array_cat(
+                   array[(select primary_code from core.tenant_classification where tenant_id = p_tenant)],
+                   coalesce((select secondary from core.tenant_classification where tenant_id = p_tenant), '{}'::text[])
+                 )) c
+               where c is not null),
+      'limit', sysadmin.plan_limit(p_tenant, 'trades')),
+    'modules', jsonb_build_object(
+      'used', (select count(distinct core.module_alias(module_key)) from accounting.tenant_modules
+               where tenant_id = p_tenant and enabled and core.module_alias(module_key) <> all (core.base_modules())),
+      'limit', sysadmin.plan_limit(p_tenant, 'modules')),
+    'countries', jsonb_build_object(
+      'used', (select count(*) from core.tenant_countries where tenant_id = p_tenant),
+      'limit', sysadmin.plan_limit(p_tenant, 'countries'))
+  )
+  where exists (select 1 from public.tenant_members m where m.tenant_id = p_tenant and m.user_id = auth.uid())
+     or exists (select 1 from sysadmin.admins a where a.user_id = auth.uid());
+$function$;
+
 drop function if exists sysadmin.trial_active(uuid);
 drop table if exists sysadmin.tenant_trials;
