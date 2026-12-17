@@ -2,7 +2,7 @@
 // (e.g. "Q3 Management Certification"), so a new reporting period does not start from a blank page.
 // CRUD here mirrors ./audit-templates.js exactly (compliance.audit_engagement_templates, migration
 // 6391) applied to a different report domain: a SOX report/certification package, not an audit
-// engagement checklist. Table is compliance.sox_report_templates, migration 6432.
+// engagement checklist. Table is compliance.sox_report_templates, migration 6437.
 //
 // Report generation (GET /sox-report-templates/:id/report) is read-only and deterministic: it loads
 // compliance.sox_controls and compliance.sox_test_runs for the tenant and assembles the report with

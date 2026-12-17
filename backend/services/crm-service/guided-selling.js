@@ -11,7 +11,7 @@
 //     crm.guide_rule_delete / crm.guide_recommend (SECURITY DEFINER functions; owner/admin-only
 //     writes enforced inside crm._guide_member) -- zero rows, zero callers anywhere in this repo.
 // This file is the first caller. It reuses every one of those functions as-is (no new table, no
-// new DB function -- see migration 6432 for the one thing that really was missing: a read policy
+// new DB function -- see migration 6435 for the one thing that really was missing: a read policy
 // on crm.product_rules, without which no app-layer code could ever read it).
 //
 // What crm.guide_recommend does NOT do, and what this file adds on top in plain, deterministic

@@ -1,5 +1,5 @@
 -- SOX reporting templates
--- Migration 6432: compliance.sox_report_templates — a tenant's own reusable template for the recurring
+-- Migration 6437: compliance.sox_report_templates — a tenant's own reusable template for the recurring
 -- SOX reporting package a company must produce (e.g. "Q3 Management Certification"), structured as a
 -- list of sections, each selecting which controls to include by process and/or control type. So a new
 -- reporting period does not start from a blank page every quarter.

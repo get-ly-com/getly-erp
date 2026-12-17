@@ -1,5 +1,5 @@
 -- Compliance report templates
--- Migration 6432: compliance.report_templates -- a tenant's own reusable layout for presenting
+-- Migration 6433: compliance.report_templates -- a tenant's own reusable layout for presenting
 -- compliance status (e.g. "Quarterly Board Compliance Report" -- which framework, which
 -- requirement/control groups, and a note on what evidence to include), so a new report does not
 -- start from a blank page every time. Mirrors compliance.audit_engagement_templates' shape

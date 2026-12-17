@@ -5,7 +5,7 @@
 // Mirrors compliance.audit_engagement_templates' shape (migration 6391, audit-templates.js) --
 // same tenant-owned-reusable-template pattern -- applied to a different report domain: this
 // table backs compliance reports, not audit checklists.
-// Table is compliance.report_templates, migration 6432.
+// Table is compliance.report_templates, migration 6433.
 const MAX_SECTIONS = 50;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

@@ -2,7 +2,7 @@
 //   - Influence mapping (HIGH): for a deal, who are the stakeholders, what role do they play
 //     (champion/decision_maker/blocker/influencer/user) and how much do they support the deal
 //     (a 1-5 scale the rep sets themselves -- no AI-inferred score). crm.deal_stakeholders,
-//     new in migration 6432.
+//     new in migration 6434.
 //   - Account-based marketing (MEDIUM): target a campaign at a curated, named list of accounts
 //     rather than a generic contact list, and see engagement per account across its contacts.
 //
@@ -13,7 +13,7 @@
 //     curated account list" shape this gap asks for, but it shipped with only a SELECT policy
 //     (abm_lists_read / abm_accounts_read) and zero backend code referencing it anywhere
 //     (`grep -ril abm backend/services` returned nothing before this file). Nothing could ever
-//     create or edit a list through the app. Migration 6432 adds the missing write policy;
+//     create or edit a list through the app. Migration 6434 adds the missing write policy;
 //     this file is the first code to read or write these tables.
 //   - crm.account_plan_stakeholders already exists live too, but it is scoped to an account
 //     *plan* (crm.account_plans.company_id), not to a deal/opportunity -- it answers "who
@@ -24,7 +24,7 @@
 //   - marketing.campaigns.list_ids (uuid[]) points at marketing.lists, a generic contact list --
 //     there was no account-level targeting concept anywhere in the schema before this. Rather
 //     than add new generic-list machinery, campaigns gets one nullable abm_list_id column
-//     (migration 6432) linking it to a crm.abm_lists row: "target this named list of accounts"
+//     (migration 6434) linking it to a crm.abm_lists row: "target this named list of accounts"
 //     is now literally one field on the campaign, no new join table needed.
 //   - Engagement rollup reads marketing.sends (opened_at/clicked_at/opens/clicks already live
 //     columns) for the one campaign being looked at, and crm.contacts for company membership.
