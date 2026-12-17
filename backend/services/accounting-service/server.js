@@ -1936,6 +1936,7 @@ require('./transfer-pricing')(app, { sendError, UUID });
 require('./profitability')(app, { sendError, UUID });
 require('./einvoice-compliance')(app, { sendError, UUID });
 require('./xbrl')(app, { sendError, UUID });
+require('./spend-analysis')(app, { ledger, sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
