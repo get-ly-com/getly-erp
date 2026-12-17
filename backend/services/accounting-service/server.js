@@ -1929,7 +1929,10 @@ require('./supplier-portal')(app, { sendError, UUID });
 require('./tax-authority')(app, { sendError, UUID });
 require('./segment-reporting')(app, { sendError, UUID });
 require('./transfer-pricing')(app, { sendError, UUID });
-require('./target-costing')(app, { sendError, UUID });
+// require('./target-costing')(app, { sendError, UUID }); // DISABLED 2026-12-17: collides with the
+// already-live accounting.target_costs table (different schema) and its target_cost_save/
+// target_costing/target_cost_delete RPCs. This module needs reworking onto the real live shape
+// before it can be registered. See migration 6355's header.
 require('./profitability')(app, { sendError, UUID });
 require('./einvoice-compliance')(app, { sendError, UUID });
 require('./xbrl')(app, { sendError, UUID });
