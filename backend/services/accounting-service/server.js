@@ -1935,6 +1935,7 @@ require('./transfer-pricing')(app, { sendError, UUID });
 // before it can be registered. See migration 6355's header.
 require('./profitability')(app, { sendError, UUID });
 require('./einvoice-compliance')(app, { sendError, UUID });
+require('./vendor-compliance')(app, { sendError, UUID });
 require('./xbrl')(app, { sendError, UUID });
 require('./spend-analysis')(app, { ledger, sendError, UUID });
 require('./vendor-risk')(app, { sendError, UUID });
