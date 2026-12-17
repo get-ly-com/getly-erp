@@ -1,8 +1,10 @@
-// Start: five screens, about 90 seconds. What you do, what hurts, your team, your ErpJoy, your price.
-// Customers never see the word "module": they pick problems, see their own ErpJoy build up on the right,
-// and finish by asking for a price. The workspace is theirs straight away; a specialist follows up with
-// the price (core.request_price puts the whole brief into the sales desk's CRM). The full 12-step
-// Setup Assistant stays at /onboarding for groups with several companies or countries.
+// Start: five screens, about 90 seconds. What you do, what hurts, your team, your ErpJoy, then start.
+// Customers never see the word "module": they pick problems, see their own ErpJoy build up on the right.
+// The last screen's primary path is "Start free now" — no card, no sales call, no quote to wait for;
+// new companies land on the free plan automatically (migration 6800). A secondary "request a custom
+// quote" path stays for anyone who wants more than the free plan (core.request_price puts the brief
+// into the sales desk's CRM). The full 12-step Setup Assistant stays at /onboarding for groups with
+// several companies or countries.
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
@@ -18,7 +20,7 @@ import { BEST_TIMES, LOCATIONS, MAX_PAINS, SIZES, TOOLS, briefNote, painsFor, ty
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/onboarding.module.css';
 
-const STEPS = ['Your business', 'What to fix', 'Your team', 'Your ErpJoy', 'Your price'] as const;
+const STEPS = ['Your business', 'What to fix', 'Your team', 'Your ErpJoy', 'Start'] as const;
 const PRODUCTS = new Map<string, NavProduct>(
   [...NAV_GROUPS.flatMap((g) => g.items), ...NAV_ADMIN, ...NAV_FOOT].filter((p) => !p.alias).map((p) => [p.key, p])
 );
@@ -59,6 +61,7 @@ export default function Start() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [setupIssues, setSetupIssues] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
+  const [wantQuote, setWantQuote] = useState(false);
 
   const track = (event: string, data: Record<string, unknown> = {}) => {
     getSupabase().rpc('log_onboarding_event', { p_event: event, p_step: STEPS[step] || 'done', p_tenant: tenantId || null,
@@ -135,39 +138,62 @@ export default function Start() {
     return { ...b, note: briefNote(b, (k) => painList.find((p) => p.key === k)?.label || k, nameOf) };
   };
 
-  // Creates the workspace, then asks for the price. A failed price request can be retried on its own.
-  const finish = async () => {
+  // Creates the tenant (free plan by default) and switches on the chosen modules. Shared by both
+  // "Start free" and "Request a custom quote" — the workspace itself needs no quote or approval.
+  const createWorkspace = async (): Promise<string> => {
+    let id = tenantId;
+    if (id) return id;
+    await task(`Creating ${company.trim()}`, async () => { id = (await api.post('/api/tenants', { name: company.trim() })).id; }, true);
+    setTenantId(id);
+    rememberCompany(id);
+    // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
+    await task(`Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
+      const { data, error: e } = await getSupabase().schema('core').rpc('start_setup', {
+        p_tenant: id, p_country: country || null, p_trade: trade?.code || null,
+        p_profile: {
+          website: '', competitors: [], edge: {}, sources: [], modules: kept, team_size: size,
+          profile: { name: company.trim(), industry_type: trade?.code || null, priority: pains[0] || null, pains, locations, tools,
+            plan_30_60_90: chosen[0]?.plan || null }
+        }
+      });
+      if (e) throw e;
+      const failed = Object.entries((data || {}) as Record<string, string>).filter(([, result]) => result !== 'ok');
+      if (failed.length) {
+        setSetupIssues(failed.map(([key]) => SETUP_STEPS[key] || key));
+        throw new Error(failed.map(([key, why]) => `${SETUP_STEPS[key] || key}: ${why}`).join('; '));
+      }
+    });
+    await task(`Switching on ${kept.length} modules`, async () => {
+      await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, ...kept] }).then(({ error: e }) => { if (e) throw e; });
+      setFocusModules(id, kept);
+    });
+    return id;
+  };
+
+  // Free plan, no sales step: create the workspace and go straight to the dashboard.
+  const startFree = async () => {
     setBusy(true);
     setError('');
     setTasks([]);
     try {
-      let id = tenantId;
-      if (!id) {
-        await task(`Creating ${company.trim()}`, async () => { id = (await api.post('/api/tenants', { name: company.trim() })).id; }, true);
-        setTenantId(id);
-        rememberCompany(id);
-        // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
-        await task(`Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
-          const { data, error: e } = await getSupabase().schema('core').rpc('start_setup', {
-            p_tenant: id, p_country: country || null, p_trade: trade?.code || null,
-            p_profile: {
-              website: '', competitors: [], edge: {}, sources: [], modules: kept, team_size: size,
-              profile: { name: company.trim(), industry_type: trade?.code || null, priority: pains[0] || null, pains, locations, tools,
-                plan_30_60_90: chosen[0]?.plan || null }
-            }
-          });
-          if (e) throw e;
-          const failed = Object.entries((data || {}) as Record<string, string>).filter(([, result]) => result !== 'ok');
-          if (failed.length) {
-            setSetupIssues(failed.map(([key]) => SETUP_STEPS[key] || key));
-            throw new Error(failed.map(([key, why]) => `${SETUP_STEPS[key] || key}: ${why}`).join('; '));
-          }
-        });
-        await task(`Switching on ${kept.length} modules`, async () => {
-          await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, ...kept] }).then(({ error: e }) => { if (e) throw e; });
-          setFocusModules(id, kept);
-        });
-      }
+      const id = await createWorkspace();
+      track('started_free', { pains, size, modules: kept.length });
+      rememberCompany(id);
+      window.location.assign('/dashboard/today');
+    } catch (err: any) {
+      setError(err?.message || 'Something went wrong. Please try again.');
+      track('start_failed', { message: String(err?.message || '').slice(0, 120) });
+      setBusy(false);
+    }
+  };
+
+  // Only for people who want more than the free plan and would rather talk to a specialist first.
+  const requestQuote = async () => {
+    setBusy(true);
+    setError('');
+    setTasks([]);
+    try {
+      const id = await createWorkspace();
       await task('Sending your details to a specialist', async () => {
         const { error: e } = await getSupabase().schema('core').rpc('request_price', { p_tenant: id, p_brief: brief() });
         if (e) throw e;
@@ -185,7 +211,8 @@ export default function Start() {
 
   const canNext = [Boolean(trade && country), pains.length > 0, Boolean(size && locations), kept.length > 0, false][step];
   const reachable = Boolean(phone.trim() || email.trim());
-  const canSend = Boolean(company.trim() && contact.trim() && reachable) && !busy;
+  const canStartFree = Boolean(company.trim() && contact.trim()) && !busy;
+  const canRequestQuote = Boolean(company.trim() && contact.trim() && reachable) && !busy;
 
   return (
     <div className={s.desk}>
@@ -274,13 +301,22 @@ export default function Start() {
               </>
             ) : (
               <>
-                <h1 className={s.h}>Get your price</h1>
-                <p className={s.sub}>Your ErpJoy is created as soon as you press the button. A specialist then contacts you with a price for your setup: no card, nothing charged without a quote you approve.</p>
+                <h1 className={s.h}>Start free — no card, no sales call</h1>
+                <p className={s.sub}>Your ErpJoy is ready the moment you press the button. Free covers 1 person, your trade, 3 modules and 1 country — upgrade any time by asking for a custom quote.</p>
                 <label className={s.field}>Company name<input required value={company} maxLength={200} onChange={(e) => setCompany(e.target.value)} placeholder="Al Noor Cleaning LLC" disabled={Boolean(tenantId)} /></label>
                 <label className={s.field}>Your name<input required value={contact} maxLength={120} onChange={(e) => setContact(e.target.value)} autoComplete="name" /></label>
-                <label className={s.field}>WhatsApp number<input value={phone} maxLength={20} inputMode="tel" autoComplete="tel" onChange={(e) => setPhone(e.target.value)} placeholder="+971 50 123 4567" /></label>
-                <label className={s.field}>Work email<input type="email" value={email} maxLength={200} autoComplete="email" onChange={(e) => setEmail(e.target.value)} /></label>
-                <Choice legend="Best time to reach you" options={BEST_TIMES} value={[bestTime]} onPick={setBestTime} />
+                {!wantQuote ? (
+                  <button type="button" className={`ghost ${s.linkish}`} style={{ marginTop: 10 }} onClick={() => setWantQuote(true)}>
+                    Need more than the free plan? Request a custom quote instead
+                  </button>
+                ) : (
+                  <>
+                    <label className={s.field}>WhatsApp number<input value={phone} maxLength={20} inputMode="tel" autoComplete="tel" onChange={(e) => setPhone(e.target.value)} placeholder="+971 50 123 4567" /></label>
+                    <label className={s.field}>Work email<input type="email" value={email} maxLength={200} autoComplete="email" onChange={(e) => setEmail(e.target.value)} /></label>
+                    <Choice legend="Best time to reach you" options={BEST_TIMES} value={[bestTime]} onPick={setBestTime} />
+                    <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>A specialist contacts you with a price for your full setup; nothing is charged without a quote you approve.</p>
+                  </>
+                )}
                 {tasks.length > 0 && (
                   <ul className={s.log} style={{ marginTop: 12 }}>
                     {tasks.map((t, i) => <li key={i} className={t.state === 'ok' ? s.ok : ''}><span aria-hidden>{t.state === 'ok' ? '✓' : t.state === 'bad' ? '!' : '…'}</span><span>{t.text}{t.why && <><br /><small>{t.why}</small></>}</span></li>)}
@@ -317,7 +353,11 @@ export default function Start() {
           {sent ? (
             <button type="button" className="primary" onClick={() => { rememberCompany(tenantId); window.location.assign('/dashboard/today'); }}>Open my ErpJoy</button>
           ) : step === STEPS.length - 1 ? (
-            <button type="button" className="primary" disabled={!canSend} onClick={finish}>{busy ? 'Setting up…' : tenantId ? 'Try again' : 'Create my ErpJoy and get my price'}</button>
+            wantQuote ? (
+              <button type="button" className="primary" disabled={!canRequestQuote} onClick={requestQuote}>{busy ? 'Setting up…' : tenantId ? 'Try again' : 'Create my ErpJoy and request a quote'}</button>
+            ) : (
+              <button type="button" className="primary" disabled={!canStartFree} onClick={startFree}>{busy ? 'Setting up…' : 'Start free now'}</button>
+            )
           ) : (
             <button type="button" className="primary" disabled={!canNext} onClick={() => setStep(step + 1)}>Continue</button>
           )}
