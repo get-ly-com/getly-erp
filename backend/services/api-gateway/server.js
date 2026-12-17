@@ -233,6 +233,20 @@ app.put('/api/team/members/:id', requireUser, requireTenant, express.json(), (re
 app.delete('/api/team/members/:id', requireUser, requireTenant, (req, res) =>
   callFunction(req, res, 'remove_member', { p_tenant: req.tenantId, p_user: req.params.id }));
 
+// Access lifecycle (migration 6396): who was added, whose role changed, who was removed, and who
+// looks inactive but is still a member. Sensitive -- the database functions themselves refuse
+// anyone but an owner or admin, same as the other /api/team routes above.
+const { parseStaleThresholdDays } = require('./access-lifecycle-calc');
+
+app.get('/api/team/lifecycle', requireUser, requireTenant, (req, res) =>
+  callFunction(req, res, 'tenant_member_lifecycle', { p_tenant: req.tenantId }));
+
+app.get('/api/team/stale', requireUser, requireTenant, (req, res) =>
+  callFunction(req, res, 'stale_tenant_members', {
+    p_tenant: req.tenantId,
+    p_threshold_days: parseStaleThresholdDays(req.query.days)
+  }));
+
 // Public web forms. There is no signed-in user, so each company is found by its private form key.
 const formLimit = rateLimit({ windowMs: 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
 
