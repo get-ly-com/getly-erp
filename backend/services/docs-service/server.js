@@ -44,6 +44,8 @@ app.use((req, res, next) => {
 });
 
 require('./retention')(app, { sendError });
+require('./sign')(app, { sendError });
+require('./versions')(app, { sendError });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
