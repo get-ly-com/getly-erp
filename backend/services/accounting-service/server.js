@@ -1954,6 +1954,7 @@ require('./risk-heatmap')(app, { sendError, UUID });
 require('./regulatory-library')(app, { sendError });
 require('./risk-scenario')(app, { sendError, UUID });
 require('./access-certification')(app, { sendError, UUID });
+require('./attestations')(app, { sendError, UUID });
 require('./sod-access')(app, { sendError });
 require('./audit-export')(app, { ledger, sendError });
 require('./sync-dashboard')(app, { sendError });
