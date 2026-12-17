@@ -1920,6 +1920,7 @@ require('./ar-credit')(app, { sendError, UUID });
 require('./cost-alloc')(app, { sendError, UUID });
 require('./audit-sampling')(app, { sendError, UUID });
 require('./project-schedule')(app, { sendError, UUID });
+require('./resource-match')(app, { sendError, UUID });
 require('./rolling-budget')(app, { sendError, UUID });
 require('./revenue-forecast')(app, { sendError, UUID });
 require('./bill-capture')(app, { sendError, UUID });
