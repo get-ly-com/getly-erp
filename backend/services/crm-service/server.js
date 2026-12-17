@@ -749,6 +749,8 @@ require('./lead-nurture')(app, { sendError, UUID });
 require('./account-territory')(app, { sendError, UUID });
 require('./win-loss')(app, { sendError, UUID });
 require('./pipeline-health')(app, { sendError, UUID });
+require('./ab-tests')(app, { sendError, UUID });
+require('./multi-channel-campaigns')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
