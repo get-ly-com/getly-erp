@@ -1,5 +1,5 @@
 -- Gap register: "Audit collaboration" (Audit Management, MEDIUM priority, category 42).
--- Migration 6401.
+-- Migration 6404.
 --
 -- Checked live before writing anything here (read-only execute_sql against tgnlwebvbuppafytztym):
 --   - compliance.audit_engagements / compliance.audit_engagement_steps (migration 6270) exist and

@@ -1,4 +1,4 @@
--- Competitive-gap register: "Quote expiration management" (Quote Management, MEDIUM). Migration 6401.
+-- Competitive-gap register: "Quote expiration management" (Quote Management, MEDIUM). Migration 6402.
 -- NOT APPLIED. Live database apply needs the founder's yes.
 --
 -- Findings before writing a single line here (checked live and against this repo on 2026-12-17,
