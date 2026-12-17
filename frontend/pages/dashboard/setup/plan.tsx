@@ -72,6 +72,8 @@ function Plan() {
   useEffect(() => {
     if (!tenant || !manager || router.query.card !== 'saved' || confirming.current) return;
     confirming.current = true;
+    // Clear ?card=saved first, so a reload while this runs doesn't confirm a second time
+    router.replace('/dashboard/setup/plan', undefined, { shallow: true });
     (async () => {
       setBusy(true);
       try {
@@ -85,7 +87,6 @@ function Plan() {
         setError(e?.message || 'Your card could not be confirmed.');
       }
       setBusy(false);
-      router.replace('/dashboard/setup/plan', undefined, { shallow: true });
     })();
   }, [tenant, manager, router]);
 

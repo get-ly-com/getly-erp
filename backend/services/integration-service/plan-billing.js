@@ -90,54 +90,78 @@ const cardOf = async (customer) => {
 const record = (tenantId, status, invoice, url, error) =>
   rpc('plan_billing_record', { p_tenant: tenantId, p_status: status, p_invoice: invoice, p_url: url || null, p_error: error || null });
 
-// Pay one invoice we made before. Returns null when it can no longer be paid (voided), so a new
-// one is made instead. Our invoices don't auto-advance, so Stripe never retries them on its own:
-// this service is the only thing that charges, and it never leaves two open invoices for one month.
-const settle = async (tenantId, invoiceId) => {
-  let inv = await stripe('GET', `/invoices/${invoiceId}`);
-  if (inv.metadata?.product !== PRODUCT) return null;
-  if (inv.status === 'draft') inv = await stripe('POST', `/invoices/${invoiceId}/finalize`, { auto_advance: 'false' });
+const isDue = (info) => info.status === 'quoted' || info.status === 'past_due'
+  || (info.status === 'active' && info.paid_through && new Date(info.paid_through) <= new Date());
+
+// Pay one of our invoices. Returns null when it can't be paid (voided, or not ours). Our invoices
+// never auto-advance, so Stripe doesn't retry them on its own: only this service charges. The
+// database credits each invoice once (6829), so settling the same invoice twice never adds a month.
+const settle = async (tenantId, given) => {
+  let inv = given;
+  if (inv.metadata?.product !== PRODUCT || inv.metadata?.erpjoy_tenant_id !== tenantId) return null;
+  if (inv.status === 'draft') inv = await stripe('POST', `/invoices/${inv.id}/finalize`, { auto_advance: 'false' });
   if (inv.status === 'paid') return record(tenantId, 'paid', inv.id, inv.hosted_invoice_url);
   if (inv.status !== 'open') return null;
   try {
     const paid = await stripe('POST', `/invoices/${inv.id}/pay`);
     if (paid.status !== 'paid') throw new PlanBillingError('The payment didn’t go through');
-    return record(tenantId, 'paid', inv.id, paid.hosted_invoice_url);
+    return record(tenantId, 'paid', paid.id, paid.hosted_invoice_url);
   } catch (error) {
+    // Paid a moment ago by another tab or the monthly run? Ask Stripe before calling it a failure.
+    const now = await stripe('GET', `/invoices/${inv.id}`).catch(() => null);
+    if (now?.status === 'paid') return record(tenantId, 'paid', now.id, now.hosted_invoice_url);
     return record(tenantId, 'failed', inv.id, inv.hosted_invoice_url, error.stripe?.message || error.message);
   }
 };
 
-// One month's charge: retry the open invoice of a failed charge, else bill the next month. The tag
-// (company + period start + price) makes a repeated call return the same invoice, not a second one.
-const chargeMonth = async (tenantId, sub) => {
-  if (sub.last_invoice && (sub.status === 'quoted' || sub.status === 'past_due')) {
-    const done = await settle(tenantId, sub.last_invoice);
-    if (done) return done;
+// Charge what is due for one company:
+//  1. its last invoice, if not yet credited: credit it if paid, pay it if still open at today's price,
+//     void it if the price has changed since;
+//  2. then, if a payment is still due, a new invoice for the next period. It is recorded as pending
+//     before it is paid, so a crash in between is settled from that same invoice next time.
+const chargeMonth = async (tenantId) => {
+  let info = await rpc('plan_billing_info', { p_tenant: tenantId });
+  if (!info?.customer || !info.amount_cents || !info.currency) throw new PlanBillingError('Add your card first');
+  if (info.last_invoice && !info.last_invoice_credited) {
+    const inv = await stripe('GET', `/invoices/${info.last_invoice}`);
+    const samePrice = inv.amount_due === info.amount_cents && inv.currency === info.currency;
+    if (inv.status === 'paid' || samePrice) {
+      // Paid or failed, this was the charge for the period: never make a second invoice beside it
+      const done = await settle(tenantId, inv);
+      if (done) return done;
+    } else if (inv.status === 'open') {
+      await stripe('POST', `/invoices/${inv.id}/void`);
+    } else if (inv.status === 'draft') {
+      await stripe('DELETE', `/invoices/${inv.id}`).catch(() => null);
+    }
+    info = await rpc('plan_billing_info', { p_tenant: tenantId });
   }
-  const start = sub.paid_through && new Date(sub.paid_through) > new Date() ? new Date(sub.paid_through) : new Date();
-  const period = start.toISOString().slice(0, 10);
-  const tag = `${tenantId}-${period}-${sub.amount_cents}`;
+  if (!isDue(info)) return info;
+
+  const period = info.status === 'quoted' || !info.paid_through ? `first-${info.quoted_at}` : String(info.paid_through).slice(0, 10);
+  const tag = `${tenantId}-${period}-${info.amount_cents}-${info.currency}`.replace(/[^A-Za-z0-9-]/g, '');
+  const start = info.paid_through && new Date(info.paid_through) > new Date() ? new Date(info.paid_through) : new Date();
   const label = start.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const invoice = await stripe('POST', '/invoices', {
-    customer: sub.customer,
+    customer: info.customer,
     collection_method: 'charge_automatically',
     auto_advance: 'false',
     pending_invoice_items_behavior: 'exclude',
-    currency: sub.currency,
-    description: `ErpJoy plan, month from ${period}`,
+    currency: info.currency,
+    description: `ErpJoy plan, ${label}`,
     metadata: { product: PRODUCT, erpjoy_tenant_id: tenantId, period }
   }, `erpjoy-plan-inv-${tag}`);
+  await record(tenantId, 'pending', invoice.id, invoice.hosted_invoice_url);
   if (invoice.status === 'draft' && !(invoice.lines?.data || []).length) {
     await stripe('POST', '/invoiceitems', {
-      customer: sub.customer,
+      customer: info.customer,
       invoice: invoice.id,
-      amount: sub.amount_cents,
-      currency: sub.currency,
+      amount: info.amount_cents,
+      currency: info.currency,
       description: `ErpJoy plan, ${label}`
     }, `erpjoy-plan-item-${tag}`);
   }
-  return (await settle(tenantId, invoice.id))
+  return (await settle(tenantId, invoice))
     || record(tenantId, 'failed', invoice.id, null, 'The invoice could not be charged');
 };
 
@@ -193,9 +217,7 @@ const tenantRoutes = (app) => {
       const card = await cardOf(info.customer);
       if (!card) throw new PlanBillingError('No card was saved. Please add your card again.');
       await rpc('plan_billing_set_card', { p_tenant: req.tenantId, p_brand: card.brand, p_last4: card.last4 });
-      const due = mine.status === 'quoted' || mine.status === 'past_due'
-        || (mine.status === 'active' && mine.paid_through && new Date(mine.paid_through) <= new Date());
-      if (due) await chargeMonth(req.tenantId, info);
+      if (isDue(info)) await chargeMonth(req.tenantId);
       res.json(await asManager(req));
     } catch (error) { reply(res, error); }
   });
@@ -222,12 +244,20 @@ const runPlanCharges = async () => {
   if (!ready() || running) return;
   running = true;
   try {
+    // Unpaid 7 days past the paid-through date: back to free, and its open invoice voided
+    const lapsed = (await rpc('plan_billing_lapse', {})) || [];
+    for (const l of lapsed) {
+      if (l.last_invoice) await stripe('POST', `/invoices/${l.last_invoice}/void`).catch(() => null);
+    }
     const due = (await rpc('plan_billing_due', {})) || [];
     for (const sub of due) {
       try {
-        await chargeMonth(sub.tenant_id, sub);
+        await chargeMonth(sub.tenant_id);
       } catch (error) {
+        // Recorded, so the company goes past due and then lapses instead of staying paid for free
         console.error('[plan billing charge]', sub.tenant_id, error.message);
+        await record(sub.tenant_id, 'failed', null, null, `The payment could not be started: ${error.stripe?.message || error.message}`)
+          .catch((e) => console.error('[plan billing record]', e.message));
       }
     }
   } finally {
