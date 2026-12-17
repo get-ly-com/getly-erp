@@ -18,6 +18,7 @@ export type StartInput = {
   return_url: string;             // where the gateway sends the customer back
   cancel_url: string;
   booking: string; currency: string; company: string;
+  purpose?: string;               // what the card is for, where the gateway shows it (default: no-show and late-cancel fees)
 };
 export type Started = { session: string; provider_ref: string | null; url: string; customer: string };
 
