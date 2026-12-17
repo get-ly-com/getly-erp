@@ -13,6 +13,7 @@ import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
 import BreakEvenClock from '@/components/BreakEvenClock';
 import RealProfitCard from '@/components/RealProfitCard';
+import RoleToday from '@/components/RoleToday';
 import SeasonPrep from '@/components/SeasonPrep';
 import StaffHome from '@/components/StaffHome';
 import EmptyState from '@/components/EmptyState';
@@ -99,7 +100,7 @@ function TodayPage() {
       <header className="today-head">
         <p className="eyebrow">{dateLine || ' '}</p>
         <h1 className="greeting">{greeting}{name ? `, ${name}` : ''}</h1>
-        <NeedsYou feed={feed} inbox={inbox} marks={marks} tenant={tenant} />
+        {!account?.isManager && <NeedsYou feed={feed} inbox={inbox} marks={marks} tenant={tenant} />}
         <button type="button" className={`small always ${b.touch} ${focus ? 'primary' : 'ghost'}`} aria-pressed={focus} onClick={toggleFocus}
           title="Show only the three things that matter most" style={{ marginTop: 8 }}>
           <Icon name="star" size={14} /> {focus ? 'Focus on: top 3 only' : 'Focus'}
@@ -108,7 +109,8 @@ function TodayPage() {
 
       {!account?.isManager && tenant && <StaffHome tenant={tenant} />}
       {tenant && <SampleDataBanner key={tenant} />}
-      {tenant && <BusinessPulse tenant={tenant} />}
+      {account?.isManager && tenant && <RoleToday tenant={tenant} approvals={inbox.data?.items?.length || 0} />}
+      {!account?.isManager && tenant && <BusinessPulse tenant={tenant} />}
       {tenant && <IndustryStart tenant={tenant} />}
 
       {focus ? (
@@ -117,7 +119,7 @@ function TodayPage() {
         </div>
       ) : (
       <>
-      <WorkflowStrip leads={leads} dashboard={dashboard} quotes={quotes} invoices={invoices} from={from} />
+      {!account?.isManager && <WorkflowStrip leads={leads} dashboard={dashboard} quotes={quotes} invoices={invoices} from={from} />}
 
       <div className="today-grid">
         <div className="today-main">
