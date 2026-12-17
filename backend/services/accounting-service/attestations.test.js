@@ -1,4 +1,4 @@
-// Tests for the attestation routes (migration 6411, grc.attestations / grc.attestation_responses).
+// Tests for the attestation routes (migration 6414, grc.attestations / grc.attestation_responses).
 // No real database: a fake supabase-style query builder stands in, same pattern used by
 // audit-comments.test.js and evidence.test.js.
 const test = require('node:test');

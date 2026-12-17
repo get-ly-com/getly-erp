@@ -1,7 +1,7 @@
 // Generic compliance attestation routes (grc.attestations / grc.attestation_responses). Rules
 // live in ./attestations-calc.js; this file validates input and talks to the two tables
 // directly, the same plain-CRUD convention ./audit-comments.js and ./evidence.js use (no RPC --
-// RLS alone enforces who may write what; see migration 6411, NOT yet applied live).
+// RLS alone enforces who may write what; see migration 6414, NOT yet applied live).
 //
 // GET  /attestations                  -- any tenant member (attestations_member_read, live)
 // GET  /attestations/:id              -- any tenant member; its responses are filtered by RLS

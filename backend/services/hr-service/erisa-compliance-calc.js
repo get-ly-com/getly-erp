@@ -1,6 +1,6 @@
 // ERISA benefits-compliance deadline rules (pure functions, no database).
 // Two deadlines are computed server-side in SQL (compliance.erisa_spd_overdue /
-// compliance.erisa_cobra_overdue, migration 6411): SPD distribution (90 days after enrollment) and
+// compliance.erisa_cobra_overdue, migration 6413): SPD distribution (90 days after enrollment) and
 // COBRA election notice (14 days after a qualifying termination). This file only ranks and labels
 // the rows the route gets back -- the day-count math itself lives in SQL, same split as
 // sox-control-calc.js's rankOverdue versus compliance.sox_next_due.

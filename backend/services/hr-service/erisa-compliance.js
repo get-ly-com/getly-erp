@@ -1,5 +1,5 @@
 // ERISA benefits-compliance deadline routes. Rules live in ./erisa-compliance-calc.js; this file
-// validates input, calls the compliance.erisa_* functions (migration 6411) and shapes the response.
+// validates input, calls the compliance.erisa_* functions (migration 6413) and shapes the response.
 // Mirrors accounting-service/sox-controls.js's overdue-automation routes (GET .../overdue,
 // POST .../overdue/alerts/run), plus one route the SOX version does not need: marking a notice sent,
 // because an ERISA notice has no "test run" to insert that would otherwise clear its due date.
@@ -39,7 +39,7 @@ module.exports = function registerErisaCompliance(app, { sendError, UUID }) {
   });
 
   // Runs the overdue-notice sweep for this tenant right now, instead of waiting for the nightly cron
-  // job (compliance.erisa_alerts_all(), migration 6411). Gated to owner/admin inside
+  // job (compliance.erisa_alerts_all(), migration 6413). Gated to owner/admin inside
   // compliance.erisa_alerts_run() -- this route does not duplicate that check.
   app.post('/benefits/erisa-compliance/overdue/alerts/run', async (req, res) => {
     try {

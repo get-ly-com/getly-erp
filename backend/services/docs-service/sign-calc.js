@@ -1,7 +1,7 @@
 // E-signature: pure helpers, no I/O. Same input, same output.
 //
 // The database (docs.sign_create / sign_send / sign_get / sign_cancel / sign_remind /
-// sign_set_verification / sign_verification_list / sign_record_signature, migration 6411)
+// sign_set_verification / sign_verification_list / sign_record_signature, migration 6412)
 // is the source of truth for who can do what to a signing request -- this file only
 // validates shape before a call reaches an RPC, same convention as retention-calc.js.
 // It never signs anything itself and never talks to the database.

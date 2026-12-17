@@ -1,4 +1,4 @@
-// Offline sync queue routes for public.mobile_sync_queue (migration 6411, NOT yet applied live).
+// Offline sync queue routes for public.mobile_sync_queue (migration 6415, NOT yet applied live).
 // RLS on that table only grants SELECT, and only of the caller's own rows within their own tenant
 // membership -- every write goes through the SECURITY DEFINER functions from the same migration,
 // which re-check membership and ownership themselves. Conflict resolution between two devices'

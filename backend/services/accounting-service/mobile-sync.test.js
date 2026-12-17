@@ -1,4 +1,4 @@
-// Route-load and behaviour tests for mobile-sync.js (migration 6411, NOT yet applied live). No
+// Route-load and behaviour tests for mobile-sync.js (migration 6415, NOT yet applied live). No
 // real database: req.db is a tiny fake that records calls and returns canned Supabase-shaped
 // results, mirroring access-certification.test.js's style for this service.
 const test = require('node:test');

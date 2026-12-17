@@ -1,7 +1,7 @@
 // Routes for document versioning (docs schema). docs.upload_start / docs.upload_finish
 // and docs.version_approval_start / version_approval_decide / version_approval_cancel /
 // version_approval_get already existed live but had no route; docs.version_list is new
-// in migration 6411 (a thin read, same style as docs.legal_hold_list).
+// in migration 6412 (a thin read, same style as docs.legal_hold_list).
 //
 // Same convention as retention.js: the database is the real gate on who can do what.
 // docs.upload_finish lets owner/admin/accountant add a version (viewers get a clear
