@@ -93,7 +93,7 @@ function ContractsApp() {
         <h1>Contracts</h1>
         <p className="muted">Draft from a template, get it approved, send it for e-signature, and get a reminder before every notice deadline and renewal.</p>
       </div>
-      {canEdit && <button className="primary" onClick={() => setAdding(true)}>New contract</button>}
+      {canEdit && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><Link href="/dashboard/docs/contracts/import" className="button">Import old contracts</Link><button className="primary" onClick={() => setAdding(true)}>New contract</button></div>}
     </div>
   );
 
