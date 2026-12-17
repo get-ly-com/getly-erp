@@ -621,6 +621,9 @@ app.post('/reorder', async (req, res) => {
 require('./atp')(app, { sendError, UUID });
 require('./wave-planning')(app, { sendError, UUID });
 require('./labour-plan')(app, { sendError, UUID });
+// Registered before demand-forecast so its literal /forecast/accuracy path is never read as the
+// item id by demand-forecast's GET /forecast/:itemId.
+require('./demand-forecast-bias')(app, { sendError, UUID });
 require('./demand-forecast')(app, { sendError, UUID });
 require('./sop')(app, { sendError, UUID });
 require('./tms')(app, { sendError, UUID });
