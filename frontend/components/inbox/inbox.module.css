@@ -1,0 +1,92 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr) minmax(240px, 300px);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); }
+  .side { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+  overflow-y: auto;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px 12px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  border-radius: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.item:hover { background: var(--hover, rgba(0, 0, 0, 0.03)); }
+.selected { background: var(--selected, rgba(37, 99, 235, 0.08)); }
+.unread .name { font-weight: 700; }
+
+.name,
+.preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview { font-size: 0.85em; opacity: 0.75; }
+.meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 0.8em; }
+
+.count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent, #2563eb);
+  color: #fff;
+  font-size: 0.75em;
+  text-align: center;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.customer { align-self: flex-start; background: var(--surface-2, #f3f4f6); }
+.staff { align-self: flex-end; background: var(--accent-soft, #dbeafe); }
+.note { align-self: center; background: var(--warning-soft, #fef3c7); }
+.system { align-self: center; opacity: 0.7; font-size: 0.85em; }
+.bubbleMeta { font-size: 0.75em; opacity: 0.7; margin-top: 4px; }
