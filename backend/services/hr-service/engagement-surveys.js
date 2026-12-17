@@ -1,7 +1,7 @@
 // Employee engagement surveys. Gap register category "Employee Management", "Employee engagement
 // surveys" (MEDIUM). hr.surveys / hr.survey_questions / hr.survey_respondents / hr.survey_responses /
 // hr.survey_answers already exist live with seed rows, RLS enabled, but only a single broad read
-// policy and zero backend wiring anywhere in this repo. Migration 6422 adds the missing write
+// policy and zero backend wiring anywhere in this repo. Migration 6424 adds the missing write
 // policies, the missing read grants for self-service, and the small helper functions the policies
 // use (hr.is_survey_respondent, hr.can_submit_survey). The database enforces who may read or write;
 // this file does not re-check roles itself, same as every other route in this service.
@@ -295,7 +295,7 @@ module.exports = function register(app, { sendError, UUID }) {
       const validated = calc.validateSubmission(questions, answersByQuestionId);
 
       // user_id is never read from the request: for an identified survey the database fills it from
-      // auth.uid() (migration 6422's default on this column, same convention as hr.surveys.created_by);
+      // auth.uid() (migration 6424's default on this column, same convention as hr.surveys.created_by);
       // for an anonymous survey it is forced to NULL here so no identity is ever stored.
       const record = {
         tenant_id: req.tenantId,

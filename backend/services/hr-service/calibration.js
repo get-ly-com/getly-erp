@@ -5,7 +5,7 @@
 //
 // Tables (hr.calibration_sessions, hr.calibration_session_members, hr.calibration_session_employees,
 // hr.calibration_adjustments) and the missing owner/admin policies on hr.calibration_ratings come
-// from migration 6422. Every table is owner/admin only end to end -- see that migration's header for
+// from migration 6426. Every table is owner/admin only end to end -- see that migration's header for
 // why participant-scoped access was NOT attempted here. The database enforces who may read or write;
 // this file does not re-check roles itself, same as every other route in this service.
 // Needs the service middleware to set req.tenantId and req.db (signed-in user's client), as hr-service does.

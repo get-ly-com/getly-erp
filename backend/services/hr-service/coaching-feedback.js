@@ -3,7 +3,7 @@
 // free text, they just store it.
 //
 // Both tables were live with seed rows but had no permissive row policy and no grants at all, so every
-// query against them failed before this wave (see migration 6422_coaching_feedback_rls.sql). This module
+// query against them failed before this wave (see migration 6423_coaching_feedback_rls.sql). This module
 // is the first backend wiring for either.
 //
 // A feedback note is visible to whoever it's about, whoever wrote it, and owners/admins (private coaching
@@ -42,7 +42,7 @@ module.exports = function register(app, { sendError, UUID }) {
 
   // The caller's own employee row in this tenant, or null when they have none (e.g. an owner with no
   // employee record). Used to stop someone claiming to write feedback as a colleague. Runs as a database
-  // function (hr.my_employee_id, migration 6422) so it resolves from auth.uid() without this service
+  // function (hr.my_employee_id, migration 6423) so it resolves from auth.uid() without this service
   // ever needing to decode the caller's token itself.
   const myEmployeeId = async (req) => {
     const { data, error } = await hr(req).rpc('my_employee_id', { p_tenant: req.tenantId });

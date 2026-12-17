@@ -1,5 +1,5 @@
--- 6422: RLS and grants for the continuous feedback and 1:1 coaching tables (hr-service
--- /feedback-notes and /one-on-ones). Chosen as 6422 against this branch's file history (highest
+-- 6423: RLS and grants for the continuous feedback and 1:1 coaching tables (hr-service
+-- /feedback-notes and /one-on-ones). Chosen as 6423 against this branch's file history (highest
 -- here was 6421_marketing_channel_campaigns_ab_tests_rls.sql); the live database has moved on
 -- under other wave-13 branches, so a renumber at merge is expected -- check for a collision there.
 --

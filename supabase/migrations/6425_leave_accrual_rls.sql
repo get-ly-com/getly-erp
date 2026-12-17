@@ -1,4 +1,4 @@
--- Gap register: "Carryover automation" (Leave Management, MEDIUM). Migration 6422.
+-- Gap register: "Carryover automation" (Leave Management, MEDIUM). Migration 6425.
 --
 -- Findings before writing a single line here (see the build report for the full detail):
 --   - hr.leave_accrual_rules and hr.leave_accrual_postings already exist live, both with RLS turned
