@@ -634,6 +634,7 @@ require('./recruit-match')(app, { sendError, UUID });
 require('./okr-360')(app, { sendError, UUID });
 require('./competency-certs')(app, { sendError, UUID });
 require('./pay-equity')(app, { sendError, UUID });
+require('./retention-risk')(app, { sendError, UUID });
 require('./payroll-tax')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
