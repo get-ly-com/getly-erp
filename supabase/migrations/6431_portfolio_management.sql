@@ -1,4 +1,4 @@
--- Portfolio management: resource utilization and project profitability. Migration 6430.
+-- Portfolio management: resource utilization and project profitability. Migration 6431.
 -- Gap register category 37 "Portfolio Management" was entirely unbuilt. A prior audit found two
 -- genuinely useful reports in a retired, unwired, single-tenant seed draft: workspace.resource_utilization
 -- (hours_available/billable/internal/unbilled, utilization_percentage, revenue_per_hour) and

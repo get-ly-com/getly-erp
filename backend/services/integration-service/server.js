@@ -3,6 +3,7 @@ const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const apiBilling = require('./api-billing');
 const planBilling = require('./plan-billing');
+const { templateKey, fromTemplateFields } = require('./webhook-templates');
 
 const app = express();
 const PORT = process.env.PORT || 3011;
@@ -89,6 +90,14 @@ app.get('/overview', call('overview', () => ({})));
 apiBilling.tenantRoutes(app);
 // ErpJoy plan: quoted monthly price, card on Stripe's page, charged here (migration 6828)
 planBilling.tenantRoutes(app);
+
+// Built-in webhook templates (Slack, Zapier, generic REST...): a small, fixed set of pre-filled
+// event choices a tenant can start a webhook from. The tenant still supplies their own URL.
+app.get('/webhook-templates', call('list_webhook_templates', () => ({})));
+app.post('/webhook-templates/:key/webhooks', call('create_webhook_from_template', (req) => ({
+  p_template: templateKey(req.params.key),
+  ...fromTemplateFields(req.body)
+}), 201));
 
 // Webhooks. A new webhook's signing secret comes back once, in the reply to the POST.
 app.post('/webhooks', call('save_webhook', (req) => ({ p_webhook: null, ...webhookFields(req.body) }), 201));

@@ -161,7 +161,7 @@ function registerSupplierPortalPublic(app) {
   });
 
   // The vendor's one general thread: not tied to any bill, so it exists before a vendor's first
-  // bill (onboarding) and for anything that isn't about a bill (migration 6422).
+  // bill (onboarding) and for anything that isn't about a bill (migration 6427).
   app.get('/supplier-portal/public/messages', async (req, res) => {
     try {
       const { data, error } = await db().rpc('vendor_portal_messages_list_general', {
@@ -396,7 +396,7 @@ module.exports = function registerSupplierPortal(app, { sendError, UUID }) {
     }
   });
 
-  // Internal side of a vendor's one general thread: not tied to any bill (migration 6422), so it
+  // Internal side of a vendor's one general thread: not tied to any bill (migration 6427), so it
   // works before a vendor's first bill exists and for anything that isn't about a bill. RLS does
   // the access control (owner/admin/accountant write, any member read) once bill_id accepts NULL.
   app.get('/supplier-portal/vendors/:id/messages', async (req, res) => {

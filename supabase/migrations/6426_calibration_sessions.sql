@@ -1,4 +1,4 @@
--- 6422: Calibration session tracking (Performance Management gap register, "Calibration analytics AI",
+-- 6426: Calibration session tracking (Performance Management gap register, "Calibration analytics AI",
 -- HIGH priority). Wave 13.
 --
 -- WHAT WAS CHECKED LIVE FIRST (read-only, via Supabase MCP execute_sql against tgnlwebvbuppafytztym):

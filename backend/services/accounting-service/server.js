@@ -1997,6 +1997,7 @@ require('./migration-import')(app, { sendError });
 // Error handler
 require('./sox-controls')(app, { sendError, UUID });
 require('./sox-dashboard')(app, { sendError });
+require('./sox-report-templates')(app, { sendError, UUID });
 require('./quality-inspection')(app, { sendError, UUID });
 require('./billing-usage')(app, { sendError, UUID });
 require('./revenue-schedule')(app, { sendError, UUID });
@@ -2031,6 +2032,8 @@ require('./profitability')(app, { sendError, UUID });
 require('./einvoice-compliance')(app, { sendError, UUID });
 require('./vendor-compliance')(app, { sendError, UUID });
 require('./compliance-gap')(app, { sendError, UUID });
+require('./compliance-analytics')(app, { sendError });
+require('./compliance-report-templates')(app, { sendError, UUID });
 require('./xbrl')(app, { sendError, UUID });
 require('./spend-analysis')(app, { ledger, sendError, UUID });
 require('./vendor-risk')(app, { sendError, UUID });
@@ -2039,6 +2042,9 @@ require('./supplier-quality')(app, { sendError, UUID });
 require('./risk-heatmap')(app, { sendError, UUID });
 require('./regulatory-library')(app, { sendError });
 require('./risk-scenario')(app, { sendError, UUID });
+require('./risk-analytics')(app, { sendError, UUID });
+require('./risk-correlation')(app, { sendError, UUID });
+require('./risk-snapshot')(app, { sendError, UUID });
 require('./access-certification')(app, { sendError, UUID });
 require('./attestations')(app, { sendError, UUID });
 require('./sod-access')(app, { sendError });
@@ -2048,6 +2054,9 @@ require('./sync-quality')(app, { sendError });
 require('./mobile-sync')(app, { sendError, UUID });
 require('./portfolio')(app, { sendError, UUID });
 require('./workflows')(app, { sendError, UUID });
+require('./privacy-settings')(app, { sendError });
+require('./dpias')(app, { sendError, UUID });
+require('./privacy-requests')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);

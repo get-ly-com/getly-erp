@@ -7,7 +7,7 @@
 // which this file never reads from.
 //
 // projects.projects has no direct table grant (see migration 6320's note in project-schedule.js):
-// it and every other read here go through the SECURITY DEFINER functions added in migration 6430,
+// it and every other read here go through the SECURITY DEFINER functions added in migration 6431,
 // which check role access the same way projects.schedule_source() and
 // projects.resource_match_task_source() already do. No new table: projects.allocations has 0 rows
 // and nothing else in projects.* already tracked utilization or profitability, but the data to

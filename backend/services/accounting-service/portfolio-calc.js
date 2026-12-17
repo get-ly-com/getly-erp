@@ -3,7 +3,7 @@
 // missing reports out of the retired workspace.* draft schema (workspace.resource_utilization,
 // workspace.project_profitability) into the real, wired projects.* system -- narrow and additive.
 //
-// Split on purpose: the SQL side (portfolio.js, migration 6430) only aggregates raw numbers from
+// Split on purpose: the SQL side (portfolio.js, migration 6431) only aggregates raw numbers from
 // projects.time_entries / projects.people / projects.milestones / accounting.purchase_orders. Every
 // derived figure (hours_available, utilization %, gross profit, margin %, status_health) is computed
 // here instead, so the business rule is one small, tested, pure function instead of logic buried in SQL.
