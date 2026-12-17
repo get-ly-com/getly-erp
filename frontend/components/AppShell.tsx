@@ -20,8 +20,9 @@ import { industryCatalog, useIndustry, wordsOf, type CatalogIndustry } from '@/l
 import { industryPack } from '@/lib/packs';
 import { explainModuleFor } from '@/lib/explain';
 import { canSee, useAllowedModules } from '@/lib/navAccess';
-import { isProductOn, useModuleState } from '@/lib/installedModules';
+import { isProductOn, isProductPlanLocked, useModuleState } from '@/lib/installedModules';
 import ModuleGate from '@/components/ModuleOff';
+import { TrialBanner } from '@/components/LockedModule';
 import { ALL_PRODUCTS, NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
@@ -274,7 +275,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <div className="shell-body">
           <TopBar me={me} onToggle={toggleSidebar} drawer={drawer} onHelp={showHelp} onHelpDrawer={showHelpDrawer} onSignOut={signOut} />
           <div className="shell-scroll">
-            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner /><ModuleGate tenantId={me.tenant.id} role={role}>{children}</ModuleGate><ModuleTemplates tenantId={me.tenant.id} /></main>
+            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner /><TrialBanner tenantId={me.tenant.id} /><ModuleGate tenantId={me.tenant.id} role={role}>{children}</ModuleGate><ModuleTemplates tenantId={me.tenant.id} /></main>
           </div>
         </div>
       </div>
@@ -310,7 +311,9 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   // Only modules the company has switched on that this person's role can open
   const allowed = useAllowedModules(me.tenant.id);
   const modState = useModuleState(me.tenant.id);
-  const shows = (p: NavProduct) => canSee(p.key, allowed) && isProductOn(p, modState);
+  // On the free plan, modules it doesn't cover stay in the menu with a lock (they open as a preview)
+  const planLocked = (p: NavProduct) => isProductPlanLocked(p, modState);
+  const shows = (p: NavProduct) => canSee(p.key, allowed) && (isProductOn(p, modState) || planLocked(p));
   const [topGroupAll, ...restAll] = NAV_GROUPS;
   const topGroup = { ...topGroupAll, items: topGroupAll.items.filter(shows) };
   const restGroups = restAll.map((g) => ({ ...g, items: g.items.filter(shows) }));
@@ -346,11 +349,12 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
           href={product.path}
           className={`side-link ${active ? 'is-active' : ''}`}
           aria-current={active && pathname === product.path ? 'page' : undefined}
-          data-tip={product.name}
+          data-tip={planLocked(product) ? `${product.name} (locked)` : product.name}
           onClick={onNavigate}
         >
           <Icon name={product.icon} />
           <span className="side-label">{product.name}</span>
+          {planLocked(product) && <Icon name="lock" size={13} className="side-lock" label="Locked on the free plan" />}
         </Link>
         {active && !collapsed && <Sections product={product} section={section?.path} onNavigate={onNavigate} />}
       </li>

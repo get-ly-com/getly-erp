@@ -58,6 +58,7 @@ export default function Start() {
   const [locations, setLocations] = useState('');
   const [tools, setTools] = useState<string[]>([]);
   const [off, setOff] = useState<string[]>([]);
+  const [freePick, setFreePick] = useState('');
 
   const [company, setCompany] = useState('');
   const [contact, setContact] = useState('');
@@ -112,7 +113,10 @@ export default function Start() {
     const fromPains = chosen.flatMap((p) => p.modules).filter((k) => PRODUCTS.has(k));
     return Array.from(new Set([...fromPains, ...suggested]));
   }, [suggested, pains, painList]);
-  const kept = offered.filter((k) => !off.includes(k));
+  // Like Odoo's "One App Free": one module is free for good, the rest they keep ticked start a 15-day trial
+  const freeKey = freePick && offered.includes(freePick) ? freePick : offered[0] || '';
+  const trialKeys = offered.filter((k) => k !== freeKey && !off.includes(k));
+  const kept = freeKey ? [freeKey, ...trialKeys] : [];
   const promiseOf = (key: string) => chosen.find((p) => p.modules.includes(key))?.plan[0] || doesOf(key);
   const fixes = (key: string) => chosen.filter((p) => p.modules.includes(key)).map((p) => p.label);
 
@@ -170,10 +174,20 @@ export default function Start() {
         throw new Error(failed.map(([key, why]) => `${SETUP_STEPS[key] || key}: ${why}`).join('; '));
       }
     });
-    await task(`Switching on ${kept.length} modules`, async () => {
-      await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, ...kept] }).then(({ error: e }) => { if (e) throw e; });
-      setFocusModules(id, kept);
+    // The free module goes on first: the trial remembers it as the one that stays when the trial ends
+    await task(`Switching on ${nameOf(freeKey)}, free for good`, async () => {
+      const { error: e } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, freeKey] });
+      if (e) throw e;
     });
+    if (trialKeys.length) {
+      await task(`Starting your 15-day free trial of ${trialKeys.length} more module${trialKeys.length === 1 ? '' : 's'}`, async () => {
+        const { error: t } = await getSupabase().schema('public').rpc('start_trial', { p_tenant: id });
+        if (t) throw t;
+        const { error: e } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, ...kept] });
+        if (e) throw e;
+      });
+    }
+    setFocusModules(id, kept);
     return id;
   };
 
@@ -293,25 +307,37 @@ export default function Start() {
             ) : step === 3 ? (
               <>
                 <h1 className={s.h}>Here's your ErpJoy</h1>
-                <p className={s.sub}>Built for {trade?.name || 'your business'}. Untick anything you don't need; you can change this any time.</p>
-                <div className={s.list} role="group" aria-label="Your modules">
-                  {offered.map((key) => (
-                    <label key={key} className={`${s.row} ${off.includes(key) ? '' : s.rowOn}`} style={{ alignItems: 'flex-start', gap: 10 }}>
-                      <input type="checkbox" role="switch" style={{ width: 'auto', marginTop: 3 }} checked={!off.includes(key)} onChange={() => toggleModule(key)} />
-                      <span style={{ display: 'grid', gap: 2 }}>
-                        <strong>{nameOf(key)}</strong>
-                        <small className="muted">{promiseOf(key)}</small>
-                        {fixes(key).length > 0 && <small>Fixes: {fixes(key).join(', ')}</small>}
-                      </span>
-                    </label>
-                  ))}
+                <p className={s.sub}>Built for {trade?.name || 'your business'}. Pick the one module that's free for good. The others you leave ticked are free to try for 15 days; after that they lock until you upgrade, and nothing you entered is lost.</p>
+                <div className={s.list} role="radiogroup" aria-label="Your free module">
+                  {offered.map((key) => {
+                    const free = key === freeKey;
+                    const trying = !free && !off.includes(key);
+                    return (
+                      <div key={key} className={`${s.row} ${free || trying ? s.rowOn : ''}`} style={{ alignItems: 'flex-start', gap: 10 }}>
+                        <input type="radio" name="free-module" aria-label={`Make ${nameOf(key)} my free module`} style={{ width: 'auto', marginTop: 3 }} checked={free} onChange={() => { setFreePick(key); setOff((list) => list.filter((k) => k !== key)); }} />
+                        <span style={{ display: 'grid', gap: 2, flex: 1 }}>
+                          <strong>{nameOf(key)}</strong>
+                          <small className="muted">{promiseOf(key)}</small>
+                          {fixes(key).length > 0 && <small>Fixes: {fixes(key).join(', ')}</small>}
+                        </span>
+                        {free ? (
+                          <span className="badge" style={{ whiteSpace: 'nowrap' }}>Free for good</span>
+                        ) : (
+                          <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13, whiteSpace: 'nowrap' }}>
+                            <input type="checkbox" style={{ width: 'auto' }} checked={trying} onChange={() => toggleModule(key)} />
+                            Try 15 days
+                          </label>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
                 <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>Today, Team chat, Documents, Templates, Import and Security are always included.</p>
               </>
             ) : (
               <>
                 <h1 className={s.h}>Start free — no card, no sales call</h1>
-                <p className={s.sub}>Your ErpJoy is ready the moment you press the button. Free covers 1 person, your trade, 3 modules and 1 country — upgrade any time by asking for a custom quote.</p>
+                <p className={s.sub}>Your ErpJoy is ready the moment you press the button. Free covers 1 person, your trade, 1 module and 1 country{trialKeys.length ? `, plus a 15-day trial of ${trialKeys.length} more module${trialKeys.length === 1 ? '' : 's'}` : ''}. Upgrade any time by asking for a custom quote.</p>
                 <label className={s.field}>Company name<input required value={company} maxLength={200} onChange={(e) => setCompany(e.target.value)} placeholder="Al Noor Cleaning LLC" disabled={Boolean(tenantId)} /></label>
                 <label className={s.field}>Your name<input required value={contact} maxLength={120} onChange={(e) => setContact(e.target.value)} autoComplete="name" /></label>
                 {!wantQuote ? (
@@ -346,7 +372,7 @@ export default function Start() {
             </dl>
             <span className="muted" style={{ fontSize: 12 }}>Your menu ({kept.length})</span>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>
-              {kept.map((key) => <li key={key} style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 14 }}><Icon name={PRODUCTS.get(key)?.icon || 'sparkle'} size={16} />{nameOf(key)}</li>)}
+              {kept.map((key) => <li key={key} style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 14 }}><Icon name={PRODUCTS.get(key)?.icon || 'sparkle'} size={16} />{nameOf(key)}<small className="muted" style={{ marginLeft: 'auto' }}>{key === freeKey ? 'Free' : '15-day trial'}</small></li>)}
               {kept.length === 0 && <li className="muted" style={{ fontSize: 13 }}>Pick your business to see your menu.</li>}
             </ul>
           </aside>

@@ -4,7 +4,7 @@
 // atPlanCap tells a screen when to disable the button that would add one more, instead of
 // letting the person click it and read the database's error back.
 
-const UPGRADE_HREF = 'mailto:support@erpjoy.com?subject=Upgrade%20my%20ErpJoy%20plan';
+export const UPGRADE_HREF = 'mailto:support@erpjoy.com?subject=Upgrade%20my%20ErpJoy%20plan';
 
 export const atPlanCap = (plan: string | null | undefined, used: number, limit: number | null | undefined): boolean =>
   plan === 'free' && limit != null && used >= limit;

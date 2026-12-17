@@ -3,7 +3,8 @@ import { ReactNode, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { getSupabase } from '@/lib/supabase';
-import { isOn, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
+import LockedModule from '@/components/LockedModule';
+import { isOn, isPlanLocked, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
 import { productFor } from '@/lib/nav';
 
 // Wraps every page: a page of a module the company has switched off says so instead of opening.
@@ -16,6 +17,10 @@ export default function ModuleGate({ tenantId, role, children }: { tenantId: str
   const [error, setError] = useState('');
 
   if (!product || isOn(product.key, state)) return <>{children}</>;
+  // Free plan: a business module it doesn't cover opens as a locked preview with ways to unlock it
+  if (state && isPlanLocked(product.key, state)) {
+    return <LockedModule tenantId={tenantId} role={role} product={product} state={state}>{children}</LockedModule>;
+  }
 
   const manager = role === 'owner' || role === 'admin';
   const switchOn = async () => {

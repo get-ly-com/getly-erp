@@ -71,6 +71,16 @@ function Modules() {
     toast.success('Modules saved', { detail: 'The menu now shows only the modules that are on.' });
   };
 
+  const startTrial = async () => {
+    setBusy(true);
+    setError('');
+    const { data, error: e } = await getSupabase().schema('public').rpc('start_trial', { p_tenant: tenant });
+    setBusy(false);
+    if (e) { setError(e.message); return; }
+    setModuleState(tenant, data as ModuleState);
+    toast.success('Your 15-day free trial has started', { detail: 'Switch on any module you want to try.' });
+  };
+
   return (
     <div className="stack">
       <div className="page-head">
@@ -83,6 +93,18 @@ function Modules() {
 
       {error && <ErrorNotice message={error} />}
       <PlanLimitNote plan={state.plan} used={draftUsed} limit={state.modules_limit} thing="modules (not counting the always-on basics)" />
+      {state.plan === 'free' && state.trial?.active && (
+        <p className="notice" role="status"><strong>Free trial:</strong> {state.trial.days_left} day{state.trial.days_left === 1 ? '' : 's'} left. Switch on any module until then. When it ends, the module you had before the trial stays free and the rest lock (nothing is deleted).</p>
+      )}
+      {state.plan === 'free' && !state.trial && manager && (
+        <p className="notice" role="status">
+          <strong>Try every module free for 15 days.</strong> No card needed. When the trial ends you keep one module free and the rest lock until you upgrade.{' '}
+          <button type="button" className="button small primary always" disabled={busy} onClick={startTrial}>{busy ? 'Starting…' : 'Start free trial'}</button>
+        </p>
+      )}
+      {state.plan === 'free' && !state.trial?.active && (state.plan_locked || []).length > 0 && (
+        <p className="notice" role="status"><strong>Your free trial has ended.</strong> Switch your current module off and another on to change which one is free, or upgrade to keep them all.</p>
+      )}
 
       {state.mode === 'all' && (
         <section className="card">

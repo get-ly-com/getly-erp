@@ -1647,3 +1647,31 @@ dialog, .modal, .drawer, [role="dialog"] { border-radius: var(--r-xl); }
 .paper-preview p { margin: 4px 0; }
 @media (max-width: 900px) { .split-editor { grid-template-columns: minmax(0, 1fr); } .paper-preview { position: static; } }
 .modal .split-editor .form-actions { margin-right: 0; border-radius: 0 0 var(--r-xl) var(--r-xl); }
+
+/* Free plan, Odoo-style (migration 6826): locked modules in the menu, their greyed preview, the trial bar */
+.side-link .side-lock { color: var(--faint); flex: none; }
+.shell.is-collapsed .side-link .side-lock { display: none; }
+.locked-module { display: grid; gap: var(--s-3); }
+.locked-panel {
+  display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5); border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-xs);
+}
+.locked-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.locked-text { display: grid; gap: var(--s-2, 8px); min-width: 0; }
+.locked-text h2 { margin: 0; font-size: var(--text-lg, 18px); }
+.locked-text p { margin: 0; }
+.locked-actions { display: flex; flex-wrap: wrap; gap: var(--s-2, 8px); margin-top: var(--s-2, 8px); }
+.locked-caption { margin: 0; font-size: var(--text-sm); }
+.locked-preview {
+  position: relative; max-height: 70vh; overflow: hidden; pointer-events: none; user-select: none;
+  opacity: 0.55; filter: grayscale(0.7);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.trial-bar {
+  display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 12px;
+  border-radius: var(--r-md); background: var(--accent-soft); color: var(--text); font-size: var(--text-sm);
+}
+.trial-bar > span { flex: 1; min-width: 200px; }
+.trial-bar.ended { background: var(--sunken); }
+@media (max-width: 640px) { .locked-panel { flex-direction: column; } }
