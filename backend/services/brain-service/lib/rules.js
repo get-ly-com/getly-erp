@@ -173,7 +173,7 @@ const cashIdeas = (facts, forecast) => {
     pros: ['Knowing early gives you time to act calmly.'],
     cons: ['Asking suppliers for more time can strain the relationship.'],
     risks: [
-      'The forecast can only see invoices and bills already in Get-ly; other spending would make the dip deeper.',
+      'The forecast can only see invoices and bills already in ErpJoy; other spending would make the dip deeper.',
       'If overdue customers don’t pay, the dip comes sooner.'
     ],
     expected_impact: { metric: 'cash_balance', amount: Math.abs(forecast.lowest_point.balance), currency: facts.currency, timeframe_days: 30, confidence: 0.4 },

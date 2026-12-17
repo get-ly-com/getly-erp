@@ -1,7 +1,7 @@
 // Bill inbox: reads an uploaded supplier bill (PDF, JPEG or PNG) with Claude and saves what it found.
 // The file is already in the private 'bill-inbox' bucket (uploaded by the page as the signed-in user).
 // Matching, duplicates and the review queue live in the database (supabase-migration-107-bill-capture.sql).
-// AI reading runs only when the company switched AI on in Settings → AI (its own key or Get-ly AI, checked, capped
+// AI reading runs only when the company switched AI on in Settings → AI (its own key or ErpJoy AI, checked, capped
 // and metered by ./ai-gate, the same rules as frontend/lib/aiGate.ts). Otherwise it answers with a clear message
 // and the person types the details in; the platform key is never used without the company's opt-in.
 const aiGate = require('./ai-gate');

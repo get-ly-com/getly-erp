@@ -3,6 +3,7 @@ require('dotenv').config();
 if (process.env.AI_ENABLED !== 'true') delete process.env.ANTHROPIC_API_KEY;
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
+const { svcClient } = require('./svc-client');
 const stripe = require('./stripe');
 const { svcClient } = require('./svc-client');
 
@@ -170,6 +171,7 @@ const parseBillLines = (lineItems) => {
 const PAY_TOKEN = /^[0-9a-f]{64}$/;
 const PAYMENTS_NOT_READY = 'Online payments aren’t set up yet';
 
+// Public pay-link routes: the accounting key (SERVER_KEY_ACCOUNTING) through public.svc_call; no service-role key
 let payDb = null;
 const servicePayDb = () => {
   if (!payDb) payDb = svcClient('SERVER_KEY_ACCOUNTING')?.schema('accounting') || null;

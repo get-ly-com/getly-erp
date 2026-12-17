@@ -2,7 +2,7 @@
 // Auth: bearer token. Env: PEPPOL_AP_URL, PEPPOL_AP_TOKEN, optional PEPPOL_AP_WEBHOOK_SECRET.
 // Access points differ; the generic shape below is the common one. Adjust PATHS to yours.
 'use strict';
-const { call, notConfigured, hmacOk, mapStatus } = require('./http');
+const { call, notConfigured, hmacOk, mapStatus, morePages, cutShort } = require('./http');
 const { validate, parseUbl } = require('./ubl');
 
 const PATHS = { // TODO confirm in provider docs on contract (each access point names these differently)
@@ -55,10 +55,12 @@ module.exports = {
   async fetchInbound(since) {
     const q = since ? `?since=${encodeURIComponent(since)}` : '';
     const data = await call(`${base()}${PATHS.inbound}${q}`, { headers: auth() });
-    return (data?.items || data?.documents || data || []).slice(0, 100).map((d) => {
+    const all = data?.items || data?.documents || (Array.isArray(data) ? data : []);
+    const out = all.slice(0, 100).map((d) => {
       const xml = d.document ? Buffer.from(d.document, 'base64').toString('utf8') : d.xml || null;
       return { ...(xml ? parseUbl(xml) : {}), provider_ref: String(d.id || d.guid), sender_id: d.sender, xml };
     });
+    return cutShort(out, all.length > 100 || morePages(data));
   },
   webhook: {
     secretConfigured: () => Boolean(process.env.PEPPOL_AP_WEBHOOK_SECRET),

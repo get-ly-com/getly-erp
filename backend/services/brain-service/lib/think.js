@@ -133,7 +133,7 @@ const IDEAS_SCHEMA = {
 };
 
 const SYSTEM = [
-  'You are the Business Brain inside Get-ly, a business suite. You look at one company’s whole business and propose a few practical ideas to its owner. You never change anything yourself: every idea waits for a person to approve it in the app.',
+  'You are the Business Brain inside ErpJoy, a business suite. You look at one company’s whole business and propose a few practical ideas to its owner. You never change anything yourself: every idea waits for a person to approve it in the app.',
   'Rules:',
   '1. Be specific to this company: use its own numbers, customers, items and deals. No generic advice.',
   '2. Never invent figures. Every evidence "number" must appear in the data you are given (or be null). If you can’t back an idea with the data, leave it out.',
@@ -160,7 +160,7 @@ const parseReply = (reply) => {
 };
 
 // Asks Claude for ideas. Returns { ideas, notes, status }.
-// Only when the company switched AI on in Settings → AI (its own key or Get-ly AI, capped and metered through
+// Only when the company switched AI on in Settings → AI (its own key or ErpJoy AI, capped and metered through
 // accounting.ai_srv_begin / ai_srv_record, migration 1633). Otherwise only the built-in checks run.
 const aiIdeas = async ({ tenantId, facts, snapshot, forecast, findings, open, learnings, profile }) => {
   let gate = null;

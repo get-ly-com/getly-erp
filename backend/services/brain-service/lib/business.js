@@ -278,7 +278,7 @@ const notSwitchedOn = () => userError('The assistant uses AI, which is off for y
 
 // Calls the Messages API and returns the reply's text. A 400 (an optional setting the API doesn't
 // accept) is asked once more as a plain request. Only the status and error type are ever logged.
-// key and onUsage come from the company's AI gate (./ai-gate: its own key or Get-ly AI, metered); there is no
+// key and onUsage come from the company's AI gate (./ai-gate: its own key or ErpJoy AI, metered); there is no
 // fallback to the server's key, so without the company's opt-in there is no call.
 const callClaude = async (body, { model, label = 'Assistant', timeoutMs = 60000, plain = false, key, onUsage } = {}) => {
   if (!key) throw notSwitchedOn();

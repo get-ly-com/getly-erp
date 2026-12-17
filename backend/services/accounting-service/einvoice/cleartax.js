@@ -77,7 +77,7 @@ module.exports = {
       throw err;
     }
     const data = await call(`${base()}${PATHS[cc].cancel}`, {
-      method: 'PUT', headers: headers(doc), body: [{ irn: ref, CnlRsn: '2', CnlRem: 'Cancelled from Get-ly' }]
+      method: 'PUT', headers: headers(doc), body: [{ irn: ref, CnlRsn: '2', CnlRem: 'Cancelled from ErpJoy' }]
     });
     return { provider_ref: ref, status: 'cancelled', response: data };
   },

@@ -198,13 +198,20 @@ const requireOwnerOrAdmin = async (req) => {
 };
 
 // Ideas
-app.get('/proposals', handle((req) => req.asUser('list_proposals', {
-  p_tenant: req.tenantId,
-  p_status: typeof req.query.status === 'string' ? req.query.status : 'open',
-  p_limit: Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 50, 1), 200)
-})));
+// Ideas carry the evidence behind them (cash, revenue, top customers), so reading them is for owners and admins too
+app.get('/proposals', handle(async (req) => {
+  await requireOwnerOrAdmin(req);
+  return req.asUser('list_proposals', {
+    p_tenant: req.tenantId,
+    p_status: typeof req.query.status === 'string' ? req.query.status : 'open',
+    p_limit: Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 50, 1), 200)
+  });
+}));
 
-app.get('/proposals/:id', handle((req) => req.asUser('get_proposal', { p_tenant: req.tenantId, p_proposal: proposalId(req) })));
+app.get('/proposals/:id', handle(async (req) => {
+  await requireOwnerOrAdmin(req);
+  return req.asUser('get_proposal', { p_tenant: req.tenantId, p_proposal: proposalId(req) });
+}));
 
 app.post('/proposals/:id/approve', handle((req) => approve(req.ctx, proposalId(req), note(req))));
 
@@ -223,13 +230,18 @@ app.post('/proposals/:id/request-changes', handle(async (req) => {
 app.post('/think', handle(async (req) => {
   const role = await requireMember(req);
   if (role === 'viewer') throw userError('You can look around this company but not ask the Brain to think.', 403);
-  return think(req.tenantId, { trigger: 'app', source: `app:${role}` });
+  const result = await think(req.tenantId, { trigger: 'app', source: `app:${role}` });
+  if (['owner', 'admin'].includes(role)) return result;
+  // Other members may ask, but the cash position stays with owners and admins
+  const { cash_now: _cash, forecast_warning: _warning, ...rest } = result;
+  return rest;
 }));
 
 // The company's memory
-app.get('/history', handle((req) => req.asUser('history', {
-  p_tenant: req.tenantId, p_limit: Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 30, 1), 100)
-})));
+app.get('/history', handle(async (req) => {
+  await requireOwnerOrAdmin(req);
+  return req.asUser('history', { p_tenant: req.tenantId, p_limit: Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 30, 1), 100) });
+}));
 
 // Numbers for the Brain page, for owners and admins.
 app.get('/snapshot', handle(async (req) => {

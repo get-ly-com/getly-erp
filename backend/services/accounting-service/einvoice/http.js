@@ -79,4 +79,18 @@ function mapStatus(value) {
   return 'submitted';
 }
 
-module.exports = { ProviderError, notConfigured, call, clientCredentials, hmacOk, mapStatus };
+// True when a provider's list response says more documents are waiting on another page.
+// The field names differ by provider (and are unconfirmed until a contract), so the common ones are all checked.
+function morePages(data) {
+  if (!data || typeof data !== 'object') return false;
+  return Boolean(data.hasMore || data.has_more || data.next || data.nextLink || data['@odata.nextLink'] ||
+    data.nextPageToken || data.next_page_token || data.continuationToken || data.links?.next);
+}
+
+// Marks a fetched list as cut short, so the caller knows not to move its "fetched up to" mark past it.
+function cutShort(list, truncated) {
+  if (truncated) Object.defineProperty(list, 'truncated', { value: true, enumerable: false });
+  return list;
+}
+
+module.exports = { ProviderError, notConfigured, call, clientCredentials, hmacOk, mapStatus, morePages, cutShort };

@@ -3,7 +3,7 @@ require('dotenv').config();
 if (process.env.AI_ENABLED !== 'true') delete process.env.ANTHROPIC_API_KEY;
 const crypto = require('crypto');
 const express = require('express');
-const { createClient } = require('@supabase/supabase-js');
+const { svcClient } = require('./svc-client');
 
 // Discovery agents: each agent asks Claude to search the web for REAL companies in one industry
 // that fit a tenant's ideal customer, then saves them as scored prospects in discovery.prospects
@@ -17,8 +17,8 @@ const { createClient } = require('@supabase/supabase-js');
 //   GET  /agents                      the agents and their last run (needs the job secret)
 //   POST /internal/run/:code|all      start runs (needs the job secret; the worker calls /all daily)
 //
-// Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY, DISCOVERY_JOB_SECRET (16+ chars,
-// same value on the worker), DISCOVERY_TENANT_ID (the tenant whose prospects these are: Get-ly's own),
+// Env: SUPABASE_URL, SUPABASE_ANON_KEY, SERVER_KEY_DISCOVERY, ANTHROPIC_API_KEY, DISCOVERY_JOB_SECRET (16+ chars,
+// same value on the worker), DISCOVERY_TENANT_ID (the tenant whose prospects these are: ErpJoy's own),
 // optional DISCOVERY_MODEL, PROSPECTS_PER_RUN, ICP (used when the tenant saved no ideal customer).
 
 const app = express();
@@ -45,14 +45,8 @@ const AGENTS = {
   'AGT-010-LOGISTICS': { name: 'Logistics', spec: 'logistics, delivery and distribution companies' }
 };
 
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || '';
-const db = process.env.SUPABASE_URL && serviceKey
-  ? createClient(process.env.SUPABASE_URL, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    realtime: { transport: require('ws') },
-    db: { schema: 'discovery' }
-  })
-  : null;
+// The Discovery key (SERVER_KEY_DISCOVERY) through public.svc_call; no service-role key (migration 3214)
+const db = svcClient('SERVER_KEY_DISCOVERY', 'discovery');
 const configured = () => Boolean(db && TENANT && process.env.ANTHROPIC_API_KEY);
 
 const rpc = async (name, params) => {
@@ -97,7 +91,7 @@ const findProspects = async (code) => {
   const agent = AGENTS[code];
   const ctx = await rpc('agent_context', { p_tenant: TENANT, p_code: code });
   const icp = ctx.ideal_customer || DEFAULT_ICP;
-  const text = await searchWithClaude(`You are a B2B prospecting researcher for ${ctx.company || 'Get-ly'}.
+  const text = await searchWithClaude(`You are a B2B prospecting researcher for ${ctx.company || 'ErpJoy'}.
 ${ctx.offer ? `What they sell: ${ctx.offer}\n` : ''}Ideal customer profile: ${icp}
 Industry focus: ${agent.spec}.
 
@@ -175,9 +169,9 @@ app.get('/agents', fromWorker, async (req, res, next) => {
 });
 
 app.post('/internal/run/:code', fromWorker, (req, res) => {
-  if (!configured()) return res.status(503).json({ error: 'Set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY and DISCOVERY_TENANT_ID first' });
+  if (!configured()) return res.status(503).json({ error: 'Set SUPABASE_URL, SUPABASE_ANON_KEY, SERVER_KEY_DISCOVERY, ANTHROPIC_API_KEY and DISCOVERY_TENANT_ID first' });
   const codes = req.params.code === 'all' ? Object.keys(AGENTS) : [req.params.code];
-  if (!codes.every((c) => AGENTS[c])) return res.status(404).json({ error: 'Agent not found' });
+  if (!codes.every((c) => Object.prototype.hasOwnProperty.call(AGENTS, c))) return res.status(404).json({ error: 'Agent not found' });
   const started = codes.filter((c) => !running.has(c));
   // one at a time keeps the web-search spend and rate limits predictable
   (async () => { for (const c of started) await runAgent(c); })();

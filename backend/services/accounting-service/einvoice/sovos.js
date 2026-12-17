@@ -1,7 +1,7 @@
 // Sovos compliance cloud (e-invoicing / clearance). Auth: OAuth 2.0 client credentials.
 // Env: SOVOS_CLIENT_ID, SOVOS_CLIENT_SECRET, optional SOVOS_ENV (sandbox|production), SOVOS_WEBHOOK_SECRET.
 'use strict';
-const { call, clientCredentials, notConfigured, hmacOk, mapStatus } = require('./http');
+const { call, clientCredentials, notConfigured, hmacOk, mapStatus, morePages, cutShort } = require('./http');
 const { validate, parseUbl } = require('./ubl');
 
 // TODO confirm in provider docs on contract: hosts, token URL and paths are placeholders
@@ -47,10 +47,11 @@ module.exports = {
   async fetchInbound(since) {
     const q = since ? `?from=${encodeURIComponent(since)}` : '';
     const data = await call(`${base().api}${PATHS.inbound}${q}`, { headers: await auth() });
-    return (data?.documents || data?.items || []).map((d) => {
+    const out = (data?.documents || data?.items || []).map((d) => {
       const xml = d.document ? Buffer.from(d.document, 'base64').toString('utf8') : d.xml || null;
       return { ...(xml ? parseUbl(xml) : {}), provider_ref: String(d.documentId || d.id), xml };
     });
+    return cutShort(out, morePages(data));
   },
   webhook: {
     secretConfigured: () => Boolean(process.env.SOVOS_WEBHOOK_SECRET),

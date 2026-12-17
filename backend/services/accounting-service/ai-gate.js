@@ -1,5 +1,5 @@
 // The per-company AI opt-in for the backend services: the same checks as frontend/lib/aiGate.ts (migration 928).
-// AI is off unless the company switched it on in Settings → AI, with either its own Anthropic key or Get-ly AI
+// AI is off unless the company switched it on in Settings → AI, with either its own Anthropic key or ErpJoy AI
 // (our key, claude-haiku-5-5, capped and metered). Without that, callers use their rules-only path or say AI is
 // off; nothing here ever falls back to the platform key on its own.
 //  - begin(db, tenant, feature): for a signed-in person (db = their own Supabase client). Uses core.ai_begin /
@@ -17,7 +17,7 @@ const gateError = (message, status) => Object.assign(new Error(message), { statu
 const encKey = () => {
   const own = process.env.AI_KEYS_SECRET;
   if (own) return crypto.createHash('sha256').update(own).digest();
-  const base = process.env.ANTHROPIC_API_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const base = process.env.ANTHROPIC_API_KEY;
   if (!base) throw gateError('The saved API key can’t be read on this server.', 503);
   return Buffer.from(crypto.hkdfSync('sha256', base, 'getly-ai-keys', 'v1-tenant-api-keys', 32));
 };
@@ -43,7 +43,7 @@ const tokens = (usage) => ({
 const opened = (gate, feature, record) => {
   const mode = gate.mode;
   const key = mode === 'own_key' ? openKey(gate.key_cipher) : process.env.ANTHROPIC_API_KEY;
-  if (!key) throw gateError('Get-ly AI isn’t available on this server right now. Use your own key in Settings → AI.', 503);
+  if (!key) throw gateError('ErpJoy AI isn’t available on this server right now. Use your own key in Settings → AI.', 503);
   return {
     mode, key, model: AI_MODEL,
     usage: async (apiUsage) => {
@@ -66,9 +66,9 @@ const begin = async (db, tenant, feature) => {
   if (!gate?.allowed) {
     const ask = gate?.can_manage ? '' : 'Ask the owner or an admin to ';
     if (gate?.reason === 'cap') throw gateError(`This month’s AI limit (${gate.cap} USD) is used up. ${gate.can_manage ? 'Raise it in Settings → AI.' : 'Ask the owner or an admin to raise it in Settings → AI.'}`, 403);
-    if (gate?.reason === 'billing_card') throw gateError(`Get-ly AI is charged to a card each month and none is saved. ${ask ? `${ask}add` : 'Add'} one in Developer API → Billing, or use your own key in Settings → AI.`, 402);
-    if (gate?.reason === 'billing_failed') throw gateError(`The last Get-ly AI bill could not be charged. ${ask ? `${ask}update` : 'Update'} the card in Developer API → Billing.`, 402);
-    throw gateError(`This feature uses AI, which is off for your company. ${gate?.can_manage ? 'Turn it on in Settings → AI: use your own Anthropic key, or Get-ly AI.' : 'Ask the owner or an admin to turn it on in Settings → AI.'}`, 403);
+    if (gate?.reason === 'billing_card') throw gateError(`ErpJoy AI is charged to a card each month and none is saved. ${ask ? `${ask}add` : 'Add'} one in Developer API → Billing, or use your own key in Settings → AI.`, 402);
+    if (gate?.reason === 'billing_failed') throw gateError(`The last ErpJoy AI bill could not be charged. ${ask ? `${ask}update` : 'Update'} the card in Developer API → Billing.`, 402);
+    throw gateError(`This feature uses AI, which is off for your company. ${gate?.can_manage ? 'Turn it on in Settings → AI: use your own Anthropic key, or ErpJoy AI.' : 'Ask the owner or an admin to turn it on in Settings → AI.'}`, 403);
   }
   return opened(gate, feature, (args) => db.schema('core').rpc('ai_record', { p_tenant: tenant, ...args }));
 };
