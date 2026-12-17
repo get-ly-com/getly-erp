@@ -1945,6 +1945,8 @@ require('./profitability')(app, { sendError, UUID });
 require('./einvoice-compliance')(app, { sendError, UUID });
 require('./vendor-compliance')(app, { sendError, UUID });
 require('./compliance-gap')(app, { sendError, UUID });
+require('./compliance-analytics')(app, { sendError });
+require('./compliance-report-templates')(app, { sendError, UUID });
 require('./xbrl')(app, { sendError, UUID });
 require('./spend-analysis')(app, { ledger, sendError, UUID });
 require('./vendor-risk')(app, { sendError, UUID });
