@@ -1911,6 +1911,7 @@ app.delete('/bank/rules/:id', (req, res) => callLedger(req, res, 'delete_bank_ru
 // Error handler
 require('./sox-controls')(app, { sendError, UUID });
 require('./sox-dashboard')(app, { sendError });
+require('./sox-report-templates')(app, { sendError, UUID });
 require('./quality-inspection')(app, { sendError, UUID });
 require('./billing-usage')(app, { sendError, UUID });
 require('./revenue-schedule')(app, { sendError, UUID });
