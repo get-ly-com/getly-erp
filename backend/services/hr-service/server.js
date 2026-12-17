@@ -635,6 +635,7 @@ require('./okr-360')(app, { sendError, UUID });
 require('./competency-certs')(app, { sendError, UUID });
 require('./pay-equity')(app, { sendError, UUID });
 require('./payroll-tax')(app, { sendError, UUID });
+require('./garnishments')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
