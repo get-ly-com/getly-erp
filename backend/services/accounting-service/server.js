@@ -1947,6 +1947,7 @@ require('./supplier-quality')(app, { sendError, UUID });
 require('./risk-heatmap')(app, { sendError, UUID });
 require('./regulatory-library')(app, { sendError });
 require('./risk-scenario')(app, { sendError, UUID });
+require('./sync-dashboard')(app, { sendError });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
