@@ -65,6 +65,7 @@ export default function Start() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [bestTime, setBestTime] = useState<string>(BEST_TIMES[0]);
+  const [partnerHelp, setPartnerHelp] = useState(true);
   const [tenantId, setTenantId] = useState('');
   const [tasks, setTasks] = useState<Task[]>([]);
   const [setupIssues, setSetupIssues] = useState<string[]>([]);
@@ -158,6 +159,13 @@ export default function Start() {
     await task(`Creating ${company.trim()}`, async () => { id = (await api.post('/api/tenants', { name: company.trim() })).id; }, true);
     setTenantId(id);
     rememberCompany(id);
+    // Must run before start_setup sets the country, which is when a partner lead would be created
+    if (!partnerHelp) {
+      await task('Keeping your details private from partners', async () => {
+        const { error: e } = await getSupabase().schema('distribution').rpc('set_partner_sharing', { p_tenant: id, p_share: false });
+        if (e) throw e;
+      }, true);
+    }
     // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
     await task(`Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
       const { data, error: e } = await getSupabase().schema('core').rpc('start_setup', {
@@ -343,6 +351,10 @@ export default function Start() {
                 <p className={s.sub}>Your ErpJoy is ready the moment you press the button. Free covers 1 person, your trade, 1 module and 1 country{trialKeys.length ? `, plus a 15-day trial of ${trialKeys.length} more module${trialKeys.length === 1 ? '' : 's'}` : ''}. Upgrade any time by asking for a custom quote.</p>
                 <label className={s.field}>Company name<input required value={company} maxLength={200} onChange={(e) => setCompany(e.target.value)} placeholder="Al Noor Cleaning LLC" disabled={Boolean(tenantId)} /></label>
                 <label className={s.field}>Your name<input required value={contact} maxLength={120} onChange={(e) => setContact(e.target.value)} autoComplete="name" /></label>
+                <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginTop: 10, fontSize: 13 }}>
+                  <input type="checkbox" style={{ width: 'auto', marginTop: 2 }} checked={partnerHelp} disabled={Boolean(tenantId)} onChange={(e) => setPartnerHelp(e.target.checked)} />
+                  <span>A local ErpJoy partner may contact us to help with set-up. We share only your company name, country and trade, never your business data.</span>
+                </label>
                 {!wantQuote ? (
                   <button type="button" className={`ghost ${s.linkish}`} style={{ marginTop: 10 }} onClick={() => setWantQuote(true)}>
                     Need more than the free plan? Request a custom quote instead
