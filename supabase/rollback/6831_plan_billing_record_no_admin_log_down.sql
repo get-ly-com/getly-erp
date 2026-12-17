@@ -1,0 +1,2 @@
+-- Rollback for 6831: re-apply integrations.plan_billing_record from 6829_plan_billing_hardening.sql.
+-- Warning: that version writes sysadmin.audit with no admin and fails every paid/failed record.
