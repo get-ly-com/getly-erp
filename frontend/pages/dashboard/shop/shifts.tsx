@@ -111,6 +111,9 @@ function ShiftsApp() {
             <div className="card"><div className="stat-label">Cash sales</div><div className="stat-value">{amount(current.cash_in, currency)}</div><span className="muted">{current.sales === 1 ? '1 sale' : `${current.sales} sales`}, {amount(current.sales_total, currency)} in all</span></div>
             <div className="card"><div className="stat-label">Card sales</div><div className="stat-value">{amount(current.card_in, currency)}</div><span className="muted">Recorded by hand, card reader not connected</span></div>
             <div className="card"><div className="stat-label">Should be in the drawer</div><div className="stat-value">{amount(current.expected_cash, currency)}</div><span className="muted">{Number(current.cash_out) > 0 ? `After ${amount(current.cash_out, currency)} cash refunds` : 'No cash refunds'}</span></div>
+            {Number(current.tips_cash) + Number(current.tips_card) > 0 && (
+              <div className="card"><div className="stat-label">Tips for the team</div><div className="stat-value">{amount(cents(Number(current.tips_cash) + Number(current.tips_card)), currency)}</div><span className="muted">{amount(current.tips_cash, currency)} cash (in the drawer on top of the amount above), {amount(current.tips_card, currency)} card</span></div>
+            )}
           </div>
           {canEdit && (
             <form className="card" onSubmit={close} style={{ maxWidth: 560 }}>
