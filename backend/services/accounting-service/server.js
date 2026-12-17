@@ -1948,6 +1948,7 @@ require('./risk-heatmap')(app, { sendError, UUID });
 require('./regulatory-library')(app, { sendError });
 require('./risk-scenario')(app, { sendError, UUID });
 require('./access-certification')(app, { sendError, UUID });
+require('./sod-access')(app, { sendError });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
