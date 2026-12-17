@@ -1,4 +1,4 @@
-// Supplier quality management (Quality Management gap register, MEDIUM priority, migration 6380).
+// Supplier quality management (Quality Management gap register, MEDIUM priority, migration 6390).
 // Thin route layer over accounting.supplier_capas / accounting.supplier_quality_audits (plain
 // tables, RLS-protected -- see the migration for why no new calc lives in the database) plus the
 // read-only accounting.supplier_quality_summary() function, which reuses the existing

@@ -4,7 +4,7 @@
 // projects.tasks (assignees, estimated_hours, done_at) for who is already booked, and how much.
 // The maths lives in ./resource-match-calc.js; this file only validates input and talks to the database.
 // projects.tasks and projects.projects have no direct table grants (see migration 6320's note), so the
-// two read paths below go through the SECURITY DEFINER functions added in migration 6380.
+// two read paths below go through the SECURITY DEFINER functions added in migration 6389.
 const calc = require('./resource-match-calc');
 
 const MAX_REQUIREMENTS = 20;
