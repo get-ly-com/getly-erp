@@ -1930,6 +1930,7 @@ require('./project-schedule')(app, { sendError, UUID });
 require('./resource-match')(app, { sendError, UUID });
 require('./rolling-budget')(app, { sendError, UUID });
 require('./revenue-forecast')(app, { sendError, UUID });
+require('./bill-capture-extract')(app, { sendError, UUID });
 require('./bill-capture')(app, { sendError, UUID });
 require('./consolidation')(app, { sendError, UUID });
 require('./ap-fraud')(app, { sendError, UUID });
