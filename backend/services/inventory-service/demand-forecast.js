@@ -73,38 +73,40 @@ const readHistory = (value, UUID) => {
   });
 };
 
-module.exports = function registerDemandForecast(app, { sendError, UUID }) {
-  const schema = (req) => req.db.schema('inventory');
+// Schema helper and the raw outflow read are shared with ./demand-forecast-bias.js, which compares a
+// stored forecast against the real outflows that happened once its periods have passed.
+const schema = (req) => req.db.schema('inventory');
 
+// Stock that left: negative changes that are not transfers between places or stock-count corrections.
+const readOutflows = async (req, itemIds, range) => {
+  const rows = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await schema(req).from('movements')
+      .select('item_id, change, created_at')
+      .eq('tenant_id', req.tenantId)
+      .in('item_id', itemIds)
+      .lt('change', 0)
+      .is('transfer_id', null)
+      .is('count_id', null)
+      .gte('created_at', `${range.from}T00:00:00Z`)
+      .lte('created_at', `${range.to}T23:59:59.999Z`)
+      .order('created_at', { ascending: true })
+      .order('id', { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+    if (error) throw error;
+    rows.push(...(data || []));
+    if (rows.length > MAX_MOVEMENT_ROWS) throw badRequest('Too much history at once. Choose fewer items or a shorter lookback');
+    if (!data || data.length < PAGE_SIZE) return rows;
+  }
+};
+
+module.exports = function registerDemandForecast(app, { sendError, UUID }) {
   const checkItemsExist = async (req, itemIds) => {
     const { data, error } = await schema(req).from('items').select('id').eq('tenant_id', req.tenantId).in('id', itemIds);
     if (error) throw error;
     const found = new Set((data || []).map((row) => row.id));
     const missing = itemIds.filter((id) => !found.has(id));
     if (missing.length) throw notFound(`Item not found: ${missing[0]}`);
-  };
-
-  // Stock that left: negative changes that are not transfers between places or stock-count corrections.
-  const readOutflows = async (req, itemIds, range) => {
-    const rows = [];
-    for (let offset = 0; ; offset += PAGE_SIZE) {
-      const { data, error } = await schema(req).from('movements')
-        .select('item_id, change, created_at')
-        .eq('tenant_id', req.tenantId)
-        .in('item_id', itemIds)
-        .lt('change', 0)
-        .is('transfer_id', null)
-        .is('count_id', null)
-        .gte('created_at', `${range.from}T00:00:00Z`)
-        .lte('created_at', `${range.to}T23:59:59.999Z`)
-        .order('created_at', { ascending: true })
-        .order('id', { ascending: true })
-        .range(offset, offset + PAGE_SIZE - 1);
-      if (error) throw error;
-      rows.push(...(data || []));
-      if (rows.length > MAX_MOVEMENT_ROWS) throw badRequest('Too much history at once. Choose fewer items or a shorter lookback');
-      if (!data || data.length < PAGE_SIZE) return rows;
-    }
   };
 
   const historyFromMovements = async (req, itemIds, settings) => {
@@ -238,3 +240,4 @@ module.exports = function registerDemandForecast(app, { sendError, UUID }) {
 };
 
 module.exports.historyRange = historyRange;
+module.exports.readOutflows = readOutflows;
