@@ -733,6 +733,7 @@ app.delete('/email-templates/:id', remove(templates, 'Template'));
 
 require('./lead-nurture')(app, { sendError, UUID });
 require('./account-territory')(app, { sendError, UUID });
+require('./win-loss')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
