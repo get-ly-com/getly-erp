@@ -1,7 +1,7 @@
 // Pagero (Thomson Reuters) e-invoicing network. Auth: OAuth 2.0 client credentials.
 // Env: PAGERO_CLIENT_ID, PAGERO_CLIENT_SECRET, optional PAGERO_ENV (test|production), PAGERO_WEBHOOK_SECRET.
 'use strict';
-const { call, clientCredentials, notConfigured, hmacOk, mapStatus } = require('./http');
+const { call, clientCredentials, notConfigured, hmacOk, mapStatus, morePages, cutShort } = require('./http');
 const { validate, parseUbl } = require('./ubl');
 
 // TODO confirm in provider docs on contract: base URLs, token URL and paths below are placeholders
@@ -48,9 +48,10 @@ module.exports = {
   async fetchInbound(since) {
     const q = since ? `?since=${encodeURIComponent(since)}` : '';
     const data = await call(`${base().api}${PATHS.inbound}${q}`, { headers: await auth() });
-    return (data?.items || data?.documents || []).map((d) => ({
+    const out = (data?.items || data?.documents || []).map((d) => ({
       ...(d.xml ? parseUbl(d.xml) : {}), provider_ref: String(d.id), xml: d.xml || null
     }));
+    return cutShort(out, morePages(data));
   },
   webhook: {
     secretConfigured: () => Boolean(process.env.PAGERO_WEBHOOK_SECRET),

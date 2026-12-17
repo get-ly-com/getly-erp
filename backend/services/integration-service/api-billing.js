@@ -1,26 +1,21 @@
 // Developer API billing with Stripe: save a card, charge each month's usage, keep status in sync.
 // Keys come only from this service's environment:
-//   STRIPE_SECRET_KEY, STRIPE_API_WEBHOOK_SECRET, SUPABASE_SERVICE_ROLE_KEY
+//   STRIPE_SECRET_KEY, STRIPE_API_WEBHOOK_SECRET, SUPABASE_ANON_KEY, SERVER_KEY_BILLING
 // Nothing here runs until they are all set.
 const crypto = require('crypto');
 const express = require('express');
-const { createClient } = require('@supabase/supabase-js');
+const { svcClient } = require('./svc-client');
 
 const STRIPE_API = 'https://api.stripe.com/v1';
-const APP_URL = (process.env.APP_URL || 'https://app.get-ly.com').replace(/\/+$/, '');
+const APP_URL = (process.env.APP_URL || 'https://app.erpjoy.com').replace(/\/+$/, '');
 
-const ready = () => Boolean(process.env.STRIPE_SECRET_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY);
-
+// The billing key (SERVER_KEY_BILLING) through public.svc_call; no service-role key (migration 3214)
 let db = null;
 const serviceDb = () => {
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
-  if (!db) {
-    db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    }).schema('integrations');
-  }
+  if (!db) db = svcClient('SERVER_KEY_BILLING')?.schema('integrations') || null;
   return db;
 };
+const ready = () => Boolean(process.env.STRIPE_SECRET_KEY && serviceDb());
 
 const rpc = async (name, args) => {
   const { data, error } = await serviceDb().rpc(name, args);
@@ -238,7 +233,7 @@ const runCharges = async () => {
           collection_method: 'charge_automatically',
           auto_advance: 'true',
           pending_invoice_items_behavior: 'exclude',
-          description: `Get-ly API usage, ${label}`,
+          description: `ErpJoy API usage, ${label}`,
           metadata: { product: 'developer_api', getly_tenant_id: bill.tenant_id, month }
         }, `getly-api-inv-${tag}`);
         await stripe('POST', '/invoiceitems', {
@@ -268,8 +263,8 @@ const runCharges = async () => {
   }
 };
 
-// ---- Get-ly AI (migration 1045) ----
-// Each finished month's Get-ly AI usage (Settings -> AI, mode 'getly') goes on its own invoice to the same
+// ---- ErpJoy AI (migration 1045) ----
+// Each finished month's ErpJoy AI usage (Settings -> AI, mode 'getly') goes on its own invoice to the same
 // Stripe customer and card. Own-key usage is never billed. Failed AI bills are retried when the card changes.
 const runAiCharges = async () => {
   const due = (await rpc('ai_charges_due', {})) || [];
@@ -289,7 +284,7 @@ const runAiCharges = async () => {
         collection_method: 'charge_automatically',
         auto_advance: 'true',
         pending_invoice_items_behavior: 'exclude',
-        description: `Get-ly AI usage, ${label}`,
+        description: `ErpJoy AI usage, ${label}`,
         metadata: { product: 'getly_ai', getly_tenant_id: bill.tenant_id, month }
       }, `getly-ai-inv-${tag}`);
       await stripe('POST', '/invoiceitems', {
@@ -297,7 +292,7 @@ const runAiCharges = async () => {
         invoice: invoice.id,
         amount: bill.amount_cents,
         currency: 'usd',
-        description: `Get-ly AI, ${label}: ${Number(bill.calls).toLocaleString()} requests`
+        description: `ErpJoy AI, ${label}: ${Number(bill.calls).toLocaleString()} requests`
       }, `getly-ai-item-${tag}`);
       await rpc('ai_charge_record', { ...base, p_status: 'pending', p_invoice: invoice.id, p_url: null, p_error: null });
       const finalized = await stripe('POST', `/invoices/${invoice.id}/finalize`, {}, `getly-ai-fin-${tag}`);

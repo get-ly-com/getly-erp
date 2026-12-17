@@ -2,7 +2,7 @@
 // Env: AVALARA_EINVOICE_CLIENT_ID, AVALARA_EINVOICE_CLIENT_SECRET, AVALARA_EINVOICE_ENV (sandbox|production),
 // optional AVALARA_EINVOICE_WEBHOOK_SECRET.
 'use strict';
-const { call, clientCredentials, notConfigured, hmacOk, mapStatus } = require('./http');
+const { call, clientCredentials, notConfigured, hmacOk, mapStatus, morePages, cutShort } = require('./http');
 const { validate, parseUbl } = require('./ubl');
 
 // TODO confirm in provider docs on contract: identity hosts, API base, version header and paths
@@ -57,14 +57,15 @@ module.exports = {
   async fetchInbound(since) {
     const q = `?flow=in${since ? `&startDate=${encodeURIComponent(since)}` : ''}`;
     const data = await call(`${base().api}${PATHS.inbound}${q}`, { headers: await auth() });
+    const all = data?.value || [];
     const out = [];
-    for (const d of (data?.value || []).slice(0, 50)) {
+    for (const d of all.slice(0, 50)) {
       let xml = null;
       try { xml = (await call(`${base().api}${PATHS.download(d.id)}`, { headers: { ...(await auth()), Accept: 'application/xml' } }))?.body || null; } catch { xml = null; }
       out.push({ ...(xml ? parseUbl(xml) : {}), provider_ref: String(d.id), supplier_name: d.supplierName, number: d.documentNumber,
         issue_date: d.documentDate, xml });
     }
-    return out;
+    return cutShort(out, all.length > 50 || morePages(data));
   },
   webhook: {
     secretConfigured: () => Boolean(process.env.AVALARA_EINVOICE_WEBHOOK_SECRET),

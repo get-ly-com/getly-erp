@@ -11,7 +11,7 @@
 // Database side: supabase-migration-119-einvoice-gateway.sql.
 'use strict';
 const express = require('express');
-const { createClient } = require('@supabase/supabase-js');
+const { svcClient } = require('../svc-client');
 const { toUbl } = require('./ubl');
 const { ProviderError } = require('./http');
 
@@ -24,14 +24,10 @@ const reply = (sendError, res, error) => {
   return sendError(res, error);
 };
 
+// Provider status callbacks: the accounting key (SERVER_KEY_ACCOUNTING) through public.svc_call (migration 3214)
 let serviceDb = null;
 const service = () => {
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
-  if (!serviceDb) {
-    serviceDb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    }).schema('einvoice');
-  }
+  if (!serviceDb) serviceDb = svcClient('SERVER_KEY_ACCOUNTING')?.schema('einvoice') || null;
   return serviceDb;
 };
 
@@ -189,22 +185,59 @@ module.exports = (app, { sendError, UUID, supabaseFor }) => {
   app.post('/einvoice/inbound/fetch', async (req, res) => {
     try {
       const overview = await rpc(req, 'gateway_overview');
-      const provider = String(req.body?.provider || overview?.settings?.provider || 'sandbox');
+      // Only the provider this company saved in its settings, or the sandbox: the caller can't pick another one
+      const saved = overview?.settings?.provider || 'sandbox';
+      const provider = req.body?.provider === 'sandbox' ? 'sandbox' : String(saved);
       const adapter = ADAPTERS[provider];
       if (!adapter) throw userError('Unknown provider');
       if (provider !== 'sandbox' && !overview?.settings?.enabled) throw userError('Turn the gateway on first');
       if (!adapter.configured()) throw userError(`${adapter.name} is not configured — sign a contract and add ${adapter.env.join(', ')}`, 503);
       const started = new Date().toISOString();
       const docs = await adapter.fetchInbound(overview?.settings?.inbound_since || null);
+      // At most this many NEW documents are filed per fetch. Documents already filed (recognised by their reference)
+      // and documents refused for another company do not count, so each fetch moves past them instead of re-reading
+      // the same first batch for ever.
+      const MAX_NEW = 200;
       let added = 0;
-      for (const d of docs.slice(0, 200)) {
+      let notOurs = 0;
+      let unreadable = 0;
+      let claimedTwice = 0;
+      let stoppedEarly = false;
+      const unreadableRefs = [];
+      const claimedTwiceRefs = [];
+      for (const d of docs) {
+        if (added >= MAX_NEW) { stoppedEarly = true; break; }
         if (!d?.provider_ref) continue;
         const { xml, ...doc } = d;
-        const r = await rpc(req, 'gateway_inbound_add', { p_provider: provider, p_doc: doc, p_xml: xml || null, p_to_capture: true });
-        if (r?.new) added += 1;
+        try {
+          const r = await rpc(req, 'gateway_inbound_add', { p_provider: provider, p_doc: doc, p_xml: xml || null, p_to_capture: true });
+          if (r?.new) added += 1;
+        } catch (error) {
+          // The database refuses a document that doesn't name this company as the receiver (migration 3130):
+          // leave it out and carry on with the rest. Anything else is a real failure.
+          const message = String(error?.message || '');
+          if (/^This document is addressed to another company/.test(message)) notOurs += 1;
+          else if (/^This document does not say which company/.test(message)) {
+            unreadable += 1;
+            unreadableRefs.push(String(d.provider_ref));
+          } else if (/^This document could belong to more than one company/.test(message)) {
+            claimedTwice += 1;
+            claimedTwiceRefs.push(String(d.provider_ref));
+          } else throw error;
+        }
       }
-      if (overview?.settings) await rpc(req, 'gateway_inbound_mark', { p_since: started });
-      res.json({ provider, received: docs.length, added });
+      // References only, never contents, so Get-ly support can follow up.
+      if (unreadable) console.error('E-invoice inbound left out (names no receiver):', provider, unreadableRefs.slice(0, 50).join(','));
+      if (claimedTwice) console.error('E-invoice inbound left out (two companies claim the receiver id):', provider, claimedTwiceRefs.slice(0, 50).join(','));
+      if (docs.truncated) console.error('E-invoice inbound list cut short by the provider adapter:', provider, docs.length);
+      // Move the "fetched up to" mark unless the new-document limit stopped the loop early: then the next fetch carries
+      // on from the same window, skipping what is already filed. Nothing else holds the mark, because nothing else
+      // clears by fetching again (the adapters do not page yet, and a document two companies claim stays claimed
+      // until support fixes a tax number). Those cases are logged above and reported to the company below, and
+      // support can fetch the window again by moving the mark back.
+      const complete = !stoppedEarly;
+      if (overview?.settings && complete) await rpc(req, 'gateway_inbound_mark', { p_since: started });
+      res.json({ provider, received: docs.length, added, skipped: notOurs + unreadable + claimedTwice, unreadable, claimed_twice: claimedTwice, partial: Boolean(docs.truncated), complete });
     } catch (error) { reply(sendError, res, error); }
   });
 };

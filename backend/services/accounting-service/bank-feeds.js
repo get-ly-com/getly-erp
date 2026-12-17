@@ -69,7 +69,7 @@ module.exports = function bankFeeds(app, { ledger, sendError, UUID }) {
     try {
       const data = await plaid('/link/token/create', {
         user: { client_user_id: `${req.tenantId}` },
-        client_name: 'Get-ly',
+        client_name: 'ErpJoy',
         products: ['transactions'],
         country_codes: String(process.env.PLAID_COUNTRY_CODES || 'US,GB,CA').split(',').map((c) => c.trim()).filter(Boolean),
         language: 'en'

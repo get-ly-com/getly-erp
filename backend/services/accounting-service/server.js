@@ -3,6 +3,7 @@ require('dotenv').config();
 if (process.env.AI_ENABLED !== 'true') delete process.env.ANTHROPIC_API_KEY;
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
+const { svcClient } = require('./svc-client');
 const stripe = require('./stripe');
 
 const app = express();
@@ -168,17 +169,13 @@ const parseBillLines = (lineItems) => {
 const PAY_TOKEN = /^[0-9a-f]{64}$/;
 const PAYMENTS_NOT_READY = 'Online payments aren’t set up yet';
 
+// Public pay-link routes: the accounting key (SERVER_KEY_ACCOUNTING) through public.svc_call; no service-role key
 let payDb = null;
 const servicePayDb = () => {
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
-  if (!payDb) {
-    payDb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    }).schema('accounting');
-  }
+  if (!payDb) payDb = svcClient('SERVER_KEY_ACCOUNTING')?.schema('accounting') || null;
   return payDb;
 };
-const onlinePaymentsReady = () => Boolean(process.env.STRIPE_SECRET_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const onlinePaymentsReady = () => Boolean(process.env.STRIPE_SECRET_KEY && servicePayDb());
 
 // Only our own messages reach the customer, never database details
 const payReply = (res, error, fallback) => {

@@ -6,7 +6,7 @@ whether they worked. It is also an MCP server, so AI tools (Claude, ChatGPT, Cur
 connect to it.
 
 **The rule it never breaks: AI proposes, a human approves.** Nothing changes in the business until an
-owner or admin approves an idea in the Get-ly app. AI tools connected over MCP can read data, run
+owner or admin approves an idea in the ErpJoy app. AI tools connected over MCP can read data, run
 analysis and submit ideas, but they can never approve or carry them out. There is no approve tool.
 
 ## How it works
@@ -69,7 +69,7 @@ Approving advice just records the decision.
 |---|---|---|
 | brain-service | `SUPABASE_URL` | Supabase project URL |
 | | `SUPABASE_ANON_KEY` | For queries as the signed-in person (ideas, decisions) |
-| | `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SERVICE_KEY`) | For the Brain's own work. Only calls the `brain.*` and `integrations.*` functions granted to the service role |
+| | `SERVER_KEY_BRAIN` | For the Brain's own work, sent with the anon key through `public.svc_call` (migration 3214). Only runs the `brain.*` and `integrations.*` functions on the Brain's allow-list (`sysadmin.server_key_functions`). There is no service-role key |
 | | `GATEWAY_INTERNAL_URL` | Where approved actions are sent. Default `http://api-gateway.railway.internal:3000` in production, `http://localhost:3000` locally. Use the gateway's real private port |
 | | `ANTHROPIC_API_KEY` | Turns on the AI layer (optional; the rules work without it) |
 | | `BRAIN_MODEL` | Default `claude-sonnet-5-5` |
@@ -199,7 +199,7 @@ tools are `readOnlyHint: false` and `destructiveHint: false`. Nothing over MCP c
 - Prompt `weekly_business_review`: gathers the snapshot, forecast, to do list and open ideas, then writes 3 prioritised moves.
 - Prompt `decide_with_me` `{ proposal_id }`: walks through an idea's evidence, pros, cons and risks, then sends you to the app to decide.
 
-The server instructions tell every client that approvals happen in the Get-ly app, by an owner or admin.
+The server instructions tell every client that approvals happen in the ErpJoy app, by an owner or admin.
 
 ### Connecting AI tools
 
@@ -239,7 +239,7 @@ should add leads and contacts.
 
 ```sh
 npm install
-SUPABASE_URL=… SUPABASE_ANON_KEY=… SUPABASE_SERVICE_ROLE_KEY=… npm start
+SUPABASE_URL=… SUPABASE_ANON_KEY=… SERVER_KEY_BRAIN=… npm start
 curl -s -X POST localhost:3013/mcp \
   -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
   -H "Authorization: Bearer gk_..." \

@@ -9,7 +9,7 @@
 const { addDays, isoDay, formatMoney, round2, num } = require('./business');
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const APP_URL = () => (process.env.APP_URL || 'https://multi-saas-frontend.vercel.app').replace(/\/+$/, '');
+const APP_URL = () => (process.env.APP_URL || 'https://app.erpjoy.com').replace(/\/+$/, '');
 const gatewayUrl = () => (process.env.GATEWAY_INTERNAL_URL
   || `http://${process.env.NODE_ENV === 'production' ? 'api-gateway.railway.internal' : 'localhost'}:3000`).replace(/\/+$/, '');
 
@@ -73,7 +73,7 @@ const gateway = async (ctx, method, path, body) => {
       signal: AbortSignal.timeout(20000)
     });
   } catch (error) {
-    throw new Error(error?.name === 'TimeoutError' ? 'That took too long. Please try again.' : 'Get-ly couldn’t be reached. Please try again.');
+    throw new Error(error?.name === 'TimeoutError' ? 'That took too long. Please try again.' : 'ErpJoy couldn’t be reached. Please try again.');
   }
   const data = await response.json().catch(() => null);
   if (!response.ok) {

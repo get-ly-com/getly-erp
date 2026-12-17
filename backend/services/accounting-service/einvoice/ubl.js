@@ -139,6 +139,8 @@ function parseUbl(xml) {
   const pick = (re) => { const m = text.match(re); return m ? m[1].trim() : null; };
   const block = (tag) => pick(new RegExp(`<cac:${tag}>([\\s\\S]*?)</cac:${tag}>`));
   const supplier = block('AccountingSupplierParty') || '';
+  // Who the document is for: the database only files it when this names the receiving company (migration 3130)
+  const customer = block('AccountingCustomerParty') || '';
   const inner = (src, re) => { const m = src.match(re); return m ? m[1].trim() : null; };
   const lines = [...text.matchAll(/<cac:InvoiceLine>([\s\S]*?)<\/cac:InvoiceLine>/g)].map(([, l]) => ({
     description: inner(l, /<cbc:Name>([^<]*)<\/cbc:Name>/),
@@ -154,6 +156,8 @@ function parseUbl(xml) {
     supplier_name: inner(supplier, /<cbc:RegistrationName>([^<]*)</) || inner(supplier, /<cbc:Name>([^<]*)</),
     supplier_tax_id: inner(supplier, /<cbc:CompanyID[^>]*>([^<]*)</),
     sender_id: inner(supplier, /<cbc:EndpointID[^>]*>([^<]*)</),
+    receiver_tax_id: inner(customer, /<cbc:CompanyID[^>]*>([^<]*)</),
+    receiver_id: inner(customer, /<cbc:EndpointID[^>]*>([^<]*)</),
     total: Number(pick(/<cbc:PayableAmount[^>]*>([^<]*)</) || pick(/<cbc:TaxInclusiveAmount[^>]*>([^<]*)</) || 0),
     order_reference: pick(/<cac:OrderReference>\s*<cbc:ID>([^<]*)</),
     lines

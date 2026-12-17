@@ -1,11 +1,12 @@
 // Database access. Two kinds of client:
 //  - asUser(authorization): the signed-in person's own token, so the database checks who they are
 //    and what they may do (listing ideas, deciding on them).
-//  - service(): the service role, for the Brain's own work without a person (thinking, recording
-//    runs, the daily job, the MCP server). It only calls the brain.* and integrations.* functions
-//    the migration grants to the service role; it reads no business tables directly.
+//  - service(): the Brain's own key (SERVER_KEY_BRAIN), for its work without a person (thinking,
+//    recording runs, the daily job, the MCP server). It goes through public.svc_call, which only runs
+//    the brain.* and integrations.* functions on the Brain's allow-list (migration 3214). No service-role key.
 const { createClient } = require('@supabase/supabase-js');
 const { userError } = require('./business');
+const { svcClient } = require('./svc-client');
 
 // Node 20 has no built-in WebSocket, which supabase-js's realtime client needs at startup,
 // so hand it the ws package. Without this every Brain request fails.
@@ -13,15 +14,11 @@ const options = {
   auth: { persistSession: false, autoRefreshToken: false },
   realtime: { transport: require('ws') }
 };
-const serviceKey = () => process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || '';
-
 let serviceClient = null;
 const service = () => {
   if (!serviceClient) {
-    if (!process.env.SUPABASE_URL || !serviceKey()) {
-      throw userError('The Business Brain isn’t set up on this server yet.', 503);
-    }
-    serviceClient = createClient(process.env.SUPABASE_URL, serviceKey(), options);
+    serviceClient = svcClient('SERVER_KEY_BRAIN');
+    if (!serviceClient) throw userError('The Business Brain isn’t set up on this server yet.', 503);
   }
   return serviceClient;
 };
