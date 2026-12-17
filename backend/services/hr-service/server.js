@@ -648,6 +648,7 @@ require('./erisa-compliance')(app, { sendError, UUID });
 require('./talent-marketplace')(app, { sendError, UUID });
 require('./engagement-surveys')(app, { sendError, UUID });
 require('./interview-feedback')(app, { sendError, UUID });
+require('./coaching-feedback')(app, { sendError, UUID });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
