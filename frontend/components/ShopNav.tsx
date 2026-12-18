@@ -12,6 +12,7 @@ export const SECTIONS = [
   { name: 'Till setup by industry', path: '/dashboard/shop/pos-industry' },
   { name: 'Tickets and rentals', path: '/dashboard/shop/tickets' },
   { name: 'Orders', path: '/dashboard/shop/orders' },
+  { name: 'Draft orders', path: '/dashboard/shop/drafts' },
   { name: 'Returns', path: '/dashboard/shop/returns' },
   { name: 'Orders to check', path: '/dashboard/shop/order-checks' },
   { name: 'Customers', path: '/dashboard/shop/customers' },
