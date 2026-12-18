@@ -27,7 +27,7 @@ export const FORM_FIELDS: { key: FormField; label: string }[] = [
   { key: 'message', label: 'Message' }
 ];
 
-export type Audience = { source?: 'all' | 'contacts' | 'leads'; lifecycle?: string[]; tags?: string[]; active_days?: string; inactive_days?: string };
+export type Audience = { source?: 'all' | 'contacts' | 'leads'; lifecycle?: string[]; tags?: string[]; active_days?: string; inactive_days?: string; list_id?: string };
 
 export type Stats = {
   recipients: number; queued: number; sent: number; delivered: number; opened: number; clicked: number;

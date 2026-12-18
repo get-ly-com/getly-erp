@@ -2,7 +2,7 @@ import { ClipboardEvent, forwardRef, useEffect, useImperativeHandle, useRef } fr
 import { cleanHtml } from '@/components/DocsUi';
 import d from '@/styles/docs.module.css';
 
-// A small writing area for knowledge base pages: headings, bold, lists, quotes and links.
+// A small writing area for knowledge base pages: headings, bold, lists, to-dos, tables, code, quotes and links.
 // What it gives back is cleaned again before it is saved and when it is shown.
 
 export type EditorHandle = { html: () => string; focus: () => void };
@@ -16,6 +16,13 @@ const TOOLS: { label: string; title: string; run: () => void; style?: any }[] = 
   { label: '• List', title: 'Bulleted list', run: () => document.execCommand('insertUnorderedList') },
   { label: '1. List', title: 'Numbered list', run: () => document.execCommand('insertOrderedList') },
   { label: '“ Quote', title: 'Quote', run: () => document.execCommand('formatBlock', false, 'blockquote') },
+  { label: '☐ To-do', title: 'Checklist item', run: () => document.execCommand('insertHTML', false, '<ul><li>☐ </li></ul>') },
+  {
+    label: 'Table', title: 'Add a table', run: () => document.execCommand('insertHTML', false,
+      '<table><thead><tr><th>Heading</th><th>Heading</th><th>Heading</th></tr></thead><tbody><tr><td><br></td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td></tr></tbody></table><p><br></p>')
+  },
+  { label: '</>', title: 'Code block', run: () => document.execCommand('formatBlock', false, 'pre') },
+  { label: '—', title: 'Divider line', run: () => document.execCommand('insertHTML', false, '<hr><p><br></p>') },
   {
     label: 'Link', title: 'Add a link', run: () => {
       const url = window.prompt('Link address (starts with https://)');
