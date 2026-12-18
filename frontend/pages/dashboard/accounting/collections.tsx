@@ -376,6 +376,12 @@ function CreditTab({ data, onRefresh }: any) {
   return (
     <div className="card">
       <h3>Credit control settings</h3>
+      {!data.settings.block_over_limit && (
+        <p className="warning" role="status">
+          Credit limits are only shown as warnings. Turn on "Block orders and invoices over credit limit" so a customer
+          over their limit can't be sent a new invoice or order until they pay or you release the hold.
+        </p>
+      )}
       <table className={k.table}>
         <tbody>
           <tr>
@@ -387,7 +393,7 @@ function CreditTab({ data, onRefresh }: any) {
             <td>{data.settings.hold_days}</td>
           </tr>
           <tr>
-            <td>Block orders over limit</td>
+            <td>Block orders and invoices over limit</td>
             <td>{data.settings.block_over_limit ? 'Yes' : 'No'}</td>
           </tr>
           <tr>
@@ -527,7 +533,7 @@ function SettingsModal({ settings, onClose, onSave }: any) {
             checked={formData.block_over_limit || false}
             onChange={(e) => setFormData({ ...formData, block_over_limit: e.target.checked })}
           />
-          Block orders over credit limit
+          Block orders and invoices over credit limit
         </label>
       </div>
 

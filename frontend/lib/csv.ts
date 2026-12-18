@@ -8,9 +8,16 @@ const csvCell = (value: Cell) => {
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
-export const downloadCsv = (name: string, rows: Cell[][]) => {
-  const text = rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
-  const url = URL.createObjectURL(new Blob([`﻿${text}`], { type: 'text/csv;charset=utf-8' }));
+// Every CSV download passes the export guard (lib/exportGate.ts, migration 8660): it may hide columns, add a
+// watermark line, ask for the owner's approval or stop the export. With no rules set it only logs the export.
+// rows[0] is the header line. Loaded lazily so the parsing helpers below stay free of app imports (unit tests).
+export const downloadCsv = async (name: string, rows: Cell[][]) => {
+  const { guardExport, HIDDEN_CELL } = await import('./exportGate');
+  const guarded = await guardExport<Cell>(name, 'csv', [rows], () => HIDDEN_CELL);
+  if (!guarded) return;
+  const out = guarded.watermark ? [...guarded.sheets[0], [], [guarded.watermark]] : guarded.sheets[0];
+  const text = out.map((row) => row.map(csvCell).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([`\ufeff${text}`], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
@@ -19,6 +26,7 @@ export const downloadCsv = (name: string, rows: Cell[][]) => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  guarded.done();
 };
 
 // Handles quoted fields, including commas and line breaks inside them

@@ -332,3 +332,16 @@
 .reactionAdd { opacity: .7; }
 .reactionAdd:hover { opacity: 1; }
 @media (max-width: 720px) { .imageFile img { max-width: 100%; } }
+
+/* Remind me menu on a message */
+.remindBox { position: relative; display: inline-flex; }
+.remindMenu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; min-width: 190px;
+  padding: 6px; background: var(--surface, #fff); border: 1px solid var(--border, #e5e7eb); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+.remindMenu strong { padding: 6px 10px 4px; font-size: 12px; color: var(--muted, #6b7280); font-weight: 600; }
+.remindMenu button {
+  text-align: left; padding: 7px 10px; border: 0; border-radius: 6px; background: none; font: inherit; color: inherit; cursor: pointer;
+}
+.remindMenu button:hover, .remindMenu button:focus-visible { background: var(--hover, #f3f4f6); }

@@ -128,11 +128,17 @@ export function buildXlsx(sheets: XSheet[]): Uint8Array {
   return zip(files);
 }
 
-export function downloadXlsx(filename: string, sheets: XSheet[]) {
-  const blob = new Blob([buildXlsx(sheets) as unknown as BlobPart], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+// Passes the export guard first (lib/exportGate.ts, migration 8660), like downloadCsv
+export async function downloadXlsx(filename: string, sheets: XSheet[]) {
+  const { guardExport, HIDDEN_CELL } = await import('./exportGate');
+  const guarded = await guardExport<XCell>(filename, 'xlsx', sheets.map((s) => s.rows), () => HIDDEN_CELL);
+  if (!guarded) return;
+  const out = sheets.map((s, i) => ({ ...s, rows: guarded.watermark ? [...guarded.sheets[i], [], [guarded.watermark]] : guarded.sheets[i] }));
+  const blob = new Blob([buildXlsx(out) as unknown as BlobPart], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = filename.endsWith('.xlsx') ? filename : `${filename}.xlsx`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
+  guarded.done();
 }
