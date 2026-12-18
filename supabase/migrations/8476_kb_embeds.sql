@@ -249,10 +249,10 @@ returns jsonb language plpgsql stable security definer set search_path to '' as 
 declare v_q text := '%' || replace(replace(replace(left(coalesce(btrim(p_q), ''), 80), '\', '\\'), '%', '\%'), '_', '\_') || '%'; v jsonb;
 begin
   perform docs.require_member(p_tenant);
-  if not case p_type when 'customer' then docs.kb_embed_can(p_tenant, 'accounting') when 'supplier' then docs.kb_embed_can(p_tenant, 'accounting')
+  if not (case p_type when 'customer' then docs.kb_embed_can(p_tenant, 'accounting') when 'supplier' then docs.kb_embed_can(p_tenant, 'accounting')
       when 'item' then docs.kb_embed_can(p_tenant, 'inventory') when 'project' then docs.kb_embed_can(p_tenant, 'projects')
       when 'employee' then docs.kb_embed_can(p_tenant, 'hr', 'people') when 'department' then docs.kb_embed_can(p_tenant, 'hr', 'people')
-      else false end then
+      else false end) then
     raise exception 'You don''t have access to this';
   end if;
   select coalesce(jsonb_agg(x), '[]'::jsonb) into v from (
