@@ -18,6 +18,7 @@ export const SECTIONS = [
   { name: 'Staff requests', path: '/dashboard/hr/requests' },
   { name: 'Staff documents', path: '/dashboard/hr/documents' },
   { name: 'Staff surveys', path: '/dashboard/hr/surveys' },
+  { name: 'Pulse', path: '/dashboard/hr/pulse' },
   { name: 'Guarding', path: '/dashboard/hr/security' },
   { name: 'Expenses', path: '/dashboard/hr/expenses' },
   { name: 'Benefits checks', path: '/dashboard/hr/benefits-checks' },
