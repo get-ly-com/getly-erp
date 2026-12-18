@@ -27,7 +27,8 @@ export type Channel = {
   archived: boolean; created_by: string; created_at: string; last_message_at: string | null; last_message_id: number | null;
   my_role: string; muted: boolean; last_read_id: number; member_count: number; member_ids: string[]; unread: number; mentions: number;
 };
-export type Person = { user_id: string; name: string; email: string; role: string; presence: string; last_seen_at: string | null; dnd: boolean };
+export type Person = { user_id: string; name: string; email: string; role: string; presence: string; last_seen_at: string | null; dnd: boolean;
+  status_text?: string | null; status_emoji?: string | null; status_until?: string | null };
 export type Home = { me: string; role: string; seq: number; channels: Channel[]; people: Person[]; settings: any };
 
 // Shapes the shared icon set doesn't have yet. Same 24 grid and stroke as components/Icon.

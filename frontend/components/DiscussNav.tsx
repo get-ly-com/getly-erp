@@ -8,6 +8,7 @@ import { rpc } from '@/lib/db';
 
 export const SECTIONS = [
   { name: 'Channels', path: '/dashboard/discuss' },
+  { name: 'Activity', path: '/dashboard/discuss/activity' },
   { name: 'Mentions', path: '/dashboard/discuss/mentions' },
   { name: 'Search messages', path: '/dashboard/discuss/search' },
   { name: 'People', path: '/dashboard/discuss/people' }
@@ -30,7 +31,7 @@ export default function DiscussNav() {
     savedAvailable().then((ok) => { if (live && ok) setWithSaved(true); });
     return () => { live = false; };
   }, []);
-  const sections = withSaved ? [SECTIONS[0], SECTIONS[1], SAVED, ...SECTIONS.slice(2)] : SECTIONS;
+  const sections = withSaved ? [SECTIONS[0], SECTIONS[1], SECTIONS[2], SAVED, ...SECTIONS.slice(3)] : SECTIONS;
   return (
     <nav className="subnav">
       {sections.map(({ name, path }) => (
