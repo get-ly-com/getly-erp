@@ -1,4 +1,4 @@
--- 8680: Access reviews, finished.
+-- 8685: Access reviews, finished.
 --
 -- Fixes: "Revoke" in a review removed custom roles but left the base role, so a revoked admin stayed an admin.
 -- Now a revoke also drops the base role to viewer (an owner is never revoked here; only an owner can revoke an admin).
