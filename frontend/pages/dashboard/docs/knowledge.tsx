@@ -532,7 +532,7 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
   // Saved drafts (8472)
   const live = useRef({ title, icon });
   live.current = { title, icon };
-  const draft = useKbDraft(page?.id || 'new', page?.version ?? null, { title: page?.title || '', icon: page?.icon || startIcon || '', body_html: body || '' },
+  const draft = useKbDraft(page?.id || (parentId ? `new:${parentId}` : 'new'), page?.version ?? null, { title: page?.title || '', icon: page?.icon || startIcon || '', body_html: body || '' },
     useCallback(() => ({ ...live.current, body_html: editor.current?.html() || '' }), []));
   useEffect(() => { draft.changed(); }, [title, icon]);
   const cancel = async () => {

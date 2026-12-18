@@ -41,7 +41,7 @@ create policy kb_images_upload on storage.objects for insert to authenticated
 create table if not exists docs.kb_drafts (
   tenant_id uuid not null references public.tenants(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade,
-  draft_key text not null check (draft_key ~ '^(new|[0-9a-f-]{36})$'),
+  draft_key text not null check (draft_key ~ '^(new(:[0-9a-f-]{36})?|[0-9a-f-]{36})$'),
   page_id uuid references docs.kb_pages(id) on delete cascade,
   base_version integer,
   title text not null default '' check (length(title) <= 200),
@@ -63,7 +63,7 @@ declare v_page docs.kb_pages;
 begin
   perform docs.require_editor(p_tenant);
   if p_key is null or p_key !~ '^(new|[0-9a-f-]{36})$' then raise exception 'That draft was not found'; end if;
-  if p_key = 'new' then return null; end if;
+  if p_key ~ '^new(:[0-9a-f-]{36})?$' then return null; end if;
   v_page := docs.kb_readable(p_tenant, p_key::uuid);
   return v_page.id;
 end;
