@@ -18,7 +18,9 @@ export default function ShopWholesale() {
   return <AppShell><WholesaleApp /></AppShell>;
 }
 
-type List = { id: string; name: string; group_id: string; group: string; percent: number; min_subtotal: number | null; active: boolean; members: number; with_email: number; orders: number; saved: number };
+type Price = { item_id: string; name: string; sku: string | null; price: number; shop_price: number | null };
+type List = { id: string; name: string; group_id: string; group: string; percent: number; min_subtotal: number | null; active: boolean; members: number; with_email: number; orders: number; saved: number; prices: Price[] };
+type Product = { item_id: string; name: string; sku: string | null; price: number; online: boolean; variant_count: number };
 type Group = { id: string; name: string; members: number };
 
 function WholesaleApp() {
@@ -28,11 +30,14 @@ function WholesaleApp() {
   const [currency, setCurrency] = useState('USD');
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<List | 'new' | null>(null);
+  const [pricing, setPricing] = useState<List | null>(null);
+  const [products, setProducts] = useState<Product[]>([]);
 
   const load = useCallback(async () => {
     try {
-      const [d, settings] = await Promise.all([rpc('commerce', 'list_wholesale'), rpc('commerce', 'get_settings').catch(() => null)]);
+      const [d, settings, items] = await Promise.all([rpc('commerce', 'list_wholesale'), rpc('commerce', 'get_settings').catch(() => null), rpc('commerce', 'list_products').catch(() => [])]);
       setData(d);
+      setProducts(items || []);
       if (settings?.currency) setCurrency(settings.currency);
       setError('');
     } catch (err: any) {
@@ -45,7 +50,7 @@ function WholesaleApp() {
     <div className="page-head">
       <div>
         <h1>Wholesale</h1>
-        <p className="muted">Give trade customers their own prices. Pick a customer group and a discount. Only that group’s emails can use it, and signed-in trade customers get it at checkout without a code.</p>
+        <p className="muted">Give trade customers their own prices. Pick a customer group, then set a trade price per product, a percent off everything else, or both. Trade customers sign in to their shop account and get their prices at checkout.</p>
       </div>
       {canEdit && data && data.groups.length > 0 && <button type="button" className="primary" onClick={() => setEditing('new')}>New price list</button>}
     </div>
@@ -65,12 +70,13 @@ function WholesaleApp() {
         ) : (
           <div className={`table-wrap ${s.hide3}`}>
             <table>
-              <thead><tr><th>Price list</th><th className="num">Discount</th><th>Who</th><th className="num">Orders</th><th className="num">Given</th><th /></tr></thead>
+              <thead><tr><th>Price list</th><th className="num">Off everything else</th><th className="num">Product prices</th><th>Who</th><th className="num">Orders</th><th className="num">Given</th><th /></tr></thead>
               <tbody>
                 {data.lists.map((w) => (
                   <tr key={w.id}>
                     <td><strong>{w.name}</strong>{!w.active && <> <span className="badge">Off</span></>}{w.min_subtotal ? <div className="muted small">Orders of {amount(w.min_subtotal, currency)} or more</div> : null}</td>
-                    <td className="num">{Number(w.percent)}%</td>
+                    <td className="num">{Number(w.percent) > 0 ? `${Number(w.percent)}%` : '—'}</td>
+                    <td className="num">{canEdit ? <button type="button" className="small" onClick={() => setPricing(w)}>{w.prices.length ? `${w.prices.length} products` : 'Set prices'}</button> : w.prices.length}</td>
                     <td>{w.group}<div className="muted small">{w.members} customers{w.with_email < w.members ? `, ${w.members - w.with_email} with no email (can’t use it)` : ''}</div>
                       {w.active && w.with_email === 0 && <div className="small"><span className="badge due">Not working yet</span> no one in the group has an email</div>}</td>
                     <td className="num">{w.orders}</td>
@@ -86,6 +92,8 @@ function WholesaleApp() {
       </section>
       {editing && <WholesaleForm list={editing === 'new' ? null : editing} groups={data.groups} currency={currency}
         onClose={() => setEditing(null)} onSaved={(d) => { setData(d); setEditing(null); }} />}
+      {pricing && <PriceEditor list={pricing} products={products} currency={currency}
+        onClose={() => setPricing(null)} onSaved={(d) => { setData(d); setPricing(null); }} />}
     </div>
   );
 }
@@ -134,17 +142,81 @@ function WholesaleForm({ list, groups, currency, onClose, onSaved }: {
               {groups.map((g) => <option key={g.id} value={g.id}>{g.name} ({g.members})</option>)}
             </select>
           </label>
-          <label>Discount (%)<input required type="number" min="0.01" max="90" step="0.01" value={form.percent} onChange={(e) => setForm({ ...form, percent: e.target.value })} /></label>
+           <label>Off everything else (%)<input required type="number" min="0" max="90" step="0.01" value={form.percent} onChange={(e) => setForm({ ...form, percent: e.target.value })} /></label>
           <label>Minimum order ({currency})<input type="number" min="0" step="0.01" value={form.min_subtotal} onChange={(e) => setForm({ ...form, min_subtotal: e.target.value })} placeholder="No minimum" /></label>
           <label className="check" style={{ gridColumn: '1 / -1' }}><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> On</label>
         </div>
-        <p className="muted small">The discount comes off every product at the shop price. It does not add to other discount codes.</p>
+        <p className="muted small">This comes off every product at the shop price, except products with their own trade price (set those with Product prices). Use 0% for product prices only. It does not add to other discount codes.</p>
         {problem && <ErrorNotice message={problem} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Save</button>
           {list && <button type="button" className="danger" disabled={busy} onClick={remove}>Remove</button>}
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
+      </form>
+    </Modal>
+  );
+}
+
+function PriceEditor({ list, products, currency, onClose, onSaved }: {
+  list: List; products: Product[]; currency: string; onClose: () => void; onSaved: (d: { lists: List[]; groups: Group[] }) => void;
+}) {
+  const [rows, setRows] = useState(list.prices.map((p) => ({ item_id: p.item_id, name: p.name, shop: p.shop_price, price: String(p.price) })));
+  const [pick, setPick] = useState('');
+  const [problem, setProblem] = useState('');
+  const { busy, run } = useSubmit();
+  const choices = products.filter((p) => p.online && !p.variant_count && !rows.some((r) => r.item_id === p.item_id));
+  const add = () => {
+    const p = products.find((x) => x.item_id === pick);
+    if (!p) return;
+    setRows([...rows, { item_id: p.item_id, name: p.name, shop: Number(p.price), price: '' }]);
+    setPick('');
+  };
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    return run(async () => {
+      setProblem('');
+      try {
+        const d = await rpc('commerce', 'save_wholesale_prices', { p_list: list.id, p_prices: rows.map((r) => ({ item_id: r.item_id, price: Number(r.price) })) });
+        toast.success('Trade prices saved', { detail: `${rows.length} products on ${list.name}` });
+        onSaved(d);
+      } catch (err: any) {
+        setProblem(err.message);
+      }
+    });
+  };
+  return (
+    <Modal title={`Product prices: ${list.name}`} onClose={onClose}>
+      <form onSubmit={submit}>
+        <p className="muted small" style={{ marginTop: 0 }}>{list.group} pays these prices instead of the shop price. A trade price above the shop price is ignored, so a sale never costs them more.</p>
+        {rows.length === 0 ? <p className="muted">No product prices yet.</p> : (
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Product</th><th className="num">Shop price</th><th className="num">Trade price ({currency})</th><th /></tr></thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.item_id}>
+                    <td>{r.name}</td>
+                    <td className="num">{r.shop == null ? '—' : amount(r.shop, currency)}</td>
+                    <td className="num"><input required type="number" min="0" step="0.01" style={{ width: 110 }} aria-label={`Trade price for ${r.name}`} value={r.price}
+                      onChange={(e) => setRows(rows.map((x) => (x.item_id === r.item_id ? { ...x, price: e.target.value } : x)))} />
+                      {r.shop != null && r.price !== '' && Number(r.price) < r.shop && <div className="muted small">{Math.round((1 - Number(r.price) / r.shop) * 100)}% off</div>}</td>
+                    <td><button type="button" className="small" onClick={() => setRows(rows.filter((x) => x.item_id !== r.item_id))}>Remove</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <div className="row-actions" style={{ margin: '8px 0' }}>
+          <select value={pick} onChange={(e) => setPick(e.target.value)} aria-label="Product to add">
+            <option value="">Choose a product…</option>
+            {choices.map((p) => <option key={p.item_id} value={p.item_id}>{p.name}{p.sku ? ` (${p.sku})` : ''} · {amount(p.price, currency)}</option>)}
+          </select>
+          <button type="button" onClick={add} disabled={!pick}>Add</button>
+        </div>
+        {problem && <ErrorNotice message={problem} />}
+        <div className="form-actions"><button className="primary" disabled={busy}>Save prices</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
   );
