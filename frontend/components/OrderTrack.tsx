@@ -13,10 +13,71 @@ export type TrackedOrder = {
   payment_method: string; currency: string; subtotal: number; discount: number; shipping: number; tax: number; total: number; refunded: number;
   to_pay: number; pickup: boolean; collect: { token: string; status: string; store: string | null; slot_start: string | null; slot_end: string | null } | null;
   city: string | null; country: string | null; tracking: string | null;
-  shipments: { courier: string | null; awb: string; status: string; created_at: string; delivered_at: string | null }[];
+  shipments: TrackedShipment[];
   bank_details: string | null; pay_token: string | null;
   items: { name: string; quantity: number; returned: number; total: number }[];
 };
+
+const when = (value: string | null) => (value ? new Date(value).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+
+// One parcel. stage/expected_date/tracking_link/events come from migration 6972; older data may not have them.
+export type ShipmentStage = 'booked' | 'picked_up' | 'in_transit' | 'out_for_delivery' | 'failed' | 'delivered' | 'returned' | 'cancelled';
+export type TrackedShipment = {
+  courier: string | null; awb: string; status: string; created_at: string; delivered_at: string | null;
+  stage?: ShipmentStage; expected_date?: string | null; fail_reason?: string | null; tracking_link?: string | null;
+  events?: { stage: ShipmentStage; note: string | null; location: string | null; at: string }[];
+};
+
+export const STAGE_LABEL: Record<ShipmentStage, string> = {
+  booked: 'Label made',
+  picked_up: 'Picked up by the courier',
+  in_transit: 'On the way',
+  out_for_delivery: 'Out for delivery',
+  failed: 'Delivery attempt failed',
+  delivered: 'Delivered',
+  returned: 'Returned to the shop',
+  cancelled: 'Cancelled'
+};
+
+const dayLabel = (value: string) =>
+  new Date(`${value}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+
+// Only https links the shop saved; anything else is not shown as a link.
+const safeLink = (value: string | null | undefined) => (value && /^https:\/\/[^\s<>"]+$/.test(value) ? value : null);
+
+function ShipmentCard({ x }: { x: TrackedShipment }) {
+  const stage: ShipmentStage = x.stage || (x.delivered_at ? 'delivered' : (x.status as ShipmentStage));
+  const open = x.status === 'booked';
+  const events = [...(x.events || [])].reverse();
+  const link = safeLink(x.tracking_link);
+  return (
+    <div className="stack" style={{ gap: 8, borderTop: '1px solid var(--border)', paddingTop: 12 }}>
+      <p style={{ margin: 0 }}>
+        <strong>{STAGE_LABEL[stage] || 'On the way'}</strong>
+        <span className="muted small"> · {x.courier || 'Courier'} · tracking number {x.awb}</span>
+      </p>
+      {open && stage === 'failed' && (
+        <p className="small" style={{ margin: 0 }}>
+          <Icon name="info" size={14} /> The courier couldn’t deliver{x.fail_reason ? `: ${x.fail_reason}` : ''}. They usually try again; if not, contact the shop below.
+        </p>
+      )}
+      {open && x.expected_date && (
+        <p className="small" style={{ margin: 0 }}>Expected by <strong>{dayLabel(x.expected_date)}</strong></p>
+      )}
+      {link && <div><a className="button" href={link} target="_blank" rel="noopener noreferrer nofollow">Track on the courier’s site</a></div>}
+      {events.length > 1 && (
+        <ol className="small" style={{ margin: 0, paddingLeft: 18 }} aria-label="Delivery updates">
+          {events.map((e, n) => (
+            <li key={`${e.stage}-${e.at}-${n}`} style={{ marginBottom: 4 }}>
+              <strong>{STAGE_LABEL[e.stage] || e.stage}</strong> <span className="muted">· {when(e.at)}{e.location ? ` · ${e.location}` : ''}</span>
+              {e.note && <div className="muted">{e.note}</div>}
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
 
 const HEADLINE: Record<TrackedOrder['status'], string> = {
   new: 'We have your order',
@@ -27,7 +88,6 @@ const HEADLINE: Record<TrackedOrder['status'], string> = {
   refunded: 'This order was refunded'
 };
 
-const when = (value: string | null) => (value ? new Date(value).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
 
 export default function OrderTrack({ order }: { order: TrackedOrder }) {
   const pickup = order.pickup;
@@ -62,9 +122,7 @@ export default function OrderTrack({ order }: { order: TrackedOrder }) {
           ))}
         </ol>
         {order.tracking && <p style={{ margin: 0 }}><strong>Tracking:</strong> {order.tracking}</p>}
-        {order.shipments.map((x) => (
-          <p key={x.awb} className="small" style={{ margin: 0 }}>{x.courier || 'Courier'} · tracking number <strong>{x.awb}</strong>{x.delivered_at ? ` · delivered ${when(x.delivered_at)}` : x.status === 'returned' ? ' · returned to the shop' : ''}</p>
-        ))}
+        {order.shipments.map((x) => <ShipmentCard key={x.awb} x={x} />)}
         {order.collect && (
           <p style={{ margin: 0 }}>
             {order.collect.store ? <>Collect from <strong>{order.collect.store}</strong></> : 'Collect from the shop'}

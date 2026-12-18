@@ -1,3 +1,4 @@
+import { AiGuardBlocked, guardRequest, unmaskDeep } from '@/lib/aiGuard';
 import { usageLimitMessage, aiKey } from '@/lib/claude';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, limit, limitShared, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
@@ -45,6 +46,10 @@ const SYSTEM = (site: string, name: string, hints: string, known: string[]) => [
 async function ask(body: Record<string, any>, model: string) {
   const key = aiKey();
   if (!key) throw new RouteError('Research isn’t switched on for this server yet', 503);
+  // AI guard (8610): same injection check and personal data masking as every other model call
+  const g = guardRequest(body);
+  if (g.verdict === 'block') throw new RouteError(new AiGuardBlocked(g.findings).message, 422);
+  body = g.body;
   const fb = FALLBACK.test(model);
   const betas = [...(basic(model) ? ['web-fetch-2025-09-10'] : []), ...(fb ? ['server-side-fallback-2026-07-01'] : [])];
   const r = await fetch('https://api.anthropic.com/v1/messages', {
@@ -66,7 +71,7 @@ async function ask(body: Record<string, any>, model: string) {
     if (r.status === 401 || r.status === 403) throw new RouteError('Research can’t sign in to Claude: the API key on this server needs replacing. Skip this step for now.', 503);
     throw new RouteError(r.status === 429 ? 'Claude is busy right now. Try again in a minute.' : 'Research didn’t get an answer. Try again.', 502);
   }
-  return json;
+  return unmaskDeep(json, g.vault);
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {

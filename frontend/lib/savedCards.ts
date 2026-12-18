@@ -51,6 +51,9 @@ async function stripe(secret: string, method: 'GET' | 'POST', path: string, body
   }
 }
 
+// Read-only Stripe call with the company's own key (gateway events are fetched back from Stripe, never trusted from the request)
+export const stripeGet = (secret: string, path: string) => stripe(secret, 'GET', path);
+
 const fail = (r: { status: number; json: any }) => {
   if (r.status === 401 || r.status === 403) return new RouteError('Stripe refused the company’s key. Check it in Shop settings.', 502);
   return new RouteError(`Stripe said: ${String(r.json?.error?.message || `error ${r.status}`).slice(0, 200)}`, 502);
@@ -61,6 +64,7 @@ const email = (value: unknown) => (typeof value === 'string' && /^[^\s@]+@[^\s@]
 // A Stripe Checkout page in setup mode that shows the consent wording above the button
 export async function startCardSetup(secret: string, input: {
   customer_ref: string | null; name: string; email: string | null; consent: string; success_url: string; cancel_url: string; booking: string;
+  purpose?: string;
 }) {
   let customer = input.customer_ref;
   if (!customer) {
@@ -78,7 +82,7 @@ export async function startCardSetup(secret: string, input: {
     cancel_url: input.cancel_url,
     'custom_text[submit][message]': input.consent.slice(0, 1200),
     'setup_intent_data[metadata][getly_booking]': input.booking,
-    'setup_intent_data[description]': 'Card saved for no-show and late cancellation fees'
+    'setup_intent_data[description]': (input.purpose || 'Card saved for no-show and late cancellation fees').slice(0, 200)
   });
   if (!session.ok || !session.json?.id || !session.json?.url) throw fail(session);
   return { session: String(session.json.id), url: String(session.json.url), customer };
@@ -135,7 +139,7 @@ export const stripeSaver: CardSaver = {
       customer_ref: input.customer_ref, name: input.name, email: input.email, consent: input.consent,
       // Stripe fills in its own session id
       success_url: input.return_url.replace(input.setup_id, '{CHECKOUT_SESSION_ID}'),
-      cancel_url: input.cancel_url, booking: input.booking
+      cancel_url: input.cancel_url, booking: input.booking, purpose: input.purpose
     });
     return { session: s.session, provider_ref: null, url: s.url, customer: s.customer };
   },

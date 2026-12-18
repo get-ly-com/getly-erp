@@ -114,3 +114,39 @@
 
 /* Email builder canvas */
 .canvas { min-height: 320px; border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-3); background: var(--sunken); display: grid; gap: var(--s-2); align-content: start; }
+
+/* calendar */
+.calLabel { min-width: 10ch; }
+.calViews { display: inline-flex; gap: 4px; margin-left: auto; }
+.calLegend { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-2) 0; }
+.calLegend label { cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+.calGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.calHead { padding: 4px 6px; font-size: var(--text-sm); font-weight: 600; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--sunken); }
+.calDay { min-height: 96px; padding: 4px; display: flex; flex-direction: column; gap: 3px; min-width: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.calWeek { min-height: 260px; }
+.calOut { opacity: 0.5; }
+.calToday .calNum { color: var(--accent); font-weight: 700; }
+.calNum { font-size: var(--text-sm); }
+.calBlackout { background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(127, 127, 127, 0.1) 8px 16px); }
+.calBlackoutNote { font-size: 12px; color: var(--muted); font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calItem { display: block; font-size: 12px; line-height: 1.3; padding: 2px 6px; border-radius: 4px; border-left: 3px solid var(--ch, var(--accent)); background: color-mix(in srgb, var(--ch, var(--accent)) 12%, transparent); color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calItem:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calClash { box-shadow: inset 0 0 0 1px #d97706; font-weight: 600; }
+.calList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.calList li { display: grid; gap: 4px; }
+.calRow { display: grid; gap: 2px; }
+.calRow .calItem { white-space: normal; font-size: var(--text-sm); min-height: 32px; display: flex; align-items: center; }
+.ch_email { --ch: #2563eb; }
+.ch_sms { --ch: #16a34a; }
+.ch_whatsapp { --ch: #059669; }
+.ch_mms { --ch: #0d9488; }
+.ch_push { --ch: #9333ea; }
+.ch_journey { --ch: #64748b; }
+.ch_social { --ch: #db2777; }
+.ch_blog { --ch: #ca8a04; }
+.ch_event { --ch: #ea580c; }
+.ch_page { --ch: #0891b2; }
+@media (max-width: 640px) {
+  .calViews { margin-left: 0; }
+  .calViews button { min-height: 44px; }
+}

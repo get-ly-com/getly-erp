@@ -389,14 +389,57 @@ function Lightbox({ photos, start, alt, onClose }: { photos: string[]; start: nu
 
 // ------------------------------------------------------------------ reviews on the product page
 
-export type ReviewRow = { id: string; rating: number; title: string | null; body: string | null; author: string; verified: boolean; reply: string | null; created_at: string };
+export type ReviewRow = { id: string; rating: number; title: string | null; body: string | null; author: string; verified: boolean; reply: string | null; created_at: string; helpful?: number };
+export type ReviewSummary = { average: number; count: number; stars?: Record<string, number> };
 
-export function ReviewsBlock({ summary, list }: { summary?: { average: number; count: number }; list: ReviewRow[] }) {
+const REVIEW_SORTS = [['new', 'Newest'], ['high', 'Highest rated'], ['low', 'Lowest rated'], ['helpful', 'Most helpful']] as const;
+type ReviewSort = typeof REVIEW_SORTS[number][0];
+const sortReviews = (list: ReviewRow[], by: ReviewSort) => [...list].sort((a, b) =>
+  by === 'high' ? b.rating - a.rating : by === 'low' ? a.rating - b.rating : by === 'helpful' ? (b.helpful || 0) - (a.helpful || 0) : 0);
+
+// One vote per browser: a random id kept in this browser, never tied to the shopper
+const VOTER_KEY = 'erpjoy-review-voter';
+const voterId = () => {
+  try {
+    let id = localStorage.getItem(VOTER_KEY);
+    if (!id || !/^[A-Za-z0-9-]{16,64}$/.test(id)) { id = crypto.randomUUID(); localStorage.setItem(VOTER_KEY, id); }
+    return id;
+  } catch { return crypto.randomUUID(); }
+};
+const VOTED_KEY = 'erpjoy-review-voted';
+const votedSet = (): string[] => { try { return JSON.parse(localStorage.getItem(VOTED_KEY) || '[]'); } catch { return []; } };
+
+function HelpfulButton({ review, onHelpful }: { review: ReviewRow; onHelpful: (id: string, voter: string) => Promise<number> }) {
+  const [count, setCount] = useState(review.helpful || 0);
+  const [voted, setVoted] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { setVoted(votedSet().includes(review.id)); }, [review.id]);
+  const vote = async () => {
+    if (voted || busy) return;
+    setBusy(true);
+    try {
+      setCount(await onHelpful(review.id, voterId()));
+      setVoted(true);
+      try { localStorage.setItem(VOTED_KEY, JSON.stringify([...votedSet(), review.id].slice(-500))); } catch { /* private mode */ }
+    } catch { /* leave the button as it was */ }
+    setBusy(false);
+  };
+  return (
+    <button type="button" className={c.helpful} onClick={vote} disabled={voted || busy} aria-pressed={voted}>
+      {voted ? 'Thanks for your vote' : 'Helpful'}{count > 0 && ` (${count})`}
+    </button>
+  );
+}
+
+export function ReviewsBlock({ summary, list, onHelpful }: { summary?: ReviewSummary; list: ReviewRow[]; onHelpful?: (id: string, voter: string) => Promise<number> }) {
   const [all, setAll] = useState(false);
   const [stars, setStars] = useState(0);
+  const [sort, setSort] = useState<ReviewSort>('new');
   const total = summary?.count || 0;
-  const dist = [5, 4, 3, 2, 1].map((k) => ({ k, n: list.filter((r) => Math.round(r.rating) === k).length }));
-  const shown = list.filter((r) => !stars || Math.round(r.rating) === stars);
+  // Exact counts across every published review when the shop sends them; else count what is loaded
+  const dist = [5, 4, 3, 2, 1].map((k) => ({ k, n: summary?.stars ? Number(summary.stars[String(k)] || 0) : list.filter((r) => Math.round(r.rating) === k).length }));
+  const distTotal = dist.reduce((sum, d) => sum + d.n, 0);
+  const shown = sortReviews(list.filter((r) => !stars || Math.round(r.rating) === stars), sort);
   return (
     <section className={c.reviews} id="reviews" aria-labelledby="reviews-title">
       <h2 id="reviews-title">Reviews</h2>
@@ -418,25 +461,36 @@ export function ReviewsBlock({ summary, list }: { summary?: { average: number; c
                   <button type="button" onClick={() => setStars(stars === d.k ? 0 : d.k)} aria-pressed={stars === d.k} disabled={!d.n}
                     aria-label={`${d.k} stars: ${d.n} ${d.n === 1 ? 'review' : 'reviews'}${stars === d.k ? '. Showing only these' : ''}`}>
                     <span>{d.k}★</span>
-                    <span className={c.track}><span style={{ width: `${list.length ? (d.n / list.length) * 100 : 0}%` }} /></span>
+                    <span className={c.track}><span style={{ width: `${distTotal ? (d.n / distTotal) * 100 : 0}%` }} /></span>
                     <span>{d.n}</span>
                   </button>
                 </li>
               ))}
             </ul>
           </div>
-          <ul className={c.reviewList}>
-            {(all ? shown : shown.slice(0, 4)).map((r) => (
-              <li key={r.id}>
-                <div className={c.reviewTop}><Stars value={r.rating} /><time>{new Date(r.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</time></div>
-                {r.title && <h3>{r.title}</h3>}
-                {r.body && <p>{r.body}</p>}
-                <p className={c.reviewBy}>{r.author}{r.verified && <span className={c.verified}><Icon name="check" size={12} />Verified buyer</span>}</p>
-                {r.reply && <p className={c.reply}><strong>The shop replied:</strong> {r.reply}</p>}
-              </li>
-            ))}
-            {shown.length > 4 && <li className={c.moreRow}><button type="button" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${shown.length} reviews`}</button></li>}
-          </ul>
+          <div>
+            {list.length > 1 && (
+              <label className={c.reviewSort}>Sort by{' '}
+                <select value={sort} onChange={(e) => setSort(e.target.value as ReviewSort)}>
+                  {REVIEW_SORTS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                </select>
+              </label>
+            )}
+            <ul className={c.reviewList}>
+              {stars > 0 && !shown.length && <li className="muted">The newest reviews loaded here have no {stars}-star ones.</li>}
+              {(all ? shown : shown.slice(0, 4)).map((r) => (
+                <li key={r.id}>
+                  <div className={c.reviewTop}><Stars value={r.rating} /><time>{new Date(r.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</time></div>
+                  {r.title && <h3>{r.title}</h3>}
+                  {r.body && <p>{r.body}</p>}
+                  <p className={c.reviewBy}>{r.author}{r.verified && <span className={c.verified}><Icon name="check" size={12} />Verified buyer</span>}</p>
+                  {r.reply && <p className={c.reply}><strong>The shop replied:</strong> {r.reply}</p>}
+                  {onHelpful && <HelpfulButton review={r} onHelpful={onHelpful} />}
+                </li>
+              ))}
+              {shown.length > 4 && <li className={c.moreRow}><button type="button" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${shown.length} reviews`}</button></li>}
+            </ul>
+          </div>
         </div>
       )}
     </section>

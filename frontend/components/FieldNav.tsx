@@ -25,6 +25,8 @@ export const SECTIONS = [
   { name: 'Aircraft', path: '/dashboard/field/aircraft' },
   { name: 'Aircraft tools', path: '/dashboard/field/aircraft-tools' },
   { name: 'Agreements', path: '/dashboard/field/agreements' },
+  { name: 'Service plans', path: '/dashboard/field/plans' },
+  { name: 'Certificates', path: '/dashboard/field/certificates' },
   { name: 'Workshop', path: '/dashboard/field/workshop' },
   { name: 'Repair orders', path: '/dashboard/field/repair-orders' },
   { name: 'Car sales', path: '/dashboard/field/dealer' },

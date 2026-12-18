@@ -86,7 +86,7 @@ function MatchingApp() {
             {!data.receiving_on ? 'Holds start once you record your first delivery under Goods in.'
               : tol.hold_bills ? 'A bill that doesn\'t match is held: it can\'t be approved until an owner or admin releases it with a reason.'
                 : 'Holding is turned off, so mismatches are shown but bills can still be approved.'}
-            {' '}Change the tolerances under Purchase requests, Approval rules.
+            {' '}Change the tolerances under Purchase requests, Buying rules.
           </p>
         </div>
       )}

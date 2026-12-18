@@ -17,7 +17,7 @@ export type Reaction = { emoji: string; count: number; users: string[]; mine: bo
 export type Message = {
   id: number; channel_id: string; parent_id: number | null; user_id: string | null; kind: 'text' | 'system' | string;
   body: string; attachments: any[]; mentions: string[]; client_id: string | null; created_at: string;
-  edited_at: string | null; deleted: boolean; pinned: boolean; pinned_by: string | null; reply_count: number; seq: number;
+  edited_at: string | null; deleted: boolean; pinned: boolean; pinned_by: string | null; reply_count: number; last_reply_at?: string | null; seq: number;
   reactions: Reaction[];
   // Only on messages still on their way
   pending?: boolean; failed?: boolean;
@@ -40,6 +40,9 @@ const GLYPHS: Record<string, string> = {
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   send: 'M4 12l16-8-6 16-2.5-6.5zM11.5 13.5L20 4',
   mute: 'M4 10v4h3l5 4V6L7 10zM16 9l5 6M21 9l-5 6',
+  clip: 'M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8',
+  thread: 'M4 5h16v10H9l-5 4zM8 9h8M8 12h5',
+  clock: 'M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18zM12 7v5l3 2',
   bookmark: 'M6.5 4h11a.5.5 0 0 1 .5.5V21l-6-4.2L6 21V4.5a.5.5 0 0 1 .5-.5z',
   bookmarkFilled: 'M6.5 4h11a.5.5 0 0 1 .5.5V21l-6-4.2L6 21V4.5a.5.5 0 0 1 .5-.5z',
   people: 'M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7zM2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.8 2.6 3 5.2'

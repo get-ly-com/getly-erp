@@ -79,6 +79,17 @@ const post = async (path: string, body: unknown) => {
   return result;
 };
 
+// Ties the chat to the visitor's page views (migration 8455). The embed snippet passes the host page's ej_vid as ?vid=.
+// Best effort: a failure here never affects the chat.
+const linkVisitor = (key: string, token: string, vid: string) => {
+  if (!vid || !/^[A-Za-z0-9_-]{16,64}$/.test(vid)) return;
+  fetch('/api/chat/visitor', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key, token, vid })
+  }).catch(() => undefined);
+};
+
 const timeText = (value: string) => new Date(value).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 
 export default function PublicChat() {
@@ -86,6 +97,7 @@ export default function PublicChat() {
   const key = typeof router.query.key === 'string' ? router.query.key : '';
   const embedded = router.query.embed === '1';
   const hostPage = typeof router.query.page === 'string' ? router.query.page : '';
+  const visitorId = typeof router.query.vid === 'string' ? router.query.vid : '';
   const [info, setInfo] = useState<Info | null>(null);
   const [closed, setClosed] = useState(false);
   const [token, setToken] = useState('');
@@ -223,6 +235,7 @@ export default function PublicChat() {
         const started = await post(`${base}/start`, { name: name.trim(), page: startedOn(hostPage), campaign: campaignFromUrl(), website });
         current = started.token;
         saveToken(key, current);
+        linkVisitor(key, current, visitorId);
         setToken(current);
         take(started, true);
       }
@@ -260,6 +273,7 @@ export default function PublicChat() {
       const started = await post(`${base}/start`, { name: name.trim(), page: startedOn(hostPage), campaign: campaignFromUrl(), website });
       current = started.token;
       saveToken(key, current);
+      linkVisitor(key, current, visitorId);
       setToken(current);
       take(started, true);
     }

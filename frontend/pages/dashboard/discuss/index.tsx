@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { KeyboardEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
@@ -12,6 +12,10 @@ import { Avatar } from '@/components/ProjectForms';
 import Skeleton from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
+import Composer from '@/components/DiscussComposer';
+import { FileList, FileRef } from '@/components/DiscussFiles';
+import Thread from '@/components/DiscussThread';
+import { RemindButton, reminderTime } from '@/components/DiscussRemind';
 import {
   Body, BrowseChannels, Channel, ChannelDetails, Glyph, Home, Message, NewChannel, NewDirect, Person, QUICK_EMOJI,
   channelTitle, dayLabel, fullTime, nameOf, sameDay, timeLabel, toDisplay, toWire
@@ -66,6 +70,10 @@ function DiscussApp() {
   const [pinned, setPinned] = useState<Message[]>([]);
   const [dialog, setDialog] = useState<'browse' | 'create' | 'direct' | 'details' | null>(null);
   const [showPins, setShowPins] = useState(false);
+  const [threadId, setThreadId] = useState<number | null>(null);
+  const [threadIncoming, setThreadIncoming] = useState<Message[]>([]);
+  const threadRef = useRef<number | null>(null);
+  threadRef.current = threadId;
   const [filter, setFilter] = useState('');
   const [view, setView] = useState<'all' | 'unread' | 'mentions'>('all');
   const seqRef = useRef(0);
@@ -134,6 +142,7 @@ function DiscussApp() {
     }
     readMark.current = home?.channels.find((c) => c.id === activeId)?.last_read_id || 0;
     setShowPins(false);
+    setThreadId(null);
     loadLatest(activeId);
     rpc<Message[]>('discuss', 'pinned', { p_channel: activeId }).then(setPinned).catch(() => setPinned([]));
   }, [activeId, activeKnown]);
@@ -179,6 +188,17 @@ function DiscussApp() {
     jumpTo(id);
   }, [stream, router.query.m, activeId]);
 
+  // ?t=<thread id> (from a reply or reminder alert) also opens that thread, once its message is loaded
+  const openedThread = useRef<number | null>(null);
+  useEffect(() => {
+    const id = Number(router.query.t);
+    if (!id || openedThread.current === id || !stream || stream.channelId !== activeId) return;
+    if (!stream.list.some((m) => m.id === id)) return;
+    openedThread.current = id;
+    setThreadIncoming([]);
+    setThreadId(id);
+  }, [stream, router.query.t, activeId]);
+
   const replaceMessage = (message: Message) => {
     setStream((cur) => (cur && cur.channelId === message.channel_id ? { ...cur, list: merge(cur.list, [message]) } : cur));
     setPinned((list) => {
@@ -211,6 +231,8 @@ function DiscussApp() {
             seqRef.current = Number(change.seq);
             more = !!change.more;
             const mine = (change.messages as Message[]).filter((m) => m.channel_id === activeRef.current && !m.parent_id);
+            const replies = (change.messages as Message[]).filter((m) => threadRef.current && m.parent_id === threadRef.current);
+            if (replies.length) setThreadIncoming(replies);
             if (mine.length && !laterRef.current) {
               setStream((cur) => (cur && cur.channelId === activeRef.current ? { ...cur, list: merge(cur.list, mine) } : cur));
             }
@@ -264,11 +286,11 @@ function DiscussApp() {
 
   // ---------- Sending ----------
 
-  const send = async (channel: Channel, text: string) => {
+  const send = async (channel: Channel, text: string, files: FileRef[] = []) => {
     const body = toWire(text, home?.people || []);
     const clientId = newClientId();
     const stub: Message = {
-      id: -Date.now(), channel_id: channel.id, parent_id: null, user_id: me, kind: 'text', body, attachments: [], mentions: [],
+      id: -Date.now(), channel_id: channel.id, parent_id: null, user_id: me, kind: 'text', body, attachments: files, mentions: [],
       client_id: clientId, created_at: new Date().toISOString(), edited_at: null, deleted: false, pinned: false, pinned_by: null,
       reply_count: 0, seq: 0, reactions: [], pending: true
     };
@@ -276,7 +298,7 @@ function DiscussApp() {
     setStream((cur) => (cur && cur.channelId === channel.id ? { ...cur, list: [...cur.list, stub] } : cur));
     try {
       const saved = await rpc<Message>('discuss', 'post_message', {
-        p_channel: channel.id, p_body: body, p_parent: null, p_attachments: [], p_client_id: clientId
+        p_channel: channel.id, p_body: body, p_parent: null, p_attachments: files, p_client_id: clientId
       });
       setStream((cur) => (cur && cur.channelId === channel.id ? { ...cur, list: merge(cur.list.filter((m) => m.client_id !== clientId), [saved]) } : cur));
       refreshHome();
@@ -289,7 +311,7 @@ function DiscussApp() {
   const retry = (message: Message) => {
     if (!active) return;
     setStream((cur) => cur && { ...cur, list: cur.list.filter((m) => m.client_id !== message.client_id) });
-    send(active, toDisplay(message.body, people));
+    send(active, toDisplay(message.body, people), (message.attachments || []) as FileRef[]);
   };
 
   // ---------- Layout ----------
@@ -398,7 +420,8 @@ function DiscussApp() {
               onBack={() => router.push('/dashboard/discuss', undefined, { shallow: true })}
               onOlder={loadOlder}
               onLatest={() => loadLatest(active.id)}
-              onSend={(text) => send(active, text)}
+              onSend={(text, files) => send(active, text, files)}
+              onThread={(m) => { setThreadIncoming([]); setThreadId(m.id); }}
               onRetry={retry}
               onReplace={replaceMessage}
               onPins={() => setShowPins(true)}
@@ -451,6 +474,15 @@ function DiscussApp() {
           </ul>
         )}
       </Drawer>
+
+      {threadId && active && (() => {
+        const parent = stream?.list.find((m) => m.id === threadId) || pinned.find((m) => m.id === threadId);
+        return parent ? (
+          <Thread key={threadId} channel={active} parent={parent} people={people} me={me}
+            isAdmin={companyRole === 'owner' || companyRole === 'admin'} incoming={threadIncoming}
+            onClose={() => setThreadId(null)} onParent={replaceMessage} />
+        ) : null;
+      })()}
     </div>
   );
 }
@@ -527,11 +559,12 @@ function NotJoined({ channelId, onBack, onJoined }: { channelId: string; onBack:
 
 // ---------- Conversation ----------
 
-function Conversation({ channel, title, stream, pinned, people, me, companyRole, readMark, flash, onBack, onOlder, onLatest, onSend, onRetry, onReplace, onPins, onDetails, onUnarchived }: {
+function Conversation({ channel, title, stream, pinned, people, me, companyRole, readMark, flash, onBack, onOlder, onLatest, onSend, onRetry, onReplace, onPins, onDetails, onUnarchived, onThread }: {
   channel: Channel; title: string; stream: Stream | null; pinned: Message[]; people: Map<string, Person>; me: string; companyRole: string;
   readMark: number; flash: number | null;
-  onBack: () => void; onOlder: () => void; onLatest: () => void; onSend: (text: string) => void; onRetry: (m: Message) => void;
+  onBack: () => void; onOlder: () => void; onLatest: () => void; onSend: (text: string, files: FileRef[]) => void; onRetry: (m: Message) => void;
   onReplace: (m: Message) => void; onPins: () => void; onDetails: () => void; onUnarchived: () => Promise<void>;
+  onThread: (m: Message) => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -633,6 +666,16 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
     }
   };
 
+  const remind = async (m: Message, at: string) => {
+    try {
+      await rpc('discuss', 'save_message', { p_message: m.id, p_remind_at: at });
+      setSaved((cur) => new Set(cur || []).add(m.id));
+      toast.success(`I’ll remind you ${reminderTime(at)}`, { action: { label: 'Open Saved', onClick: () => { router.push('/dashboard/discuss/saved'); } } });
+    } catch (err: any) {
+      toast.error('That didn’t work', { detail: err.message });
+    }
+  };
+
   const lastMine = [...list].reverse().find((m) => m.user_id === me && m.kind === 'text' && m.id > 0);
   const firstUnread = list.find((m) => m.id > readMark && m.kind === 'text' && m.user_id !== me && m.id > 0)?.id;
 
@@ -711,11 +754,13 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
                       onPin={() => act('set_pin', { p_message: m.id, p_pinned: !m.pinned }, m.pinned ? 'Unpinned' : 'Pinned to this conversation')}
                       saved={saved ? saved.has(m.id) : null}
                       onToggleSaved={() => toggleSaved(m)}
+                      onRemind={(at) => remind(m, at)}
                       onEdit={() => setEditing(m.id)}
                       onCancelEdit={() => setEditing(null)}
                       onSaveEdit={async (text) => { await act('edit_message', { p_message: m.id, p_body: toWire(text, Array.from(people.values())) }); setEditing(null); }}
                       onDelete={() => setConfirmDelete(m)}
                       onRetry={() => onRetry(m)}
+                      onThread={() => onThread(m)}
                     />
                     {huddles.byMessage.get(m.id) && <HuddleCard huddle={huddles.byMessage.get(m.id)!} huddles={huddles} nameOf={(id) => nameOf(people, id)} />}
                   </>)}
@@ -745,11 +790,12 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
       ) : (
         <Composer
           key={channel.id}
+          draftKey={channel.id}
           channelId={channel.id}
           placeholder={`Message ${prefix}${title}`}
           people={Array.from(people.values()).filter((p) => p.user_id !== me)}
           allowChannel={channel.kind === 'channel'}
-          onSend={(text) => { stick.current = true; onSend(text); }}
+          onSend={(text, files) => { stick.current = true; onSend(text, files); }}
           onEditLast={lastMine ? () => setEditing(lastMine.id) : undefined}
         />
       )}
@@ -772,11 +818,11 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
   );
 }
 
-function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry }: {
+function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onRemind, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry, onThread }: {
   message: Message; grouped: boolean; people: Map<string, Person>; me: string; flash: boolean; selected: boolean; editing: boolean;
-  canAct: boolean; canDelete: boolean; saved: boolean | null; onToggleSaved: () => void;
+  canAct: boolean; canDelete: boolean; saved: boolean | null; onToggleSaved: () => void; onRemind: (at: string) => void;
   onSelect: () => void; onReact: (emoji: string) => void; onPin: () => void; onEdit: () => void; onCancelEdit: () => void;
-  onSaveEdit: (text: string) => Promise<void>; onDelete: () => void; onRetry: () => void;
+  onSaveEdit: (text: string) => Promise<void>; onDelete: () => void; onRetry: () => void; onThread: () => void;
 }) {
   const [picking, setPicking] = useState(false);
   const author = nameOf(people, m.user_id);
@@ -804,13 +850,22 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
         {editing ? (
           <EditBox initial={toDisplay(m.body, people)} onCancel={onCancelEdit} onSave={onSaveEdit} />
         ) : (
-          <div className={s.text}>
-            <Body body={m.body} people={people} me={me} />
-            {m.edited_at && <span className={s.edited} title={`Edited ${fullTime(m.edited_at)}`}> (edited)</span>}
-          </div>
+          m.body ? (
+            <div className={s.text}>
+              <Body body={m.body} people={people} me={me} />
+              {m.edited_at && <span className={s.edited} title={`Edited ${fullTime(m.edited_at)}`}> (edited)</span>}
+            </div>
+          ) : null
         )}
+        <FileList files={m.attachments} />
         {m.pending && <span className={s.status}>Sending…</span>}
         {m.failed && <span className={`${s.status} ${s.statusBad}`}>Not sent. <button type="button" className="link" onClick={onRetry}>Try again</button></span>}
+        {m.reply_count > 0 && (
+          <button type="button" className={s.replies} onClick={onThread} aria-label={`${m.reply_count} ${m.reply_count === 1 ? 'reply' : 'replies'}. Open thread`}>
+            <Glyph name="thread" size={14} /> {m.reply_count} {m.reply_count === 1 ? 'reply' : 'replies'}
+            {m.last_reply_at && <span className="muted">Last reply {dayLabel(m.last_reply_at).toLowerCase() === 'today' ? timeLabel(m.last_reply_at) : dayLabel(m.last_reply_at)}</span>}
+          </button>
+        )}
         {m.reactions.length > 0 && (
           <div className={s.reactions}>
             {m.reactions.map((r) => (
@@ -839,12 +894,14 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
               </span>
             )}
           </span>
+          <button type="button" className={s.tool} aria-label="Reply in thread" title="Reply in thread" onClick={onThread}><Glyph name="thread" size={16} /></button>
           <button type="button" className={s.tool} aria-label={m.pinned ? 'Unpin message' : 'Pin message'} title={m.pinned ? 'Unpin' : 'Pin'} onClick={onPin}><Glyph name="pin" size={16} /></button>
           {saved !== null && (
             <button type="button" className={s.tool} aria-pressed={saved} aria-label={saved ? 'Remove from Saved' : 'Save for later'} title={saved ? 'Remove from Saved' : 'Save for later'} onClick={onToggleSaved}>
               <Glyph name={saved ? 'bookmarkFilled' : 'bookmark'} size={16} />
             </button>
           )}
+          {saved !== null && <RemindButton onPick={onRemind} />}
           {mine && <button type="button" className={s.tool} aria-label="Edit message" title="Edit" onClick={onEdit}><Glyph name="pencil" size={16} /></button>}
           {canDelete && <button type="button" className={`${s.tool} ${s.toolDanger}`} aria-label="Delete message" title="Delete" onClick={onDelete}><Glyph name="trash" size={16} /></button>}
         </div>
@@ -875,117 +932,5 @@ function EditBox({ initial, onCancel, onSave }: { initial: string; onCancel: () 
         <button type="button" className="small primary always" disabled={busy || !text.trim()} onClick={save}>Save</button>
       </div>
     </div>
-  );
-}
-
-// ---------- Composer ----------
-
-// Drafts survive moving between conversations
-const drafts = new Map<string, string>();
-
-function Composer({ channelId, placeholder, people, allowChannel, onSend, onEditLast }: {
-  channelId: string; placeholder: string; people: Person[]; allowChannel: boolean;
-  onSend: (text: string) => void; onEditLast?: () => void;
-}) {
-  const [text, setText] = useState(() => drafts.get(channelId) || '');
-  const [mention, setMention] = useState<{ query: string; start: number } | null>(null);
-  const [pick, setPick] = useState(0);
-  const box = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    if (isWide()) box.current?.focus();
-  }, [channelId]);
-
-  // Grow with the text, up to about eight lines
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 200)}px`;
-  }, [text]);
-
-  const options = useMemo(() => {
-    if (!mention) return [];
-    const q = mention.query.toLowerCase();
-    const list: { id: string; label: string; note?: string }[] = people
-      .filter((p) => p.name.toLowerCase().startsWith(q) || p.name.toLowerCase().includes(` ${q}`) || p.email.toLowerCase().startsWith(q))
-      .slice(0, 6).map((p) => ({ id: p.user_id, label: p.name, note: p.email }));
-    if (allowChannel && 'channel'.startsWith(q)) list.push({ id: 'channel', label: 'channel', note: 'Tell everyone here' });
-    return list;
-  }, [mention, people, allowChannel]);
-
-  const update = (value: string, caret: number) => {
-    setText(value);
-    drafts.set(channelId, value);
-    const before = value.slice(0, caret);
-    const found = /(^|\s)@([^\s@]{0,30}(?: [^\s@]{0,20})?)$/.exec(before);
-    if (found) {
-      setMention({ query: found[2], start: caret - found[2].length - 1 });
-      setPick(0);
-    } else setMention(null);
-  };
-
-  const choose = (label: string) => {
-    if (!mention) return;
-    const el = box.current;
-    const caret = el?.selectionStart ?? text.length;
-    const next = `${text.slice(0, mention.start)}@${label} ${text.slice(caret)}`;
-    setText(next);
-    drafts.set(channelId, next);
-    setMention(null);
-    const pos = mention.start + label.length + 2;
-    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(pos, pos); });
-  };
-
-  const submit = () => {
-    if (!text.trim()) return;
-    onSend(text);
-    setText('');
-    drafts.delete(channelId);
-    setMention(null);
-  };
-
-  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (mention && options.length) {
-      if (e.key === 'ArrowDown') { e.preventDefault(); setPick((p) => (p + 1) % options.length); return; }
-      if (e.key === 'ArrowUp') { e.preventDefault(); setPick((p) => (p - 1 + options.length) % options.length); return; }
-      if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); choose(options[pick].label); return; }
-      if (e.key === 'Escape') { e.preventDefault(); setMention(null); return; }
-    }
-    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-      e.preventDefault();
-      submit();
-      return;
-    }
-    if (e.key === 'ArrowUp' && !text && onEditLast) {
-      e.preventDefault();
-      onEditLast();
-    }
-  };
-
-  const listId = `mentions-${channelId}`;
-  return (
-    <form className={s.composer} onSubmit={(e) => { e.preventDefault(); submit(); }}>
-      {mention && options.length > 0 && (
-        <ul className={s.mentionList} role="listbox" id={listId} aria-label="People to mention">
-          {options.map((o, i) => (
-            <li key={o.id} role="option" aria-selected={i === pick} id={`${listId}-${i}`}
-              className={i === pick ? s.mentionActive : ''} onMouseDown={(e) => { e.preventDefault(); choose(o.label); }}>
-              {o.id === 'channel' ? <span className={s.atIcon} aria-hidden="true">@</span> : <Avatar name={o.label} size={22} />}
-              <strong>{o.label}</strong>{o.note && <span className="muted">{o.note}</span>}
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className={s.composerBox}>
-        <textarea ref={box} rows={1} value={text} placeholder={placeholder} aria-label={placeholder} maxLength={8000}
-          role="combobox" aria-expanded={!!(mention && options.length)} aria-controls={listId} aria-autocomplete="list"
-          aria-activedescendant={mention && options.length ? `${listId}-${pick}` : undefined}
-          onChange={(e) => update(e.target.value, e.target.selectionStart)} onKeyDown={onKeyDown}
-          onBlur={() => setTimeout(() => setMention(null), 120)} />
-        <button type="submit" className={`primary always ${s.send}`} aria-label="Send message" disabled={!text.trim()}><Glyph name="send" size={16} /></button>
-      </div>
-      <div className={s.hint} aria-hidden="true"><span className="kbd">Enter</span> to send · <span className="kbd">Shift</span>+<span className="kbd">Enter</span> for a new line · <span className="kbd">@</span> to mention</div>
-    </form>
   );
 }

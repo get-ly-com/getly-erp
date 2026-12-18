@@ -48,7 +48,7 @@ module.exports = function projectsRouter({ sendError }) {
   const PROJECT_FIELDS = ['name', 'description', 'customer_id', 'company_id', 'deal_id', 'manager_id', 'status',
     'billing_type', 'start_date', 'end_date', 'fixed_price', 'hourly_rate', 'budget_hours', 'budget_amount', 'stages'];
   const TASK_FIELDS = ['project_id', 'stage_id', 'milestone_id', 'title', 'description', 'assignees', 'start_date',
-    'due_date', 'priority', 'tags', 'estimated_hours', 'checklist', 'blocked_by'];
+    'due_date', 'priority', 'tags', 'estimated_hours', 'checklist', 'blocked_by', 'parent_id'];
   const TIME_FIELDS = ['project_id', 'task_id', 'user_id', 'entry_date', 'hours', 'note', 'billable'];
   const MILESTONE_FIELDS = ['name', 'due_date', 'amount', 'reached'];
   const GROUPS = ['task', 'person', 'day', 'none'];
@@ -57,6 +57,11 @@ module.exports = function projectsRouter({ sendError }) {
   router.get('/', rpc('list_projects'));
   router.get('/summary', rpc('summary'));
   router.get('/my-tasks', rpc('my_tasks'));
+  // Start/stop timer: one running per person; stopping logs the time as a draft entry (8650)
+  router.get('/timer', rpc('my_timer'));
+  router.post('/timer/start', rpc('start_timer', (req) => ({ p_task: id(object(req.body).task_id, 'Task') })));
+  router.post('/timer/stop', rpc('stop_timer', (req) => ({ p_note: String(object(req.body).note || '').trim().slice(0, 1000) || null })));
+  router.delete('/timer', rpc('discard_timer'));
   router.get('/people', rpc('people_list'));
   router.get('/billing', rpc('billing_overview'));
   router.get('/approvals', rpc('approvals'));

@@ -15,12 +15,12 @@ import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import FreightShareCard from '@/components/FreightShareCard';
 import ShippingRecoveryCard from '@/components/ShippingRecoveryCard';
+import { CourierTrackingFields, EditCourier, ImportTracking, UpdateShipment, stageBadge } from '@/components/ShipmentTracking';
 
 export default function ShopShipping() {
   return <AppShell><ShippingApp /></AppShell>;
 }
 
-const STATUS: Record<string, [string, string]> = { booked: ['pending', 'With courier'], delivered: ['paid', 'Delivered'], returned: ['void', 'Returned'], cancelled: ['cancelled', 'Cancelled'] };
 const FLAG: Record<string, [string, string]> = {
   ok: ['paid', 'Matches'], short: ['cancelled', 'Short'], over: ['pending', 'Paid too much'], unknown: ['void', 'Not one of ours'],
   already_paid: ['void', 'Already paid'], duplicate: ['void', 'Twice in file'], returned: ['void', 'Was returned']
@@ -82,7 +82,7 @@ function ShippingApp() {
   const canEdit = !!account?.canEdit;
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
-  const [open, setOpen] = useState<{ kind: 'courier' | 'book' | 'remit' | 'review'; id?: string; order?: any } | null>(null);
+  const [open, setOpen] = useState<{ kind: 'courier' | 'book' | 'remit' | 'review' | 'update' | 'track' | 'edit-courier'; id?: string; order?: any; item?: any } | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
   const { busy, run } = useSubmit();
 
@@ -108,6 +108,7 @@ function ShippingApp() {
       </div>
       {canEdit && <div style={{ display: 'flex', gap: 8 }}>
         <button type="button" onClick={() => setOpen({ kind: 'courier' })}>Add a courier</button>
+        <button type="button" disabled={!data?.couriers?.length} onClick={() => setOpen({ kind: 'track' })}>Import tracking</button>
         <button type="button" className="primary" disabled={!data?.couriers?.length} onClick={() => setOpen({ kind: 'remit' })}>Import remittance</button>
       </div>}
     </div>
@@ -126,6 +127,8 @@ function ShippingApp() {
       {head}
       <Attention clear="Nothing waiting to ship and every remittance is posted." items={[
         data.couriers.length === 0 && { label: 'No courier added yet, so labels can’t be booked', tone: 'danger' },
+        Number(data.failed_count) > 0 && { label: `${data.failed_count} ${Number(data.failed_count) === 1 ? 'delivery' : 'deliveries'} failed and need a rebook or a call`, tone: 'danger' },
+        Number(data.late_count) > 0 && { label: `${data.late_count} ${Number(data.late_count) === 1 ? 'shipment is' : 'shipments are'} past the date the shopper was told`, tone: 'warn' },
         data.to_ship.length > 0 && { label: `${data.to_ship.length} ${data.to_ship.length === 1 ? 'order' : 'orders'} ready to ship`, tone: 'warn', cta: 'Book below' },
         toCheck > 0 && { label: `${toCheck} remittance ${toCheck === 1 ? 'line' : 'lines'} don’t match what was expected`, tone: 'danger', cta: 'Review below' },
         drafts > 0 && { label: `${drafts} ${drafts === 1 ? 'remittance' : 'remittances'} not posted to the books yet`, tone: 'warn' },
@@ -188,7 +191,7 @@ function ShippingApp() {
                   <th>AWB</th><th>Courier</th><th>Order</th><th className="num">COD</th><th className="num">Remitted</th><th>Status</th><th /></tr></thead>
                 <tbody>
                   {data.shipments.map((s: any) => {
-                    const [tone, label] = STATUS[s.status] || ['', s.status];
+                    const [tone, label] = stageBadge(s);
                     return (
                       <tr key={s.id}>
                         <td><input type="checkbox" aria-label={`Pick ${s.awb}`} checked={picked.includes(s.id)} onChange={(e) => setPicked(e.target.checked ? [...picked, s.id] : picked.filter((x) => x !== s.id))} /></td>
@@ -197,10 +200,14 @@ function ShippingApp() {
                         <td>#{s.number}<div className="muted small">{s.customer_name}</div></td>
                         <td className="num">{Number(s.cod_amount) > 0 ? amount(s.cod_amount, cur) : 'Prepaid'}</td>
                         <td className="num">{Number(s.remitted) + Number(s.courier_fee) > 0 ? <>{amount(s.remitted, cur)}{Number(s.courier_fee) > 0 && <div className="muted small">fee {amount(s.courier_fee, cur)}</div>}</> : ''}</td>
-                        <td><span className={`badge ${tone}`}>{label}</span></td>
+                        <td><span className={`badge ${tone}`}>{label}</span>
+                          {s.status === 'booked' && s.expected_date && <div className="muted small">expected {s.expected_date}</div>}
+                          {s.status === 'booked' && s.stage === 'failed' && s.fail_reason && <div className="muted small">{s.fail_reason}</div>}
+                        </td>
                         <td style={{ whiteSpace: 'nowrap' }}>
                           <button type="button" className="small" onClick={() => print([s])}>Label</button>
                           {canEdit && s.status === 'booked' && <>
+                            <button type="button" className="small" disabled={busy} onClick={() => setOpen({ kind: 'update', item: s })}>Update</button>
                             <button type="button" className="small" disabled={busy} onClick={() => act(s.id, 'delivered', 'Marked delivered', Number(s.cod_amount) > 0 ? `Mark ${s.awb} delivered? The invoice is settled into Courier COD Clearing until the courier pays you.` : undefined)}>Delivered</button>
                             <button type="button" className="small" disabled={busy} onClick={() => act(s.id, 'returned', 'Marked returned', `Mark ${s.awb} returned to you?`)}>Returned</button>
                           </>}
@@ -240,7 +247,15 @@ function ShippingApp() {
       {data.couriers.length > 0 && (
         <section className="card">
           <h2>Couriers</h2>
-          <p className="muted small">{data.couriers.map((c: any) => `${c.name} (labels start ${c.awb_prefix}${c.next_awb})`).join(' · ')}. Live booking with courier systems needs their API keys, which ErpJoy doesn’t hold yet: type the courier’s own tracking number when you book, or let ErpJoy number it.</p>
+          <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+            {data.couriers.map((c: any) => (
+              <li key={c.id}>
+                <strong>{c.name}</strong> <span className="muted">· labels start {c.awb_prefix}{c.next_awb} · usually {c.default_days ?? 3} days{c.tracking_url ? ' · tracking link set' : ' · no tracking link'}</span>
+                {canEdit && <> <button type="button" className="small" onClick={() => setOpen({ kind: 'edit-courier', item: c })}>Edit</button></>}
+              </li>
+            ))}
+          </ul>
+          <p className="muted small"> Live booking with courier systems needs their API keys, which ErpJoy doesn’t hold yet: type the courier’s own tracking number when you book, or let ErpJoy number it.</p>
         </section>
       )}
 
@@ -248,13 +263,16 @@ function ShippingApp() {
       {open?.kind === 'book' && <BookShipment order={open.order} couriers={data.couriers.filter((c: any) => c.is_active)} currency={cur}
         onClose={() => setOpen(null)} onDone={(s) => { setOpen(null); load().then(() => undefined); toast.success(`Booked ${s.awb}`); }} />}
       {open?.kind === 'remit' && <ImportRemittance couriers={data.couriers} onClose={() => setOpen(null)} onDone={(id) => { load(); setOpen({ kind: 'review', id }); }} />}
+      {open?.kind === 'update' && <UpdateShipment shipment={open.item} onClose={() => setOpen(null)} onDone={() => { setOpen(null); load(); }} />}
+      {open?.kind === 'track' && <ImportTracking couriers={data.couriers} onClose={() => setOpen(null)} onDone={() => { setOpen(null); load(); }} />}
+      {open?.kind === 'edit-courier' && <EditCourier courier={open.item} onClose={() => setOpen(null)} onDone={() => { setOpen(null); load(); }} />}
       {open?.kind === 'review' && open.id && <Review id={open.id} currency={cur} onClose={() => setOpen(null)} onDone={() => { setOpen(null); load(); }} />}
     </div>
   );
 }
 
 function CourierForm({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
-  const [form, setForm] = useState({ name: '', account_number: '', awb_prefix: '' });
+  const [form, setForm] = useState({ name: '', account_number: '', awb_prefix: '', tracking_url: '', default_days: '3' });
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
   const submit = (e: FormEvent) => {
@@ -271,6 +289,7 @@ function CourierForm({ onClose, onDone }: { onClose: () => void; onDone: () => v
           <label>Name<input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={80} placeholder="TCS, Leopards, PostEx…" autoFocus /></label>
           <label>Your account number<input value={form.account_number} onChange={(e) => setForm({ ...form, account_number: e.target.value })} maxLength={60} placeholder="Optional" /></label>
           <label>Tracking prefix<input value={form.awb_prefix} onChange={(e) => setForm({ ...form, awb_prefix: e.target.value.toUpperCase() })} maxLength={8} placeholder="AWB" /></label>
+          <CourierTrackingFields value={form} onChange={(v) => setForm({ ...form, ...v })} />
         </div>
         {problem && <p className="error">{problem}</p>}
         <div className="form-actions"><button type="submit" className="primary" disabled={busy}>{busy ? 'Saving…' : 'Add courier'}</button><button type="button" onClick={onClose}>Cancel</button></div>

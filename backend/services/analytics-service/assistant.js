@@ -195,7 +195,7 @@ const gatherActions = async (req) => {
 
 // ---- Claude ----
 // Only with the company's own AI opt-in (Settings → AI); ai comes from aiGate.begin
-const callClaude = (ai, body) => claude(body, { model: ai.model, key: ai.key, onUsage: ai.usage, label: 'Assistant' });
+const callClaude = (ai, body) => claude(body, { model: ai.model, key: ai.key, onUsage: ai.usage, guard: ai.guard, label: 'Assistant' });
 
 // ---- Ask ----
 // The company's key numbers, read through the same database functions as the dashboard

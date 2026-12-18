@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, Fragment, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -17,8 +17,38 @@ type Onboarding = {
   id: string; name: string; contact_email: string; handles_data: boolean; status: 'in_progress' | 'approved' | 'rejected';
   vendor_id: string | null; vendor_name: string | null; decision_note: string; decided_at: string | null;
   created_at: string; created_by: string; created_by_name: string | null; steps: Step[];
+  form: { data: Record<string, string | boolean>; submitted_at: string; submissions: number; by_link: boolean } | null;
+  link: { id: string; expires_at: string; created_at: string } | null;
 };
-type View = { can_manage: boolean; me: string; onboardings: Onboarding[]; suppliers: { id: string; name: string }[] };
+type OpenLink = { id: string; label: string; expires_at: string; created_at: string; forms: number };
+type View = { can_manage: boolean; me: string; onboardings: Onboarding[]; open_links: OpenLink[]; suppliers: { id: string; name: string }[] };
+
+const FORM_LABELS: [string, string][] = [
+  ['legal_name', 'Legal name'], ['trading_name', 'Trading name'], ['registration_number', 'Registration number'],
+  ['tax_number', 'Tax number'], ['address', 'Address'], ['country', 'Country'], ['website', 'Website'],
+  ['contact_name', 'Contact'], ['email', 'Email'], ['phone', 'Phone'], ['bank_name', 'Bank'], ['account_name', 'Account holder'],
+  ['account_number', 'Account or IBAN'], ['bank_code', 'SWIFT / sort / routing'], ['payment_terms', 'Payment terms'],
+  ['insurer', 'Insurer'], ['insurance_expiry', 'Insurance expiry'], ['notes', 'Notes']
+];
+const signupUrl = (token: string) => `${window.location.origin}/supplier-signup/${token}`;
+
+// Shows a new link once, with a copy button. Only its hash is stored, so it can't be shown again.
+function NewLink({ url, onClose }: { url: string; onClose: () => void }) {
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); toast.success('Link copied'); }
+    catch { toast.error('Copy didn’t work. Select the link and copy it.'); }
+  };
+  return (
+    <div className="card" role="status" style={{ marginTop: 8 }}>
+      <div className="small">Send this link to the supplier. It is shown only now.</div>
+      <div className="row" style={{ gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <input readOnly value={url} onFocus={(e) => e.target.select()} style={{ flex: 1, minWidth: 260 }} aria-label="Supplier form link" />
+        <button type="button" onClick={copy}>Copy</button>
+        <button type="button" className="ghost" onClick={onClose}>Done</button>
+      </div>
+    </div>
+  );
+}
 
 const STATUS: Record<Onboarding['status'], { text: string; badge: string }> = {
   in_progress: { text: 'In progress', badge: 'pending' },
@@ -57,6 +87,7 @@ function SupplierOnboardingApp() {
       <InventoryNav />
       {head}
       {view.can_manage && <StartForm suppliers={view.suppliers} onDone={(id) => { setOpen(id); load(); }} />}
+      {view.can_manage && <OpenLinks links={view.open_links || []} onChange={load} />}
       {view.onboardings.length === 0 ? (
         <EmptyState title="No suppliers being onboarded" line="Start one above when you take on a new supplier." />
       ) : (
@@ -69,6 +100,47 @@ function SupplierOnboardingApp() {
         </>
       )}
     </div>
+  );
+}
+
+function OpenLinks({ links, onChange }: { links: OpenLink[]; onChange: () => void }) {
+  const { busy, run } = useSubmit();
+  const [label, setLabel] = useState('');
+  const [url, setUrl] = useState('');
+  const create = (e: FormEvent) => {
+    e.preventDefault();
+    run(async () => {
+      try {
+        const r = await rpc<{ id: string; token: string }>('analytics', 'vob8180_link_create', { p_onboarding: null, p_label: label, p_days: 90 });
+        setUrl(signupUrl(r.token)); setLabel(''); onChange();
+      } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
+    });
+  };
+  const revoke = (l: OpenLink) => run(async () => {
+    try { await rpc('analytics', 'vob8180_link_revoke', { p_link: l.id }); toast.success('Link turned off'); onChange(); }
+    catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
+  });
+  return (
+    <section className="card">
+      <h3 style={{ marginTop: 0 }}>Let suppliers apply</h3>
+      <p className="muted small" style={{ marginTop: 0 }}>An open link for your website or emails. Each supplier who fills it in appears
+        below as a new onboarding. Links last 90 days.</p>
+      {links.length > 0 && (
+        <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 12px' }}>
+          {links.map((l) => (
+            <li key={l.id} className="row" style={{ gap: 12, justifyContent: 'space-between', padding: '6px 0', borderTop: '1px solid var(--line, #eee)' }}>
+              <span><b>{l.label}</b> <span className="muted small">· {l.forms} sent · until {formatDate(l.expires_at)}</span></span>
+              <button type="button" className="small ghost" disabled={busy} onClick={() => revoke(l)}>Turn off</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form className="row" style={{ gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }} onSubmit={create}>
+        <label>Name it<input value={label} onChange={(e) => setLabel(e.target.value)} maxLength={120} placeholder="Website" /></label>
+        <button type="submit" disabled={busy}>Make an open link</button>
+      </form>
+      {url && <NewLink url={url} onClose={() => setUrl('')} />}
+    </section>
   );
 }
 
@@ -122,6 +194,7 @@ function OnboardingCard({ o, view, open, onToggle, onChange }: {
   const { busy, run } = useSubmit();
   const [note, setNote] = useState('');
   const [vendor, setVendor] = useState(o.vendor_id || '');
+  const [url, setUrl] = useState('');
   const required = o.steps.filter((s) => s.required);
   const left = required.filter((s) => !s.done).length;
   const editable = view.can_manage && o.status === 'in_progress';
@@ -133,6 +206,18 @@ function OnboardingCard({ o, view, open, onToggle, onChange }: {
     } catch (err: any) {
       toast.error('That didn’t work', { detail: err.message });
     }
+  });
+  const sendLink = () => run(async () => {
+    try {
+      const r = await rpc<{ id: string; token: string }>('analytics', 'vob8180_link_create', { p_onboarding: o.id, p_label: null, p_days: 30 });
+      setUrl(signupUrl(r.token)); onChange();
+    } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
+  });
+  const makeVendor = () => run(async () => {
+    try {
+      await rpc('analytics', 'vob8180_make_vendor', { p_id: o.id });
+      toast.success('Added to your suppliers'); onChange();
+    } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
   });
   const decide = (approve: boolean) => run(async () => {
     try {
@@ -153,13 +238,33 @@ function OnboardingCard({ o, view, open, onToggle, onChange }: {
             Started {formatDate(o.created_at)}{o.created_by_name ? ` by ${o.created_by_name}` : ''}
             {o.contact_email ? ` · ${o.contact_email}` : ''}{o.vendor_name ? ` · linked to ${o.vendor_name}` : ''}
             {o.status === 'in_progress' ? ` · ${required.length - left} of ${required.length} required steps done` : ''}
+            {o.form ? ` · form sent ${formatDate(o.form.submitted_at)}` : o.link ? ` · form link sent, until ${formatDate(o.link.expires_at)}` : ''}
           </div>
           {o.status !== 'in_progress' && o.decision_note && <div className="small">{o.decision_note}</div>}
         </div>
         <button type="button" className="small ghost" onClick={onToggle} aria-expanded={open}>{open ? 'Hide steps' : 'Show steps'}</button>
       </div>
+      {url && <NewLink url={url} onClose={() => setUrl('')} />}
       {open && (
         <div className="stack" style={{ marginTop: 12 }}>
+          {o.form ? (
+            <div>
+              <div className="small"><b>What the supplier sent</b>{o.form.submissions > 1 ? ` (sent ${o.form.submissions} times, latest shown)` : ''}.
+                Check it; don’t trust it. Confirm bank details by calling a number you already had.</div>
+              <dl className="small" style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '4px 12px', margin: '8px 0' }}>
+                {FORM_LABELS.filter(([k]) => o.form!.data[k]).map(([k, label]) => (
+                  <Fragment key={k}><dt className="muted">{label}</dt><dd style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{String(o.form!.data[k])}</dd></Fragment>
+                ))}
+                {o.form.data.handles_data === true && <><dt className="muted">Data</dt><dd style={{ margin: 0 }}>Will see your customer or staff data</dd></>}
+              </dl>
+              {editable && !o.vendor_id && <button type="button" className="small" disabled={busy} onClick={makeVendor}>Add to suppliers from this form</button>}
+            </div>
+          ) : editable && (
+            <div className="row" style={{ gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <span className="small muted">Let the supplier fill in their own details, bank and insurance.</span>
+              <button type="button" className="small" disabled={busy} onClick={sendLink}>{o.link ? 'Make a new form link' : 'Send them a form link'}</button>
+            </div>
+          )}
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {o.steps.map((s) => (
               <li key={s.id} style={{ padding: '8px 0', borderTop: '1px solid var(--line, #eee)' }}>

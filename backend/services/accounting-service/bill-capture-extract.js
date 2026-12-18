@@ -7,6 +7,7 @@
 // and metered by ./ai-gate, the same rules as frontend/lib/aiGate.ts). Otherwise it answers with a clear message
 // and the person types the details in; the platform key is never used without the company's opt-in.
 const aiGate = require('./ai-gate');
+const { guardBody, unmaskDeep } = require('./ai-guard');
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -68,7 +69,9 @@ const sniff = (bytes) => {
 const callClaude = async (ai, body, plain = false) => {
   const key = ai?.key;
   if (!key) throw notConfigured();
-  const send = plain ? (({ output_config, ...rest }) => rest)(body) : body;
+  // AI guard (8610): injection check and personal data masking before the call; logged once, not on the retry
+  const guarded = await guardBody(plain ? (({ output_config, ...rest }) => rest)(body) : body, ai.guard, { log: !plain });
+  const send = guarded.body;
   let response;
   try {
     response = await fetch('https://api.anthropic.com/v1/messages', {
@@ -91,7 +94,7 @@ const callClaude = async (ai, body, plain = false) => {
     throw userError('The AI reader couldn’t read that document. Please try again.', 502);
   }
   if (payload?.stop_reason === 'refusal') return '';
-  return (payload?.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+  return unmaskDeep((payload?.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim(), guarded.vault);
 };
 
 const money = (value) => {

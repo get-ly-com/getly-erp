@@ -1,4 +1,5 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import { fmtDate, fmtMoney, publicRpc, PublicShell, usePublicData } from '@/components/PublicPage';
 import { lookProps, useShopLook } from '@/lib/shopLook';
 
@@ -51,6 +52,8 @@ export default function SubscriptionPage() {
             </p>
           </div>
 
+          {typeof token === 'string' && <PaymentCard token={token} />}
+
           {step === 'done' && <div className="card" role="status"><p style={{ margin: 0 }}>{message}</p></div>}
 
           {step === '' && data.can_cancel && (
@@ -93,6 +96,84 @@ export default function SubscriptionPage() {
         </div>
       )}
     </PublicShell>
+    </div>
+  );
+}
+
+// The card subscription payments are charged to, on the company's own gateway (migration 6970)
+function PaymentCard({ token }: { token: string }) {
+  const router = useRouter();
+  const [info, setInfo] = useState<any>(null);
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState('');
+  const [saved, setSaved] = useState(false);
+
+  const call = async (method: string, query = '', body?: unknown) => {
+    const r = await fetch(`/api/billing/card/${token}${query}`, {
+      method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined
+    });
+    const json = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(json?.error || 'That didn’t work. Please try again.');
+    return json;
+  };
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    const session = typeof router.query.session === 'string' ? router.query.session : '';
+    (async () => {
+      try {
+        if (session) {
+          setInfo(await call('GET', `?${new URLSearchParams(router.query as Record<string, string>).toString()}`));
+          setSaved(true);
+          router.replace(`/billing/${token}`, undefined, { shallow: true });
+        } else {
+          setInfo(await call('GET'));
+        }
+      } catch (err: any) {
+        setProblem(err.message);
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady, token]);
+
+  const add = async () => {
+    setProblem(''); setBusy(true);
+    try { window.location.href = (await call('POST', '', { agree: true })).url; } catch (err: any) { setProblem(err.message); setBusy(false); }
+  };
+  const remove = async () => {
+    if (!window.confirm('Remove this card? Your bills will then come as invoices to pay by link.')) return;
+    setProblem(''); setBusy(true);
+    try { setInfo(await call('DELETE')); setSaved(false); } catch (err: any) { setProblem(err.message); } finally { setBusy(false); }
+  };
+
+  if (!info) return problem ? <p className="small" role="alert">{problem}</p> : null;
+  if (!info.offer && !info.saved) return null;
+  const card = info.saved;
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>Payment card</h2>
+      {saved && card && <p role="status" className="small">Card saved. {Number(info.open_balance) > 0 ? 'Your open bill will be charged to it shortly.' : ''}</p>}
+      {card ? (
+        <p>{(card.brand || 'Card').toUpperCase()} ending {card.last4 || '····'}{card.exp ? `, expires ${card.exp}` : ''}
+          {!info.saved_usable && <span className="muted small"> (this company changed its payment provider, so please add your card again)</span>}
+        </p>
+      ) : (
+        <p className="muted">No card saved. {info.trial_end && new Date(info.trial_end) >= new Date() ? `Add one before your trial ends on ${fmtDate(info.trial_end)} so your subscription carries on.` : 'Each bill comes as an invoice to pay by link.'}</p>
+      )}
+      {Number(info.open_balance) > 0 && !card && <p className="small">You have an unpaid bill. Adding a card pays it automatically.</p>}
+      {info.offer && (
+        <>
+          <label className="check small"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> {info.consent}</label>
+          {info.test_mode && <p className="muted small">Test mode: use a test card, no real money moves.</p>}
+          <p className="muted small">Your card is entered on {info.gateway}’s secure page. This company never sees your card number.</p>
+        </>
+      )}
+      {problem && <p className="small" role="alert">{problem}</p>}
+      <div className="form-actions">
+        {info.offer && <button type="button" className="primary" disabled={busy || !agree} onClick={add}>{card ? 'Use a different card' : 'Add a card'}</button>}
+        {card && <button type="button" disabled={busy} onClick={remove}>Remove card</button>}
+      </div>
     </div>
   );
 }

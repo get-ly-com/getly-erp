@@ -285,3 +285,63 @@
   .convActions :global(button) { min-height: 44px; }
   .olderRow :global(button), .archived :global(button), .editActions :global(button) { min-height: 44px; }
 }
+
+/* ---------- Files ---------- */
+.files { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-width: 520px; }
+.imageRow { display: flex; flex-wrap: wrap; gap: 6px; }
+.imageFile { display: block; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); background: var(--sunken); line-height: 0; }
+.imageFile img { display: block; max-width: 320px; max-height: 240px; width: auto; height: auto; object-fit: cover; }
+.imageWait { display: block; width: 200px; height: 140px; }
+.fileChip {
+  display: flex; align-items: center; gap: 10px; width: 100%; max-width: 360px; min-height: 48px; padding: 6px 10px;
+  justify-content: flex-start; text-align: left; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); box-shadow: none; color: var(--text);
+}
+.fileChip:hover { border-color: var(--border-strong); }
+.fileExt {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-sm);
+  background: var(--accent-soft); color: var(--link); font-size: 10px; font-weight: 700; letter-spacing: .02em;
+}
+.fileText { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.fileText strong { font-weight: 600; font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileText span { font-size: var(--text-xs); }
+.pending { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pendingFile {
+  display: flex; align-items: center; gap: 6px; max-width: 260px; padding: 4px 4px 4px 10px;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface);
+}
+.pendingBad { border-color: var(--danger); background: var(--danger-soft); }
+.attach { width: 34px; height: 34px; min-height: 34px; padding: 0; flex: none; background: transparent; border: 0; box-shadow: none; color: var(--muted); }
+.attach:hover { color: var(--text); background: var(--sunken); }
+.composerDrop .composerBox { outline: 2px dashed var(--accent); outline-offset: 2px; }
+
+/* ---------- Threads ---------- */
+.replies {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; min-height: 26px; height: 26px; padding: 0 8px;
+  border-radius: var(--r-sm); background: transparent; border: 1px solid transparent; box-shadow: none;
+  color: var(--link); font-size: var(--text-sm); font-weight: 600;
+}
+.replies:hover { background: var(--surface); border-color: var(--border); }
+.replies .muted { font-weight: 400; font-size: var(--text-xs); }
+.thread { display: flex; flex-direction: column; gap: 10px; min-height: 100%; }
+.thread .composer { padding: 0; }
+.threadScroll { display: flex; flex-direction: column; gap: 12px; }
+.threadCount { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: var(--text-xs); font-weight: 600; }
+.threadCount::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.reply { display: flex; gap: 10px; align-items: flex-start; }
+.replyRoot { padding-bottom: 4px; }
+.reactionAdd { opacity: .7; }
+.reactionAdd:hover { opacity: 1; }
+@media (max-width: 720px) { .imageFile img { max-width: 100%; } }
+
+/* Remind me menu on a message */
+.remindBox { position: relative; display: inline-flex; }
+.remindMenu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; min-width: 190px;
+  padding: 6px; background: var(--surface, #fff); border: 1px solid var(--border, #e5e7eb); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+.remindMenu strong { padding: 6px 10px 4px; font-size: 12px; color: var(--muted, #6b7280); font-weight: 600; }
+.remindMenu button {
+  text-align: left; padding: 7px 10px; border: 0; border-radius: 6px; background: none; font: inherit; color: inherit; cursor: pointer;
+}
+.remindMenu button:hover, .remindMenu button:focus-visible { background: var(--hover, #f3f4f6); }
