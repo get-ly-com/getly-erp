@@ -6,11 +6,7 @@ import { hydrateKbImages, useEditorKit } from '@/components/KbEditorKit';
 // A small writing area for knowledge base pages: headings, bold, lists, to-dos, tables, code, quotes and links.
 // What it gives back is cleaned again before it is saved and when it is shown.
 
-<<<<<<< HEAD
-export type EditorHandle = { html: () => string; focus: () => void; setHtml: (html: string) => void };
-=======
-export type EditorHandle = { html: () => string; focus: () => void; root: () => HTMLDivElement | null };   // root: live co-editing (KbCoEdit)
->>>>>>> origin/build/kb-coedit
+export type EditorHandle = { html: () => string; focus: () => void; setHtml: (html: string) => void; root: () => HTMLDivElement | null };   // root: live co-editing (KbCoEdit)
 
 const TOOLS: { label: string; title: string; run: () => void; style?: any }[] = [
   { label: 'H2', title: 'Heading', run: () => document.execCommand('formatBlock', false, 'h2') },

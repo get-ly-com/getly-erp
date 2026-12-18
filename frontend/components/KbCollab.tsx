@@ -28,13 +28,13 @@ type Comment = {
   reactions?: Reaction[];
 };
 type InboxItem = {
-  id: string; kind: 'edit' | 'comment' | 'reply' | 'mention' | 'task' | 'task_done'; page_id: string; page_title: string; page_icon: string;
+  id: string; kind: 'edit' | 'comment' | 'reply' | 'mention' | 'task' | 'task_done' | 'review'; page_id: string; page_title: string; page_icon: string;
   snippet: string; actor: string | null; created_at: string; read: boolean;
 };
 
 const KIND_TEXT: Record<InboxItem['kind'], string> = {
   edit: 'changed', comment: 'commented on', reply: 'replied on', mention: 'mentioned you on',
-  task: 'gave you a task on', task_done: 'finished your task on'
+  task: 'gave you a task on', task_done: 'finished your task on', review: 'asks for a review of' // review: kb-share 8474
 };
 
 // ---------- Spaces ----------
