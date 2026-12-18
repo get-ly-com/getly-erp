@@ -20,6 +20,7 @@ import { CompareBars, ShareBar, Tone } from '@/components/ui/DataViz';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, queryId, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { RecordChatButton } from '@/components/DiscussWork';
 import s from '@/styles/projects.module.css';
 
 export default function ProjectPage() {
@@ -146,7 +147,7 @@ function ProjectApp() {
         <div className={s.heroTop}>
           <div style={{ minWidth: 0 }}>
             <div className={s.crumbs}><Link href="/dashboard/projects">Projects</Link><Icon name="chevron-right" size={12} /><span>{project.number}</span></div>
-            <h1 className={s.heroTitle}>{project.name}</h1>
+            <h1 className={s.heroTitle}>{project.name} <RecordChatButton recordKey={`project:${project.id}`} title={`${project.number || ''} ${project.name}`.trim()} link={`/dashboard/projects/${project.id}`} /></h1>
             <div className={s.facts}>
               <span><Icon name="company" size={14} /><strong>{project.customer_name || 'No customer'}</strong></span>
               <span><Icon name="money" size={14} />{rate}</span>
