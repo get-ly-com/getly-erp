@@ -9,7 +9,8 @@ const LINKS = [
   { href: '/dashboard/security/audit-trail', label: 'Access decisions' },
   { href: '/dashboard/security/anomalies', label: 'Threat watch' },
   { href: '/dashboard/security/encryption', label: 'Encryption' },
-  { href: '/dashboard/security/secrets-vault', label: 'Secrets vault' }
+  { href: '/dashboard/security/secrets-vault', label: 'Secrets vault' },
+  { href: '/dashboard/security/ai-guard', label: 'AI guard' }
 ];
 
 export default function SecurityNav() {
