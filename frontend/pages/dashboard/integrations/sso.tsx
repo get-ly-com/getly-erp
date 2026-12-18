@@ -14,24 +14,31 @@ export default function SingleSignOn() {
 
 type Form = {
   protocol: 'saml' | 'oidc'; domains: string; metadata_url: string; metadata_xml: string;
-  oidc_issuer: string; oidc_client_id: string; default_role: 'member' | 'admin'; enforce_sso: boolean;
+  oidc_issuer: string; oidc_client_id: string; default_role: 'viewer' | 'accountant'; enforce_sso: boolean;
 };
 
-const blank: Form = { protocol: 'saml', domains: '', metadata_url: '', metadata_xml: '', oidc_issuer: '', oidc_client_id: '', default_role: 'member', enforce_sso: false };
+type DomainRow = { domain: string; status: 'pending' | 'verified' | 'failed'; record_name: string; record_value: string; last_error: string | null };
+
+const blank: Form = { protocol: 'saml', domains: '', metadata_url: '', metadata_xml: '', oidc_issuer: '', oidc_client_id: '', default_role: 'viewer', enforce_sso: false };
 
 function SsoApp() {
   const [saved, setSaved] = useState<any>(undefined);
   const [form, setForm] = useState<Form>(blank);
   const [error, setError] = useState('');
+  const [domains, setDomains] = useState<DomainRow[]>([]);
   const { busy, run } = useSubmit();
 
   const fill = (row: any) => {
     setSaved(row);
-    if (row) setForm({ ...blank, ...row, domains: (row.domains || []).join(', '), metadata_url: row.metadata_url || '', metadata_xml: '', oidc_issuer: row.oidc_issuer || '', oidc_client_id: row.oidc_client_id || '' });
+    if (row) setForm({ ...blank, ...row, default_role: row.default_role === 'accountant' ? 'accountant' : 'viewer', domains: (row.domains || []).join(', '), metadata_url: row.metadata_url || '', metadata_xml: '', oidc_issuer: row.oidc_issuer || '', oidc_client_id: row.oidc_client_id || '' });
   };
 
   const load = async () => {
-    try { fill(await integrationsRpc('sso_get')); setError(''); } catch (err: any) { setError(err.message); setSaved(null); }
+    try {
+      fill(await integrationsRpc('sso_get'));
+      setDomains((await integrationsRpc<DomainRow[]>('sso_domains_list')) || []);
+      setError('');
+    } catch (err: any) { setError(err.message); setSaved(null); }
   };
   useEffect(() => { if (ENABLED) load(); }, []);
 
@@ -63,6 +70,15 @@ function SsoApp() {
       } catch (err: any) { setError(err.message); }
     });
   };
+
+  const checkDomain = (domain: string) => run(async () => {
+    try {
+      const answer = await appRoute<{ status: string; problem: string | null }>('/api/enterprise/sso-verify-domain', { domain });
+      setDomains((await integrationsRpc<DomainRow[]>('sso_domains_list')) || []);
+      if (answer.status === 'verified') toast.success(`${domain} is verified`);
+      else toast.error(answer.problem || `${domain} isn’t verified yet`);
+    } catch (err: any) { setError(err.message); }
+  });
 
   const register = () => run(async () => {
     try {
@@ -96,6 +112,25 @@ function SsoApp() {
         </tbody></table></div>
       </div>
 
+      {domains.length > 0 && (
+        <div className="card stack">
+          <h2>Prove you own your email domains</h2>
+          <p className="muted">Add each TXT record at your domain host (GoDaddy, Cloudflare, Namecheap…), then press Check. Single sign-on only works for verified domains.</p>
+          <div className="table-wrap"><table><caption className="sr-only">Email domains</caption>
+            <thead><tr><th>Domain</th><th>TXT record name</th><th>TXT record value</th><th>Status</th><th /></tr></thead>
+            <tbody>{domains.map((d) => (
+              <tr key={d.domain}>
+                <td>{d.domain}</td>
+                <td><code>{d.record_name}</code></td>
+                <td><code>{d.record_value}</code></td>
+                <td>{d.status === 'verified' ? 'Verified' : d.status === 'failed' ? 'Not found yet' : 'Waiting'}
+                  {d.last_error && d.status !== 'verified' && <div className="muted small">{d.last_error}</div>}</td>
+                <td>{d.status !== 'verified' && <button className="button" type="button" disabled={busy} onClick={() => checkDomain(d.domain)}>Check</button>}</td>
+              </tr>))}
+            </tbody></table></div>
+        </div>
+      )}
+
       <form className="card stack" onSubmit={save}>
         <h2>Settings</h2>
         <label>Protocol
@@ -122,10 +157,10 @@ function SsoApp() {
             <label>Client ID<input value={form.oidc_client_id} onChange={(e) => set('oidc_client_id', e.target.value)} /></label>
           </>
         )}
-        <label>Role for new people who sign in with SSO
+        <label>Role for new people who sign in with SSO (you can promote people later; nobody starts as admin)
           <select value={form.default_role} onChange={(e) => set('default_role', e.target.value as Form['default_role'])}>
-            <option value="member">Member</option>
-            <option value="admin">Admin</option>
+            <option value="viewer">Viewer (can look, can’t change)</option>
+            <option value="accountant">Accountant</option>
           </select>
         </label>
         <label className="row">

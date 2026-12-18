@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CompNav from '@/components/CompNav';
@@ -186,7 +187,7 @@ function Reviews() {
                   {cycle.status === 'planning' && (
                     <>
                       <button type="button" disabled={busy} onClick={() => act('Suggestions reapplied', () => rpc('comp', 'resuggest', { p_cycle: cycle.id }))}>Reapply suggestions</button>
-                      <button className="primary" disabled={busy} onClick={async () => (await confirmDialog('Approve this cycle? Proposals are locked after this.')) && act('Cycle approved', () => rpc('comp', 'approve_cycle', { p_cycle: cycle.id }))}>Approve</button>
+                      <Link className="button primary" href="/dashboard/hr/pay-rounds">Approve in Pay rounds</Link>
                     </>
                   )}
                   {cycle.status === 'approved' && (

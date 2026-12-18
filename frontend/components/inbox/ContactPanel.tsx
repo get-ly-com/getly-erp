@@ -5,7 +5,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
-import { ContactMatch, InboxRow, findContact } from '@/lib/crmInbox';
+import { ContactMatch, InboxRow, findContact, linkContact } from '@/lib/crmInbox';
 import s from './inbox.module.css';
 
 const VIA: Record<string, string> = { link: 'Linked to this conversation', email: 'Matched by email', phone: 'Matched by phone' };
@@ -74,14 +74,32 @@ export default function ContactPanel({ row }: { row: InboxRow }) {
     );
   }
 
-  const email = match?.is_email ? match.address || '' : '';
-  const phone = match && !match.is_email ? match.phone || '' : '';
+  // Fill in what the conversation already knows: the matched address, else the row's own email or phone
+  const rowAddress = row.address || '';
+  const email = match?.is_email ? match.address || '' : rowAddress.includes('@') ? rowAddress : '';
+  const phone = match && !match.is_email ? match.phone || '' : rowAddress && !rowAddress.includes('@') ? rowAddress : '';
+  const name = row.customer_name && row.customer_name !== 'Unknown' ? row.customer_name : '';
+
+  const contactCreated = async (created?: { id?: string }) => {
+    setForm(null);
+    if (created?.id) {
+      try {
+        if (await linkContact(row, created.id)) { toast.success('Contact created and linked to this chat'); await load(); return; }
+      } catch (err: any) {
+        toast.error('Contact created, but not linked to this chat', { detail: err.message });
+        await load();
+        return;
+      }
+    }
+    toast.success('Contact created');
+    await load();
+  };
   return (
     <aside className={`card stack ${s.side}`}>
       <h2 style={{ margin: 0 }}>Contact</h2>
       {body}
       {form === 'contact' && (
-        <ContactForm initial={{ name: row.customer_name || '', email, phone }} onClose={() => setForm(null)} onSaved={() => saved('Contact created')} />
+        <ContactForm initial={{ name, email, phone }} onClose={() => setForm(null)} onSaved={contactCreated} />
       )}
       {form === 'deal' && (
         <DealForm initial={{ title: `${row.customer_name || row.address || 'New'} deal`, contact_id: match?.contact?.id || '',

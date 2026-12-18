@@ -53,6 +53,9 @@ export default function SubscriptionPage() {
           </div>
 
           {typeof token === 'string' && <PaymentCard token={token} />}
+          {typeof token === 'string' && <Included token={token} />}
+          {typeof token === 'string' && <SwitchPlan token={token} currency={data.currency} onDone={reload} />}
+          {typeof token === 'string' && <Account token={token} onChanged={reload} />}
 
           {step === 'done' && <div className="card" role="status"><p style={{ margin: 0 }}>{message}</p></div>}
 
@@ -175,5 +178,176 @@ function PaymentCard({ token }: { token: string }) {
         {card && <button type="button" disabled={busy} onClick={remove}>Remove card</button>}
       </div>
     </div>
+  );
+}
+
+// What the subscription includes (migration 6972): features and limits from the company's plans
+function Included({ token }: { token: string }) {
+  const [features, setFeatures] = useState<any[]>([]);
+  useEffect(() => {
+    publicRpc('sub_portal_features', { p_token: token }).then((r: any) => setFeatures(r?.features || []), () => setFeatures([]));
+  }, [token]);
+  if (features.length === 0) return null;
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>What’s included</h2>
+      <ul style={{ margin: 0, paddingLeft: 18 }}>
+        {features.map((f) => <li key={f.key}>{f.label}{f.limit !== null && f.limit !== undefined ? `: up to ${Number(f.limit).toLocaleString()}` : ''}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+// Change plan without asking the company (migration 6972): only plans the company marked as open to switching.
+// The price difference for the rest of this period is shown before anything changes.
+function SwitchPlan({ token, currency, onDone }: { token: string; currency: string; onDone: () => Promise<any> | void }) {
+  const [lines, setLines] = useState<any[]>([]);
+  const [line, setLine] = useState('');
+  const [plan, setPlan] = useState('');
+  const [preview, setPreview] = useState<any>(null);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState('');
+  const [done, setDone] = useState('');
+
+  const load = () => publicRpc('sub_portal_switch_options', { p_token: token }).then((r: any) => setLines((r || []).filter((l: any) => l.options?.length)), () => setLines([]));
+  useEffect(() => { load(); }, [token]);
+
+  const pick = async (lineId: string, planId: string) => {
+    setLine(lineId); setPlan(planId); setPreview(null); setProblem(''); setDone('');
+    if (!planId) return;
+    try { setPreview(await publicRpc('sub_portal_switch', { p_token: token, p_line: lineId, p_plan: planId, p_preview: true })); } catch (err: any) { setProblem(err.message); }
+  };
+  const confirm = async () => {
+    setBusy(true); setProblem('');
+    try {
+      await publicRpc('sub_portal_switch', { p_token: token, p_line: line, p_plan: plan, p_preview: false });
+      setDone('Your plan has changed.'); setPreview(null); setPlan('');
+      await onDone(); await load();
+    } catch (err: any) { setProblem(err.message); } finally { setBusy(false); }
+  };
+
+  if (lines.length === 0 && !done) return null;
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>Change plan</h2>
+      {done && <p role="status" className="small">{done}</p>}
+      {lines.map((l) => (
+        <label key={l.line_id}>Instead of {l.from}
+          <select value={line === l.line_id ? plan : ''} onChange={(e) => pick(l.line_id, e.target.value)}>
+            <option value="">Choose a plan</option>
+            {l.options.map((o: any) => <option key={o.plan_id} value={o.plan_id}>{o.name}: {fmtMoney(o.unit_price, currency)}</option>)}
+          </select>
+        </label>
+      ))}
+      {preview && (
+        <p className="small">
+          {Number(preview.net) > 0 ? `You pay ${fmtMoney(preview.net, currency)} now for the rest of this period. ` : Number(preview.net) < 0 ? `${fmtMoney(-preview.net, currency)} credit comes off your next bill. ` : ''}
+          From your next bill you pay {fmtMoney(preview.new_amount, currency)}.
+        </p>
+      )}
+      {problem && <p className="small" role="alert">{problem}</p>}
+      {preview && <div className="form-actions"><button type="button" className="primary" disabled={busy} onClick={confirm}>Change my plan</button></div>}
+    </div>
+  );
+}
+
+// Self-service (migration 6973): billing details, bills to view, print or pay, and pause when the company allows it
+function Account({ token, onChanged }: { token: string; onChanged: () => Promise<any> | void }) {
+  const [acc, setAcc] = useState<any>(null);
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', address: '', tax_number: '' });
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState('');
+  const [done, setDone] = useState('');
+
+  const load = () => publicRpc('sub_portal_account', { p_token: token }).then((r: any) => setAcc(r), () => setAcc(null));
+  useEffect(() => { load(); }, [token]);
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true); setProblem('');
+    try {
+      setAcc(await publicRpc('sub_portal_update_details', { p_token: token, p_name: form.name, p_email: form.email, p_address: form.address, p_tax_number: form.tax_number }));
+      setEditing(false); setDone('Your details are saved.');
+    } catch (err: any) { setProblem(err.message); } finally { setBusy(false); }
+  };
+  const pause = async (on: boolean) => {
+    if (on && !window.confirm('Pause your subscription? Nothing is billed while it is paused. You can start it again here.')) return;
+    setBusy(true); setProblem('');
+    try {
+      setAcc(await publicRpc('sub_portal_pause', { p_token: token, p_pause: on }));
+      setDone(on ? 'Your subscription is paused.' : 'Your subscription is running again.');
+      await onChanged();
+    } catch (err: any) { setProblem(err.message); } finally { setBusy(false); }
+  };
+
+  if (!acc) return null;
+  const d = acc.details || {};
+  const bills: any[] = acc.bills || [];
+  return (
+    <>
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Billing details</h2>
+        {done && <p role="status" className="small">{done}</p>}
+        {!editing ? (
+          <>
+            <p className="small" style={{ margin: '4px 0' }}><strong>{d.name}</strong></p>
+            <p className="small" style={{ margin: '4px 0' }}>{d.email || 'No email address'}</p>
+            {d.address && <p className="small" style={{ margin: '4px 0', whiteSpace: 'pre-line' }}>{d.address}</p>}
+            {d.tax_number && <p className="small" style={{ margin: '4px 0' }}>Tax number {d.tax_number}</p>}
+            {acc.can_edit && <div className="form-actions"><button type="button" onClick={() => { setForm({ name: d.name || '', email: d.email || '', address: d.address || '', tax_number: d.tax_number || '' }); setEditing(true); setDone(''); }}>Change details</button></div>}
+          </>
+        ) : (
+          <form onSubmit={save}>
+            <label>Name or company<input required maxLength={160} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+            <label>Email for bills<input required type="email" maxLength={254} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
+            <label>Address<textarea rows={3} maxLength={600} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} /></label>
+            <label>Tax number (optional)<input maxLength={40} value={form.tax_number} onChange={(e) => setForm({ ...form, tax_number: e.target.value })} /></label>
+            <div className="form-actions">
+              <button className="primary" disabled={busy}>Save</button>
+              <button type="button" onClick={() => setEditing(false)}>Cancel</button>
+            </div>
+          </form>
+        )}
+        {problem && <p className="small" role="alert">{problem}</p>}
+      </div>
+
+      {bills.length > 0 && (
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}>Your bills</h2>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Bill</th><th>Date</th><th className="num">Amount</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                {bills.map((b) => (
+                  <tr key={b.id}>
+                    <td>{b.number}</td>
+                    <td>{fmtDate(b.date)}</td>
+                    <td className="num">{fmtMoney(b.amount, b.currency)}</td>
+                    <td>{b.status === 'paid' ? 'Paid' : Number(b.balance) > 0 ? `${fmtMoney(b.balance, b.currency)} to pay` : b.status}</td>
+                    <td>
+                      <a href={`/billing/${token}/bill/${b.id}`}>View or print</a>
+                      {b.pay_token && <> · <a href={`/pay/${b.pay_token}`}>Pay</a></>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {acc.can_pause && (
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}>{acc.status === 'paused' ? 'Paused' : 'Take a break'}</h2>
+          <p className="small">{acc.status === 'paused' ? 'Nothing is billed while your subscription is paused.' : 'Pause your subscription and nothing is billed until you start it again.'}</p>
+          <div className="form-actions">
+            {acc.status === 'paused'
+              ? <button type="button" className="primary" disabled={busy} onClick={() => pause(false)}>Start my subscription again</button>
+              : <button type="button" disabled={busy} onClick={() => pause(true)}>Pause my subscription</button>}
+          </div>
+        </div>
+      )}
+    </>
   );
 }

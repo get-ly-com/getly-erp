@@ -25,6 +25,10 @@ import core from '@/styles/core.module.css';
 import s from '@/styles/shop.module.css';
 import Segmented from '@/components/ui/Segmented';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import TipPicker, { NO_TIP, TipValue } from '@/components/TipPicker';
+import CustomerDisplayPanel from '@/components/CustomerDisplayPanel';
+import type { DisplayDraft } from '@/lib/posDisplay';
+import { DEFAULT_TIP_SETTINGS, TipSettings, normaliseSettings, tipBase } from '@/lib/tips';
 
 export default function ShopRegister() {
   return <AppShell><RegisterApp /></AppShell>;
@@ -83,6 +87,8 @@ function RegisterApp() {
     rpc<any>('commerce', 'card_connector').then((d) => setCardOn(d?.connector?.is_active ? { provider: d.connector.provider, mode: d.connector.mode } : null)).catch(() => setCardOn(null));
   }, []);
   const [offline, setOffline] = useState(false);
+  const [tipSettings, setTipSettings] = useState<TipSettings>(DEFAULT_TIP_SETTINGS);
+  const [tip, setTip] = useState<TipValue>(NO_TIP);
   const load = useCallback(async () => {
     const tenant = await currentTenantId().catch(() => '');
     try {
@@ -99,6 +105,7 @@ function RegisterApp() {
       rpc('commerce', 'grocery_data').then(setGrocery).catch(() => null);
       rpc('commerce', 'pharmacy_catalog').then(setPharmacy).catch(() => null);
       rpc('commerce', 'menu_modifiers_list').then((g: any) => setMenuGroups(Array.isArray(g) ? g : [])).catch(() => null);
+      rpc('commerce', 'tip_settings_get').then((t: any) => setTipSettings(normaliseSettings(t))).catch(() => null);
       setOffline(false);
       setError('');
     } catch (err: any) {
@@ -235,9 +242,16 @@ function RegisterApp() {
   const due = cents(dueBeforeGift - giftUsed);
   const cardAmount = mode === 'card' ? due : mode === 'split' ? Math.min(cents(Number(cardPart) || 0), due) : 0;
   const cashNeeded = cents(due - cardAmount);
+  // Tips: paid the same way as the bill (card, or card part of a split; cash otherwise). Kept apart from the sale.
+  const tipsOn = tipSettings.enabled && due > 0;
+  const tipMethod: 'cash' | 'card' = mode === 'cash' ? 'cash' : 'card';
+  const tipAmount = tipsOn ? cents(tip.amount) : 0;
+  const cashTip = tipMethod === 'cash' ? tipAmount : 0;
+  const cardTip = tipMethod === 'card' ? tipAmount : 0;
+  const cashDue = cents(cashNeeded + cashTip);
   const cashTaken = cents(Number(tendered) || 0);
-  const change = cashNeeded > 0 && cashTaken >= cashNeeded ? cents(cashTaken - cashNeeded) : 0;
-  const short = cashNeeded > 0 ? cents(Math.max(0, cashNeeded - cashTaken)) : 0;
+  const change = cashDue > 0 && cashTaken >= cashDue ? cents(cashTaken - cashDue) : 0;
+  const short = cashDue > 0 ? cents(Math.max(0, cashDue - cashTaken)) : 0;
   const pointsProblem = redeemPoints > 0 && (!customer ? 'Choose a customer to use points' : redeemPoints > Number(customer.points) ? `${customer.name} has ${customer.points} points` : pointsValue > total ? 'Those points are worth more than the sale' : '');
   // Prescription medicines need the customer, their prescription and someone with pharmacy access
   const rxLines = cart.filter((l) => drugs.get(l.item.id)?.needs_rx);
@@ -254,15 +268,15 @@ function RegisterApp() {
   };
 
   const quickCash = useMemo(() => {
-    if (cashNeeded <= 0) return [];
-    const options = new Set<number>([cashNeeded]);
-    [5, 10, 20, 50, 100].forEach((step) => options.add(Math.ceil(cashNeeded / step) * step));
+    if (cashDue <= 0) return [];
+    const options = new Set<number>([cashDue]);
+    [5, 10, 20, 50, 100].forEach((step) => options.add(Math.ceil(cashDue / step) * step));
     return Array.from(options).sort((a, b) => a - b).slice(0, 5);
-  }, [cashNeeded]);
+  }, [cashDue]);
 
   const reset = () => {
     setCart([]); setCustomer(null); setRedeem(''); setRxId(''); setTendered(''); setCardPart(''); setMode('cash'); setProblem(''); setAllPct(''); setGift(null);
-    setExtra(emptyExtra);
+    setExtra(emptyExtra); setTip(NO_TIP);
   };
 
   const posCharge = async (body: Record<string, unknown>) => {
@@ -296,7 +310,7 @@ function RegisterApp() {
     setProblem('');
     const payments: any[] = [];
     if (cardAmount > 0) payments.push({ method: 'card', amount: cardAmount });
-    if (cashNeeded > 0) payments.push({ method: 'cash', tendered: cashTaken });
+    if (cashNeeded > 0) payments.push({ method: 'cash', tendered: cents(cashTaken - cashTip) });
     const saleData = {
       lines: cart.map((l) => ({ item_id: l.item.id, quantity: l.quantity, discount: lineMaths(l).discount, ...(l.mods ? { modifiers: l.mods.ids } : {}) })),
       customer_id: customer?.id || null, redeem_points: redeemPoints, payments
@@ -307,6 +321,7 @@ function RegisterApp() {
       if (giftUsed > 0) { setProblem('Gift cards need a connection. Take cash, or wait until you are back online.'); return; }
       if (extra.ticket || extra.rental) { setProblem('Tickets and rentals need a connection so the customer gets their updates.'); return; }
       if (cardAmount > 0) { setProblem('Card payments need a connection. Take cash, or wait until you are back online.'); return; }
+      if (tipAmount > 0) { setProblem('Tips need a connection. Choose No tip, or wait until you are back online.'); return; }
       queueSale({ id, tenant: await currentTenantId(), data: saleData, at: new Date().toISOString(), total });
       setDone({ offline: true, number: 'offline', due: total, change: Math.max(0, cents(cashTaken - total)), points_earned: 0 });
       reset();
@@ -317,7 +332,7 @@ function RegisterApp() {
     let cardPayment: { id: string } | null = null;
     if (cardOn && cardAmount > 0) {
       try {
-        cardPayment = await chargeCard(cardAmount, id);
+        cardPayment = await chargeCard(cents(cardAmount + cardTip), id);
       } catch (err: any) { setProblem(err.message); return; }
       if (!cardPayment) { setProblem('The card payment did not go through, so the sale was not rung up.'); return; }
     }
@@ -348,8 +363,15 @@ function RegisterApp() {
           toast.error('Sale done, but the extra details were not saved', { detail: err.message });
         }
       }
+      if (result?.id && tipAmount > 0) {
+        try {
+          await rpc('commerce', 'record_sale_tip', { p_order: result.id, p_client_id: `${id}_tip`, p_amount: tipAmount, p_method: tipMethod });
+        } catch (err: any) {
+          toast.error('Sale done, but the tip was not saved', { detail: `${err.message} Give the tip back or note it for the shift.` });
+        }
+      }
       if (result?.id) pushMessages();
-      setDone(result ? { ...result, extra: extraData ? { ...extraData, ticket, receipt_note: profile?.receipt_note || null } : (profile?.receipt_note ? { receipt_note: profile.receipt_note } : null) } : result);
+      setDone(result ? { ...result, tip: tipAmount, change: cashTip > 0 ? change : result.change, extra: extraData ? { ...extraData, ticket, receipt_note: profile?.receipt_note || null } : (profile?.receipt_note ? { receipt_note: profile.receipt_note } : null) } : result);
       reset();
       celebrate({});
       load();
@@ -358,6 +380,16 @@ function RegisterApp() {
       else setProblem(err.message);
     }
   });
+
+  const displayDraft: DisplayDraft = {
+    phase: done ? 'done' : cart.length > 0 ? 'sale' : 'idle',
+    currency: cur || '',
+    lines: cart.map((line) => ({ name: line.item.name, quantity: line.quantity, total: lineMaths(line).total })),
+    subtotal,
+    tax,
+    total: done ? Number(done.due) || 0 : total,
+    change: done ? Number(done.change) || 0 : 0,
+  };
 
   const head = (
     <div className="page-head">
@@ -370,6 +402,7 @@ function RegisterApp() {
             : <Link href="/dashboard/shop/pos-industry">Set the till up for your industry</Link>}
         </p>
       </div>
+      {data?.shift && <CustomerDisplayPanel shiftId={data.shift.id} draft={displayDraft} />}
       {data?.shift && <Link href="/dashboard/shop/shifts" className="button">Close register</Link>}
     </div>
   );
@@ -504,6 +537,11 @@ function RegisterApp() {
 
               {due > 0 && (
                 <>
+                  {tipsOn && (
+                    <TipPicker settings={tipSettings} base={tipBase({ net: subtotal, total }, tipSettings.on_pre_tax)} currency={cur}
+                      value={tip} onChange={setTip} fixedMethod={tipMethod} />
+                  )}
+                  {tipAmount > 0 && <div className={s.change}><span>Tip ({tipMethod})</span><span>{amount(tipAmount, cur)}</span></div>}
                   <Segmented label="How they pay" value={mode} onChange={(v) => setMode(v)}
                     options={(['cash', 'card', 'split'] as Mode[]).map((key) => ({ value: key, label: key === 'cash' ? 'Cash' : key === 'card' ? 'Card' : 'Card and cash' }))} />
                   <div className={s.tenders}>
@@ -513,11 +551,11 @@ function RegisterApp() {
                     {mode === 'split' && (
                       <label className={s.tender}>On card<input type="number" min="0" step="0.01" max={due} value={cardPart} onChange={(e) => setCardPart(e.target.value)} placeholder="0.00" /><span /></label>
                     )}
-                    {cashNeeded > 0 && (
+                    {cashDue > 0 && (
                       <>
-                        <label className={s.tender}>Cash taken<input type="number" min="0" step="0.01" value={tendered} onChange={(e) => setTendered(e.target.value)} placeholder={cashNeeded.toFixed(2)} /><span className="muted small">needs {amount(cashNeeded, cur)}</span></label>
+                        <label className={s.tender}>Cash taken<input type="number" min="0" step="0.01" value={tendered} onChange={(e) => setTendered(e.target.value)} placeholder={cashDue.toFixed(2)} /><span className="muted small">needs {amount(cashDue, cur)}{cashTip > 0 ? ' with tip' : ''}</span></label>
                         <div className={s.quick}>
-                          {quickCash.map((value) => <button key={value} type="button" className="always" onClick={() => setTendered(value.toFixed(2))}>{value === cashNeeded ? 'Exact' : amount(value, cur)}</button>)}
+                          {quickCash.map((value) => <button key={value} type="button" className="always" onClick={() => setTendered(value.toFixed(2))}>{value === cashDue ? 'Exact' : amount(value, cur)}</button>)}
                         </div>
                       </>
                     )}
@@ -531,7 +569,7 @@ function RegisterApp() {
               {canEdit && (
                 <div className={`form-actions ${s.payBar}`}>
                   <button type="button" className={`primary ${s.payButton}`} disabled={!ready || busy} onClick={sell}>
-                    {due === 0 ? 'Complete sale' : mode === 'card' ? `Record card payment of ${amount(due, cur)}` : `Take ${amount(due, cur)}`}
+                    {due === 0 ? 'Complete sale' : mode === 'card' ? `Record card payment of ${amount(cents(due + cardTip), cur)}` : `Take ${amount(cents(due + tipAmount), cur)}`}
                   </button>
                   <button type="button" disabled={busy} onClick={async () => { if (cart.length === 0 || (await confirmDialog('Clear this sale? The items come off the screen.'))) reset(); }}>Clear</button>
                   {account?.isManager && !rxLines.length && !cdLines.length && !gift && !redeemPoints && (
@@ -739,6 +777,7 @@ function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; on
       <div className={s.totals}>
         <div><span>Paid</span><span>{amount(sale.due, currency)}</span></div>
         {Number(sale.change) > 0 && <div className={s.grand}><span>Change to give</span><span>{amount(sale.change, currency)}</span></div>}
+        {Number(sale.tip) > 0 && <div><span>Tip for the team</span><span>{amount(sale.tip, currency)}</span></div>}
         {Number(sale.points_earned) > 0 && <div><span>Points earned</span><span>{sale.points_earned}</span></div>}
         <div><span>Invoice</span><span>{sale.invoice_number}</span></div>
         {sale.extra?.ticket && <div className={s.grand}><span>Ticket</span><span>{sale.extra.ticket}</span></div>}

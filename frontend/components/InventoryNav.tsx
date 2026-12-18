@@ -20,6 +20,7 @@ export const GROUPS = [
       { name: 'Stock reserves', path: '/dashboard/inventory/reserves' },
       { name: 'Client assets', path: '/dashboard/inventory/assets' },
       { name: 'Client-owned stock', path: '/dashboard/inventory/client-stock' },
+      { name: 'Supplier-owned stock', path: '/dashboard/inventory/supplier-stock' },
       { name: 'Warehouse receipts', path: '/dashboard/inventory/commodity' },
       { name: 'Stock value', path: '/dashboard/inventory/valuation' },
       { name: 'Net realisable value', path: '/dashboard/inventory/nrv' },
