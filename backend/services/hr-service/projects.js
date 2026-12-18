@@ -106,6 +106,25 @@ module.exports = function projectsRouter({ sendError }) {
     p_sprint: id(req.params.id, 'Sprint'), p_next: optionalId(object(req.body).next_sprint_id, 'Sprint')
   })));
   router.get('/sprints/:id/burndown', rpc('sprint_burndown', (req) => ({ p_sprint: id(req.params.id, 'Sprint') })));
+  // ----- Goals / OKRs (8740) -----
+  const GOAL_FIELDS = ['name', 'description', 'owner_id', 'project_id', 'start_date', 'due_date', 'target_type', 'start_value', 'target_value', 'current_value'];
+  const KEY_FIELDS = ['name', 'kind', 'ref_id', 'erp_source', 'start_value', 'target_value', 'current_value'];
+  router.get('/goals', rpc('goals_list', (req) => ({ p_project: optionalId(req.query.project, 'Project') })));
+  router.get('/goals/widget', rpc('goals_widget', (req) => ({ p_project: optionalId(req.query.project, 'Project') })));
+  router.post('/goals', rpc('save_goal', (req) => ({ p_id: null, p_data: pick(req.body, GOAL_FIELDS) }), 201));
+  router.put('/goals/:id', rpc('save_goal', (req) => ({ p_id: id(req.params.id, 'Goal'), p_data: pick(req.body, GOAL_FIELDS) })));
+  router.delete('/goals/:id', rpc('delete_goal', (req) => ({ p_goal: id(req.params.id, 'Goal') })));
+  router.get('/goals/:id/history', rpc('goal_history', (req) => ({ p_goal: id(req.params.id, 'Goal') })));
+  router.post('/goals/:id/keys', rpc('save_goal_key', (req) => ({ p_goal: id(req.params.id, 'Goal'), p_id: null, p_data: pick(req.body, KEY_FIELDS) }), 201));
+  router.put('/goals/:id/keys/:key', rpc('save_goal_key', (req) => ({ p_goal: id(req.params.id, 'Goal'), p_id: id(req.params.key, 'Key result'), p_data: pick(req.body, KEY_FIELDS) })));
+  router.delete('/goal-keys/:id', rpc('delete_goal_key', (req) => ({ p_key: id(req.params.id, 'Key result') })));
+  router.post('/goals/:id/check-in', rpc('check_in_goal', (req) => {
+    const body = object(req.body);
+    const value = body.value === '' || body.value === null || body.value === undefined ? null : Number(body.value);
+    if (value !== null && !Number.isFinite(value)) throw new Error('Enter a number');
+    return { p_goal: id(req.params.id, 'Goal'), p_key: optionalId(body.key_id, 'Key result'), p_value: value,
+      p_note: typeof body.note === 'string' ? body.note.slice(0, 2000) : null };
+  }));
   // ===== END WAVE 2 =====
 
   // Tasks
