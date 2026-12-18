@@ -22,6 +22,7 @@ import { ClauseCheck } from '@/components/ClausePlaybook';
 import ContractShare from '@/components/ContractShare';
 import ContractRedline from '@/components/ContractRedline';
 import ContractPlaybookReview from '@/components/ContractPlaybookReview';
+import ContractPerformance from '@/components/ContractPerformance';
 
 export default function ContractPage() {
   return <AppShell><ContractApp /></AppShell>;
@@ -238,6 +239,7 @@ function ContractApp() {
 
       {c.body ? <ContractPlaybookReview contractId={c.id} version={c.version} status={c.status} canEdit={canEdit} refresh={tick} onChange={changed} />
         : c.template_id && <ClauseCheck contractId={c.id} version={c.version} />}
+      {['active', 'expired', 'terminated'].includes(c.status) && <ContractPerformance contractId={c.id} canEdit={canEdit} />}
 
       {!['terminated', 'expired'].includes(c.status) && <ContractShare contractId={c.id} canEdit={canEdit} hasText={!!c.body} refresh={tick} onChange={changed} />}
 
