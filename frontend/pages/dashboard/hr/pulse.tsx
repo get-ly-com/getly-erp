@@ -68,6 +68,10 @@ function PulseApp() {
     } catch (e: unknown) { setError(errText(e)); }
   }, [manager]);
   useEffect(() => { load(); }, [load]);
+  // HR who manage nobody themselves: open on the first manager instead of an empty page
+  useEffect(() => {
+    if (!manager && team?.is_hr && team.managers.length > 0 && !team.managers.some((m) => m.id === team.manager?.id)) setManager(team.managers[0].id);
+  }, [team, manager]);
 
   const setStatus = (a: Action) => run(async () => {
     try { await rpc('hr', 'pulse_action_set_status', { p_id: a.id, p_status: a.status === 'open' ? 'done' : 'open' }); await load(); }
@@ -82,7 +86,7 @@ function PulseApp() {
         <label className="small">Team of{' '}
           <select value={manager || team.manager?.id || ''} onChange={(e) => setManager(e.target.value)}>
             {!team.manager && <option value="">Choose a manager</option>}
-            {team.managers.map((m) => <option key={m.id} value={m.id}>{m.name} ({m.reports})</option>)}
+            {team.managers.map((m) => <option key={m.id} value={m.id}>{m.name} ({m.reports} can answer)</option>)}
           </select>
         </label>
       )}

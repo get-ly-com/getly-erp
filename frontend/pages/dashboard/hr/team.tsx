@@ -69,6 +69,10 @@ function TeamApp() {
     try { setData(await rpc<Data>('hr', 'team_snapshot', { p_manager: manager || null })); setError(''); } catch (err: any) { setError(err.message); }
   }, [manager]);
   useEffect(() => { load(); }, [load]);
+  // HR who manage nobody themselves: open on the first manager instead of an empty page
+  useEffect(() => {
+    if (!manager && data?.is_hr && data.managers.length > 0 && !data.managers.some((m) => m.id === data.manager?.id)) setManager(data.managers[0].id);
+  }, [data, manager]);
 
   const picker = data?.is_hr && data.managers.length > 0 ? (
     <label className="small">Team of{' '}
