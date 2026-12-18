@@ -18,6 +18,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { PriceHistorySection, PriceNotes } from '@/components/PriceHistory';
+import { BuyingHints, BuyingPolicyFields, BuyingPolicyState, NeedBox, RequestLine, loadBuyingPolicy, saveBuyingPolicy } from '@/components/GuidedBuying';
 
 export default function Requests() {
   return <AppShell><RequestsApp /></AppShell>;
@@ -78,6 +79,7 @@ function RequestsApp() {
   }), [requests, role]);
 
   const newRequest = () => setForm({ title: '', needed_by: '', cost_center_id: '', notes: '', lines: [{ item_id: '', description: '', account_id: '', quantity: '1', est_price: '', vendor_id: '' }] });
+  const requestFor = (title: string, line: RequestLine) => setForm({ title: title.slice(0, 120), needed_by: '', cost_center_id: '', notes: '', lines: [line] });
   const manager = ['owner', 'admin'].includes(role);
   const lateNeeds = requests.filter((row) => row.needed_by && row.needed_by < today() && ['draft', 'pending', 'approved'].includes(row.status)).length;
   const openCount = requests.filter((row) => ['pending', 'draft', 'rejected'].includes(row.status)).length;
@@ -87,7 +89,7 @@ function RequestsApp() {
   return (
     <div className={`stack ${styles.screen}`}>
       <PageHead title="Purchase requests" line="Ask for what you need. The budget is checked as you type, and approval follows the company's rules.">
-        {manager && <button type="button" onClick={() => setRules(true)}>Approval rules</button>}
+        {manager && <button type="button" onClick={() => setRules(true)}>Buying rules</button>}
         <button type="button" className="primary" onClick={newRequest}>New request</button>
       </PageHead>
       <InventoryNav />
@@ -122,6 +124,8 @@ function RequestsApp() {
           </p>
         </div>
       )}
+
+      <NeedBox onPick={requestFor} />
 
       <div className={styles.toolbar}>
         <SearchBox value={search} onChange={setSearch} label="Search requests" placeholder="Title, number or who asked" />
@@ -180,7 +184,7 @@ function RequestsApp() {
         <RequestForm initial={form} items={items} vendors={vendors} accounts={accounts} centers={centers}
           onClose={() => setForm(null)} onSaved={async (id) => { await reload(); setForm(null); setOpenId(id); }} />
       )}
-      {rules && data && <RulesForm rules={data.rules} settings={data.settings} onClose={() => setRules(false)} onSaved={reload} />}
+      {rules && data && <RulesForm rules={data.rules} settings={data.settings} vendors={vendors} accounts={accounts} items={items} onClose={() => setRules(false)} onSaved={reload} />}
     </div>
   );
 }
@@ -529,6 +533,7 @@ function RequestForm({ initial, items, vendors, accounts, centers, onClose, onSa
           <div><button type="button" className="link" onClick={() => set('lines', [...form.lines, { ...blankLine }])}>+ Add a line</button></div>
         </div>
         <PriceNotes lines={form.lines} items={items} />
+        <BuyingHints lines={form.lines} onFix={(index, fix) => setLine(index, fix)} />
         <div className={ops.spread}>
           <span className="muted">Estimated total</span>
           <strong style={{ fontSize: 'var(--text-lg)' }}>{money(total)}</strong>
@@ -551,7 +556,11 @@ function RequestForm({ initial, items, vendors, accounts, centers, onClose, onSa
   );
 }
 
-function RulesForm({ rules, settings, onClose, onSaved }: { rules: any[]; settings: any; onClose: () => void; onSaved: () => Promise<void> }) {
+function RulesForm({ rules, settings, vendors, accounts, items, onClose, onSaved }: {
+  rules: any[]; settings: any; vendors: any[]; accounts: any[]; items: any[]; onClose: () => void; onSaved: () => Promise<void>;
+}) {
+  const [policy, setPolicy] = useState<BuyingPolicyState | null>(null);
+  useEffect(() => { loadBuyingPolicy().then(setPolicy); }, []);
   const [rows, setRows] = useState<any[]>(rules.length ? rules.map((rule) => ({ ...rule, min_amount: String(Number(rule.min_amount)) })) : [{ min_amount: '0', approver: 'manager' }]);
   const [tol, setTol] = useState({ price: String(Number(settings.price_tolerance_pct)), qty: String(Number(settings.qty_tolerance_pct)), hold: settings.hold_bills });
   const [error, setError] = useState('');
@@ -562,6 +571,7 @@ function RulesForm({ rules, settings, onClose, onSaved }: { rules: any[]; settin
       try {
         await call('save_approval_rules', { p_rules: rows.filter((row) => row.min_amount !== '') });
         await call('save_settings', { p_data: { price_tolerance_pct: tol.price, qty_tolerance_pct: tol.qty, hold_bills: tol.hold } });
+        if (policy) await saveBuyingPolicy(policy);
         await onSaved();
         toast.success('Rules saved');
         onClose();
@@ -572,7 +582,7 @@ function RulesForm({ rules, settings, onClose, onSaved }: { rules: any[]; settin
   };
   const sorted = [...rows].map((row, index) => ({ ...row, index })).sort((a, b) => Number(a.min_amount) - Number(b.min_amount));
   return (
-    <Modal title="Approval rules and matching" onClose={onClose}>
+    <Modal title="Buying rules and matching" onClose={onClose}>
       <form onSubmit={submit}>
         <h3 className="small" style={{ margin: '0 0 8px' }}>Who approves purchase requests</h3>
         <div className="stack" style={{ gap: 8 }}>
@@ -591,6 +601,7 @@ function RulesForm({ rules, settings, onClose, onSaved }: { rules: any[]; settin
           <div><button type="button" className="link" onClick={() => setRows([...rows, { min_amount: '', approver: 'manager' }])}>+ Add a limit</button></div>
         </div>
         <p className="muted small">Requests below the lowest amount are approved on their own. With no rules, an owner or admin approves everything. Nobody approves their own request if someone else can.</p>
+        {policy && <BuyingPolicyFields value={policy} onChange={setPolicy} vendors={vendors} accounts={accounts} items={items} />}
         <h3 className="small" style={{ margin: 'var(--s-4) 0 8px' }}>Three-way match</h3>
         <div className="form-grid">
           <label>Price tolerance (%)<input type="number" min="0" max="100" step="0.1" value={tol.price} onChange={(e) => setTol({ ...tol, price: e.target.value })} /></label>

@@ -58,6 +58,7 @@ export const SECTIONS = [
   { name: 'Opportunities', path: '/dashboard/hr/opportunities' },
   { name: 'Internal moves', path: '/dashboard/hr/moves' },
   { name: 'Roles and job descriptions', path: '/dashboard/hr/roles' },
+  { name: 'Positions', path: '/dashboard/hr/positions' },
   { name: 'Exit interviews', path: '/dashboard/hr/exit-interviews' },
   { name: 'Announcements', path: '/dashboard/hr/announcements' },
   { name: 'Kudos', path: '/dashboard/hr/kudos' },

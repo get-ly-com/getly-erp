@@ -4,7 +4,7 @@ import { noStore, portalSession, sameOrigin, serverRpc } from '@/lib/serverRpc';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Changes a portal user can make: raise a support request, answer a quote (customers),
-// confirm an order or update their details (suppliers)
+// confirm an order, send a delivery notice or update their details (suppliers)
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   noStore(res);
   if (req.method !== 'POST') {
@@ -39,6 +39,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (!UUID.test(String(body.id || ''))) return res.status(400).json({ error: 'Order not found' });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(body.date || ''))) return res.status(400).json({ error: 'Enter the invoice date' });
     result = await serverRpc('portal_submit_bill', { p_session: session, p_po: body.id, p_vendor_ref: text(body.ref, 60), p_bill_date: body.date, p_note: text(body.note, 1000) });
+  } else if (body.action === 'delivery') {
+    // Suppliers: tell the company what is on the way for an order (a delivery notice)
+    if (!UUID.test(String(body.id || ''))) return res.status(400).json({ error: 'Order not found' });
+    const day = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '');
+    if (!day(body.ship_date) || !day(body.arrive_date)) return res.status(400).json({ error: 'Enter the dispatch and arrival dates' });
+    const lines = Array.isArray(body.lines) ? body.lines.slice(0, 500).map((line: any) => ({
+      po_line: Number.isInteger(line?.po_line) ? line.po_line : null,
+      quantity: typeof line?.quantity === 'string' || typeof line?.quantity === 'number' ? String(line.quantity).slice(0, 20) : '',
+      lot_number: text(line?.lot_number, 60),
+      expiry_date: day(line?.expiry_date)
+    })) : [];
+    result = await serverRpc('portal_send_delivery', {
+      p_session: session,
+      p_po: body.id,
+      p_data: { ship_date: body.ship_date, arrive_date: body.arrive_date, carrier: text(body.carrier, 80), tracking: text(body.tracking, 80), note: text(body.note, 1000), lines }
+    });
   } else {
     return res.status(400).json({ error: 'Unknown action' });
   }

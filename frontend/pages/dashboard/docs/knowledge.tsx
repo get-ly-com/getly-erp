@@ -8,6 +8,7 @@ import { RoleChecks } from '@/components/DocsForms';
 import DocsNav from '@/components/DocsNav';
 import { DocsIcon, ago, audience, cleanHtml, select, useDocsAccess } from '@/components/DocsUi';
 import Drawer from '@/components/Drawer';
+import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePicker, Template, TemplatePicker, UpdatesDrawer, saveAsTemplate, useInboxCount } from '@/components/KbCollab';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
@@ -24,14 +25,14 @@ export default function KnowledgeBase() {
 }
 
 type Page = {
-  id: string; parent_id: string | null; title: string; icon: string; roles: string[]; position: number; version: number;
+  id: string; parent_id: string | null; space_id: string | null; title: string; icon: string; roles: string[]; position: number; version: number;
   created_by: string; updated_by: string | null; created_at: string; updated_at: string; deleted_at: string | null;
 };
 // A page nobody has touched in six months is worth a second look
 const STALE_DAYS = 180;
 const isStale = (p: Page) => Date.now() - new Date(p.updated_at).getTime() > STALE_DAYS * 86400000;
 type HomeView = 'top' | 'favourites' | 'stale';
-const COLUMNS = 'id,parent_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at';
+const COLUMNS = 'id,parent_id,space_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at';
 
 // Search marks matches with << >>; turn them into highlights without trusting any HTML
 function Snippet({ text }: { text: string }) {
@@ -64,11 +65,21 @@ function KnowledgeApp() {
   const [trash, setTrash] = useState<Page[] | null>(null);
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [homeView, setHomeView] = useState<HomeView>('top');
+  const [spaces, setSpaces] = useState<Space[]>([]);
+  const [space, setSpace] = useState('');
+  const [template, setTemplate] = useState<Template | null | undefined>(undefined);
+  const [commentsOpen, setCommentsOpen] = useState(false);
+  const [quote, setQuote] = useState('');
+  const [updatesOpen, setUpdatesOpen] = useState(false);
+  const [unread, setUnread] = useInboxCount(router.asPath);
 
   const pageId = typeof router.query.page === 'string' ? router.query.page : '';
   const current = pages?.find((p) => p.id === pageId) || null;
 
+  const loadSpaces = () => rpc<Space[]>('docs', 'kb_spaces_list').then(setSpaces).catch(() => setSpaces([]));
+
   const load = async () => {
+    loadSpaces();
     try {
       const [list, favs] = await Promise.all([
         select<Page>('kb_pages', COLUMNS, (q) => q.is('deleted_at', null).order('position').order('title')),
@@ -187,11 +198,15 @@ function KnowledgeApp() {
 
   const startNew = (parent: string | null) => {
     setNewParent(parent);
+    setTemplate(undefined);
     setMode('new');
   };
 
+  const inSpace = (p: Page) => !space || p.space_id === space;
+  const roots = (children.get(null) || []).filter(inSpace);
+
   const tree = (parent: string | null, depth: number): React.JSX.Element[] =>
-    (children.get(parent) || []).map((page) => {
+    (parent === null ? roots : children.get(parent) || []).map((page) => {
       const kids = children.get(page.id) || [];
       const closed = collapsed.has(page.id);
       return (
@@ -218,7 +233,7 @@ function KnowledgeApp() {
   const recent = (pages || []).slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 6);
   const stale = (pages || []).filter(isStale).sort((a, b) => a.updated_at.localeCompare(b.updated_at));
   const thisMonth = (pages || []).filter((p) => Date.now() - new Date(p.updated_at).getTime() < 30 * 86400000).length;
-  const homePages = homeView === 'favourites' ? favouritePages : homeView === 'stale' ? stale : children.get(null) || [];
+  const homePages = homeView === 'favourites' ? favouritePages : homeView === 'stale' ? stale : roots;
 
   return (
     <div className={`stack ${d.page}`}>
@@ -228,13 +243,22 @@ function KnowledgeApp() {
           <h1>Knowledge base</h1>
           <p className="muted">How your company works, written down once: policies, how-tos and answers everyone can find.</p>
         </div>
-        {canEdit && <button className="primary" onClick={() => startNew(current?.id || null)}><Icon name="plus" size={16} /> New page</button>}
+        <div className={d.inlineActions}>
+          <button type="button" onClick={() => setUpdatesOpen(true)} aria-label={`Updates for you${unread ? `, ${unread} new` : ''}`}>
+            <Icon name="bell" size={16} /> Updates{unread ? <span className={d.countBadge}>{unread}</span> : null}
+          </button>
+          {canEdit && <button className="primary" onClick={() => startNew(current?.id || null)}><Icon name="plus" size={16} /> New page</button>}
+        </div>
       </div>
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
 
       <div className={d.split}>
         <aside className={`${d.rail} ${d.kbRail}`} aria-label="Pages">
+          {(spaces.length > 0 || canEdit) && (
+            <SpacePicker spaces={spaces} value={space} canEdit={canEdit} onChange={setSpace}
+              onChanged={(id) => { loadSpaces(); if (id !== undefined) setSpace(id); }} />
+          )}
           <input type="search" aria-label="Search the knowledge base" placeholder="Search pages" value={search} onChange={(e) => setSearch(e.target.value)} />
           <span className="sr-only" role="status" aria-live="polite">{results ? `${results.length} ${results.length === 1 ? 'page' : 'pages'} found` : ''}</span>
           {results ? (
@@ -283,9 +307,15 @@ function KnowledgeApp() {
         </aside>
 
         <section className={d.main}>
-          {mode === 'new' ? (
-            <PageEditor key={`new-${newParent}`} pages={pages || []} parentId={newParent} onCancel={() => setMode('view')}
-              onSaved={async (id) => { await load(); setMode('view'); go(id); }} />
+          {mode === 'new' && template === undefined ? (
+            <TemplatePicker onPick={setTemplate} onCancel={() => setMode('view')} />
+          ) : mode === 'new' ? (
+            <PageEditor key={`new-${newParent}-${template?.id || 'blank'}`} pages={pages || []} parentId={newParent}
+              body={template?.body_html || ''} startIcon={template?.icon || ''} onCancel={() => setMode('view')}
+              onSaved={async (id) => {
+                if (space && !newParent) await rpc('docs', 'kb_set_space', { p_page: id, p_space: space }).catch(() => undefined);
+                await load(); setMode('view'); go(id);
+              }} />
           ) : !pages ? (
             <div className="card" aria-busy="true"><SkeletonText lines={6} /></div>
           ) : !current ? (
@@ -298,8 +328,9 @@ function KnowledgeApp() {
               </div>
             ) : (
               <div className="stack">
+                <RecentlyViewed onGo={go} />
                 <div className="stats">
-                  <Stat label="Pages" value={pages.length} note={`${(children.get(null) || []).length} at the top level`} />
+                  <Stat label="Pages" value={pages.length} note={`${roots.length} at the top level`} />
                   <Stat label="Updated this month" value={thisMonth} tone={thisMonth ? 'good' : undefined} note="Kept fresh in the last 30 days" />
                   <Stat label="Needs a review" value={stale.length} tone={stale.length ? 'warn' : 'good'} note={stale.length ? 'Not changed in 6 months or more' : 'Every page is recent'} />
                 </div>
@@ -313,7 +344,7 @@ function KnowledgeApp() {
                   </section>
                 )}
                 <Segmented<HomeView> label="Show pages" value={homeView} onChange={setHomeView} options={[
-                  { value: 'top', label: `Top level ${(children.get(null) || []).length}` },
+                  { value: 'top', label: `Top level ${roots.length}` },
                   { value: 'favourites', label: `Favourites ${favouritePages.length}` },
                   { value: 'stale', label: `Needs a review ${stale.length}` }
                 ]} />
@@ -375,10 +406,22 @@ function KnowledgeApp() {
                   </button>
                   {canEdit && <button type="button" onClick={() => setMode('edit')}><DocsIcon name="pen" size={15} /> Edit</button>}
                   <button type="button" onClick={() => setHistory(true)}><DocsIcon name="history" size={15} /> History</button>
+                  {canEdit && body !== null && <button type="button" onClick={() => saveAsTemplate(current.title, current.icon, body)}><DocsIcon name="layers" size={15} /> Save as template</button>}
                 </div>
               </header>
+              <PageMeta pageId={current.id} version={current.version} spaces={spaces} onMoved={load} onOpenComments={() => setCommentsOpen(true)} />
+              {quote && !commentsOpen && (
+                <div className={d.quoteBar} role="status">
+                  <span>“{quote.length > 80 ? `${quote.slice(0, 80)}…` : quote}”</span>
+                  <button type="button" className="small primary" onClick={() => setCommentsOpen(true)}><Icon name="discuss" size={14} /> Comment on this</button>
+                  <button type="button" className="small" onClick={() => setQuote('')}>Clear</button>
+                </div>
+              )}
               {body === null ? <SkeletonText lines={6} /> : body.trim() ? (
-                <div className={d.prose} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
+                <div className={d.prose} onMouseUp={() => {
+                  const text = (window.getSelection()?.toString() || '').trim();
+                  if (text.length >= 3) setQuote(text.slice(0, 500));
+                }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
 
               {((children.get(current.id) || []).length > 0 || canEdit) && (
@@ -409,7 +452,12 @@ function KnowledgeApp() {
       </div>
 
       {current && (
-        <HistoryDrawer open={history} page={current} people={people} canEdit={canEdit} onClose={() => setHistory(false)}
+        <CommentsDrawer open={commentsOpen} pageId={current.id} pageTitle={current.title} quote={quote}
+          onClose={() => setCommentsOpen(false)} onQuoteUsed={() => setQuote('')} />
+      )}
+      <UpdatesDrawer open={updatesOpen} onClose={() => setUpdatesOpen(false)} onGo={go} onCount={setUnread} />
+      {current && (
+        <HistoryDrawer open={history} page={current} currentBody={body || ''} people={people} canEdit={canEdit} onClose={() => setHistory(false)}
           onReverted={async () => { setHistory(false); await load(); await loadBody(current.id); }} />
       )}
 
@@ -434,12 +482,12 @@ function KnowledgeApp() {
 
 // ---------- Write or edit a page ----------
 
-function PageEditor({ page, body, pages, parentId, onCancel, onSaved }: {
-  page?: Page; body?: string; pages: Page[]; parentId?: string | null; onCancel: () => void; onSaved: (id: string) => void;
+function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved }: {
+  page?: Page; body?: string; startIcon?: string; pages: Page[]; parentId?: string | null; onCancel: () => void; onSaved: (id: string) => void;
 }) {
   const editor = useRef<EditorHandle>(null);
   const [title, setTitle] = useState(page?.title || '');
-  const [icon, setIcon] = useState(page?.icon || '');
+  const [icon, setIcon] = useState(page?.icon || startIcon || '');
   const [parent, setParent] = useState(page ? page.parent_id || '' : parentId || '');
   const [roles, setRoles] = useState<string[]>(page?.roles || []);
   const [error, setError] = useState('');
@@ -502,11 +550,11 @@ function PageEditor({ page, body, pages, parentId, onCancel, onSaved }: {
 
 // ---------- Earlier versions ----------
 
-function HistoryDrawer({ open, page, people, canEdit, onClose, onReverted }: {
-  open: boolean; page: Page; people: Map<string, string>; canEdit: boolean; onClose: () => void; onReverted: () => void;
+function HistoryDrawer({ open, page, currentBody, people, canEdit, onClose, onReverted }: {
+  open: boolean; page: Page; currentBody: string; people: Map<string, string>; canEdit: boolean; onClose: () => void; onReverted: () => void;
 }) {
   const [revisions, setRevisions] = useState<any[] | null>(null);
-  const [preview, setPreview] = useState<{ id: string; html: string } | null>(null);
+  const [preview, setPreview] = useState<{ id: string; html: string; compare?: boolean } | null>(null);
   const { busy, run } = useSubmit();
 
   useEffect(() => {
@@ -516,10 +564,10 @@ function HistoryDrawer({ open, page, people, canEdit, onClose, onReverted }: {
       .then(setRevisions).catch(() => setRevisions([]));
   }, [open, page.id, page.version]);
 
-  const show = async (id: string) => {
-    if (preview?.id === id) return setPreview(null);
+  const show = async (id: string, compare = false) => {
+    if (preview?.id === id && !!preview.compare === compare) return setPreview(null);
     const [row] = await select<{ body_html: string }>('kb_revisions', 'body_html', (q) => q.eq('id', id).limit(1));
-    setPreview({ id, html: row?.body_html || '' });
+    setPreview({ id, html: row?.body_html || '', compare });
   };
 
   const revert = (rev: any) => run(async () => {
@@ -549,10 +597,13 @@ function HistoryDrawer({ open, page, people, canEdit, onClose, onReverted }: {
                 </div>
               </div>
               <div className={d.inlineActions}>
-                <button type="button" aria-expanded={preview?.id === rev.id} onClick={() => show(rev.id).catch((err) => toast.error(err.message))}>{preview?.id === rev.id ? 'Hide' : 'Preview'}</button>
+                <button type="button" aria-expanded={preview?.id === rev.id} onClick={() => show(rev.id).catch((err) => toast.error(err.message))}>{preview?.id === rev.id && !preview.compare ? 'Hide' : 'Preview'}</button>
+                <button type="button" aria-expanded={preview?.id === rev.id && !!preview.compare} onClick={() => show(rev.id, true).catch((err) => toast.error(err.message))}>{preview?.id === rev.id && preview.compare ? 'Hide changes' : 'Compare with now'}</button>
                 {canEdit && <button type="button" disabled={busy} aria-label={`Bring back version ${rev.version}`} onClick={() => revert(rev)}><DocsIcon name="restore" size={15} /> Bring back</button>}
               </div>
-              {preview?.id === rev.id && <div className={`${d.prose} ${d.revPreview}`} dangerouslySetInnerHTML={{ __html: cleanHtml(preview.html) }} />}
+              {preview?.id === rev.id && (preview.compare
+                ? <CompareView olderHtml={preview.html} newerHtml={currentBody} olderLabel={`v${rev.version}`} newerLabel={`v${page.version} (now)`} />
+                : <div className={`${d.prose} ${d.revPreview}`} dangerouslySetInnerHTML={{ __html: cleanHtml(preview.html) }} />)}
             </li>
           ))}
         </ul>
