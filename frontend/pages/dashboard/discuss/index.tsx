@@ -15,6 +15,7 @@ import { toast } from '@/components/Toast';
 import Composer from '@/components/DiscussComposer';
 import { FileList, FileRef } from '@/components/DiscussFiles';
 import Thread from '@/components/DiscussThread';
+import { RemindButton, reminderTime } from '@/components/DiscussRemind';
 import {
   Body, BrowseChannels, Channel, ChannelDetails, Glyph, Home, Message, NewChannel, NewDirect, Person, QUICK_EMOJI,
   channelTitle, dayLabel, fullTime, nameOf, sameDay, timeLabel, toDisplay, toWire
@@ -186,6 +187,17 @@ function DiscussApp() {
     jumped.current = id;
     jumpTo(id);
   }, [stream, router.query.m, activeId]);
+
+  // ?t=<thread id> (from a reply or reminder alert) also opens that thread, once its message is loaded
+  const openedThread = useRef<number | null>(null);
+  useEffect(() => {
+    const id = Number(router.query.t);
+    if (!id || openedThread.current === id || !stream || stream.channelId !== activeId) return;
+    if (!stream.list.some((m) => m.id === id)) return;
+    openedThread.current = id;
+    setThreadIncoming([]);
+    setThreadId(id);
+  }, [stream, router.query.t, activeId]);
 
   const replaceMessage = (message: Message) => {
     setStream((cur) => (cur && cur.channelId === message.channel_id ? { ...cur, list: merge(cur.list, [message]) } : cur));
@@ -654,6 +666,16 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
     }
   };
 
+  const remind = async (m: Message, at: string) => {
+    try {
+      await rpc('discuss', 'save_message', { p_message: m.id, p_remind_at: at });
+      setSaved((cur) => new Set(cur || []).add(m.id));
+      toast.success(`I’ll remind you ${reminderTime(at)}`, { action: { label: 'Open Saved', onClick: () => { router.push('/dashboard/discuss/saved'); } } });
+    } catch (err: any) {
+      toast.error('That didn’t work', { detail: err.message });
+    }
+  };
+
   const lastMine = [...list].reverse().find((m) => m.user_id === me && m.kind === 'text' && m.id > 0);
   const firstUnread = list.find((m) => m.id > readMark && m.kind === 'text' && m.user_id !== me && m.id > 0)?.id;
 
@@ -732,6 +754,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
                       onPin={() => act('set_pin', { p_message: m.id, p_pinned: !m.pinned }, m.pinned ? 'Unpinned' : 'Pinned to this conversation')}
                       saved={saved ? saved.has(m.id) : null}
                       onToggleSaved={() => toggleSaved(m)}
+                      onRemind={(at) => remind(m, at)}
                       onEdit={() => setEditing(m.id)}
                       onCancelEdit={() => setEditing(null)}
                       onSaveEdit={async (text) => { await act('edit_message', { p_message: m.id, p_body: toWire(text, Array.from(people.values())) }); setEditing(null); }}
@@ -795,9 +818,9 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
   );
 }
 
-function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry, onThread }: {
+function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onRemind, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry, onThread }: {
   message: Message; grouped: boolean; people: Map<string, Person>; me: string; flash: boolean; selected: boolean; editing: boolean;
-  canAct: boolean; canDelete: boolean; saved: boolean | null; onToggleSaved: () => void;
+  canAct: boolean; canDelete: boolean; saved: boolean | null; onToggleSaved: () => void; onRemind: (at: string) => void;
   onSelect: () => void; onReact: (emoji: string) => void; onPin: () => void; onEdit: () => void; onCancelEdit: () => void;
   onSaveEdit: (text: string) => Promise<void>; onDelete: () => void; onRetry: () => void; onThread: () => void;
 }) {
@@ -878,6 +901,7 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
               <Glyph name={saved ? 'bookmarkFilled' : 'bookmark'} size={16} />
             </button>
           )}
+          {saved !== null && <RemindButton onPick={onRemind} />}
           {mine && <button type="button" className={s.tool} aria-label="Edit message" title="Edit" onClick={onEdit}><Glyph name="pencil" size={16} /></button>}
           {canDelete && <button type="button" className={`${s.tool} ${s.toolDanger}`} aria-label="Delete message" title="Delete" onClick={onDelete}><Glyph name="trash" size={16} /></button>}
         </div>

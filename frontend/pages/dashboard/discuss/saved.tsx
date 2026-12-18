@@ -1,3 +1,4 @@
+import { REMIND } from '@/components/DiscussRemind';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -12,7 +13,7 @@ import { rpc } from '@/lib/db';
 
 // Messages you saved for later (hover a message in Team chat and choose the bookmark).
 // Only you see your list. A message only shows while you're still in its conversation.
-// A reminder time moves the item to the top as "Due" once it passes; nothing is sent.
+// A reminder time moves the item to the top as "Due" once it passes, and the bell alerts then.
 
 type SavedMessage = {
   id: number; channel_id: string; parent_id: number | null; body: string; created_at: string; deleted: boolean;
@@ -24,16 +25,6 @@ const where = (m: SavedMessage) => (m.channel_kind === 'channel' ? `#${m.channel
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 // Mentions are stored as <@user-id>; show them as a plain @ in this list
 const plain = (body: string) => body.replace(/<@[0-9a-f-]{36}>/g, '@someone').replace(/<!channel>/g, '@channel');
-
-const inHours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString();
-const tomorrowNine = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d.toISOString(); };
-const nextMondayNine = () => { const d = new Date(); d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); d.setHours(9, 0, 0, 0); return d.toISOString(); };
-const REMIND = [
-  { value: '1h', label: 'In 1 hour', at: () => inHours(1) },
-  { value: '3h', label: 'In 3 hours', at: () => inHours(3) },
-  { value: 'tomorrow', label: 'Tomorrow at 9:00', at: tomorrowNine },
-  { value: 'week', label: 'Next Monday at 9:00', at: nextMondayNine }
-];
 
 export default function Saved() {
   const [view, setView] = useState<'open' | 'done'>('open');
@@ -75,7 +66,7 @@ export default function Saved() {
         <div className="page-head">
           <div>
             <h1>Saved</h1>
-            <p className="muted">Messages you saved for later. Only you can see this list. Add a reminder and the message moves to the top when it’s due.</p>
+            <p className="muted">Messages you saved for later. Only you can see this list. Add a reminder and you get an alert when it’s due.</p>
           </div>
         </div>
         <DiscussNav />
