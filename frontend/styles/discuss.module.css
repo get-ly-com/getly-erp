@@ -372,3 +372,10 @@
 .linkChip:hover { border-color: var(--accent, #2563eb); }
 .approvals { padding: 6px 12px; border-bottom: 1px solid var(--border, #e5e7eb); }
 .approvals ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+
+/* Tier 4: slash help, bots, canvas */
+.slashTable { border-collapse: collapse; width: 100%; }
+.slashTable td { padding: 6px 8px; border-bottom: 1px solid var(--border, #e5e7eb); vertical-align: top; }
+.botRow { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border, #e5e7eb); }
+.canvas { width: 100%; min-height: 320px; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+.sideHint { padding: 4px 12px 8px; }
