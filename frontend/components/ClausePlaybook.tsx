@@ -10,7 +10,12 @@ import useSubmit from '@/lib/useSubmit';
 import d from '@/styles/docs.module.css';
 import r from '@/styles/revenue.module.css';
 
-export type PlaybookEntry = { fallback: string | null; red_lines: string | null; needs_approval: boolean; updated_at?: string; updated_by?: string | null };
+export type Limit = { what?: string; unit: 'days' | 'months' | 'years' | 'percent' | 'times' | 'amount'; better: 'lower' | 'higher'; preferred: number | string; fallback?: number | string };
+export type PlaybookEntry = {
+  fallback: string | null; red_lines: string | null; needs_approval: boolean; updated_at?: string; updated_by?: string | null;
+  limits?: Limit[]; match_words?: string | null; required?: boolean; approver_id?: string | null;
+};
+const UNITS: Limit['unit'][] = ['days', 'months', 'years', 'percent', 'times', 'amount'];
 export type Playbook = Record<string, PlaybookEntry>;
 
 // The company's playbook, keyed by clause id. Null until it loads, and stays null if it can't
@@ -25,19 +30,24 @@ export function usePlaybook() {
 // One short line for the clause list.
 export function playbookSummary(entry?: PlaybookEntry) {
   if (!entry) return null;
-  const parts = [entry.fallback && 'fallback wording', entry.red_lines && 'red lines', entry.needs_approval && 'changes need approval'].filter(Boolean);
+  const parts = [entry.fallback && 'fallback wording', entry.red_lines && 'red lines', entry.limits?.length && 'number limits', entry.approver_id && 'named approver', entry.needs_approval && 'changes need approval'].filter(Boolean);
   return parts.length ? `Playbook: ${parts.join(', ')}` : null;
 }
 
-export function PlaybookModal({ clause, entry, onClose, onSaved }: {
-  clause: { id: string; title: string; body: string }; entry?: PlaybookEntry; onClose: () => void; onSaved: () => void;
+export function PlaybookModal({ clause, entry, members, onClose, onSaved }: {
+  clause: { id: string; title: string; body: string }; entry?: PlaybookEntry; members?: { id: string; name: string; role: string }[]; onClose: () => void; onSaved: () => void;
 }) {
   const [form, setForm] = useState({ fallback: entry?.fallback || '', red_lines: entry?.red_lines || '', needs_approval: entry?.needs_approval || false });
+  const [rules, setRules] = useState({ limits: (entry?.limits || []) as Limit[], match_words: entry?.match_words || '', required: entry?.required || false, approver_id: entry?.approver_id || '' });
+  const hadRules = !!(entry?.limits?.length || entry?.match_words || entry?.required || entry?.approver_id);
+  const hasRules = rules.limits.length > 0 || !!rules.match_words.trim() || rules.required || !!rules.approver_id;
+  const setLimit = (i: number, patch: Partial<Limit>) => setRules({ ...rules, limits: rules.limits.map((l, k) => (k === i ? { ...l, ...patch } : l)) });
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
   const submit = (e: FormEvent) => { e.preventDefault(); run(async () => {
     try {
       await rpc('revenue', 'save_clause_playbook', { p_clause: clause.id, p_data: form });
+      if (hasRules || hadRules) await rpc('revenue', 'save_clause_limits', { p_clause: clause.id, p_data: rules });
       toast.success('Playbook saved', { detail: clause.title });
       await onSaved();
       onClose();
@@ -63,6 +73,33 @@ export function PlaybookModal({ clause, entry, onClose, onSaved }: {
             placeholder="For example: Unlimited liability. Indemnities without a cap." />
         </label>
         <label className={r.check}><input type="checkbox" checked={form.needs_approval} onChange={(e) => setForm({ ...form, needs_approval: e.target.checked })} /> Flag it when this clause is changed or removed, so an owner or admin looks before approving</label>
+        <fieldset style={{ border: 0, padding: 0, margin: 'var(--s-3) 0 0' }}>
+          <legend className="small"><strong>Numbers to check</strong> <span className="muted">e.g. payment days, liability cap months, late interest %</span></legend>
+          {rules.limits.map((l, i) => (
+            <div key={i} className={r.row} style={{ flexWrap: 'wrap', alignItems: 'end', marginBottom: 6 }}>
+              <label className="small">What<input value={l.what || ''} maxLength={80} onChange={(e) => setLimit(i, { what: e.target.value })} placeholder="Payment terms" /></label>
+              <label className="small">Unit<select value={l.unit} onChange={(e) => setLimit(i, { unit: e.target.value as Limit['unit'] })}>{UNITS.map((u) => <option key={u}>{u}</option>)}</select></label>
+              <label className="small">Better is<select value={l.better} onChange={(e) => setLimit(i, { better: e.target.value as Limit['better'] })}><option value="lower">lower</option><option value="higher">higher</option></select></label>
+              <label className="small">Our position<input type="number" min={0} step="any" required value={l.preferred} onChange={(e) => setLimit(i, { preferred: e.target.value })} style={{ width: 90 }} /></label>
+              <label className="small">Fallback<input type="number" min={0} step="any" value={l.fallback ?? ''} onChange={(e) => setLimit(i, { fallback: e.target.value })} style={{ width: 90 }} /></label>
+              <button type="button" className="ghost small" onClick={() => setRules({ ...rules, limits: rules.limits.filter((_, k) => k !== i) })}>Remove</button>
+            </div>
+          ))}
+          {rules.limits.length < 10 && <button type="button" className="small" onClick={() => setRules({ ...rules, limits: [...rules.limits, { unit: 'days', better: 'lower', preferred: '' }] })}>Add a number</button>}
+          <p className="muted small">Within our position is green, up to the fallback is amber, past it is red.</p>
+          <label className="small">Words that find this clause in the other side’s contract
+            <input value={rules.match_words} maxLength={500} onChange={(e) => setRules({ ...rules, match_words: e.target.value })} placeholder="limitation of liability, liable" />
+          </label>
+          <label className={r.check}><input type="checkbox" checked={rules.required} onChange={(e) => setRules({ ...rules, required: e.target.checked })} /> Every contract must have this clause (red when missing)</label>
+          {members && members.length > 0 && (
+            <label className="small">When this clause is red, also ask
+              <select value={rules.approver_id} onChange={(e) => setRules({ ...rules, approver_id: e.target.value })}>
+                <option value="">No one extra</option>
+                {members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+              </select>
+            </label>
+          )}
+        </fieldset>
         <p className="muted small">Leave everything empty to remove the playbook for this clause.</p>
         <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>

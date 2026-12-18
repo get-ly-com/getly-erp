@@ -21,6 +21,7 @@ import { confirmDialog } from '@/components/ConfirmDialog';
 import { ClauseCheck } from '@/components/ClausePlaybook';
 import ContractShare from '@/components/ContractShare';
 import ContractRedline from '@/components/ContractRedline';
+import ContractPlaybookReview from '@/components/ContractPlaybookReview';
 
 export default function ContractPage() {
   return <AppShell><ContractApp /></AppShell>;
@@ -235,7 +236,8 @@ function ContractApp() {
           : <p className="muted">No text yet. Edit the text to write it.</p>}
       </section>
 
-      {c.template_id && <ClauseCheck contractId={c.id} version={c.version} />}
+      {c.body ? <ContractPlaybookReview contractId={c.id} version={c.version} status={c.status} canEdit={canEdit} refresh={tick} onChange={changed} />
+        : c.template_id && <ClauseCheck contractId={c.id} version={c.version} />}
 
       {!['terminated', 'expired'].includes(c.status) && <ContractShare contractId={c.id} canEdit={canEdit} hasText={!!c.body} refresh={tick} onChange={changed} />}
 
