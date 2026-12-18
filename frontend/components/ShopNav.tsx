@@ -109,24 +109,8 @@ export const UnpaidBadge = ({ order }: { order: { paid_at?: string | null; statu
   !order.paid_at && !['cancelled', 'refunded'].includes(order.status) ? <span className="badge unpaid">Unpaid</span> : null;
 
 // Whole-number money for chart axes and readouts
-export const money0 = (currency?: string) => (n: number) => {
-  try {
-    return Number(n || 0).toLocaleString(undefined, { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 0 });
-  } catch {
-    return String(Math.round(n || 0));
-  }
-};
-
-export const amount = (value: number | string | null | undefined, currency?: string) => {
-  try {
-    return Number(value || 0).toLocaleString(undefined, { style: 'currency', currency: currency || 'USD' });
-  } catch {
-    return Number(value || 0).toFixed(2);
-  }
-};
-
-// Two-decimal sums without floating point drift
-export const cents = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
+import { money0, amount, cents } from '@/lib/shopMoney';
+export { money0, amount, cents };
 
 const esc = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
