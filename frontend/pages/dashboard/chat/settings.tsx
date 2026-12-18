@@ -31,7 +31,7 @@ const linkFor = (key: string) => (typeof window === 'undefined' ? '' : `${window
 // with the host page (address without its query) and its campaign (utm_campaign) added to the link.
 const IFRAME_STYLE = 'width:100%;max-width:400px;height:560px;border:0;border-radius:12px';
 const iframeSnippet = (url: string) => `<!-- Chat box -->
-<script>(function(s){var c=new URLSearchParams(location.search).get('utm_campaign'),f=document.createElement('iframe');f.src='${url}?embed=1&page='+encodeURIComponent(location.origin+location.pathname)+(c?'&utm_campaign='+encodeURIComponent(c):'');f.title='Chat with us';f.style.cssText='${IFRAME_STYLE}';s.parentNode.insertBefore(f,s)})(document.currentScript);</script>
+<script>(function(s){var c=new URLSearchParams(location.search).get('utm_campaign'),f=document.createElement('iframe');var v=(function(){try{return localStorage.getItem('ej_vid')||(document.cookie.match(/(?:^|;\\s*)ej_vid=([A-Za-z0-9_-]{16,64})/)||[])[1]||''}catch(e){return ''}})();f.src='${url}?embed=1&page='+encodeURIComponent(location.origin+location.pathname)+(c?'&utm_campaign='+encodeURIComponent(c):'')+(v?'&vid='+encodeURIComponent(v):'');f.title='Chat with us';f.style.cssText='${IFRAME_STYLE}';s.parentNode.insertBefore(f,s)})(document.currentScript);</script>
 <noscript><iframe src="${url}?embed=1" title="Chat with us" style="${IFRAME_STYLE}"></iframe></noscript>`;
 
 // A floating button that opens the chat. The chat only loads when someone clicks it, and takes the
@@ -39,7 +39,7 @@ const iframeSnippet = (url: string) => `<!-- Chat box -->
 const buttonSnippet = (url: string, colour: string) => `<!-- Chat button -->
 <div style="position:fixed;right:20px;bottom:20px;z-index:2147483000;text-align:right;font-family:sans-serif">
   <iframe id="chat-frame" data-src="${url}?embed=1" title="Chat with us" style="display:none;width:360px;height:520px;max-width:calc(100vw - 40px);max-height:calc(100vh - 110px);border:0;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);margin-bottom:12px;background:#fff"></iframe>
-  <button type="button" onclick="var f=document.getElementById('chat-frame');if(!f.src){var c=new URLSearchParams(location.search).get('utm_campaign');f.src=f.dataset.src+'&amp;page='+encodeURIComponent(location.origin+location.pathname)+(c?'&amp;utm_campaign='+encodeURIComponent(c):'')}f.style.display=f.style.display==='none'?'block':'none'" style="background:${colour};color:#fff;border:0;border-radius:24px;padding:12px 18px;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)">Chat with us</button>
+  <button type="button" onclick="var f=document.getElementById('chat-frame');if(!f.src){var c=new URLSearchParams(location.search).get('utm_campaign');var v=(function(){try{return localStorage.getItem(&#39;ej_vid&#39;)||(document.cookie.match(/(?:^|;\\s*)ej_vid=([A-Za-z0-9_-]{16,64})/)||[])[1]||&#39;&#39;}catch(e){return &#39;&#39;}})();f.src=f.dataset.src+'&amp;page='+encodeURIComponent(location.origin+location.pathname)+(c?'&amp;utm_campaign='+encodeURIComponent(c):'')+(v?'&amp;vid='+encodeURIComponent(v):'')}f.style.display=f.style.display==='none'?'block':'none'" style="background:${colour};color:#fff;border:0;border-radius:24px;padding:12px 18px;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)">Chat with us</button>
 </div>`;
 
 function ChatSettings() {

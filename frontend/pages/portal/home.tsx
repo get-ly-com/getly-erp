@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { dayText, moneyText } from '@/lib/marketing';
 import p from '@/styles/portal.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import SupplierDeliveries from '@/components/portal/SupplierDeliveries';
 
 // The portal itself. Everything comes from /api/portal/*, which reads the httpOnly session
 // cookie; the database only ever returns this person's own records.
@@ -39,7 +40,7 @@ async function post(body: Record<string, unknown>) {
 }
 
 const CUSTOMER_TABS = ['Overview', 'Quotes', 'Orders', 'Bookings', 'Invoices', 'Statement', 'Payments', 'Help'] as const;
-const SUPPLIER_TABS = ['Overview', 'Orders', 'Requests for quotes', 'Bills', 'Payments', 'Your details'] as const;
+const SUPPLIER_TABS = ['Overview', 'Orders', 'Deliveries', 'Requests for quotes', 'Bills', 'Payments', 'Your details'] as const;
 
 const invoiceBadge = (i: Invoice) => (i.status === 'paid' ? ['paid', 'Paid'] : i.overdue ? ['overdue', 'Overdue'] : i.status === 'partial' ? ['partial', 'Part paid'] : ['sent', 'Open']);
 
@@ -394,6 +395,7 @@ function Supplier({ me, tab, onError }: { me: Me; tab: string; onError: (e: any)
   useEffect(() => { load(); }, []);
   if (tab === 'Payments') return <Payments onError={onError} />;
   if (tab === 'Requests for quotes') return <Rfqs onError={onError} />;
+  if (tab === 'Deliveries') return <SupplierDeliveries preview={!!me.preview} get={get} post={post} onError={onError} />;
   if (!data) return <section className="card"><SkeletonTable rows={4} columns={5} /></section>;
   const bills: any[] = data.bills;
   const orders: any[] = data.orders;

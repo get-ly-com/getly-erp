@@ -331,3 +331,28 @@ button.treeToggle:hover { background: var(--hover); color: var(--text); }
 }
 .showSm { display: none; }
 @media (max-width: 640px) { .showSm { display: block; } }
+
+/* ---------- Knowledge base collaboration (8470) ---------- */
+.spaceBox { display: grid; gap: 6px; padding: 4px 4px 10px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.spaceLabel { display: grid; gap: 4px; font-size: var(--text-sm); color: var(--text-2); }
+.metaBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.labelRow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.labelChip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); font-size: var(--text-sm); color: var(--text-2); }
+.countBadge { margin-left: 6px; min-width: 18px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent, #fff); font-size: 11px; line-height: 18px; text-align: center; }
+.quoteBar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; margin-bottom: 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--text-sm); }
+.commentList { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.commentThread { border: 1px solid var(--border); border-radius: var(--r-md, 10px); padding: 12px; display: grid; gap: 10px; }
+.commentResolved { opacity: 0.7; }
+.commentReply { margin-left: 16px; padding-left: 12px; border-left: 2px solid var(--border); }
+.comment { display: grid; gap: 6px; }
+.commentHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.commentBody { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.commentQuote { margin: 0; padding: 4px 10px; border-left: 3px solid var(--accent); background: var(--surface-2); color: var(--text-2); font-size: var(--text-sm); }
+.commentForm textarea { width: 100%; }
+.unread { background: var(--surface-2); border-radius: var(--r-sm); }
+.templateCard { position: relative; display: grid; }
+.templateRemove { position: absolute; top: 8px; right: 8px; }
+.diffBody { white-space: pre-wrap; line-height: 1.7; }
+.diffAdd { background: color-mix(in srgb, var(--good, #16a34a) 18%, transparent); text-decoration: none; border-radius: 2px; }
+.diffDel { background: color-mix(in srgb, var(--bad, #dc2626) 16%, transparent); text-decoration: line-through; border-radius: 2px; }
+.prose th { background: var(--surface-2); }

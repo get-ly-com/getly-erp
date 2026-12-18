@@ -16,6 +16,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import ScanBar, { ScannedItem } from '@/components/ScanBar';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Putaway() {
@@ -84,6 +85,33 @@ function PutawayApp() {
     }
   });
 
+  // Scan the item to bring its put-away up, then scan the bin label to put it there.
+  // The suggested bin confirms straight away; another bin opens the choice with that bin ticked.
+  const [current, setCurrent] = useState('');
+  const scan = (code: string, item: ScannedItem) => {
+    if (item) {
+      const at = tasks.findIndex((t) => t.item_id === item.item_id);
+      if (at < 0) return '';
+      const task = tasks[at];
+      setCurrent(task.id);
+      setIndex(at);
+      if (!floor) setFloor(true);
+      return `${task.name}: put ${qty(task.quantity)} in ${task.suggested_bin || 'a bin you choose'}, then scan the bin`;
+    }
+    const bin = (data?.all_bins || []).find((b: any) => String(b.code).toLowerCase() === code.toLowerCase());
+    if (!bin) return '';
+    const task = tasks.find((t) => t.id === current) || (floor ? tasks[Math.min(index, tasks.length - 1)] : undefined);
+    if (!task) return `Bin ${bin.code}: scan the item first`;
+    if (bin.id === task.suggested_bin_id) {
+      confirm(task);
+      setCurrent('');
+      return `Putting ${task.name} in ${bin.code}`;
+    }
+    setChoosing({ ...task, chosen_bin_id: bin.id });
+    setCurrent('');
+    return `${bin.code} isn't the suggested bin for ${task.name}. Check and confirm.`;
+  };
+
   const setFloor = (on: boolean) => router.replace({ pathname: '/dashboard/inventory/putaway', query: on ? { view: 'floor' } : {} }, undefined, { shallow: true });
 
   return (
@@ -104,6 +132,8 @@ function PutawayApp() {
           </select>
         </label>
       )}
+
+      {data && tasks.length > 0 && <div className="card"><ScanBar label="Scan an item or a bin" onScan={scan} /></div>}
 
       {floor ? (
         !data ? <SkeletonStats count={1} /> : (
@@ -239,7 +269,7 @@ function FloorView({ tasks, index, setIndex, busy, onConfirm, onChoose, onSkip }
 function ChooseBin({ task, locations, onClose, onDone }: { task: any; locations: any[]; onClose: () => void; onDone: (res: any) => void }) {
   const [place, setPlace] = useState(task.location_id);
   const [options, setOptions] = useState<any[] | null>(null);
-  const [bin, setBin] = useState(task.suggested_bin_id || '');
+  const [bin, setBin] = useState(task.chosen_bin_id || task.suggested_bin_id || '');
   const [amount, setAmount] = useState(String(task.quantity));
   const [note, setNote] = useState('');
   const [makeHome, setMakeHome] = useState(false);
