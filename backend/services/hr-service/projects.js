@@ -125,6 +125,14 @@ module.exports = function projectsRouter({ sendError }) {
     return { p_goal: id(req.params.id, 'Goal'), p_key: optionalId(body.key_id, 'Key result'), p_value: value,
       p_note: typeof body.note === 'string' ? body.note.slice(0, 2000) : null };
   }));
+  // ----- Forms to tasks (8750). The public page talks to public.project_form_* directly, like the shared project page -----
+  const FORM_FIELDS = ['name', 'description', 'mode', 'enabled', 'stage_id', 'assignee_id', 'alert_people', 'ask_priority', 'ask_due', 'fields', 'new_link'];
+  router.get('/forms/project/:project', rpc('forms_list', (req) => ({ p_project: id(req.params.project, 'Project') })));
+  router.post('/forms/project/:project', rpc('save_form', (req) => ({ p_project: id(req.params.project, 'Project'), p_id: null, p_data: pick(req.body, FORM_FIELDS) }), 201));
+  router.put('/forms/project/:project/:form', rpc('save_form', (req) => ({ p_project: id(req.params.project, 'Project'), p_id: id(req.params.form, 'Form'), p_data: pick(req.body, FORM_FIELDS) })));
+  router.delete('/forms/:form', rpc('delete_form', (req) => ({ p_form: id(req.params.form, 'Form') })));
+  router.get('/forms/:form/log', rpc('form_log', (req) => ({ p_form: id(req.params.form, 'Form') })));
+  router.post('/forms/:form/submit', rpc('submit_form', (req) => ({ p_form: id(req.params.form, 'Form'), p_data: object(req.body) }), 201));
   // ===== END WAVE 2 =====
 
   // Tasks

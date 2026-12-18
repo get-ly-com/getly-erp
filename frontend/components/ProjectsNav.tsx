@@ -13,6 +13,7 @@ export const SECTIONS = [
   { name: 'Workload', path: '/dashboard/projects/workload' },
   { name: 'Sprints', path: '/dashboard/projects/sprints' },
   { name: 'Goals', path: '/dashboard/projects/goals' },
+  { name: 'Request forms', path: '/dashboard/projects/request-forms' },
   { name: 'Resource plan', path: '/dashboard/projects/resource-plan' },
   { name: 'Find the right person', path: '/dashboard/projects/resource-match' },
   { name: 'Skills', path: '/dashboard/projects/resource-skills' },
