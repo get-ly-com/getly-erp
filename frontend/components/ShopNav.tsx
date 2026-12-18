@@ -12,6 +12,7 @@ export const SECTIONS = [
   { name: 'Till setup by industry', path: '/dashboard/shop/pos-industry' },
   { name: 'Tickets and rentals', path: '/dashboard/shop/tickets' },
   { name: 'Orders', path: '/dashboard/shop/orders' },
+  { name: 'Draft orders', path: '/dashboard/shop/drafts' },
   { name: 'Returns', path: '/dashboard/shop/returns' },
   { name: 'Orders to check', path: '/dashboard/shop/order-checks' },
   { name: 'Customers', path: '/dashboard/shop/customers' },
@@ -29,6 +30,7 @@ export const SECTIONS = [
   { name: 'Collections', path: '/dashboard/shop/collections' },
   { name: 'Bundles', path: '/dashboard/shop/bundles' },
   { name: 'Discounts', path: '/dashboard/shop/discounts' },
+  { name: 'Wholesale', path: '/dashboard/shop/wholesale' },
   { name: 'Sales, pre-orders, subscribe', path: '/dashboard/shop/offers' },
   { name: 'Gift cards', path: '/dashboard/shop/gift-cards' },
   { name: 'Store credit', path: '/dashboard/shop/store-credit' },
@@ -108,24 +110,8 @@ export const UnpaidBadge = ({ order }: { order: { paid_at?: string | null; statu
   !order.paid_at && !['cancelled', 'refunded'].includes(order.status) ? <span className="badge unpaid">Unpaid</span> : null;
 
 // Whole-number money for chart axes and readouts
-export const money0 = (currency?: string) => (n: number) => {
-  try {
-    return Number(n || 0).toLocaleString(undefined, { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 0 });
-  } catch {
-    return String(Math.round(n || 0));
-  }
-};
-
-export const amount = (value: number | string | null | undefined, currency?: string) => {
-  try {
-    return Number(value || 0).toLocaleString(undefined, { style: 'currency', currency: currency || 'USD' });
-  } catch {
-    return Number(value || 0).toFixed(2);
-  }
-};
-
-// Two-decimal sums without floating point drift
-export const cents = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
+import { money0, amount, cents } from '@/lib/shopMoney';
+export { money0, amount, cents };
 
 const esc = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 

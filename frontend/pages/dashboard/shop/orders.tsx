@@ -155,6 +155,7 @@ function OrdersApp() {
 }
 
 function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: () => void; onChanged: () => void }) {
+  const drawerRouter = useRouter();
   const account = useAccount();
   const canEdit = !!account?.canEdit;
   const [detail, setDetail] = useState<any>(null);
@@ -216,12 +217,25 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
   const reached = o ? [true, !!o.paid_at, !!o.packed_at || ['packed', 'shipped'].includes(o.status), o.status === 'shipped'] : [];
   const current = reached.lastIndexOf(true);
 
+  // Change order: a draft copy; sending it cancels this order and makes the changed one
+  const changeOrder = async () => {
+    if (!o) return;
+    try {
+      const draft: any = await rpc('commerce', 'draft_from_order', { p_order: o.id });
+      drawerRouter.push({ pathname: '/dashboard/shop/drafts', query: { id: draft.id } });
+    } catch (err: any) {
+      toast.error('This order can’t be changed', { detail: err.message });
+    }
+  };
   const footer = o && canEdit && open ? (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
       {o.channel === 'online' && !o.paid_at && <button className={next === 'paid' ? 'primary' : ''} onClick={() => setDialog('paid')}>Mark paid</button>}
       {o.channel === 'online' && ['new', 'paid'].includes(o.status) && <button className={next === 'pack' ? 'primary' : ''} onClick={pack} disabled={busy}>Mark packed</button>}
       {o.channel === 'online' && ['new', 'paid', 'packed'].includes(o.status) && <button className={next === 'ship' ? 'primary' : ''} onClick={() => setDialog('ship')}>{pickup ? 'Mark collected' : 'Mark shipped'}</button>}
       {Number(o.paid_amount) - Number(o.refunded) > 0 && <button onClick={() => setDialog('refund')}>Refund or return</button>}
+      {o.channel === 'online' && Number(o.paid_amount) === 0 && !o.paid_at && o.status !== 'shipped' && (
+        <button onClick={changeOrder} disabled={busy} title="Opens a draft copy. Sending it replaces this order.">Change order</button>
+      )}
       {Number(o.paid_amount) === 0 && o.status !== 'shipped' && <button className="danger" onClick={() => setDialog('cancel')}>Cancel order</button>}
     </div>
   ) : undefined;

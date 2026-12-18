@@ -62,6 +62,8 @@ async function start(req: NextApiRequest, db: SupabaseClient, token: string) {
   const saver = cardSaverFor(c.gateway?.provider);
   if (!saver) throw new RouteError('Saving a card isn’t available for this subscription');
   const origin = appOrigin(req);
+  // bank debits the company offers in this subscription's currency (Stripe only, migration 6972)
+  const methods = c.gateway?.provider === 'stripe' ? await rpc<string[]>(db, 'subcard_methods', { p_token: token }).catch(() => []) : [];
   const setupId = `gs_${randomBytes(16).toString('hex')}`;
   const started = await saver.start(c.gateway, {
     customer_ref: c.customer_ref, contact_id: c.customer_id, name: c.customer_name, email: c.customer_email, phone: c.customer_phone,
@@ -69,7 +71,7 @@ async function start(req: NextApiRequest, db: SupabaseClient, token: string) {
     return_url: `${origin}/billing/${token}?session=${setupId}`,   // Stripe swaps in its own {CHECKOUT_SESSION_ID}
     cancel_url: `${origin}/billing/${token}`,
     booking: c.subscription_id, currency: c.currency, company: c.company,
-    purpose: 'Card saved for subscription payments'
+    purpose: 'Card saved for subscription payments', methods: methods || []
   });
   await rpc(db, 'subcard_started', {
     p_key: key, p_token: token, p_session: started.session, p_customer: started.customer, p_ip: ipOf(req), p_provider_ref: started.provider_ref
