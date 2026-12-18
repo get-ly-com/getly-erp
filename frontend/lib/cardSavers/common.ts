@@ -18,6 +18,8 @@ export type StartInput = {
   return_url: string;             // where the gateway sends the customer back
   cancel_url: string;
   booking: string; currency: string; company: string;
+  purpose?: string;               // what the card is for, where the gateway shows it (default: no-show and late-cancel fees)
+  methods?: string[];             // bank debits to offer besides a card (Stripe only: sepa_debit, us_bank_account, bacs_debit, au_becs_debit)
 };
 export type Started = { session: string; provider_ref: string | null; url: string; customer: string };
 
@@ -32,7 +34,8 @@ export type ChargeInput = {
   description: string; fee_id: string; attempt: number;
   origin?: string;                // our site, for gateways that insist on a return address even off-session
 };
-export type FeeCharge = { status: 'charged' | 'needs_customer' | 'failed'; ref: string | null; detail: string | null };
+// 'pending': a bank debit was sent and the bank confirms it days later (through the gateway's webhook)
+export type FeeCharge = { status: 'charged' | 'pending' | 'needs_customer' | 'failed'; ref: string | null; detail: string | null };
 
 export type CardSaver = {
   name: string;

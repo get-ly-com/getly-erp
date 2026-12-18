@@ -6,7 +6,7 @@ import { celebrate } from '@/components/Celebrate';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import ClickCollectPicker, { CollectOptions, slotLabel } from '@/components/ClickCollectPicker';
-import { amount, cents } from '@/components/ShopNav';
+import { amount, cents } from '@/lib/shopMoney';
 import { getSupabase } from '@/lib/supabase';
 import type { StorefrontProps } from '@/lib/shopServer';
 import { store } from '@/lib/ui';
@@ -16,6 +16,7 @@ import ShopSections, { ShopSection } from '@/components/ShopSections';
 import DeliveryPromise from '@/components/DeliveryPromise';
 import { CardPayNote } from '@/components/PayMethods';
 import useSubmit from '@/lib/useSubmit';
+import ProductQuestions from '@/components/ProductQuestions';
 import { BagDrawer, Facet, FilterBar, Gallery, HeartIcon, Mini, RatingLine, Related, ReviewsBlock, StickyBuy, StoreFooter, StoreHeader, ReviewRow } from '@/components/StoreChrome';
 import { AddressInput, GrowthLayer, GrowthProvider, useGrowth as useGrowthCtx, InstagramGrid, PersonalFields, ShareBar, SwatchPicker, attachPersonal, expandTerm, logSearch, missingPersonal, readPersonal, searchRedirect, track, useExtras, useGrowthData, useRecommend } from '@/components/ShopGrowth';
 import s from '@/styles/shop.module.css';
@@ -51,7 +52,7 @@ type Rate = { id: string; name: string; price: number; free_over: number | null;
 type Quote = { zones_on: boolean; matched?: boolean; rates: Rate[] };
 type CartLine = { id: string; quantity: number };
 type Step = 'shop' | 'checkout' | 'done' | 'saved';
-type ShopReview = { id: string; item_id: string; rating: number; title: string | null; body: string | null; author: string; verified: boolean; reply: string | null; created_at: string };
+type ShopReview = { id: string; item_id: string; rating: number; title: string | null; body: string | null; author: string; verified: boolean; reply: string | null; created_at: string; helpful?: number };
 type Reviews = { summary: Record<string, { average: number; count: number }>; reviews: ShopReview[] };
 type Lines = { product: Product; quantity: number }[];
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -989,7 +990,7 @@ function VariantCard({ product, alts, href, currency, picked, lines, rating, slu
 function ProductDetail({ product, alts, slug, currency, lines, collections, products, accentStyle, wished, onWish, summary, reviewsList, onReviews, picked, onPick, onAdd, onQty }: {
   product: Product; alts: Alts | null; slug: string; currency?: string; lines: Lines; collections: Collection[]; products: Product[]; accentStyle?: CSSProperties;
   wished: boolean; onWish: () => void;
-  summary?: { average: number; count: number }; reviewsList: ShopReview[]; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
+  summary?: { average: number; count: number; stars?: Record<string, number> }; reviewsList: ShopReview[]; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
   onAdd: (id: string, quantity: number) => void; onQty: (id: string, quantity: number) => void;
 }) {
   const { base, home: allHref } = useShopBase(slug);
@@ -1001,6 +1002,15 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
   const [shown, setShown] = useState(0);
   const [want, setWant] = useState(1);
   useEffect(() => { setShown(0); setWant(1); }, [product.id]);
+  // Recently viewed: kept only in this browser, newest first, this shop only
+  const [seen, setSeen] = useState<string[]>([]);
+  useEffect(() => {
+    const key = `erpjoy-seen:${slug}`;
+    let before: string[] = [];
+    try { const raw = JSON.parse(localStorage.getItem(key) || '[]'); if (Array.isArray(raw)) before = raw.filter((x) => typeof x === 'string').slice(0, 12); } catch { before = []; }
+    setSeen(before.filter((x) => x !== product.id));
+    try { localStorage.setItem(key, JSON.stringify([product.id, ...before.filter((x) => x !== product.id)].slice(0, 12))); } catch { /* private mode: nothing to keep */ }
+  }, [slug, product.id]);
   const hasVariants = !!product.variants?.length;
   const { chosen, match, from } = useVariant(product, picked);
   const buyId = hasVariants ? match?.id : product.id;
@@ -1088,7 +1098,9 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
           <ShareBar slug={slug} url={typeof window !== 'undefined' ? window.location.href.split('?')[0] : ''} name={product.name} />
         </div>
       </div>
-      <ReviewsBlock summary={summary} list={reviewsList} />
+      <ReviewsBlock summary={summary} list={reviewsList}
+        onHelpful={async (id, voter) => Number((await call('shop_review_helpful', { p_slug: slug, p_review: id, p_voter: voter }))?.helpful || 0)} />
+      <ProductQuestions slug={slug} itemId={product.id} name={product.name} call={call} />
       {growth?.recs?.on !== false && (
         <Related title={growth?.recs?.title || 'Often bought together'} money={(n) => amount(n, currency)}
           items={recIds.map((id) => products.find((x) => x.id === id)).filter((x): x is Product => !!x).slice(0, 4)
@@ -1096,6 +1108,9 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
       )}
       <Related title="You may also like" money={(n) => amount(n, currency)}
         items={others.map((x) => ({ id: x.id, name: x.name, price: Number(x.price), photo: photosOf(x)[0] || null, href: `${base}/p/${keyOf(x)}`, was: x.offer?.was ?? null }))} />
+      <Related title="Recently viewed" money={(n) => amount(n, currency)}
+        items={seen.map((id) => products.find((x) => x.id === id)).filter((x): x is Product => !!x).slice(0, 4)
+          .map((x) => ({ id: x.id, name: x.name, price: Number(x.price), photo: photosOf(x)[0] || null, href: `${base}/p/${keyOf(x)}`, was: x.offer?.was ?? null }))} />
       <StickyBuy watch={buyBox as RefObject<HTMLElement>} name={product.name} photo={photos[0] || null} price={amount(shownPrice, currency)}
         label={have > 0 ? 'In your bag' : every ? 'Subscribe' : buyLabel(offer, have)} disabled={!lineId || available <= 0}
         onBuy={() => lineId && addChecked(lineId, Math.min(want, available))} accentStyle={accentStyle} />

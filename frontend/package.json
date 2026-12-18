@@ -13,10 +13,12 @@
     "@livekit/components-react": "2.9.25",
     "@livekit/components-styles": "1.2.0",
     "@supabase/supabase-js": "^2.38.0",
+    "fflate": "^0.8.4",
     "livekit-client": "2.24.0",
     "livekit-server-sdk": "2.19.3",
     "next": "^16.4.6",
     "nodemailer": "^10.6.6",
+    "pdfjs-dist": "^4.10.38",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "reactflow": "^11.11.4"

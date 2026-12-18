@@ -1,4 +1,5 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import { fmtDate, fmtMoney, publicRpc, PublicShell, usePublicData } from '@/components/PublicPage';
 import { lookProps, useShopLook } from '@/lib/shopLook';
 
@@ -51,6 +52,10 @@ export default function SubscriptionPage() {
             </p>
           </div>
 
+          {typeof token === 'string' && <PaymentCard token={token} />}
+          {typeof token === 'string' && <Included token={token} />}
+          {typeof token === 'string' && <SwitchPlan token={token} currency={data.currency} onDone={reload} />}
+
           {step === 'done' && <div className="card" role="status"><p style={{ margin: 0 }}>{message}</p></div>}
 
           {step === '' && data.can_cancel && (
@@ -93,6 +98,154 @@ export default function SubscriptionPage() {
         </div>
       )}
     </PublicShell>
+    </div>
+  );
+}
+
+// The card subscription payments are charged to, on the company's own gateway (migration 6970)
+function PaymentCard({ token }: { token: string }) {
+  const router = useRouter();
+  const [info, setInfo] = useState<any>(null);
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState('');
+  const [saved, setSaved] = useState(false);
+
+  const call = async (method: string, query = '', body?: unknown) => {
+    const r = await fetch(`/api/billing/card/${token}${query}`, {
+      method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined
+    });
+    const json = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(json?.error || 'That didn’t work. Please try again.');
+    return json;
+  };
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    const session = typeof router.query.session === 'string' ? router.query.session : '';
+    (async () => {
+      try {
+        if (session) {
+          setInfo(await call('GET', `?${new URLSearchParams(router.query as Record<string, string>).toString()}`));
+          setSaved(true);
+          router.replace(`/billing/${token}`, undefined, { shallow: true });
+        } else {
+          setInfo(await call('GET'));
+        }
+      } catch (err: any) {
+        setProblem(err.message);
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady, token]);
+
+  const add = async () => {
+    setProblem(''); setBusy(true);
+    try { window.location.href = (await call('POST', '', { agree: true })).url; } catch (err: any) { setProblem(err.message); setBusy(false); }
+  };
+  const remove = async () => {
+    if (!window.confirm('Remove this card? Your bills will then come as invoices to pay by link.')) return;
+    setProblem(''); setBusy(true);
+    try { setInfo(await call('DELETE')); setSaved(false); } catch (err: any) { setProblem(err.message); } finally { setBusy(false); }
+  };
+
+  if (!info) return problem ? <p className="small" role="alert">{problem}</p> : null;
+  if (!info.offer && !info.saved) return null;
+  const card = info.saved;
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>Payment card</h2>
+      {saved && card && <p role="status" className="small">Card saved. {Number(info.open_balance) > 0 ? 'Your open bill will be charged to it shortly.' : ''}</p>}
+      {card ? (
+        <p>{(card.brand || 'Card').toUpperCase()} ending {card.last4 || '····'}{card.exp ? `, expires ${card.exp}` : ''}
+          {!info.saved_usable && <span className="muted small"> (this company changed its payment provider, so please add your card again)</span>}
+        </p>
+      ) : (
+        <p className="muted">No card saved. {info.trial_end && new Date(info.trial_end) >= new Date() ? `Add one before your trial ends on ${fmtDate(info.trial_end)} so your subscription carries on.` : 'Each bill comes as an invoice to pay by link.'}</p>
+      )}
+      {Number(info.open_balance) > 0 && !card && <p className="small">You have an unpaid bill. Adding a card pays it automatically.</p>}
+      {info.offer && (
+        <>
+          <label className="check small"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> {info.consent}</label>
+          {info.test_mode && <p className="muted small">Test mode: use a test card, no real money moves.</p>}
+          <p className="muted small">Your card is entered on {info.gateway}’s secure page. This company never sees your card number.</p>
+        </>
+      )}
+      {problem && <p className="small" role="alert">{problem}</p>}
+      <div className="form-actions">
+        {info.offer && <button type="button" className="primary" disabled={busy || !agree} onClick={add}>{card ? 'Use a different card' : 'Add a card'}</button>}
+        {card && <button type="button" disabled={busy} onClick={remove}>Remove card</button>}
+      </div>
+    </div>
+  );
+}
+
+// What the subscription includes (migration 6972): features and limits from the company's plans
+function Included({ token }: { token: string }) {
+  const [features, setFeatures] = useState<any[]>([]);
+  useEffect(() => {
+    publicRpc('sub_portal_features', { p_token: token }).then((r: any) => setFeatures(r?.features || []), () => setFeatures([]));
+  }, [token]);
+  if (features.length === 0) return null;
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>What’s included</h2>
+      <ul style={{ margin: 0, paddingLeft: 18 }}>
+        {features.map((f) => <li key={f.key}>{f.label}{f.limit !== null && f.limit !== undefined ? `: up to ${Number(f.limit).toLocaleString()}` : ''}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+// Change plan without asking the company (migration 6972): only plans the company marked as open to switching.
+// The price difference for the rest of this period is shown before anything changes.
+function SwitchPlan({ token, currency, onDone }: { token: string; currency: string; onDone: () => Promise<any> | void }) {
+  const [lines, setLines] = useState<any[]>([]);
+  const [line, setLine] = useState('');
+  const [plan, setPlan] = useState('');
+  const [preview, setPreview] = useState<any>(null);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState('');
+  const [done, setDone] = useState('');
+
+  const load = () => publicRpc('sub_portal_switch_options', { p_token: token }).then((r: any) => setLines((r || []).filter((l: any) => l.options?.length)), () => setLines([]));
+  useEffect(() => { load(); }, [token]);
+
+  const pick = async (lineId: string, planId: string) => {
+    setLine(lineId); setPlan(planId); setPreview(null); setProblem(''); setDone('');
+    if (!planId) return;
+    try { setPreview(await publicRpc('sub_portal_switch', { p_token: token, p_line: lineId, p_plan: planId, p_preview: true })); } catch (err: any) { setProblem(err.message); }
+  };
+  const confirm = async () => {
+    setBusy(true); setProblem('');
+    try {
+      await publicRpc('sub_portal_switch', { p_token: token, p_line: line, p_plan: plan, p_preview: false });
+      setDone('Your plan has changed.'); setPreview(null); setPlan('');
+      await onDone(); await load();
+    } catch (err: any) { setProblem(err.message); } finally { setBusy(false); }
+  };
+
+  if (lines.length === 0 && !done) return null;
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>Change plan</h2>
+      {done && <p role="status" className="small">{done}</p>}
+      {lines.map((l) => (
+        <label key={l.line_id}>Instead of {l.from}
+          <select value={line === l.line_id ? plan : ''} onChange={(e) => pick(l.line_id, e.target.value)}>
+            <option value="">Choose a plan</option>
+            {l.options.map((o: any) => <option key={o.plan_id} value={o.plan_id}>{o.name}: {fmtMoney(o.unit_price, currency)}</option>)}
+          </select>
+        </label>
+      ))}
+      {preview && (
+        <p className="small">
+          {Number(preview.net) > 0 ? `You pay ${fmtMoney(preview.net, currency)} now for the rest of this period. ` : Number(preview.net) < 0 ? `${fmtMoney(-preview.net, currency)} credit comes off your next bill. ` : ''}
+          From your next bill you pay {fmtMoney(preview.new_amount, currency)}.
+        </p>
+      )}
+      {problem && <p className="small" role="alert">{problem}</p>}
+      {preview && <div className="form-actions"><button type="button" className="primary" disabled={busy} onClick={confirm}>Change my plan</button></div>}
     </div>
   );
 }

@@ -151,7 +151,7 @@ function TemplatesApp() {
 
       {editing?.kind === 'clause' && <ClauseForm row={editing.row} onClose={() => setEditing(null)} onSaved={load} />}
       {editing?.kind === 'template' && <TemplateForm data={data} row={editing.row} onClose={() => setEditing(null)} onSaved={load} />}
-      {playbookFor && playbook && <PlaybookModal clause={playbookFor} entry={playbook[playbookFor.id]} onClose={() => setPlaybookFor(null)} onSaved={reloadPlaybook} />}
+      {playbookFor && playbook && <PlaybookModal clause={playbookFor} entry={playbook[playbookFor.id]} members={data?.members} onClose={() => setPlaybookFor(null)} onSaved={reloadPlaybook} />}
     </div>
   );
 }

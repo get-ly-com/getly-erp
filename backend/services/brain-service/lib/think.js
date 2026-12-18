@@ -209,7 +209,7 @@ const aiIdeas = async ({ tenantId, facts, snapshot, forecast, findings, open, le
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: IDEAS_SCHEMA } },
       system: SYSTEM,
       messages: [{ role: 'user', content: prompt }]
-    }, { model: gate.model, key: gate.key, onUsage: gate.usage, label: 'Brain', timeoutMs: 120000 });
+    }, { model: gate.model, key: gate.key, onUsage: gate.usage, guard: gate.guard, label: 'Brain', timeoutMs: 120000 });
   } catch (error) {
     return { ideas: [], notes: [`The AI part couldn’t run this time (${error.message}) so only the built-in checks ran.`], status: 'failed' };
   }

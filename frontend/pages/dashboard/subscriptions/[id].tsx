@@ -11,6 +11,9 @@ import {
   CancelForm, ChangePlanForm, EditSubscriptionForm, InvoiceStatus, PauseForm, REASONS, RUNNING, SubscriptionStatus, UsageForm, every, schedule
 } from '@/components/SubscriptionForms';
 import SubscriptionsNav from '@/components/SubscriptionsNav';
+import SubscriptionAutopay from '@/components/SubscriptionAutopay';
+import SubscriptionCredit from '@/components/SubscriptionCredit';
+import SubscriptionPlanning from '@/components/SubscriptionPlanning';
 import { toast } from '@/components/Toast';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { useSort, SortTh } from '@/components/AccountingKit';
@@ -38,6 +41,10 @@ const EVENTS: Record<string, [string, string]> = {
   downgraded: ['Downgraded', 'warn'],
   changed: ['Plans changed', 'info'],
   invoiced: ['Invoiced', 'info'],
+  usage_billed: ['Usage billed early', 'info'],
+  change_planned: ['Change planned', 'info'],
+  bank_debit_sent: ['Bank debit sent', 'info'],
+  usage_threshold: ['Early usage billing set', 'info'],
   past_due: ['Marked past due', 'bad'],
   recovered: ['Paid up again', 'good'],
   coupon_applied: ['Coupon added', 'good'],
@@ -339,6 +346,10 @@ function SubscriptionApp() {
         </div>
 
         <div className="stack">
+          <SubscriptionAutopay subId={sub.id} customerName={sub.customer_name} canEdit={canEdit} />
+          <SubscriptionCredit subId={sub.id} canEdit={canEdit} />
+          <SubscriptionPlanning subId={sub.id} canEdit={canEdit} />
+
           <section className="card" aria-labelledby="history-title" style={SECTION_STYLE}>
             <h2 id="history-title" style={TITLE_STYLE}>History</h2>
             <ol className={s.timeline}>

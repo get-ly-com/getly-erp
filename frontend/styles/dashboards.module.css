@@ -55,3 +55,26 @@
 .swOk { background: var(--sunken); }
 .swFull { background: var(--warn-soft); }
 .swOver { background: var(--danger-soft); border: 1px solid var(--danger); }
+
+/* Page filters, click to filter and drill */
+.slicers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+.slicers select { width: auto; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--text); font-size: var(--text-sm); }
+.chip button { border: 0; background: none; padding: 0 4px; line-height: 1; cursor: pointer; color: var(--muted); }
+.chip button:hover { color: var(--text); }
+.spacer { flex: 1; }
+.pickRow { cursor: pointer; }
+.pickRow:hover td, .pickRow:focus-visible td { background: var(--accent-soft); }
+.pickRow[aria-selected='true'] td { background: var(--accent-soft); font-weight: 600; }
+.notFiltered { font-size: var(--text-xs); color: var(--muted); }
+.drillTable { max-height: 60vh; overflow: auto; }
+
+/* Ask about your data */
+.ask { display: grid; gap: 10px; }
+.askForm { display: flex; gap: 8px; }
+.askForm input { flex: 1; min-width: 0; }
+.askExamples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.askAnswer { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-xs); }
+.askHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.askChips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.askChips .chip { padding: 4px 10px; }

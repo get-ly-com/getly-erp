@@ -81,7 +81,7 @@ function ProvisioningApp() {
           </ol>
           <p className="muted small">
             Each person added gets a normal invite and joins by signing in to ErpJoy with that email. Turning someone off or deleting them in the identity provider
-            removes them from the company. Owners and admins can’t be removed this way. Groups aren’t synced, and no login or outside account is ever created.
+            removes them from the company. The owner is never removed. An admin loses admin rights at once and the owner gets an alert to finish removing them (tokens made by the owner remove admins fully). Groups aren’t synced, and no login or outside account is ever created.
           </p>
         </div>
       </div>

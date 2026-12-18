@@ -15,6 +15,7 @@ import { rpc } from '@/lib/db';
 import { cur, day, daysUntil, errorText, inDays } from '@/lib/revenue';
 import r from '@/styles/revenue.module.css';
 import { contractLabel } from './index';
+import { ADVICE } from '@/components/ContractPerformance';
 
 export default function Renewals() {
   return <AppShell><RenewalsApp /></AppShell>;
@@ -23,6 +24,7 @@ export default function Renewals() {
 type Event = { contract_id: string; number: number; title: string; counterparty: string; status: string; auto_renew: boolean; value: number | null; currency: string | null;
   kind: 'notice' | 'renewal' | 'expiry' | 'obligation'; on_date: string; label: string };
 
+type Advice = Record<string, { advice: 'renew' | 'renegotiate' | 'drop'; reason: string; alerts: number }>;
 const KIND: Record<Event['kind'], string> = { notice: 'Notice deadline', renewal: 'Renews', expiry: 'Ends', obligation: 'Obligation due' };
 type KindFilter = 'all' | Event['kind'];
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -53,6 +55,13 @@ function RenewalsApp() {
     } catch (err) { setError(errorText(err)); }
   }, [range[0], range[1]]);
   useEffect(() => { load(); }, [load]);
+  // Renew / renegotiate / drop from real bills, invoices and deliveries (8540). Hidden if it can't load.
+  const [advice, setAdvice] = useState<Advice>({});
+  useEffect(() => {
+    const ids = Array.from(new Set((events || []).filter((e) => e.kind !== 'obligation').map((e) => e.contract_id))).slice(0, 200);
+    if (!ids.length) return;
+    rpc<Advice>('revenue', 'contract_advice', { p_ids: ids }).then(setAdvice).catch(() => setAdvice({}));
+  }, [events]);
 
   const move = (by: number) => setAnchor((a) => { const d = new Date(a); d.setMonth(d.getMonth() + by); return d; });
   const head = (
@@ -158,7 +167,7 @@ function RenewalsApp() {
                     tabIndex={0} aria-label={`${KIND[e.kind]} ${day(e.on_date)}, ${contractLabel(e.number)}`}>
                     <td>{day(e.on_date)}<div className="muted small">{inDays(e.on_date)}</div></td>
                     <td><span className={`badge ${badge(e.kind)}`}>{KIND[e.kind]}</span><div className="small">{e.kind === 'obligation' ? `${e.label}: ${e.title}` : e.label}</div></td>
-                    <td><Link href={`/dashboard/docs/contracts/${e.contract_id}`}>{contractLabel(e.number)}</Link>{e.kind !== 'obligation' && <div className="muted small">{e.title}</div>}<div className={`muted small ${dm.showSm}`}>{e.counterparty}</div></td>
+                    <td><Link href={`/dashboard/docs/contracts/${e.contract_id}`}>{contractLabel(e.number)}</Link>{e.kind !== 'obligation' && <div className="muted small">{e.title}</div>}{e.kind !== 'obligation' && advice[e.contract_id] && <div className="small" title={advice[e.contract_id].reason}><span className={`${dm.flag} ${ADVICE[advice[e.contract_id].advice].flag}`}>{ADVICE[advice[e.contract_id].advice].label}</span> <span className="muted">{advice[e.contract_id].reason}</span></div>}<div className={`muted small ${dm.showSm}`}>{e.counterparty}</div></td>
                     <td className={dm.hideSm}>{e.counterparty}</td>
                     <td className={`num ${dm.hideSm}`}>{e.value === null ? '-' : cur(e.value, e.currency || 'USD')}</td>
                   </tr>

@@ -3,12 +3,16 @@ import { useRouter } from 'next/router';
 
 // Links between the security screens
 const LINKS = [
+  { href: '/dashboard/security/score', label: 'Security score' },
   { href: '/dashboard/access', label: 'Roles and access' },
   { href: '/dashboard/security/permission-audit', label: 'Permission audit' },
   { href: '/dashboard/security/permissions', label: 'Permission levels' },
   { href: '/dashboard/security/audit-trail', label: 'Access decisions' },
+  { href: '/dashboard/security/anomalies', label: 'Threat watch' },
   { href: '/dashboard/security/encryption', label: 'Encryption' },
-  { href: '/dashboard/security/secrets-vault', label: 'Secrets vault' }
+  { href: '/dashboard/security/secrets-vault', label: 'Secrets vault' },
+  { href: '/dashboard/security/ai-guard', label: 'AI guard' },
+  { href: '/dashboard/security/export-guard', label: 'Export guard' }
 ];
 
 export default function SecurityNav() {
