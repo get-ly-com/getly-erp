@@ -12,6 +12,7 @@ import ProjectTimeline from '@/components/ProjectTimeline';
 import ProjectViewHost, { DEFAULT_LAYOUT, ViewLayout } from '@/components/ProjectViewHost';
 import { ProjectComments, ProjectTaskTools } from '@/components/ProjectTaskExtras';
 import { ProjectActivityFeed, ProjectSinceBanner, ProjectTemplatePicker } from '@/components/ProjectWaveExtras';
+import ProjectShortcuts from '@/components/ProjectShortcuts';
 import ProjectSavedViews from '@/components/ProjectSavedViews';
 import ProjectClientShare from '@/components/ProjectClientShare';
 import ProjectForecast from '@/components/ProjectForecast';
@@ -255,6 +256,7 @@ function ProjectApp() {
       )}
 
       <ProjectSinceBanner projectId={project.id} onOpen={setOpenTask} />
+      <ProjectShortcuts onView={(next) => setView(next as View)} />
       <ErrorNotice message={error} onRetry={() => load()} />
 
       {view === 'billing' ? (
