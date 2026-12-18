@@ -11,6 +11,8 @@ import Drawer from '@/components/Drawer';
 import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePicker, Template, TemplatePicker, UpdatesDrawer, saveAsTemplate, useInboxCount } from '@/components/KbCollab';
 import EmptyState from '@/components/EmptyState';
 import { ExportMenu, PageTasks } from '@/components/KbExtras';
+// kb-share (8474): sharing, restrictions, archive, drag and drop, space home, activity
+import { ActivityFeed, ArchivedDrawer, KbPageTools, SpaceHome, useTreeDrag } from '@/components/KbShare';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -27,13 +29,13 @@ export default function KnowledgeBase() {
 
 type Page = {
   id: string; parent_id: string | null; space_id: string | null; title: string; icon: string; roles: string[]; position: number; version: number;
-  created_by: string; updated_by: string | null; created_at: string; updated_at: string; deleted_at: string | null;
+  created_by: string; updated_by: string | null; created_at: string; updated_at: string; deleted_at: string | null; archived_at?: string | null;
 };
 // A page nobody has touched in six months is worth a second look
 const STALE_DAYS = 180;
 const isStale = (p: Page) => Date.now() - new Date(p.updated_at).getTime() > STALE_DAYS * 86400000;
 type HomeView = 'top' | 'favourites' | 'stale';
-const COLUMNS = 'id,parent_id,space_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at';
+const COLUMNS = 'id,parent_id,space_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at,archived_at';
 
 // Search marks matches with << >>; turn them into highlights without trusting any HTML
 function Snippet({ text }: { text: string }) {
@@ -73,9 +75,11 @@ function KnowledgeApp() {
   const [quote, setQuote] = useState('');
   const [updatesOpen, setUpdatesOpen] = useState(false);
   const [unread, setUnread] = useInboxCount(router.asPath);
+  const [archivedPages, setArchivedPages] = useState<Page[]>([]); // kb-share
+  const [archiveOpen, setArchiveOpen] = useState(false); // kb-share
 
   const pageId = typeof router.query.page === 'string' ? router.query.page : '';
-  const current = pages?.find((p) => p.id === pageId) || null;
+  const current = pages?.find((p) => p.id === pageId) || archivedPages.find((p) => p.id === pageId) || null;
 
   const loadSpaces = () => rpc<Space[]>('docs', 'kb_spaces_list').then(setSpaces).catch(() => setSpaces([]));
 
@@ -86,7 +90,8 @@ function KnowledgeApp() {
         select<Page>('kb_pages', COLUMNS, (q) => q.is('deleted_at', null).order('position').order('title')),
         select<{ page_id: string }>('kb_favourites', 'page_id')
       ]);
-      setPages(list);
+      setPages(list.filter((p) => !p.archived_at)); // kb-share: archived pages stay out of the tree
+      setArchivedPages(list.filter((p) => !!p.archived_at));
       setFavourites(new Set(favs.map((f) => f.page_id)));
       setError('');
     } catch (err: any) {
@@ -206,13 +211,15 @@ function KnowledgeApp() {
   const inSpace = (p: Page) => !space || p.space_id === space;
   const roots = (children.get(null) || []).filter(inSpace);
 
+  const drag = useTreeDrag(canEdit && !search.trim(), load); // kb-share
   const tree = (parent: string | null, depth: number): React.JSX.Element[] =>
-    (parent === null ? roots : children.get(parent) || []).map((page) => {
+    (parent === null ? roots : children.get(parent) || []).map((page, index, siblings) => {
       const kids = children.get(page.id) || [];
       const closed = collapsed.has(page.id);
+      const dragRow = drag.rowProps(page, parent, siblings[index + 1]?.id || null); // kb-share
       return (
         <li key={page.id}>
-          <div className={d.treeRow} style={{ paddingLeft: 4 + depth * 14 }}>
+          <div className={d.treeRow} {...dragRow} style={{ paddingLeft: 4 + depth * 14, ...(dragRow.style || {}) }}>
             {kids.length > 0 ? (
               <button type="button" className={d.treeToggle} aria-label={closed ? `Show pages in ${page.title}` : `Hide pages in ${page.title}`} aria-expanded={!closed}
                 onClick={() => { const next = new Set(collapsed); if (closed) next.delete(page.id); else next.add(page.id); setCollapsed(next); }}>
@@ -231,7 +238,6 @@ function KnowledgeApp() {
     });
 
   const favouritePages = (pages || []).filter((p) => favourites.has(p.id));
-  const recent = (pages || []).slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 6);
   const stale = (pages || []).filter(isStale).sort((a, b) => a.updated_at.localeCompare(b.updated_at));
   const thisMonth = (pages || []).filter((p) => Date.now() - new Date(p.updated_at).getTime() < 30 * 86400000).length;
   const homePages = homeView === 'favourites' ? favouritePages : homeView === 'stale' ? stale : roots;
@@ -303,6 +309,9 @@ function KnowledgeApp() {
                   <DocsIcon name="trash" size={16} /><span className={d.railName}>Trash</span>
                 </button>
               )}
+              <button type="button" className={d.railItem} onClick={() => setArchiveOpen(true)}>
+                <DocsIcon name="folder" size={16} /><span className={d.railName}>Archived{archivedPages.length ? ` (${archivedPages.length})` : ''}</span>
+              </button>
             </>
           )}
         </aside>
@@ -329,6 +338,7 @@ function KnowledgeApp() {
               </div>
             ) : (
               <div className="stack">
+                {space && <SpaceHome spaceId={space} pages={pages} onGo={go} />}
                 <RecentlyViewed onGo={go} />
                 <div className="stats">
                   <Stat label="Pages" value={pages.length} note={`${roots.length} at the top level`} />
@@ -365,18 +375,7 @@ function KnowledgeApp() {
                     ))}
                   </div>
                 )}
-                <div className="card">
-                  <h3 style={{ marginTop: 0 }}>Recently updated</h3>
-                  <ul className={d.versionList}>
-                    {recent.map((page) => (
-                      <li key={page.id}>
-                        <span aria-hidden="true">{page.icon || <DocsIcon name="file" size={16} />}</span>
-                        <button type="button" className={d.nameButton} onClick={() => go(page.id)}>{page.title}</button>
-                        <span className="muted">{ago(page.updated_at)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {!space && <ActivityFeed onGo={go} />}
               </div>
             )
           ) : mode === 'edit' ? (
@@ -413,6 +412,7 @@ function KnowledgeApp() {
                 </div>
               </header>
               <PageMeta pageId={current.id} version={current.version} spaces={spaces} onMoved={load} onOpenComments={() => setCommentsOpen(true)} />
+              <KbPageTools pageId={current.id} pageTitle={current.title} hasChildren={(children.get(current.id) || []).length > 0} canEdit={canEdit} onChanged={load} onGo={go} />
               {quote && !commentsOpen && (
                 <div className={d.quoteBar} role="status">
                   <span>“{quote.length > 80 ? `${quote.slice(0, 80)}…` : quote}”</span>
@@ -460,6 +460,7 @@ function KnowledgeApp() {
         <CommentsDrawer open={commentsOpen} pageId={current.id} pageTitle={current.title} quote={quote}
           onClose={() => setCommentsOpen(false)} onQuoteUsed={() => setQuote('')} />
       )}
+      <ArchivedDrawer open={archiveOpen} onClose={() => setArchiveOpen(false)} onChanged={load} onGo={(id) => go(id)} />
       <UpdatesDrawer open={updatesOpen} onClose={() => setUpdatesOpen(false)} onGo={go} onCount={setUnread} />
       {current && (
         <HistoryDrawer open={history} page={current} currentBody={body || ''} people={people} canEdit={canEdit} onClose={() => setHistory(false)}
