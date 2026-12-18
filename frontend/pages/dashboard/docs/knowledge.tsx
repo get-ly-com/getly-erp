@@ -22,6 +22,10 @@ import KbImport from '@/components/KbImport';
 import { KbInsightsPanel, NO_FILTERS, PageAnalytics, SearchFilterBar, SearchFilters, hasFilters, searchFiltered } from '@/components/KbInsights';
 // end kb-import
 import { KbEmbedLive } from '@/components/KbEmbeds';
+// kb-blog (8481): space blog, space templates, automation rules
+import { PostView, SpaceBlog } from '@/components/KbBlog';
+import { RulesDrawer } from '@/components/KbRules';
+import { SpaceTemplatesDrawer } from '@/components/KbSpaceTemplates';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -90,6 +94,8 @@ function KnowledgeApp() {
   const [unread, setUnread] = useInboxCount(router.asPath);
   const [archivedPages, setArchivedPages] = useState<Page[]>([]); // kb-share
   const [archiveOpen, setArchiveOpen] = useState(false); // kb-share
+  const [rulesOpen, setRulesOpen] = useState(false); // kb-blog
+  const [spaceTplOpen, setSpaceTplOpen] = useState(false); // kb-blog
 
   const pageId = typeof router.query.page === 'string' ? router.query.page : '';
   const current = pages?.find((p) => p.id === pageId) || archivedPages.find((p) => p.id === pageId) || null;
@@ -274,6 +280,8 @@ function KnowledgeApp() {
             <Icon name="bell" size={16} /> Updates{unread ? <span className={d.countBadge}>{unread}</span> : null}
           </button>
           {canEdit && <button type="button" onClick={() => setImportOpen(true)}><DocsIcon name="layers" size={16} /> Import</button>}{/* kb-import */}
+          {canEdit && <button type="button" onClick={() => setSpaceTplOpen(true)}><DocsIcon name="folder" size={16} /> New space from template</button>}{/* kb-blog */}
+          {canEdit && <button type="button" onClick={() => setRulesOpen(true)}><Icon name="sparkle" size={16} /> Automation</button>}{/* kb-blog */}
           {canEdit && <button className="primary" onClick={() => startNew(current?.id || null)}><Icon name="plus" size={16} /> New page</button>}
         </div>
       </div>
@@ -339,7 +347,7 @@ function KnowledgeApp() {
 
         <section className={d.main}>
           {mode === 'new' && template === undefined ? (
-            <TemplatePicker onPick={setTemplate} onCancel={() => setMode('view')} />
+            <TemplatePicker onPick={setTemplate} onCancel={() => setMode('view')} spaceId={space || undefined} />
           ) : mode === 'new' ? (
             <PageEditor key={`new-${newParent}-${template?.id || 'blank'}`} pages={pages || []} parentId={newParent}
               body={template?.body_html || ''} startIcon={template?.icon || ''} onCancel={() => setMode('view')}
@@ -351,7 +359,8 @@ function KnowledgeApp() {
             <div className="card" aria-busy="true"><SkeletonText lines={6} /></div>
           ) : !current ? (
             pageId ? (
-              <div className="card"><EmptyState icon="search" title="That page isn’t here" line="It may have been moved to Trash, or you may not have access." action={{ label: 'All pages', onClick: () => go(null) }} /></div>
+              // kb-blog: blog posts are not in the page tree; open them here (from Updates or search)
+              <div className="card"><PostView postId={pageId} fallback={<EmptyState icon="search" title="That page isn’t here" line="It may have been moved to Trash, or you may not have access." action={{ label: 'All pages', onClick: () => go(null) }} />} /></div>
             ) : pages.length === 0 ? (
               <div className="card">
                 <EmptyState icon="sparkle" title="Write your first page" line="Start with the question people ask you most. Returns policy? How to raise a purchase order?"
@@ -360,6 +369,7 @@ function KnowledgeApp() {
             ) : (
               <div className="stack">
                 {space && <SpaceHome spaceId={space} pages={pages} onGo={go} />}
+                {space && <SpaceBlog spaceId={space} spaceName={spaces.find((s) => s.id === space)?.name || 'this space'} />}{/* kb-blog */}
                 <RecentlyViewed onGo={go} />
                 <div className="stats">
                   <Stat label="Pages" value={pages.length} note={`${roots.length} at the top level`} />
@@ -486,6 +496,12 @@ function KnowledgeApp() {
         <CommentsDrawer open={commentsOpen} pageId={current.id} pageTitle={current.title} quote={quote}
           onClose={() => setCommentsOpen(false)} onQuoteUsed={() => setQuote('')} />
       )}
+      {/* kb-blog */}
+      <RulesDrawer open={rulesOpen} onClose={() => setRulesOpen(false)} spaces={spaces.map((s) => ({ id: s.id, name: s.name }))}
+        pages={(pages || []).map((p) => ({ id: p.id, name: p.title }))} />
+      <SpaceTemplatesDrawer open={spaceTplOpen} onClose={() => setSpaceTplOpen(false)}
+        currentSpace={space ? { id: space, name: spaces.find((s) => s.id === space)?.name || 'This space' } : null}
+        onCreated={async (id, home) => { setSpaceTplOpen(false); await loadSpaces(); setSpace(id); await load(); go(home); }} />
       <ArchivedDrawer open={archiveOpen} onClose={() => setArchiveOpen(false)} onChanged={load} onGo={(id) => go(id)} />
       {/* kb-import */}
       <KbImport open={importOpen} pages={(pages || []).map((p) => ({ id: p.id, title: p.title }))} spaces={spaces} parentId={current?.id || null}

@@ -15,7 +15,7 @@ import { EmailSetting, MyTasks, Reaction, Reactions } from '@/components/KbExtra
 // comments with @mentions, an "updates for you" inbox, templates and version compare.
 
 export type Space = { id: string; name: string; icon: string; description: string; pages: number };
-export type Template = { id: string; name: string; icon: string; description: string; body_html: string; built_in: boolean };
+export type Template = { id: string; name: string; icon: string; description: string; body_html: string; built_in: boolean; category?: string }; // category: kb-blog 8481
 export type Member = { id: string; email: string; role: string; is_me: boolean };
 type Meta = {
   space_id: string | null; labels: string[]; watching: boolean; watchers: number;
@@ -28,13 +28,14 @@ type Comment = {
   reactions?: Reaction[];
 };
 type InboxItem = {
-  id: string; kind: 'edit' | 'comment' | 'reply' | 'mention' | 'task' | 'task_done' | 'review'; page_id: string; page_title: string; page_icon: string;
+  id: string; kind: 'edit' | 'comment' | 'reply' | 'mention' | 'task' | 'task_done' | 'review' | 'blog' | 'rule'; page_id: string; page_title: string; page_icon: string;
   snippet: string; actor: string | null; created_at: string; read: boolean;
 };
 
 const KIND_TEXT: Record<InboxItem['kind'], string> = {
   edit: 'changed', comment: 'commented on', reply: 'replied on', mention: 'mentioned you on',
-  task: 'gave you a task on', task_done: 'finished your task on', review: 'asks for a review of' // review: kb-share 8474
+  task: 'gave you a task on', task_done: 'finished your task on', review: 'asks for a review of', // review: kb-share 8474
+  blog: 'posted', rule: 'set off an automation rule on' // kb-blog 8481
 };
 
 // ---------- Spaces ----------
@@ -440,7 +441,7 @@ export function RecentlyViewed({ onGo }: { onGo: (id: string) => void }) {
 
 // ---------- Templates ----------
 
-export function TemplatePicker({ onPick, onCancel }: { onPick: (t: Template | null) => void; onCancel: () => void }) {
+export function TemplatePicker({ onPick, onCancel, spaceId }: { onPick: (t: Template | null) => void; onCancel: () => void; spaceId?: string }) {
   const [list, setList] = useState<Template[] | null>(null);
   const [error, setError] = useState('');
   const load = () => rpc<Template[]>('docs', 'kb_templates_list').then(setList).catch((err) => setError(err.message));
@@ -456,6 +457,21 @@ export function TemplatePicker({ onPick, onCancel }: { onPick: (t: Template | nu
     }
   };
 
+  // kb-blog 8481: fill {{date}}, {{space}} and {{author}}; group by category
+  const pickTemplate = async (t: Template) => {
+    try {
+      const r = await rpc<{ body_html: string }>('docs', 'kb_template_fill', { p_template: t.id, p_space: spaceId || null });
+      onPick({ ...t, body_html: r.body_html });
+    } catch {
+      onPick(t);
+    }
+  };
+  const groups = useMemo(() => {
+    const out = new Map<string, Template[]>();
+    for (const t of list || []) { const c = t.category || 'General'; out.set(c, [...(out.get(c) || []), t]); }
+    return [...out.entries()];
+  }, [list]);
+
   return (
     <div className={`card stack ${d.article}`}>
       <div className={d.inlineActions} style={{ justifyContent: 'space-between' }}>
@@ -463,21 +479,24 @@ export function TemplatePicker({ onPick, onCancel }: { onPick: (t: Template | nu
         <button type="button" onClick={onCancel}>Cancel</button>
       </div>
       <ErrorNotice message={error} onRetry={load} />
+      <p className="muted small" style={{ margin: 0 }}>Templates can use {'{{date}}'}, {'{{space}}'} and {'{{author}}'}. They fill in when you pick one.</p>{/* kb-blog */}
       {!list ? <SkeletonText lines={3} /> : (
         <div className={d.cardGrid}>
           <button type="button" className={d.pageCard} onClick={() => onPick(null)}>
             <span className={d.pageCardIcon} aria-hidden="true"><DocsIcon name="file" size={20} /></span>
             <strong>Blank page</strong><span className="muted">Start from nothing.</span>
           </button>
-          {list.map((t) => (
+          {groups.map(([category, items]) => [
+            groups.length > 1 && <h3 key={`h-${category}`} style={{ gridColumn: '1 / -1', margin: '8px 0 0' }}>{category}</h3>,
+            ...items.map((t) => (
             <div key={t.id} className={d.templateCard}>
-              <button type="button" className={d.pageCard} onClick={() => onPick(t)}>
+              <button type="button" className={d.pageCard} onClick={() => pickTemplate(t)}>
                 <span className={d.pageCardIcon} aria-hidden="true">{t.icon || <DocsIcon name="file" size={20} />}</span>
                 <strong>{t.name}</strong><span className="muted">{t.description || (t.built_in ? 'Built in' : 'Your template')}</span>
               </button>
               {!t.built_in && <button type="button" className={`small ${d.templateRemove}`} aria-label={`Remove template ${t.name}`} onClick={() => remove(t)}>Remove</button>}
             </div>
-          ))}
+          ))])}
         </div>
       )}
     </div>
@@ -487,8 +506,9 @@ export function TemplatePicker({ onPick, onCancel }: { onPick: (t: Template | nu
 export async function saveAsTemplate(title: string, icon: string, html: string) {
   const name = window.prompt('Template name', title);
   if (!name) return;
+  const category = window.prompt('Category (optional), for example HR, Projects, Meetings', 'General') || 'General'; // kb-blog 8481
   try {
-    await rpc('docs', 'kb_template_save', { p_template: null, p_data: { name, icon, body_html: html } });
+    await rpc('docs', 'kb_template_save', { p_template: null, p_data: { name, icon, body_html: html, category } });
     toast.success('Saved as a template', { detail: `“${name}” now shows when someone starts a new page` });
   } catch (err: any) {
     toast.error('Template not saved', { detail: err.message });
