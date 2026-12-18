@@ -80,7 +80,11 @@ export const accessApi = {
   installTemplate: (industry: string) => call<number>('access_install_template', { p_industry: industry }),
   // Supervisor, Customer desk, Operations, Billing and Staff, built from this company's own industry screens
   installIndustryRoles: () => call<number>('access_install_industry_roles'),
-  startReview: (name: string) => call('access_start_review', { p_name: name }),
+  // 8680: scope, due date, named reviewer and repeat
+  startReview: (name: string, opts: { scope?: string; due?: string; reviewer?: string; repeat?: number } = {}) =>
+    call('access_start_review', { p_name: name, p_scope: opts.scope || 'all', p_due: opts.due || null, p_reviewer: opts.reviewer || null, p_repeat: opts.repeat || null }),
+  reviewMeta: () => call<any[]>('access_review_meta'),
+  myReviews: () => call<any[]>('access_my_reviews'),
   reviewDecide: (review: string, user: string, decision: 'keep' | 'revoke') =>
     call('access_review_decide', { p_review: review, p_user: user, p_decision: decision })
 };
