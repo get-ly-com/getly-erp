@@ -12,6 +12,8 @@ import { rpc } from '@/lib/db';
 import { newSaleId } from '@/lib/offlineSales';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/restaurant.module.css';
+import TipPicker, { NO_TIP, TipValue } from '@/components/TipPicker';
+import { DEFAULT_TIP_SETTINGS, TipSettings, normaliseSettings, tipBase } from '@/lib/tips';
 
 export default function ShopFloor() {
   return <AppShell><FloorApp /></AppShell>;
@@ -273,12 +275,18 @@ function PayTab({ tab, items, currency, onClose, onDone }: { tab: any; items: an
   const [tendered, setTendered] = useState('');
   const [tip, setTip] = useState('');
   const [tipMethod, setTipMethod] = useState<'cash' | 'card'>('card');
+  const [tipSettings, setTipSettings] = useState<TipSettings>(DEFAULT_TIP_SETTINGS);
+  const [tipPick, setTipPick] = useState<TipValue>(NO_TIP);
+  useEffect(() => { rpc('commerce', 'tip_settings_get').then((t: any) => setTipSettings(normaliseSettings(t))).catch(() => null); }, []);
   const [problem, setProblem] = useState('');
   const [clientId] = useState(() => newSaleId());
   const { busy, run } = useSubmit();
 
   const chosen = mode === 'items' ? items.filter((i) => picked.includes(i.id)) : items;
   const bill = billOf(chosen);
+  // With tip buttons on, the customer picks a preset; otherwise staff type the tip as before
+  const tipNow = cents(tipSettings.enabled ? tipPick.amount : Number(tip) || 0);
+  const tipHow = tipSettings.enabled ? tipPick.method : tipMethod;
   useEffect(() => { setShares((old) => Array.from({ length: people }, (_, n) => old[n] || { method: 'card', tendered: '' })); }, [people]);
 
   // Even split: cents shared out so the parts add up exactly
@@ -302,7 +310,7 @@ function PayTab({ tab, items, currency, onClose, onDone }: { tab: any; items: an
       try {
         const result: any = await rpc('commerce', 'pay_tab', {
           p_tab: tab.id, p_client_id: clientId,
-          p_data: { items: mode === 'items' ? picked : [], payments, tip: Number(tip) > 0 ? { amount: Number(tip).toFixed(2), method: tipMethod } : null }
+          p_data: { items: mode === 'items' ? picked : [], payments, tip: tipNow > 0 ? { amount: tipNow.toFixed(2), method: tipHow } : null }
         });
         toast.success(`Sale #${result.number} paid`, {
           detail: `${amount(result.total, currency)}${Number(result.change) > 0 ? ` · change ${amount(result.change, currency)}` : ''}${Number(result.tip) > 0 ? ` · tip ${amount(result.tip, currency)} kept apart from sales` : ''}`
@@ -359,14 +367,20 @@ function PayTab({ tab, items, currency, onClose, onDone }: { tab: any; items: an
           </div>
         )}
 
-        <div className="form-grid" style={{ marginTop: 12 }}>
-          <label>Tip<input type="number" step="0.01" min={0} value={tip} onChange={(e) => setTip(e.target.value)} placeholder="0.00" /></label>
-          <label>Tip paid by<select value={tipMethod} onChange={(e) => setTipMethod(e.target.value as any)}><option value="card">Card</option><option value="cash">Cash</option></select></label>
-        </div>
-        <p className="muted small">Tips are kept for your team and are not counted as sales.</p>
+        {tipSettings.enabled ? (
+          <TipPicker settings={tipSettings} base={tipBase(bill, tipSettings.on_pre_tax)} currency={currency} value={tipPick} onChange={setTipPick} />
+        ) : (
+          <>
+            <div className="form-grid" style={{ marginTop: 12 }}>
+              <label>Tip<input type="number" step="0.01" min={0} value={tip} onChange={(e) => setTip(e.target.value)} placeholder="0.00" /></label>
+              <label>Tip paid by<select value={tipMethod} onChange={(e) => setTipMethod(e.target.value as any)}><option value="card">Card</option><option value="cash">Cash</option></select></label>
+            </div>
+            <p className="muted small">Tips are kept for your team and are not counted as sales.</p>
+          </>
+        )}
         {problem && <p className="error">{problem}</p>}
         <div className="form-actions">
-          <button type="submit" className="primary" disabled={busy || chosen.length === 0}>{busy ? 'Ringing up…' : `Take ${amount(bill.total, currency)}`}</button>
+          <button type="submit" className="primary" disabled={busy || chosen.length === 0}>{busy ? 'Ringing up…' : `Take ${amount(cents(bill.total + tipNow), currency)}`}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

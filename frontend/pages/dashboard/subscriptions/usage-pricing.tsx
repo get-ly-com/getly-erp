@@ -52,6 +52,7 @@ function UsageApp() {
         <div>
           <h1>Usage pricing</h1>
           <p className="muted">Charge less per unit as customers use more. Applies from the next bill.</p>
+          <p className="muted small">Your own app can report usage: <code>POST /api/billing/usage</code> with <code>Authorization: Bearer &lt;API key with write access&gt;</code> and <code>{'{"subscription": "SUB-0012", "addon": "API calls", "quantity": 25, "id": "unique-request-id"}'}</code>. Make keys under Integrations.</p>
         </div>
       </div>
       <ErrorNotice title="Could not load usage add-ons" message={error} onRetry={load} />

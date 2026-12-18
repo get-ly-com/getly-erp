@@ -11,6 +11,7 @@ import DocumentEmail from '@/components/DocumentEmail';
 import QuoteForm from '@/components/QuoteForm';
 import QuotePricing from '@/components/QuotePricing';
 import QuoteMargin from '@/components/QuoteMargin';
+import QuoteSubscription from '@/components/QuoteSubscription';
 import { api, formatDate, money, queryId } from '@/lib/api';
 import { quoteBadge, quoteLabel } from '../quotes';
 import useSubmit from '@/lib/useSubmit';
@@ -125,6 +126,7 @@ function QuoteApp() {
             </div>
           )}
 
+          <QuoteSubscription quoteId={quote.id} status={quote.status} />
           <QuotePricing quote={quote} onChanged={load} />
           <QuoteMargin key={quote.updated_at} quoteId={quote.id} />
 
