@@ -4,6 +4,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import d from '@/styles/docs.module.css';
 import { cleanEmbedNode } from '@/components/KbEmbeds';
+import { cleanDbNode } from '@/components/KbDatabaseHtml'; // kb-database
 
 // Shared by the Documents pages: a few extra icons, the words for each status, file helpers,
 // the upload flow and a small HTML cleaner for knowledge base pages.
@@ -222,6 +223,7 @@ export function cleanHtml(html: string): string {
       }
       // kb-embeds: a checked ERP embed placeholder keeps its data attributes (see KbEmbeds.tsx)
       if (cleanEmbedNode(child)) return;
+      if (cleanDbNode(child)) return; // kb-database: checked database view placeholder (KbDatabaseHtml.ts)
       walk(child);
       if (!ALLOWED.has(child.tagName)) {
         child.replaceWith(...Array.from(child.childNodes));

@@ -3,6 +3,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import { ago, select } from '@/components/DocsUi';
 import d from '@/styles/docs.module.css';
+import { openDatabasePicker } from '@/components/KbDatabase'; // kb-database
 
 // Editor extras for knowledge base pages (migration 8472):
 //   pictures (upload, paste, drag and drop), saved drafts, the "/" menu and Confluence-style blocks
@@ -128,7 +129,7 @@ const panel = (kind: string) => html(`<div data-kb-panel="${kind}"><p>Write here
 const status = (colour: string, label: string) => html(`<span data-kb-status="${colour}">${label}</span>&nbsp;`);
 const TABLE = '<table><thead><tr><th>Heading</th><th>Heading</th><th>Heading</th></tr></thead><tbody><tr><td><br></td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td></tr></tbody></table><p><br></p>';
 
-type Action = 'image' | 'page-link' | (() => void);
+type Action = 'image' | 'page-link' | 'database' | (() => void); // kb-database: 'database'
 type Command = { id: string; label: string; hint: string; words: string; run: Action };
 
 const COMMANDS: Command[] = [
@@ -153,6 +154,7 @@ const COMMANDS: Command[] = [
   { id: 'st-blocked', label: 'Status: Blocked', hint: 'Red label', words: 'status label lozenge blocked', run: () => status('red', 'BLOCKED') },
   { id: 'toc', label: 'Table of contents', hint: 'Lists this page’s headings', words: 'toc contents index', run: () => html('<div data-kb-toc="1"><p>Table of contents (filled in when the page is shown)</p></div><p><br></p>') },
   { id: 'page', label: 'Link to a page', hint: 'Another knowledge base page', words: 'link page mention', run: 'page-link' },
+  { id: 'database', label: 'Database', hint: 'Show a live database view', words: 'database table board view', run: 'database' }, // kb-database
   {
     id: 'date', label: 'Today’s date', hint: 'Adds a date stamp', words: 'date today time',
     run: () => {
@@ -231,6 +233,7 @@ export function useEditorKit(box: RefObject<HTMLDivElement | null>, changed: () 
     keepRange();
     if (command.run === 'image') fileInput.current?.click();
     else if (command.run === 'page-link') setPicking(true);
+    else if (command.run === 'database') openDatabasePicker((markup) => { putRange(); html(markup); keepRange(); changed(); }); // kb-database
     else { command.run(); changed(); }
   };
 

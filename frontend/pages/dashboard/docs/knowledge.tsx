@@ -22,6 +22,7 @@ import KbImport from '@/components/KbImport';
 import { KbInsightsPanel, NO_FILTERS, PageAnalytics, SearchFilterBar, SearchFilters, hasFilters, searchFiltered } from '@/components/KbInsights';
 // end kb-import
 import { KbEmbedLive } from '@/components/KbEmbeds';
+import KbDatabase, { KbDatabaseLive, NewDatabase } from '@/components/KbDatabase'; // kb-database
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -39,12 +40,13 @@ export default function KnowledgeBase() {
 type Page = {
   id: string; parent_id: string | null; space_id: string | null; title: string; icon: string; roles: string[]; position: number; version: number;
   created_by: string; updated_by: string | null; created_at: string; updated_at: string; deleted_at: string | null; archived_at?: string | null;
+  kind?: string; // kb-database: 'page' | 'whiteboard' | 'database' (8478/8479)
 };
 // A page nobody has touched in six months is worth a second look
 const STALE_DAYS = 180;
 const isStale = (p: Page) => Date.now() - new Date(p.updated_at).getTime() > STALE_DAYS * 86400000;
 type HomeView = 'top' | 'favourites' | 'stale';
-const COLUMNS = 'id,parent_id,space_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at,archived_at';
+const COLUMNS = 'id,parent_id,space_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at,archived_at,kind'; // kb-database: kind
 
 // Search marks matches with << >>; turn them into highlights without trusting any HTML
 function Snippet({ text }: { text: string }) {
@@ -90,6 +92,7 @@ function KnowledgeApp() {
   const [unread, setUnread] = useInboxCount(router.asPath);
   const [archivedPages, setArchivedPages] = useState<Page[]>([]); // kb-share
   const [archiveOpen, setArchiveOpen] = useState(false); // kb-share
+  const [newDb, setNewDb] = useState(false); // kb-database
 
   const pageId = typeof router.query.page === 'string' ? router.query.page : '';
   const current = pages?.find((p) => p.id === pageId) || archivedPages.find((p) => p.id === pageId) || null;
@@ -224,6 +227,7 @@ function KnowledgeApp() {
   const startNew = (parent: string | null) => {
     setNewParent(parent);
     setTemplate(undefined);
+    setNewDb(false); // kb-database
     setMode('new');
   };
 
@@ -246,7 +250,7 @@ function KnowledgeApp() {
               </button>
             ) : <span className={d.treeToggle} aria-hidden="true" />}
             <button type="button" className={d.treeItem} aria-current={page.id === pageId ? 'page' : undefined} onClick={() => go(page.id)}>
-              <span className={d.treeIcon} aria-hidden="true">{page.icon || <DocsIcon name="file" size={16} />}</span>
+              <span className={d.treeIcon} aria-hidden="true">{page.icon || <DocsIcon name={page.kind === 'database' ? 'layers' : 'file'} size={16} />}</span>{/* kb-database */}
               <span className={d.railName}>{page.title}</span>
               {page.roles.length > 0 && <DocsIcon name="lock" size={12} />}
             </button>
@@ -338,8 +342,18 @@ function KnowledgeApp() {
         </aside>
 
         <section className={d.main}>
-          {mode === 'new' && template === undefined ? (
-            <TemplatePicker onPick={setTemplate} onCancel={() => setMode('view')} />
+          {mode === 'new' && newDb ? (
+            /* kb-database */
+            <NewDatabase parentId={newParent} spaceId={space || null} onCancel={() => setNewDb(false)}
+              onCreated={async (id) => { setNewDb(false); await load(); setMode('view'); go(id); }} />
+          ) : mode === 'new' && template === undefined ? (
+            <div className="stack">
+              {canEdit && <div className="card" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>{/* kb-database */}
+                <span style={{ flex: 1 }}><strong>Database</strong> <span className="muted">Rows and fields you can see as a table, board or calendar.</span></span>
+                <button type="button" onClick={() => setNewDb(true)}><DocsIcon name="layers" size={15} /> New database</button>
+              </div>}
+              <TemplatePicker onPick={setTemplate} onCancel={() => setMode('view')} />
+            </div>
           ) : mode === 'new' ? (
             <PageEditor key={`new-${newParent}-${template?.id || 'blank'}`} pages={pages || []} parentId={newParent}
               body={template?.body_html || ''} startIcon={template?.icon || ''} onCancel={() => setMode('view')}
@@ -427,7 +441,7 @@ function KnowledgeApp() {
                   <button type="button" className={favourites.has(current.id) ? d.starOn : ''} aria-pressed={favourites.has(current.id)} onClick={() => toggleFavourite(current)}>
                     <Icon name="star" size={15} /> {favourites.has(current.id) ? 'Favourite' : 'Add to favourites'}
                   </button>
-                  {canEdit && <button type="button" onClick={() => setMode('edit')}><DocsIcon name="pen" size={15} /> Edit</button>}
+                  {canEdit && <button type="button" onClick={() => setMode('edit')}><DocsIcon name="pen" size={15} /> {current.kind === 'database' ? 'Rename' : 'Edit'}</button>}{/* kb-database */}
                   <button type="button" onClick={() => setHistory(true)}><DocsIcon name="history" size={15} /> History</button>
                   <PageAnalytics pageId={current.id} pageTitle={current.title} people={people} />{/* kb-import */}
                   <ExportMenu title={current.title} icon={current.icon} html={body}
@@ -444,13 +458,14 @@ function KnowledgeApp() {
                   <button type="button" className="small" onClick={() => setQuote('')}>Clear</button>
                 </div>
               )}
-              {body === null ? <SkeletonText lines={6} /> : body.trim() ? (
+              {current.kind === 'database' ? <KbDatabase key={current.id} pageId={current.id} onOpenPage={go} />/* kb-database */ : body === null ? <SkeletonText lines={6} /> : body.trim() ? (
                 <div ref={proseRef} className={d.prose} onMouseUp={() => {
                   const text = (window.getSelection()?.toString() || '').trim();
                   if (text.length >= 3) setQuote(text.slice(0, 500));
                 }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
               <KbEmbedLive root={proseRef} html={body} />
+              <KbDatabaseLive root={proseRef} html={current.kind === 'database' ? null : body} onOpenPage={go} />{/* kb-database */}
 
               <PageAi page={current} body={body} canEdit={canEdit} onSaved={async () => { await load(); await loadBody(current.id); }} />{/* kb-import */}
               <PageTasks pageId={current.id} />
