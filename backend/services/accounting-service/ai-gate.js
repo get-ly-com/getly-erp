@@ -9,6 +9,7 @@
 // The same file sits in each service folder (accounting-service, analytics-service, brain-service/lib) because
 // the services are deployed separately; keep the copies identical.
 const crypto = require('crypto');
+const { guardOptions } = require('./ai-guard');
 
 const AI_MODEL = 'claude-haiku-5-5';
 const gateError = (message, status) => Object.assign(new Error(message), { status, statusCode: status, expose: true });
@@ -39,13 +40,14 @@ const tokens = (usage) => ({
   output: Number(usage?.output_tokens || 0)
 });
 
-// gate answer -> { mode, key, model, usage(apiUsage) } (usage meters one call)
-const opened = (gate, feature, record) => {
+// gate answer -> { mode, key, model, usage(apiUsage), guard } (usage meters one call; guard = the company's
+// AI guard switches and event logger from ./ai-guard, migration 8610: pass it to guardBody before every call)
+const opened = (gate, feature, record, guard) => {
   const mode = gate.mode;
   const key = mode === 'own_key' ? openKey(gate.key_cipher) : process.env.ANTHROPIC_API_KEY;
   if (!key) throw gateError('ErpJoy AI isn’t available on this server right now. Use your own key in Settings → AI.', 503);
   return {
-    mode, key, model: AI_MODEL,
+    mode, key, model: AI_MODEL, guard,
     usage: async (apiUsage) => {
       if (!apiUsage) return;
       const { input, output } = tokens(apiUsage);
@@ -70,7 +72,8 @@ const begin = async (db, tenant, feature) => {
     if (gate?.reason === 'billing_failed') throw gateError(`The last ErpJoy AI bill could not be charged. ${ask ? `${ask}update` : 'Update'} the card in Developer API → Billing.`, 402);
     throw gateError(`This feature uses AI, which is off for your company. ${gate?.can_manage ? 'Turn it on in Settings → AI: use your own Anthropic key, or ErpJoy AI.' : 'Ask the owner or an admin to turn it on in Settings → AI.'}`, 403);
   }
-  return opened(gate, feature, (args) => db.schema('core').rpc('ai_record', { p_tenant: tenant, ...args }));
+  const guard = await guardOptions(db, tenant, feature);
+  return opened(gate, feature, (args) => db.schema('core').rpc('ai_record', { p_tenant: tenant, ...args }), guard);
 };
 
 const beginServer = async (serviceDb, tenant, feature) => {
@@ -78,7 +81,8 @@ const beginServer = async (serviceDb, tenant, feature) => {
   try {
     const { data: gate, error } = await serviceDb.schema('accounting').rpc('ai_srv_begin', { p_tenant: tenant, p_feature: feature });
     if (error || !gate?.allowed) return null;
-    return opened(gate, feature, (args) => serviceDb.schema('accounting').rpc('ai_srv_record', { p_tenant: tenant, ...args }));
+    const guard = await guardOptions(serviceDb, tenant, feature, { srv: true });
+    return opened(gate, feature, (args) => serviceDb.schema('accounting').rpc('ai_srv_record', { p_tenant: tenant, ...args }), guard);
   } catch {
     return null;
   }

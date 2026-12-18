@@ -1,6 +1,7 @@
 import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ThreatWatch from '@/components/ThreatWatch';
 import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
@@ -100,9 +101,11 @@ function AnomaliesApp() {
       <div className="page-head">
         <div>
           <h1>Behaviour anomalies</h1>
-          <p className="muted">When someone acts very differently from their usual pattern: unusual volume, out-of-hours access or unexpected data size.</p>
+          <p className="muted">Risky sign-ins and actions to check, and when someone acts very differently from their usual pattern: unusual volume, out-of-hours access or unexpected data size.</p>
         </div>
       </div>
+
+      <ThreatWatch />
 
       <div className="stats">
         <div className="card"><div className="stat-label">Today</div><div className="stat-value">{todayAnomalies.length.toLocaleString()}</div></div>
