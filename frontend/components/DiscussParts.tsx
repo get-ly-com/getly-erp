@@ -20,6 +20,7 @@ export type Message = {
   edited_at: string | null; deleted: boolean; pinned: boolean; pinned_by: string | null; reply_count: number; last_reply_at?: string | null; seq: number;
   reactions: Reaction[];
   forwarded?: Forwarded | null; poll?: Poll | null;
+  links?: { kind: 'task' | 'record'; ref: string; title: string; link: string }[] | null;
   // Only on messages still on their way
   pending?: boolean; failed?: boolean;
 };
@@ -53,6 +54,7 @@ const GLYPHS: Record<string, string> = {
   clip: 'M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8',
   thread: 'M4 5h16v10H9l-5 4zM8 9h8M8 12h5',
   forward: 'M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3',
+  task: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
   poll: 'M5 20V10M12 20V4M19 20v-7',
   clock: 'M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18zM12 7v5l3 2',
   bookmark: 'M6.5 4h11a.5.5 0 0 1 .5.5V21l-6-4.2L6 21V4.5a.5.5 0 0 1 .5-.5z',
