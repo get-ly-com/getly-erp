@@ -5,7 +5,7 @@ import d from '@/styles/docs.module.css';
 // A small writing area for knowledge base pages: headings, bold, lists, to-dos, tables, code, quotes and links.
 // What it gives back is cleaned again before it is saved and when it is shown.
 
-export type EditorHandle = { html: () => string; focus: () => void };
+export type EditorHandle = { html: () => string; focus: () => void; root: () => HTMLDivElement | null };   // root: live co-editing (KbCoEdit)
 
 const TOOLS: { label: string; title: string; run: () => void; style?: any }[] = [
   { label: 'H2', title: 'Heading', run: () => document.execCommand('formatBlock', false, 'h2') },
@@ -40,7 +40,8 @@ const DocsEditor = forwardRef<EditorHandle, { initial: string; label: string }>(
 
   useImperativeHandle(ref, () => ({
     html: () => cleanHtml(box.current?.innerHTML || '').replace(/^<p><br><\/p>$/, ''),
-    focus: () => box.current?.focus()
+    focus: () => box.current?.focus(),
+    root: () => box.current
   }));
 
   // Pasted text keeps its words, not the formatting of the place it came from

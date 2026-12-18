@@ -8,6 +8,8 @@ import { RoleChecks } from '@/components/DocsForms';
 import DocsNav from '@/components/DocsNav';
 import { DocsIcon, ago, audience, cleanHtml, select, useDocsAccess } from '@/components/DocsUi';
 import Drawer from '@/components/Drawer';
+// [kb-coedit] live co-editing
+import { KbPresence, LiveAvatars, LiveSaveResult, LiveTags, saveLive, useKbLive } from '@/components/KbCoEdit';
 import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePicker, Template, TemplatePicker, UpdatesDrawer, saveAsTemplate, useInboxCount } from '@/components/KbCollab';
 import EmptyState from '@/components/EmptyState';
 import { ExportMenu, PageTasks } from '@/components/KbExtras';
@@ -402,6 +404,7 @@ function KnowledgeApp() {
                   </p>
                 </div>
                 <div className={d.inlineActions}>
+                  <KbPresence key={current.id} pageId={current.id} version={current.version} />{/* [kb-coedit] */}
                   <button type="button" className={favourites.has(current.id) ? d.starOn : ''} aria-pressed={favourites.has(current.id)} onClick={() => toggleFavourite(current)}>
                     <Icon name="star" size={15} /> {favourites.has(current.id) ? 'Favourite' : 'Add to favourites'}
                   </button>
@@ -510,13 +513,29 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
     return out;
   }, [page, pages]);
 
+  // [kb-coedit] live session for an existing page
+  const editorRoot = () => editor.current?.root() || null;
+  const live = useKbLive({ pageId: page?.id || '', version: page?.version || 0, initialHtml: body || '', editor: editorRoot });
+  const [conflict, setConflict] = useState<Extract<LiveSaveResult, { status: 'conflict' }> | null>(null);
+  const force = useRef(false);
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
       try {
         const data: any = { title, icon, body_html: editor.current?.html() || '', parent_id: parent || null, roles };
-        if (page) data.version = page.version;
-        const saved = await rpc<{ id: string }>('docs', 'kb_save', { p_page: page?.id || null, p_data: data });
+        // [kb-coedit] existing pages: versioned save that knows about the live session
+        if (page) {
+          const result = await saveLive(page.id, data, live, force.current);
+          force.current = false;
+          if (result.status === 'conflict') { setConflict(result); return; }
+          setConflict(null);
+          live.announceSaved(result.version);
+          toast.success('Page saved', { detail: title });
+          await onSaved(result.id);
+          return;
+        }
+        const saved = await rpc<{ id: string }>('docs', 'kb_save', { p_page: null, p_data: data });
         toast.success(page ? 'Page saved' : 'Page published', { detail: title });
         await onSaved(saved.id);
       } catch (err: any) {
@@ -531,7 +550,22 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
         <label className={d.iconField}>Icon<input value={icon} onChange={(e) => setIcon(e.target.value)} maxLength={16} placeholder="Optional" /></label>
         <label style={{ flex: 1 }}>Title<input required autoFocus={!page} maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Returns and refunds policy" /></label>
       </div>
-      <DocsEditor ref={editor} initial={body || ''} label="Page text" />
+      {page && <LiveAvatars live={live} />}{/* [kb-coedit] */}
+      <div style={{ position: 'relative' }}>
+        <DocsEditor ref={editor} initial={body || ''} label="Page text" />
+        {page && <LiveTags live={live} editor={editorRoot} />}
+      </div>
+      {conflict && (
+        <div className="card stack" role="alert" style={{ borderColor: 'var(--warning, #d97706)' }}>
+          <strong>This page was changed by {conflict.changed_by} — review changes</strong>
+          <span className="muted">They saved version {conflict.version} after you started editing, outside this live session. Compare, then choose.</span>
+          <CompareView olderHtml={conflict.body_html} newerHtml={editor.current?.html() || ''} olderLabel={`v${conflict.version} (${conflict.changed_by})`} newerLabel="Your version" />
+          <div className="form-actions">
+            <button type="submit" className="primary" onClick={() => { force.current = true; }}>Save mine over theirs</button>
+            <button type="button" onClick={() => { setConflict(null); force.current = false; }}>Keep editing</button>
+          </div>
+        </div>
+      )}
       <details className={d.more}>
         <summary>Where it lives and who can read it</summary>
         <div className="stack" style={{ marginTop: 12 }}>
