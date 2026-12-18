@@ -111,6 +111,18 @@ begin
   assert exists (select 1 from integrations.webhooks where id = legacy), 'Webhooks-page webhook kept';
   raise notice 'PASS disconnect removes only bus-made webhooks';
 
+  -- 17 loop breaker: a record changed back and forth stops at 20 events in 5 minutes and tells managers
+  insert into crm.contacts (tenant_id, name, email) values (t, 'Loop', 'loop@example.com') returning id into c;
+  perform core.bus_save(t, null, 'Loop watch', array['contact.updated'], null, legacy, true);
+  for n in 1..25 loop
+    update crm.contacts set name = 'Loop ' || n where id = c;
+  end loop;
+  select count(*) into n from core.events where entity_id = c and event_type = 'contact.updated';
+  assert n = 20, format('loop capped at 20, got %s', n);
+  assert exists (select 1 from crm.notifications where tenant_id = t and dedupe_key like 'evloop:crm.contacts:' || c || ':%'), 'managers told';
+  assert (select name from crm.contacts where id = c) = 'Loop 25', 'business change still saved';
+  raise notice 'PASS loop breaker';
+
   -- 12 another company cannot see it
   perform set_config('request.jwt.claims', json_build_object('sub', gen_random_uuid(), 'role', 'authenticated')::text, true);
   perform set_config('request.jwt.claim.sub', gen_random_uuid()::text, true);
