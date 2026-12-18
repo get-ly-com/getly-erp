@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import { hoursText, slotLabel } from '@/components/ClickCollectPicker';
 import Icon from '@/components/Icon';
-import { amount } from '@/components/ShopNav';
+import { amount } from '@/lib/shopMoney';
 import Skeleton from '@/components/Skeleton';
 import { qrSvgPath } from '@/lib/qr';
 import { getSupabase } from '@/lib/supabase';
