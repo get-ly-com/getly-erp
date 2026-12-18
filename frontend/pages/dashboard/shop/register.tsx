@@ -26,6 +26,8 @@ import s from '@/styles/shop.module.css';
 import Segmented from '@/components/ui/Segmented';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import TipPicker, { NO_TIP, TipValue } from '@/components/TipPicker';
+import CustomerDisplayPanel from '@/components/CustomerDisplayPanel';
+import type { DisplayDraft } from '@/lib/posDisplay';
 import { DEFAULT_TIP_SETTINGS, TipSettings, normaliseSettings, tipBase } from '@/lib/tips';
 
 export default function ShopRegister() {
@@ -379,6 +381,16 @@ function RegisterApp() {
     }
   });
 
+  const displayDraft: DisplayDraft = {
+    phase: done ? 'done' : cart.length > 0 ? 'sale' : 'idle',
+    currency: cur || '',
+    lines: cart.map((line) => ({ name: line.item.name, quantity: line.quantity, total: lineMaths(line).total })),
+    subtotal,
+    tax,
+    total: done ? Number(done.due) || 0 : total,
+    change: done ? Number(done.change) || 0 : 0,
+  };
+
   const head = (
     <div className="page-head">
       <div>
@@ -390,6 +402,7 @@ function RegisterApp() {
             : <Link href="/dashboard/shop/pos-industry">Set the till up for your industry</Link>}
         </p>
       </div>
+      {data?.shift && <CustomerDisplayPanel shiftId={data.shift.id} draft={displayDraft} />}
       {data?.shift && <Link href="/dashboard/shop/shifts" className="button">Close register</Link>}
     </div>
   );
