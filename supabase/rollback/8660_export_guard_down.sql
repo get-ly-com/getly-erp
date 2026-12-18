@@ -18,4 +18,4 @@ drop function if exists security.export_log_append_only();
 drop table if exists security.export_requests;
 drop table if exists security.export_rules;
 alter table accounting.data_exports drop constraint if exists data_exports_format_check;
-alter table accounting.data_exports add constraint data_exports_format_check check (format in ('json', 'csv')) not valid;
+alter table accounting.data_exports add constraint data_exports_format_check check (format in ('json', 'csv', 'zip')) not valid;

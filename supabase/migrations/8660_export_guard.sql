@@ -94,10 +94,10 @@ alter table security.export_requests enable row level security;
 alter table security.export_log enable row level security;
 revoke all on security.export_rules, security.export_requests, security.export_log from public, anon, authenticated;
 
--- accounting.data_exports only took json/csv. Allow the formats the app downloads (additive: old rows still pass).
+-- accounting.data_exports took json/csv/zip (zip added on live). Allow the formats the app downloads (additive: old rows still pass).
 alter table accounting.data_exports drop constraint if exists data_exports_format_check;
 alter table accounting.data_exports add constraint data_exports_format_check
-  check (format in ('json', 'csv', 'xlsx', 'pdf', 'other'));
+  check (format in ('json', 'csv', 'zip', 'xlsx', 'pdf', 'other'));
 
 -- ---------- Helpers (not callable by clients) ----------
 
