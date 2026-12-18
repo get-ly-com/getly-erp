@@ -2,6 +2,8 @@
 // from ANTHROPIC_API_KEY on this server, a refused request can fall back on Anthropic's side, and a
 // 400 for an optional setting is tried once more without it. Only the status is ever logged.
 
+import { AiGuardBlocked, DEFAULT_GUARD, guardRequest, unmaskDeep, type Finding, type GuardSettings } from '@/lib/aiGuard';
+
 export const MODEL = () => process.env.INTELLIGENCE_MODEL || 'claude-haiku-4-5';
 // AI is off across the ERP for now (founder, 2026-11-21): every feature runs its rule-based path or says it is off.
 // Set AI_ENABLED=true on the server to switch it back on; the key alone no longer does.
@@ -30,9 +32,24 @@ export type Block = { type: string; text?: string; name?: string; input?: any; i
 export type Usage = { input_tokens: number; output_tokens: number };
 export type Reply = { content: Block[]; stop_reason: string; usage: Usage };
 
+export type GuardEvent = { verdict: 'flag' | 'block'; findings: Finding[]; masked: number };
+export type GuardOptions = { settings?: GuardSettings; onEvent?: (e: GuardEvent) => Promise<void> | void };
+
 // One Messages API call with a given key and model. Used by claude() (server key, AI_ENABLED) and by
 // lib/aiGate.ts (per-company opt-in: the company's own key or ErpJoy AI).
-export async function send(key: string, model: string, body: Record<string, any>, plain = false, timeoutMs = 30000): Promise<Reply> {
+// The AI guard (lib/aiGuard.ts, migration 8610) runs here, so no caller can skip it: the request is checked for
+// prompt injection and personal data is masked before it leaves; the reply gets the real values back.
+export async function send(key: string, model: string, body: Record<string, any>, plain = false, timeoutMs = 30000, guard?: GuardOptions): Promise<Reply> {
+  const g = guardRequest(body, guard?.settings || DEFAULT_GUARD);
+  if (g.verdict !== 'ok' && guard?.onEvent) {
+    try { await guard.onEvent({ verdict: g.verdict, findings: g.findings, masked: g.masked }); } catch (e: any) { console.error('AI guard log failed:', e?.message); }
+  }
+  if (g.verdict === 'block') throw new AiGuardBlocked(g.findings);
+  const reply = await post(key, model, g.body, plain, timeoutMs);
+  return { ...reply, content: unmaskDeep(reply.content, g.vault) };
+}
+
+async function post(key: string, model: string, body: Record<string, any>, plain: boolean, timeoutMs: number): Promise<Reply> {
   const fallback = !plain && FALLBACK_MODELS.test(model);
   const payload: Record<string, any> = { model, ...body };
   if (fallback) payload.fallbacks = 'default';
@@ -60,7 +77,7 @@ export async function send(key: string, model: string, body: Record<string, any>
     const limited = usageLimitMessage(response.status, json);
     if (limited) throw new Error(limited);
     if (response.status === 401) throw new Error('The API key was refused. Check it in Settings → AI.');
-    if (response.status === 400 && !plain) return send(key, model, body, true, timeoutMs);
+    if (response.status === 400 && !plain) return post(key, model, body, true, timeoutMs);
     throw new Error(`model ${response.status}`);
   }
   const usage: Usage = { input_tokens: Number(json?.usage?.input_tokens || 0) + Number(json?.usage?.cache_read_input_tokens || 0) + Number(json?.usage?.cache_creation_input_tokens || 0),
