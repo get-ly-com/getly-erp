@@ -115,7 +115,7 @@ function SmartAudiencesApp() {
                   <td className={`num ${m.hideSm}`}>{a.with_phone.toLocaleString()}</td>
                   <td className="actions">
                     <button className="ghost small" disabled={!a.count} onClick={() => setOpen(a)}>See people</button>
-                    {a.list_id && a.count > 0 && <Link className="button ghost small" href={`/dashboard/marketing/whatsapp?list=${a.list_id}`}>Use in a campaign</Link>}
+                    {a.list_id && a.count > 0 && <Link className="button ghost small" href="/dashboard/marketing">Use in an email</Link>}
                   </td>
                 </tr>
               ))}</tbody>
@@ -139,7 +139,7 @@ function SmartAudiencesApp() {
           </ul>
           <div className="form-actions">
             <button type="button" className="ghost" onClick={() => setOpen(null)}>Close</button>
-            {open.list_id && <Link className="button" href={`/dashboard/marketing/whatsapp?list=${open.list_id}`}>Use in a campaign</Link>}
+            {open.list_id && <Link className="button" href="/dashboard/marketing">Use in an email</Link>}
           </div>
         </Modal>
       )}

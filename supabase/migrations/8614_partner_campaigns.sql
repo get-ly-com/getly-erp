@@ -380,3 +380,23 @@ REVOKE ALL ON FUNCTION marketing.kit_lock_guard() FROM PUBLIC, anon, authenticat
 DROP TRIGGER IF EXISTS partner_kit_lock ON marketing.campaigns;
 CREATE TRIGGER partner_kit_lock BEFORE UPDATE OF blocks, subject, preheader, channel, tenant_id ON marketing.campaigns
   FOR EACH ROW EXECUTE FUNCTION marketing.kit_lock_guard();
+
+-- Tells the campaign editor which blocks of a kit draft are the brand's locked ones, so it can show them
+-- read-only instead of letting the partner make an edit the lock trigger would refuse. NULL when not a kit draft.
+CREATE OR REPLACE FUNCTION marketing.kit_lock_of(p_tenant UUID, p_campaign UUID)
+RETURNS JSON
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = ''
+AS $$
+DECLARE
+  u marketing.partner_kit_uses;
+BEGIN
+  IF NOT marketing.is_member(p_tenant) THEN RAISE EXCEPTION 'Not found'; END IF;
+  SELECT * INTO u FROM marketing.partner_kit_uses
+   WHERE tenant_id = p_tenant AND campaign_id = p_campaign AND status = 'draft';
+  IF NOT FOUND THEN RETURN NULL; END IF;
+  RETURN json_build_object('start', u.lock_start, 'count', u.lock_count, 'total', u.total_blocks,
+    'brand', (SELECT t.name FROM marketing.partner_kits pk JOIN public.tenants t ON t.id = pk.tenant_id WHERE pk.id = u.kit_id));
+END;
+$$;
+REVOKE ALL ON FUNCTION marketing.kit_lock_of(UUID, UUID) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION marketing.kit_lock_of(UUID, UUID) TO authenticated;

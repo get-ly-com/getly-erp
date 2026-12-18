@@ -104,6 +104,15 @@ function CampaignApp() {
 
   const status = detail?.campaign.status || 'draft';
   const editable = canEdit && (status === 'draft' || status === 'scheduled');
+  const [kitLock, setKitLock] = useState<KitLock | null>(null);
+  useEffect(() => {
+    let live = true;
+    if (!id) return;
+    rpc<KitLock | null>('marketing', 'kit_lock_of', { p_campaign: id })
+      .then((r) => { if (live) setKitLock(r); })
+      .catch(() => { /* not a kit draft, or kits not set up */ });
+    return () => { live = false; };
+  }, [id]);
 
   const sendTest = () => run(async () => {
     if (dirty && !(await save(true))) return;
@@ -177,19 +186,19 @@ function CampaignApp() {
             <h3 className={m.title}>The email</h3>
             <fieldset disabled={!editable} className={m.fields}>
               <label>Campaign name<input value={form.name} maxLength={150} onChange={(e) => set({ name: e.target.value })} /></label>
-              <label>Subject line<input value={form.subject} maxLength={200} placeholder="What people see in their inbox" onChange={(e) => set({ subject: e.target.value })} /></label>
-              <label>Preview line<input value={form.preheader} maxLength={200} placeholder="The short line shown after the subject" onChange={(e) => set({ preheader: e.target.value })} /></label>
+              <label>Subject line<input disabled={!!kitLock} value={form.subject} maxLength={200} placeholder="What people see in their inbox" onChange={(e) => set({ subject: e.target.value })} /></label>
+              <label>Preview line<input disabled={!!kitLock} value={form.preheader} maxLength={200} placeholder="The short line shown after the subject" onChange={(e) => set({ preheader: e.target.value })} /></label>
               <label>From name<input value={form.from_name} maxLength={100} placeholder={detail.from_name} onChange={(e) => set({ from_name: e.target.value })} /></label>
             </fieldset>
           </section>
 
           <section className="card">
             <h3 className={m.title}>Content <span className="muted small">Type {'{{first_name}}'} to greet each person by name.</span></h3>
-            <BlockEditor blocks={form.blocks} disabled={!editable} onChange={(blocks) => set({ blocks })} />
+            <BlockEditor blocks={form.blocks} disabled={!editable} lock={kitLock} onChange={(blocks) => set({ blocks })} />
           </section>
 
-          <AbTestCard campaignId={c.id} subjectA={form.subject} blocksA={form.blocks} canEdit={canEdit} refreshKey={abKey} onState={setAb}
-            editor={(blocks, onChange) => <BlockEditor blocks={blocks} disabled={!editable} onChange={onChange} />} />
+          {!kitLock && <AbTestCard campaignId={c.id} subjectA={form.subject} blocksA={form.blocks} canEdit={canEdit} refreshKey={abKey} onState={setAb}
+            editor={(blocks, onChange) => <BlockEditor blocks={blocks} disabled={!editable} onChange={onChange} />} />}
 
           <AudienceCard form={form} tags={detail.tags} disabled={!editable} onChange={(audience) => set({ audience })} />
 
@@ -218,7 +227,12 @@ function CampaignApp() {
   );
 }
 
-function BlockEditor({ blocks, disabled, onChange }: { blocks: EmailBlock[]; disabled: boolean; onChange: (blocks: EmailBlock[]) => void }) {
+type KitLock = { start: number; count: number; total: number; brand: string | null };
+
+function BlockEditor({ blocks, disabled, onChange, lock }: { blocks: EmailBlock[]; disabled: boolean; onChange: (blocks: EmailBlock[]) => void; lock?: KitLock | null }) {
+  // In a partner kit draft the brand's blocks are read-only and nothing can be added, removed or moved.
+  const locked = (i: number) => !!lock && i >= lock.start && i < lock.start + lock.count;
+  const fixed = disabled || !!lock;
   const update = (index: number, patch: Partial<EmailBlock>) => onChange(blocks.map((b, i) => (i === index ? ({ ...b, ...patch } as EmailBlock) : b)));
   const move = (index: number, by: number) => {
     const next = [...blocks];
@@ -233,13 +247,14 @@ function BlockEditor({ blocks, disabled, onChange }: { blocks: EmailBlock[]; dis
         <div key={i} className={m.block}>
           <div className={m.blockHead}>
             <strong>{BLOCK_LABEL[b.type]}</strong>
-            {!disabled && <>
+            {locked(i) && <span className="muted small">From {lock?.brand || 'your brand'}, can’t be changed</span>}
+            {!fixed && <>
               <button type="button" className="ghost small" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up">Up</button>
               <button type="button" className="ghost small" onClick={() => move(i, 1)} disabled={i === blocks.length - 1} aria-label="Move down">Down</button>
               <button type="button" className="ghost small" onClick={() => onChange(blocks.filter((_, n) => n !== i))} aria-label="Remove block"><Icon name="x" size={14} /></button>
             </>}
           </div>
-          <fieldset disabled={disabled} className={m.fields}>
+          <fieldset disabled={disabled || locked(i)} className={m.fields}>
             {b.type === 'heading' && <input aria-label="Heading" value={b.text} maxLength={300} onChange={(e) => update(i, { text: e.target.value })} placeholder="Heading" />}
             {b.type === 'text' && <textarea aria-label="Text" rows={5} value={b.text} maxLength={5000} onChange={(e) => update(i, { text: e.target.value })} placeholder="Write a paragraph. Leave a blank line between paragraphs." />}
             {b.type === 'image' && <>
@@ -255,7 +270,7 @@ function BlockEditor({ blocks, disabled, onChange }: { blocks: EmailBlock[]; dis
           </fieldset>
         </div>
       ))}
-      {!disabled && (
+      {!fixed && (
         <div className={m.adders}>
           <span className="muted small" style={{ alignSelf: 'center' }}>Add</span>
           {(Object.keys(NEW_BLOCK) as EmailBlock['type'][]).map((type) => (
@@ -284,6 +299,14 @@ function AudienceCard({ form, tags, disabled, onChange }: { form: Form; tags: { 
       .catch((err) => live && setError(err.message));
     return () => { live = false; };
   }, [debounced]);
+  const [smart, setSmart] = useState<{ list_id: string; name: string; count: number }[]>([]);
+  useEffect(() => {
+    let live = true;
+    rpc<{ audiences: { list_id: string | null; name: string; count: number }[] | null }>('marketing', 'smart_audiences_overview', {})
+      .then((r) => { if (live) setSmart((r.audiences || []).filter((a): a is { list_id: string; name: string; count: number } => !!a.list_id)); })
+      .catch(() => { /* Smart audiences not set up: the picker just stays hidden */ });
+    return () => { live = false; };
+  }, []);
   const toggle = (key: 'lifecycle' | 'tags', value: string) => {
     const list = new Set(audience[key] || []);
     if (list.has(value)) list.delete(value); else list.add(value);
@@ -307,6 +330,14 @@ function AudienceCard({ form, tags, disabled, onChange }: { form: Form; tags: { 
             <span className="small muted">With any of these tags</span>
             <div className={m.chips} role="group" aria-label="Tags">
               {tags.map((t) => <button key={t.id} type="button" disabled={disabled} aria-pressed={(audience.tags || []).includes(t.id)} onClick={() => toggle('tags', t.id)}>{t.name}</button>)}
+            </div>
+          </div>
+        )}
+        {smart.length > 0 && (
+          <div>
+            <span className="small muted">Only people in this smart audience</span>
+            <div className={m.chips} role="group" aria-label="Smart audience">
+              {smart.map((a) => <button key={a.list_id} type="button" disabled={disabled} aria-pressed={audience.list_id === a.list_id} onClick={() => onChange({ ...audience, list_id: audience.list_id === a.list_id ? undefined : a.list_id })}>{a.name} ({a.count})</button>)}
             </div>
           </div>
         )}
