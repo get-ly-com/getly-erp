@@ -94,7 +94,7 @@ function LeadHandoffApp() {
         {locked && <p className="muted small">Only owners and admins can change these.</p>}
         <form onSubmit={save} className={m.fields}>
           <fieldset disabled={locked || busy} style={{ border: 0, padding: 0, margin: 0 }}>
-            <label className="check"><input type="checkbox" checked={form.enabled} onChange={(e) => set('enabled', e.target.checked)} /> Add marketing engagement to lead scores</label>
+            <label className={`check ${m.check}`}><input type="checkbox" checked={form.enabled} onChange={(e) => set('enabled', e.target.checked)} /> Add marketing engagement to lead scores</label>
             <div className="form-grid">
               {POINT_FIELDS.map((f) => (
                 <label key={f.key}>{f.label}
@@ -106,7 +106,7 @@ function LeadHandoffApp() {
                 <input type="number" min={7} max={365} required value={form.window_days} onChange={(e) => set('window_days', Number(e.target.value))} /></label>
             </div>
             <p className="muted small">Opens, clicks and visits count up to 5 times each. Engagement adds to the points from your <Link href="/dashboard/crm/settings">CRM scoring rules</Link>; the total score stays 0 to 100.</p>
-            <label className="check"><input type="checkbox" checked={form.handoff_on} onChange={(e) => set('handoff_on', e.target.checked)} /> Hand hot leads to sales automatically</label>
+            <label className={`check ${m.check}`}><input type="checkbox" checked={form.handoff_on} onChange={(e) => set('handoff_on', e.target.checked)} /> Hand hot leads to sales automatically</label>
             {form.handoff_on && (
               <div className="form-grid">
                 <label>Hand off at score
