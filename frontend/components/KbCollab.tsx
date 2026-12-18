@@ -191,8 +191,12 @@ export function PageMeta({ pageId, version, spaces, onMoved, onOpenComments }: {
 
 // ---------- Comments ----------
 
-export function CommentsDrawer({ open, pageId, pageTitle, quote, onClose, onQuoteUsed }: {
+// kb-coedit2: inline comments pass the text anchor of a new comment, the thread to show, and threads whose text is gone
+export type CommentAnchorInput = { block: string; quote: string; prefix: string; suffix: string; start: number; end: number };
+
+export function CommentsDrawer({ open, pageId, pageTitle, quote, onClose, onQuoteUsed, anchor, focusId, orphaned, onChanged }: {
   open: boolean; pageId: string; pageTitle: string; quote: string; onClose: () => void; onQuoteUsed: () => void;
+  anchor?: CommentAnchorInput | null; focusId?: string | null; orphaned?: Set<string>; onChanged?: () => void;
 }) {
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
@@ -200,7 +204,7 @@ export function CommentsDrawer({ open, pageId, pageTitle, quote, onClose, onQuot
   const [error, setError] = useState('');
 
   const load = () => rpc<Comment[]>('docs', 'kb_comments_list', { p_page: pageId })
-    .then((list) => { setComments(list); setError(''); })
+    .then((list) => { setComments(list); setError(''); onChanged?.(); })
     .catch((err) => setError(err.message));
 
   useEffect(() => {
@@ -212,13 +216,16 @@ export function CommentsDrawer({ open, pageId, pageTitle, quote, onClose, onQuot
 
   const threads = useMemo(() => (comments || []).filter((c) => !c.parent_id), [comments]);
   const replies = (id: string) => (comments || []).filter((c) => c.parent_id === id);
-  const shown = threads.filter((t) => showResolved || !t.resolved);
+  const shown = threads.filter((t) => showResolved || !t.resolved || t.id === focusId);
+  useEffect(() => {   // kb-coedit2: bring the clicked thread into view
+    if (open && focusId && comments) document.getElementById(`kb-comment-${focusId}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [open, focusId, comments]);
   const resolvedCount = threads.filter((t) => t.resolved).length;
 
   return (
     <Drawer open={open} title="Comments" subtitle={pageTitle} onClose={onClose}>
       <div className="stack">
-        <CommentForm pageId={pageId} members={members} quote={quote} onQuoteUsed={onQuoteUsed} onSaved={load} />
+        <CommentForm pageId={pageId} members={members} quote={quote} anchor={anchor} onQuoteUsed={onQuoteUsed} onSaved={load} />
         <ErrorNotice message={error} onRetry={load} />
         {!comments ? <SkeletonText lines={4} /> : shown.length === 0 ? (
           <EmptyState compact icon="discuss" title={threads.length ? 'All comments are resolved' : 'No comments yet'}
@@ -226,7 +233,9 @@ export function CommentsDrawer({ open, pageId, pageTitle, quote, onClose, onQuot
         ) : (
           <ul className={d.commentList}>
             {shown.map((t) => (
-              <li key={t.id} className={`${d.commentThread} ${t.resolved ? d.commentResolved : ''}`}>
+              <li key={t.id} id={`kb-comment-${t.id}`} className={`${d.commentThread} ${t.resolved ? d.commentResolved : ''}`}
+                style={t.id === focusId ? { outline: '2px solid var(--accent, #2563eb)' } : undefined}>
+                {orphaned?.has(t.id) && <span className={`${d.flag} ${d.flagWarn}`}>Text was changed: the commented words are no longer on the page</span>}
                 <CommentItem c={t} pageId={pageId} onChanged={load} />
                 {replies(t.id).map((r) => <div key={r.id} className={d.commentReply}><CommentItem c={r} pageId={pageId} onChanged={load} /></div>)}
                 {!t.resolved && !t.deleted && <CommentForm pageId={pageId} members={members} parent={t.id} onSaved={load} />}
@@ -302,8 +311,8 @@ function CommentItem({ c, pageId, onChanged }: { c: Comment; pageId: string; onC
   );
 }
 
-function CommentForm({ pageId, members, parent, quote, onQuoteUsed, onSaved }: {
-  pageId: string; members: Member[]; parent?: string; quote?: string; onQuoteUsed?: () => void; onSaved: () => void;
+function CommentForm({ pageId, members, parent, quote, anchor, onQuoteUsed, onSaved }: {
+  pageId: string; members: Member[]; parent?: string; quote?: string; anchor?: CommentAnchorInput | null; onQuoteUsed?: () => void; onSaved: () => void;
 }) {
   const [body, setBody] = useState('');
   const [mentions, setMentions] = useState<string[]>([]);
@@ -315,7 +324,9 @@ function CommentForm({ pageId, members, parent, quote, onQuoteUsed, onSaved }: {
     event.preventDefault();
     return run(async () => {
       try {
-        await rpc('docs', 'kb_comment_add', { p_page: pageId, p_body: body, p_parent: parent || null, p_quote: parent ? null : quote || null, p_mentions: mentions });
+        const added = await rpc<{ id: string }>('docs', 'kb_comment_add', { p_page: pageId, p_body: body, p_parent: parent || null, p_quote: parent ? null : quote || null, p_mentions: mentions });
+        // kb-coedit2: pin it to the selected text (8483); the comment itself is already saved if this fails
+        if (!parent && anchor && added?.id && quote) await rpc('docs', 'kb_comment_anchor', { p_comment: added.id, p_anchor: anchor }).catch(() => undefined);
         setBody('');
         setMentions([]);
         if (parent) setOpen(false);

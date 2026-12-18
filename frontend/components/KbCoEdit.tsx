@@ -1,20 +1,25 @@
-import { CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import * as Y from 'yjs';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { getSupabase } from '@/lib/supabase';
 import { currentTenantId, rpc } from '@/lib/db';
 import { cleanHtml } from '@/components/DocsUi';
+import { applyLocal, htmlToText, textToHtml } from '@/lib/kbMerge';
 
 // Live co-editing for knowledge base pages.
 //
-// How it works
-// - The page is a list of top-level blocks (paragraph, heading, list, table...). Each block in the editor
-//   carries a data-kb-id while editing (cleanHtml drops it again on save).
-// - The shared state is a Yjs document: Y.Array "order" of block ids + Y.Map "blocks" id -> block HTML.
-//   Two people typing in different blocks never overwrite each other. Two people typing in the SAME block
-//   at the same moment: the last change of that block wins (the name tag shows who is in which block).
-// - Local typing is read from the editor 150 ms after it stops and turned into Yjs changes; remote changes
-//   patch only the blocks that changed, and the caret is put back where it was.
+// How it works (kb-coedit2: character-level)
+// - The page is a list of top-level blocks (paragraph, heading, list, table, picture, embed...). Each block in the editor
+//   carries a data-kb-id while editing (cleanHtml drops it again on save), so stored pages are unchanged.
+// - The shared state is a Yjs document: Y.Array "order2" of block ids + Y.Map "text2" id -> Y.Text holding that
+//   block's HTML. When the editor changes, each changed block is compared with its Y.Text and only the changed
+//   characters are sent (Myers diff, lib/kbMerge.ts). Two people typing in the SAME paragraph at the same moment
+//   both keep their words. Pictures, embeds and other atomic blocks are just blocks whose HTML nobody types inside.
+// - Local typing is read from the editor 150 ms after it stops (and always just before a remote change is applied).
+//   Remote changes patch only the blocks that changed; the caret and selection are kept with Yjs relative positions,
+//   so text that others insert before the caret moves it along instead of jumping.
+// - Other editors' carets and selections are shown inside the text with their names (relative positions sent over
+//   the channel as "cur" broadcasts).
 // - Transport: one PRIVATE Supabase Realtime channel per page, kb:<tenant>:<page>. Database policies
 //   (migration 8473) only let people who can read the page join it. Yjs updates go as base64 broadcasts;
 //   a new joiner asks for the full state and any peer answers. If nobody answers, every first joiner builds the
@@ -23,11 +28,15 @@ import { cleanHtml } from '@/components/DocsUi';
 // - Saving: docs.kb_save_live only saves if nobody outside the live session changed the page meanwhile.
 
 export type LivePerson = { key: string; user_id: string; name: string; color: string; editing: boolean; block: string | null };
+export type LiveCursor = { key: string; name: string; color: string; anchor: { block: string; offset: number }; focus: { block: string; offset: number } };
 
 const COLORS = ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed', '#dc2626', '#0891b2', '#65a30d'];
 const DEBOUNCE_MS = 150;
 const SYNC_WAIT_MS = 700;
+const CURSOR_MS = 80;
 const ID_ATTR = 'data-kb-id';
+const ORDER = 'order2';   // kb-coedit2 names: a v1 (block-level) client never mixes into a v2 document
+const TEXTS = 'text2';
 
 const colorFor = (id: string) => {
   let h = 0;
@@ -110,42 +119,54 @@ const blockOf = (root: HTMLElement, node: Node | null): Element | null => {
   return n && n.nodeType === Node.ELEMENT_NODE ? (n as Element) : null;
 };
 
-// Caret as (block id, character offset), so it survives a block being replaced
-const saveCaret = (root: HTMLElement) => {
-  const sel = window.getSelection();
-  if (!sel || !sel.rangeCount || !root.contains(sel.anchorNode)) return null;
-  const range = sel.getRangeAt(0);
-  const block = blockOf(root, range.startContainer);
-  if (!block) return null;
+const blockById = (root: HTMLElement, id: string) => root.querySelector(`:scope > [${ID_ATTR}="${CSS.escape(id)}"]`);
+
+// A DOM point as (block id, visible characters before it inside the block)
+type Point = { block: string; offset: number };
+const pointOf = (root: HTMLElement, node: Node, offset: number): Point | null => {
+  const block = blockOf(root, node);
+  const id = block?.getAttribute(ID_ATTR);
+  if (!block || !id) return null;
   const pre = document.createRange();
   pre.selectNodeContents(block);
-  pre.setEnd(range.startContainer, range.startOffset);
-  return { id: block.getAttribute(ID_ATTR), offset: pre.toString().length };
+  try { pre.setEnd(node, offset); } catch { return null; }
+  return { block: id, offset: pre.toString().length };
 };
 
-const restoreCaret = (root: HTMLElement, caret: { id: string | null; offset: number } | null) => {
-  if (!caret || !caret.id) return;
-  const block = root.querySelector(`[${ID_ATTR}="${CSS.escape(caret.id)}"]`);
-  if (!block) return;
+// The DOM position `offset` visible characters into a block
+export const domPoint = (block: Element, offset: number): { node: Node; offset: number } => {
   const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-  let left = caret.offset;
+  let left = offset;
   let node = walker.nextNode();
   let last: Node | null = null;
   while (node) {
     const len = (node.textContent || '').length;
-    if (left <= len) break;
+    if (left <= len) return { node, offset: left };
     left -= len;
     last = node;
     node = walker.nextNode();
   }
-  const range = document.createRange();
-  if (node) range.setStart(node, left);
-  else if (last) range.setStart(last, (last.textContent || '').length);
-  else range.setStart(block, 0);
-  range.collapse(true);
+  if (last) return { node: last, offset: (last.textContent || '').length };
+  return { node: block, offset: 0 };
+};
+
+// Selection as two points (anchor and focus)
+const readSelection = (root: HTMLElement) => {
   const sel = window.getSelection();
-  sel?.removeAllRanges();
-  sel?.addRange(range);
+  if (!sel || !sel.rangeCount || !sel.anchorNode || !sel.focusNode || !root.contains(sel.anchorNode)) return null;
+  const anchor = pointOf(root, sel.anchorNode, sel.anchorOffset);
+  const focus = pointOf(root, sel.focusNode, sel.focusOffset);
+  return anchor && focus ? { anchor, focus } : null;
+};
+
+const writeSelection = (root: HTMLElement, anchor: Point, focus: Point) => {
+  const a = blockById(root, anchor.block);
+  const f = blockById(root, focus.block);
+  if (!a || !f) return;
+  const pa = domPoint(a, anchor.offset);
+  const pf = domPoint(f, focus.offset);
+  const sel = window.getSelection();
+  try { sel?.setBaseAndExtent(pa.node, pa.offset, pf.node, pf.offset); } catch { /* the block moved away */ }
 };
 
 // The starting document built from the saved page. Same input -> byte-identical Yjs update on every browser.
@@ -154,8 +175,8 @@ const seedUpdate = (html: string, version: number) => {
   seed.clientID = 1000 + (version % 1_000_000);
   const box = document.createElement('div');
   box.innerHTML = cleanHtml(html) || '<p><br></p>';
-  const order = seed.getArray<string>('order');
-  const blocks = seed.getMap<string>('blocks');
+  const order = seed.getArray<string>(ORDER);
+  const texts = seed.getMap<Y.Text>(TEXTS);
   seed.transact(() => {
     Array.from(box.childNodes).forEach((node, i) => {
       const id = `v${version}-${i}`;
@@ -163,7 +184,9 @@ const seedUpdate = (html: string, version: number) => {
       const text = el ? el.outerHTML : node.textContent || '';
       if (!el && !text.trim()) return;
       order.push([id]);
-      blocks.set(id, blockHtml(makeBlock(el ? text : `<p>${text}</p>`, id)));
+      const t = new Y.Text();
+      texts.set(id, t);
+      t.insert(0, blockHtml(makeBlock(el ? text : `<p>${text}</p>`, id)));
     });
   });
   return Y.encodeStateAsUpdate(seed);
@@ -172,6 +195,7 @@ const seedUpdate = (html: string, version: number) => {
 // ---------- the hook ----------
 
 type Options = { pageId: string; version: number; initialHtml?: string; editor?: () => HTMLElement | null };
+type RelPoint = { block: string; rel: Y.RelativePosition };
 
 export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
   const [people, setPeople] = useState<LivePerson[]>([]);
@@ -180,6 +204,8 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
   const [baseVersion, setBaseVersion] = useState(version);
   const sessionUsers = useRef<Set<string>>(new Set());
   const channelRef = useRef<RealtimeChannel | null>(null);
+  const docRef = useRef<Y.Doc | null>(null);
+  const cursorsRef = useRef<Map<string, { name: string; color: string; anchor: RelPoint; focus: RelPoint }>>(new Map());
   const editing = !!editor;
 
   useEffect(() => {
@@ -188,27 +214,33 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
     let channel: RealtimeChannel | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
     let syncTimer: ReturnType<typeof setTimeout> | null = null;
+    let cursorTimer: ReturnType<typeof setTimeout> | null = null;
     let synced = !editing;
+    let dirty = false;   // the editor has local changes not yet in the shared document
     let presence = { block: null as string | null };
     const doc = new Y.Doc();
-    const order = doc.getArray<string>('order');
-    const blocks = doc.getMap<string>('blocks');
+    docRef.current = doc;
+    const order = doc.getArray<string>(ORDER);
+    const texts = doc.getMap<Y.Text>(TEXTS);
     const cleanups: (() => void)[] = [];
 
     const root = () => (editor ? editor() : null);
+    // Any change to the editor that is not our own repaint (typing, toolbar, "/" menu, pictures, paste) is local
+    let watcher: MutationObserver | null = null;
 
-    // DOM -> shared doc
+    // DOM -> shared doc, character by character inside each block
     const capture = () => {
       if (timer) { clearTimeout(timer); timer = null; }
       const el = root();
-      if (!el || !synced) return;
+      if (!el || !synced || !dirty) return;
+      dirty = false;
       const local = readBlocks(el);
       const ids = local.map((b) => b.id);
       doc.transact(() => {
         const keep = new Set(ids);
         for (let i = order.length - 1; i >= 0; i -= 1) {
           const id = order.get(i);
-          if (!keep.has(id)) { order.delete(i, 1); blocks.delete(id); }
+          if (!keep.has(id)) { order.delete(i, 1); texts.delete(id); }
         }
         const present = order.toArray();
         let cursor = 0;
@@ -221,7 +253,14 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
           } else {
             cursor = at + 1;
           }
-          if (blocks.get(b.id) !== b.html) blocks.set(b.id, b.html);
+          const t = texts.get(b.id);
+          if (!t) {
+            const fresh = new Y.Text();
+            texts.set(b.id, fresh);
+            fresh.insert(0, b.html);
+          } else {
+            applyLocal(t, b.html);
+          }
         });
       }, 'local');
     };
@@ -230,7 +269,6 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
     const render = () => {
       const el = root();
       if (!el) return;
-      const caret = saveCaret(el);
       const existing = new Map<string, Element>();
       Array.from(el.children).forEach((c) => { const id = c.getAttribute(ID_ATTR); if (id) existing.set(id, c); });
       const wanted = order.toArray();
@@ -241,7 +279,7 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
       });
       let prev: Element | null = null;
       wanted.forEach((id) => {
-        const html = blocks.get(id) ?? '<p><br></p>';
+        const html = texts.get(id)?.toString() || '<p><br></p>';
         let node = existing.get(id) || null;
         if (node && blockHtml(node) !== html) {
           const fresh = makeBlock(html, id);
@@ -255,7 +293,20 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
         prev = node;
       });
       if (!el.firstChild) el.appendChild(makeBlock('<p><br></p>', newId()));
-      restoreCaret(el, caret);
+      watcher?.takeRecords();   // our own repaint is not a local change
+    };
+
+    // A point in the editor as a Yjs relative position, so it follows the text while others type
+    const toRel = (p: Point): RelPoint | null => {
+      const t = texts.get(p.block);
+      if (!t) return null;
+      return { block: p.block, rel: Y.createRelativePositionFromTypeIndex(t, textToHtml(t.toString(), p.offset), -1) };
+    };
+    const fromRel = (r: RelPoint): Point | null => {
+      const t = texts.get(r.block);
+      const abs = t ? Y.createAbsolutePositionFromRelativePosition(r.rel, doc) : null;
+      if (!t || !abs || abs.type !== t) return null;
+      return { block: r.block, offset: htmlToText(t.toString(), abs.index) };
     };
 
     const send = (event: string, payload: Record<string, unknown>) => {
@@ -266,12 +317,20 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
       if (origin === 'remote' || origin === 'seed') return;
       send('y', { u: toB64(update) });
     });
-    order.observeDeep((_e, tx) => { if (tx.origin === 'remote' || tx.origin === 'seed') render(); });
-    blocks.observe((_e, tx) => { if (tx.origin === 'remote' || tx.origin === 'seed') render(); });
 
+    // Remote change: keep local typing, apply, repaint the changed blocks, put the selection back where it was
     const applyRemote = (b64: string) => {
-      capture();   // keep what this person just typed before patching the page
+      const el = root();
+      if (!el) { Y.applyUpdate(doc, fromB64(b64), 'remote'); return; }
+      capture();
+      const sel = document.activeElement === el || el.contains(document.activeElement) ? readSelection(el) : null;
+      const a = sel ? toRel(sel.anchor) : null;
+      const f = sel ? toRel(sel.focus) : null;
       Y.applyUpdate(doc, fromB64(b64), 'remote');
+      render();
+      const na = a ? fromRel(a) : null;
+      const nf = f ? fromRel(f) : null;
+      if (na && nf) writeSelection(el, na, nf);
     };
 
     // The editor stays locked until it has the shared document, so nothing typed is lost
@@ -310,8 +369,24 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
       });
       channel.on('broadcast', { event: 'sync-res' }, ({ payload }) => {
         if (payload?.to !== key || !payload.u) return;
+        if (synced) { applyRemote(payload.u); return; }
         Y.applyUpdate(doc, fromB64(payload.u), 'remote');
-        if (!synced) { synced = true; if (syncTimer) clearTimeout(syncTimer); render(); unlock(); }
+        synced = true;
+        if (syncTimer) clearTimeout(syncTimer);
+        render();
+        unlock();
+      });
+      // kb-coedit2: other people's carets
+      channel.on('broadcast', { event: 'cur' }, ({ payload }) => {
+        if (!payload?.key || payload.key === key) return;
+        if (!payload.a || !payload.f) { cursorsRef.current.delete(payload.key); return; }
+        try {
+          cursorsRef.current.set(String(payload.key), {
+            name: String(payload.name || 'Someone').slice(0, 60), color: String(payload.color || '#64748b'),
+            anchor: { block: String(payload.a.b), rel: Y.createRelativePositionFromJSON(payload.a.r) },
+            focus: { block: String(payload.f.b), rel: Y.createRelativePositionFromJSON(payload.f.r) }
+          });
+        } catch { /* ignore a malformed cursor */ }
       });
       channel.on('broadcast', { event: 'saved' }, ({ payload }) => {
         const v = Number(payload?.version);
@@ -326,6 +401,7 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
           list.push({ key: k, user_id: m.user_id, name: String(m.name || 'Someone'), color: m.color || colorFor(m.user_id), editing: !!m.editing, block: m.block || null });
           if (m.editing) sessionUsers.current.add(m.user_id);
         });
+        Array.from(cursorsRef.current.keys()).forEach((k) => { if (!state[k]) cursorsRef.current.delete(k); });
         setPeople(list);
       });
 
@@ -343,19 +419,36 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
         }
       });
 
-      // Local typing and caret position
+      // Local typing, caret position and caret broadcast
       const el = root();
       if (el) {
-        const onInput = () => { if (timer) clearTimeout(timer); timer = setTimeout(capture, DEBOUNCE_MS); };
+        const sendCursor = () => {
+          cursorTimer = null;
+          if (!synced) return;
+          capture();   // the caret may sit in text that is not shared yet
+          const sel = readSelection(el);
+          const a = sel ? toRel(sel.anchor) : null;
+          const f = sel ? toRel(sel.focus) : null;
+          send('cur', {
+            key, name: user.name, color: colorFor(user.id),
+            a: a ? { b: a.block, r: Y.relativePositionToJSON(a.rel) } : null,
+            f: f ? { b: f.block, r: Y.relativePositionToJSON(f.rel) } : null
+          });
+        };
+        const onInput = () => { dirty = true; if (timer) clearTimeout(timer); timer = setTimeout(capture, DEBOUNCE_MS); };
         const onSelect = () => {
           const sel = window.getSelection();
-          const block = sel && sel.anchorNode && el.contains(sel.anchorNode) ? blockOf(el, sel.anchorNode) : null;
+          const inside = !!(sel && sel.anchorNode && el.contains(sel.anchorNode));
+          const block = inside ? blockOf(el, sel!.anchorNode) : null;
           const id = block?.getAttribute(ID_ATTR) || null;
           if (id !== presence.block) { presence = { block: id }; trackPresence(user); }
+          if (!cursorTimer) cursorTimer = setTimeout(sendCursor, CURSOR_MS);
         };
         el.addEventListener('input', onInput);
+        watcher = new MutationObserver(onInput);
+        watcher.observe(el, { childList: true, subtree: true, characterData: true, attributes: true });
         document.addEventListener('selectionchange', onSelect);
-        cleanups.push(() => { el.removeEventListener('input', onInput); document.removeEventListener('selectionchange', onSelect); });
+        cleanups.push(() => { watcher?.disconnect(); watcher = null; el.removeEventListener('input', onInput); document.removeEventListener('selectionchange', onSelect); });
       }
     })();
 
@@ -363,10 +456,13 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
       stopped = true;
       if (timer) { clearTimeout(timer); capture(); }
       if (syncTimer) clearTimeout(syncTimer);
+      if (cursorTimer) clearTimeout(cursorTimer);
       cleanups.forEach((f) => f());
       unlock();
       if (channel) getSupabase().removeChannel(channel).catch(() => undefined);
       channelRef.current = null;
+      docRef.current = null;
+      cursorsRef.current.clear();
       doc.destroy();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -374,11 +470,31 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
 
   const others = useMemo(() => people.filter((p) => p.user_id !== self?.id), [people, self]);
 
+  // kb-coedit2: where the other editors' carets and selections are now (visible-character offsets inside blocks)
+  const cursors = (): LiveCursor[] => {
+    const doc = docRef.current;
+    if (!doc) return [];
+    const texts = doc.getMap<Y.Text>(TEXTS);
+    const resolve = (r: RelPoint) => {
+      const t = texts.get(r.block);
+      const abs = t ? Y.createAbsolutePositionFromRelativePosition(r.rel, doc) : null;
+      return t && abs && abs.type === t ? { block: r.block, offset: htmlToText(t.toString(), abs.index) } : null;
+    };
+    const out: LiveCursor[] = [];
+    cursorsRef.current.forEach((c, key) => {
+      const anchor = resolve(c.anchor);
+      const focus = resolve(c.focus);
+      if (anchor && focus) out.push({ key, name: c.name, color: c.color, anchor, focus });
+    });
+    return out;
+  };
+
   return {
     connected,
     people,
     others,
     baseVersion,
+    cursors,
     sessionUserIds: () => Array.from(sessionUsers.current),
     announceSaved: (v: number) => {
       setBaseVersion(v);
@@ -386,6 +502,7 @@ export function useKbLive({ pageId, version, initialHtml, editor }: Options) {
     }
   };
 }
+
 
 export type KbLive = ReturnType<typeof useKbLive>;
 
@@ -433,26 +550,60 @@ export function KbPresence({ pageId, version }: { pageId: string; version: numbe
   return <LiveAvatars live={live} />;
 }
 
-// Coloured name tags beside the block each other editor is in. Put inside a position:relative wrapper
-// that also contains the editor.
+// Other editors inside the text (kb-coedit2): a coloured caret with their name where they are typing, and their
+// selection shaded. Falls back to a name tag beside the block when their caret is not known yet.
+// Put inside a position:relative wrapper that also contains the editor.
 export function LiveTags({ live, editor }: { live: KbLive; editor: () => HTMLElement | null }) {
   const layer = useRef<HTMLDivElement>(null);
   const [, tick] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => tick((n) => n + 1), 500);
+    const id = setInterval(() => tick((n) => n + 1), 250);
     return () => clearInterval(id);
   }, []);
   const el = editor();
-  const hostTop = layer.current?.getBoundingClientRect().top ?? 0;
+  const host = layer.current?.getBoundingClientRect();
+  if (!el || !host) return <div ref={layer} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />;
+  const block = (id: string) => el.querySelector(`:scope > [${ID_ATTR}="${CSS.escape(id)}"]`);
+  const cursors = live.cursors();
+  const withCaret = new Set(cursors.map((c) => c.name));
+  const marks: ReactNode[] = [];
+  cursors.forEach((c) => {
+    const a = block(c.anchor.block);
+    const f = block(c.focus.block);
+    if (!a || !f) return;
+    const pa = domPoint(a, c.anchor.offset);
+    const pf = domPoint(f, c.focus.offset);
+    const range = document.createRange();
+    try {
+      range.setStart(pa.node, pa.offset);
+      range.setEnd(pf.node, pf.offset);
+      if (range.collapsed && (pa.node !== pf.node || pa.offset !== pf.offset)) { range.setStart(pf.node, pf.offset); range.setEnd(pa.node, pa.offset); }
+    } catch { return; }
+    Array.from(range.getClientRects()).forEach((r, i) => {
+      if (r.width > 1) marks.push(<span key={`${c.key}-s${i}`} style={{ position: 'absolute', left: r.left - host.left, top: r.top - host.top, width: r.width, height: r.height, background: c.color, opacity: 0.18, borderRadius: 2 }} />);
+    });
+    const caret = document.createRange();
+    try { caret.setStart(pf.node, pf.offset); caret.collapse(true); } catch { return; }
+    const rects = caret.getClientRects();
+    const r = rects.length ? rects[0] : (f as HTMLElement).getBoundingClientRect();
+    const left = r.left - host.left;
+    const top = r.top - host.top;
+    const height = Math.max(14, r.height || 18);
+    marks.push(<span key={`${c.key}-c`} style={{ position: 'absolute', left, top, width: 2, height, background: c.color, zIndex: 2 }} />);
+    marks.push(<span key={`${c.key}-n`} style={{
+      position: 'absolute', left, top: top - 15, background: c.color, color: '#fff', fontSize: 10, fontWeight: 600, lineHeight: '14px',
+      padding: '0 4px', borderRadius: 3, zIndex: 3, whiteSpace: 'nowrap'
+    }}>{c.name}</span>);
+  });
   return (
     <div ref={layer} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-      {el && layer.current && live.others.filter((p) => p.editing && p.block).map((p, i) => {
-        const block = el.querySelector(`[${ID_ATTR}="${CSS.escape(p.block!)}"]`) as HTMLElement | null;
-        if (!block) return null;
-        const top = block.getBoundingClientRect().top - hostTop;
+      {marks}
+      {live.others.filter((p) => p.editing && p.block && !withCaret.has(p.name)).map((p, i) => {
+        const b = block(p.block!) as HTMLElement | null;
+        if (!b) return null;
         return (
           <span key={p.key} style={{
-            position: 'absolute', right: 4, top: top + i * 2, background: p.color, color: '#fff', fontSize: 11, fontWeight: 600,
+            position: 'absolute', right: 4, top: b.getBoundingClientRect().top - host.top + i * 2, background: p.color, color: '#fff', fontSize: 11, fontWeight: 600,
             padding: '1px 6px', borderRadius: 4, zIndex: 2, whiteSpace: 'nowrap'
           }}>{p.name}</span>
         );

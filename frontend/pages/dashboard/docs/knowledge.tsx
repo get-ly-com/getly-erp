@@ -10,6 +10,7 @@ import { DocsIcon, ago, audience, cleanHtml, select, useDocsAccess } from '@/com
 import Drawer from '@/components/Drawer';
 // [kb-coedit] live co-editing
 import { KbPresence, LiveAvatars, LiveSaveResult, LiveTags, saveLive, useKbLive } from '@/components/KbCoEdit';
+import KbInlineComments from '@/components/KbInlineComments'; // kb-coedit2
 import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePicker, Template, TemplatePicker, UpdatesDrawer, saveAsTemplate, useInboxCount } from '@/components/KbCollab';
 import EmptyState from '@/components/EmptyState';
 import { ExportMenu, PageTasks } from '@/components/KbExtras';
@@ -151,6 +152,7 @@ function KnowledgeApp() {
 
   // kb editor kit (8472): pictures, contents list and page links in the reading view
   const proseRef = useRef<HTMLDivElement>(null);
+  const viewRoot = useCallback(() => proseRef.current, []);   // kb-coedit2
   useKbView(proseRef, mode === 'view' ? body : null, (id) => go(id));
 
   const children = useMemo(() => {
@@ -445,12 +447,10 @@ function KnowledgeApp() {
                 </div>
               )}
               {body === null ? <SkeletonText lines={6} /> : body.trim() ? (
-                <div ref={proseRef} className={d.prose} onMouseUp={() => {
-                  const text = (window.getSelection()?.toString() || '').trim();
-                  if (text.length >= 3) setQuote(text.slice(0, 500));
-                }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
+                <div ref={proseRef} className={d.prose} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
               <KbEmbedLive root={proseRef} html={body} />
+              <KbInlineComments pageId={current.id} pageTitle={current.title} root={viewRoot} html={body} />{/* kb-coedit2 */}
 
               <PageAi page={current} body={body} canEdit={canEdit} onSaved={async () => { await load(); await loadBody(current.id); }} />{/* kb-import */}
               <PageTasks pageId={current.id} />
@@ -554,7 +554,7 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
   }, [page, pages]);
 
   // [kb-coedit] live session for an existing page
-  const editorRoot = () => editor.current?.root() || null;
+  const editorRoot = useCallback(() => editor.current?.root() || null, []);   // kb-coedit2: stable for inline comments
   const live = useKbLive({ pageId: page?.id || '', version: page?.version || 0, initialHtml: body || '', editor: editorRoot });
   const [conflict, setConflict] = useState<Extract<LiveSaveResult, { status: 'conflict' }> | null>(null);
   const force = useRef(false);
@@ -604,6 +604,7 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
       <div style={{ position: 'relative' }}>
         <DocsEditor ref={editor} initial={body || ''} label="Page text" onChange={draft.changed} />
         {page && <LiveTags live={live} editor={editorRoot} />}
+        {page && <KbInlineComments pageId={page.id} pageTitle={title} root={editorRoot} />}{/* kb-coedit2 */}
       </div>
       {conflict && (
         <div className="card stack" role="alert" style={{ borderColor: 'var(--warning, #d97706)' }}>
