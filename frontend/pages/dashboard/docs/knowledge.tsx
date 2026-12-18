@@ -22,6 +22,7 @@ import KbImport from '@/components/KbImport';
 import { KbInsightsPanel, NO_FILTERS, PageAnalytics, SearchFilterBar, SearchFilters, hasFilters, searchFiltered } from '@/components/KbInsights';
 // end kb-import
 import { KbEmbedLive } from '@/components/KbEmbeds';
+import KbWhiteboard, { KbWhiteboardNew } from '@/components/KbWhiteboard'; // kb-whiteboard
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -39,12 +40,13 @@ export default function KnowledgeBase() {
 type Page = {
   id: string; parent_id: string | null; space_id: string | null; title: string; icon: string; roles: string[]; position: number; version: number;
   created_by: string; updated_by: string | null; created_at: string; updated_at: string; deleted_at: string | null; archived_at?: string | null;
+  kind?: string; // kb-whiteboard
 };
 // A page nobody has touched in six months is worth a second look
 const STALE_DAYS = 180;
 const isStale = (p: Page) => Date.now() - new Date(p.updated_at).getTime() > STALE_DAYS * 86400000;
 type HomeView = 'top' | 'favourites' | 'stale';
-const COLUMNS = 'id,parent_id,space_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at,archived_at';
+const COLUMNS = 'id,parent_id,space_id,title,icon,roles,position,version,created_by,updated_by,created_at,updated_at,deleted_at,archived_at,kind'; // kb-whiteboard: kind
 
 // Search marks matches with << >>; turn them into highlights without trusting any HTML
 function Snippet({ text }: { text: string }) {
@@ -90,9 +92,11 @@ function KnowledgeApp() {
   const [unread, setUnread] = useInboxCount(router.asPath);
   const [archivedPages, setArchivedPages] = useState<Page[]>([]); // kb-share
   const [archiveOpen, setArchiveOpen] = useState(false); // kb-share
+  const [taskKey, setTaskKey] = useState(0); // kb-whiteboard: refresh tasks after a sticky becomes a task
 
   const pageId = typeof router.query.page === 'string' ? router.query.page : '';
   const current = pages?.find((p) => p.id === pageId) || archivedPages.find((p) => p.id === pageId) || null;
+  const isBoard = current?.kind === 'whiteboard'; // kb-whiteboard
 
   const loadSpaces = () => rpc<Space[]>('docs', 'kb_spaces_list').then(setSpaces).catch(() => setSpaces([]));
 
@@ -246,8 +250,8 @@ function KnowledgeApp() {
               </button>
             ) : <span className={d.treeToggle} aria-hidden="true" />}
             <button type="button" className={d.treeItem} aria-current={page.id === pageId ? 'page' : undefined} onClick={() => go(page.id)}>
-              <span className={d.treeIcon} aria-hidden="true">{page.icon || <DocsIcon name="file" size={16} />}</span>
-              <span className={d.railName}>{page.title}</span>
+              <span className={d.treeIcon} aria-hidden="true">{page.icon || (page.kind === 'whiteboard' ? <WhiteboardGlyph /> : <DocsIcon name="file" size={16} />)}</span>{/* kb-whiteboard */}
+              <span className={d.railName}>{page.title}</span>{page.kind === 'whiteboard' && <span className="sr-only"> (whiteboard)</span>}
               {page.roles.length > 0 && <DocsIcon name="lock" size={12} />}
             </button>
           </div>
@@ -339,7 +343,13 @@ function KnowledgeApp() {
 
         <section className={d.main}>
           {mode === 'new' && template === undefined ? (
-            <TemplatePicker onPick={setTemplate} onCancel={() => setMode('view')} />
+            <div className="stack">{/* kb-whiteboard: the New page flow also offers a whiteboard */}
+              <TemplatePicker onPick={setTemplate} onCancel={() => setMode('view')} />
+              <KbWhiteboardNew parentId={newParent} onCreated={async (id) => {
+                if (space && !newParent) await rpc('docs', 'kb_set_space', { p_page: id, p_space: space }).catch(() => undefined);
+                await load(); setMode('view'); go(id);
+              }} />
+            </div>
           ) : mode === 'new' ? (
             <PageEditor key={`new-${newParent}-${template?.id || 'blank'}`} pages={pages || []} parentId={newParent}
               body={template?.body_html || ''} startIcon={template?.icon || ''} onCancel={() => setMode('view')}
@@ -423,16 +433,16 @@ function KnowledgeApp() {
                   </p>
                 </div>
                 <div className={d.inlineActions}>
-                  <KbPresence key={current.id} pageId={current.id} version={current.version} />{/* [kb-coedit] */}
+                  {!isBoard && <KbPresence key={current.id} pageId={current.id} version={current.version} />}{/* [kb-coedit]; kb-whiteboard: the board shows its own */}
                   <button type="button" className={favourites.has(current.id) ? d.starOn : ''} aria-pressed={favourites.has(current.id)} onClick={() => toggleFavourite(current)}>
                     <Icon name="star" size={15} /> {favourites.has(current.id) ? 'Favourite' : 'Add to favourites'}
                   </button>
-                  {canEdit && <button type="button" onClick={() => setMode('edit')}><DocsIcon name="pen" size={15} /> Edit</button>}
+                  {canEdit && !isBoard && <button type="button" onClick={() => setMode('edit')}><DocsIcon name="pen" size={15} /> Edit</button>}
                   <button type="button" onClick={() => setHistory(true)}><DocsIcon name="history" size={15} /> History</button>
                   <PageAnalytics pageId={current.id} pageTitle={current.title} people={people} />{/* kb-import */}
-                  <ExportMenu title={current.title} icon={current.icon} html={body}
-                    meta={`Version ${current.version} · updated ${formatDate(current.updated_at)}`} />
-                  {canEdit && body !== null && <button type="button" onClick={() => saveAsTemplate(current.title, current.icon, body)}><DocsIcon name="layers" size={15} /> Save as template</button>}
+                  {!isBoard && <ExportMenu title={current.title} icon={current.icon} html={body}
+                    meta={`Version ${current.version} · updated ${formatDate(current.updated_at)}`} />}
+                  {canEdit && !isBoard && body !== null && <button type="button" onClick={() => saveAsTemplate(current.title, current.icon, body)}><DocsIcon name="layers" size={15} /> Save as template</button>}
                 </div>
               </header>
               <PageMeta pageId={current.id} version={current.version} spaces={spaces} onMoved={load} onOpenComments={() => setCommentsOpen(true)} />
@@ -444,7 +454,10 @@ function KnowledgeApp() {
                   <button type="button" className="small" onClick={() => setQuote('')}>Clear</button>
                 </div>
               )}
-              {body === null ? <SkeletonText lines={6} /> : body.trim() ? (
+              {isBoard ? (/* kb-whiteboard */
+                <KbWhiteboard pageId={current.id} title={current.title} canEdit={canEdit} onTaskAdded={() => setTaskKey((n) => n + 1)}
+                  onPageCreated={async (id) => { await load(); go(id); }} />
+              ) : body === null ? <SkeletonText lines={6} /> : body.trim() ? (
                 <div ref={proseRef} className={d.prose} onMouseUp={() => {
                   const text = (window.getSelection()?.toString() || '').trim();
                   if (text.length >= 3) setQuote(text.slice(0, 500));
@@ -452,8 +465,8 @@ function KnowledgeApp() {
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
               <KbEmbedLive root={proseRef} html={body} />
 
-              <PageAi page={current} body={body} canEdit={canEdit} onSaved={async () => { await load(); await loadBody(current.id); }} />{/* kb-import */}
-              <PageTasks pageId={current.id} />
+              {!isBoard && <PageAi page={current} body={body} canEdit={canEdit} onSaved={async () => { await load(); await loadBody(current.id); }} />}{/* kb-import */}
+              <PageTasks key={`${current.id}-${taskKey}`} pageId={current.id} />
 
               {((children.get(current.id) || []).length > 0 || canEdit) && (
                 <div className={d.section}>
@@ -515,6 +528,11 @@ function KnowledgeApp() {
     </div>
   );
 }
+
+// kb-whiteboard: tree icon for whiteboard pages
+const WhiteboardGlyph = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" /><path d="M4 9l2.5-3 2 2L11 5" /><path d="M8 11.5V14" /></svg>
+);
 
 // ---------- Write or edit a page ----------
 
