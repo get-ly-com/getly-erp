@@ -8,6 +8,7 @@ const LINKS = [
   { href: '/dashboard/security/permissions', label: 'Permission levels' },
   { href: '/dashboard/security/audit-trail', label: 'Access decisions' },
   { href: '/dashboard/security/anomalies', label: 'Threat watch' },
+  { href: '/dashboard/security/login-rules', label: 'Login rules' },
   { href: '/dashboard/security/encryption', label: 'Encryption' },
   { href: '/dashboard/security/secrets-vault', label: 'Secrets vault' },
   { href: '/dashboard/security/ai-guard', label: 'AI guard' }
