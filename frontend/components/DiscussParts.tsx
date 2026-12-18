@@ -19,6 +19,7 @@ export type Message = {
   body: string; attachments: any[]; mentions: string[]; client_id: string | null; created_at: string;
   edited_at: string | null; deleted: boolean; pinned: boolean; pinned_by: string | null; reply_count: number; last_reply_at?: string | null; seq: number;
   reactions: Reaction[];
+  forwarded?: Forwarded | null; poll?: Poll | null;
   // Only on messages still on their way
   pending?: boolean; failed?: boolean;
 };
@@ -26,6 +27,14 @@ export type Channel = {
   id: string; kind: 'channel' | 'dm' | 'group'; name: string | null; topic: string; is_private: boolean; is_default: boolean;
   archived: boolean; created_by: string; created_at: string; last_message_at: string | null; last_message_id: number | null;
   my_role: string; muted: boolean; last_read_id: number; member_count: number; member_ids: string[]; unread: number; mentions: number;
+};
+export type Forwarded = {
+  message_id: number; channel_id: string; parent_id: number | null; channel_kind: string; channel_name: string | null;
+  user_id: string | null; author: string; body: string; files: number; created_at: string;
+};
+export type Poll = {
+  question: string; multi: boolean; closed: boolean; voters: number;
+  options: { text: string; votes: number; users: string[]; mine: boolean }[];
 };
 export type Person = { user_id: string; name: string; email: string; role: string; presence: string; last_seen_at: string | null; dnd: boolean;
   status_text?: string | null; status_emoji?: string | null; status_until?: string | null };
@@ -43,6 +52,8 @@ const GLYPHS: Record<string, string> = {
   mute: 'M4 10v4h3l5 4V6L7 10zM16 9l5 6M21 9l-5 6',
   clip: 'M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8',
   thread: 'M4 5h16v10H9l-5 4zM8 9h8M8 12h5',
+  forward: 'M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3',
+  poll: 'M5 20V10M12 20V4M19 20v-7',
   clock: 'M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18zM12 7v5l3 2',
   bookmark: 'M6.5 4h11a.5.5 0 0 1 .5.5V21l-6-4.2L6 21V4.5a.5.5 0 0 1 .5-.5z',
   bookmarkFilled: 'M6.5 4h11a.5.5 0 0 1 .5.5V21l-6-4.2L6 21V4.5a.5.5 0 0 1 .5-.5z',

@@ -10,6 +10,7 @@ import { DocsIcon, ago, audience, cleanHtml, select, useDocsAccess } from '@/com
 import Drawer from '@/components/Drawer';
 import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePicker, Template, TemplatePicker, UpdatesDrawer, saveAsTemplate, useInboxCount } from '@/components/KbCollab';
 import EmptyState from '@/components/EmptyState';
+import { ExportMenu, PageTasks } from '@/components/KbExtras';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -406,6 +407,8 @@ function KnowledgeApp() {
                   </button>
                   {canEdit && <button type="button" onClick={() => setMode('edit')}><DocsIcon name="pen" size={15} /> Edit</button>}
                   <button type="button" onClick={() => setHistory(true)}><DocsIcon name="history" size={15} /> History</button>
+                  <ExportMenu title={current.title} icon={current.icon} html={body}
+                    meta={`Version ${current.version} · updated ${formatDate(current.updated_at)}`} />
                   {canEdit && body !== null && <button type="button" onClick={() => saveAsTemplate(current.title, current.icon, body)}><DocsIcon name="layers" size={15} /> Save as template</button>}
                 </div>
               </header>
@@ -423,6 +426,8 @@ function KnowledgeApp() {
                   if (text.length >= 3) setQuote(text.slice(0, 500));
                 }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
+
+              <PageTasks pageId={current.id} />
 
               {((children.get(current.id) || []).length > 0 || canEdit) && (
                 <div className={d.section}>

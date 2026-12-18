@@ -17,6 +17,7 @@ import { FileList, FileRef } from '@/components/DiscussFiles';
 import Thread from '@/components/DiscussThread';
 import { RemindButton, reminderTime } from '@/components/DiscussRemind';
 import StatusButton, { StatusBadge } from '@/components/DiscussStatus';
+import { ForwardDialog, ForwardedCard, HistoryDialog, LinkPreview, PollCard, PollDialog } from '@/components/DiscussExtras';
 import {
   Body, BrowseChannels, Channel, ChannelDetails, Glyph, Home, Message, NewChannel, NewDirect, Person, QUICK_EMOJI,
   channelTitle, dayLabel, fullTime, nameOf, sameDay, timeLabel, toDisplay, toWire
@@ -389,6 +390,12 @@ function DiscussApp() {
             </button>
           </span>
         )}
+        {unreadChats.length > 1 && (
+          <button type="button" className="small ghost" onClick={async () => {
+            try { await rpc('discuss', 'mark_all_read', {}); await loadHome(); toast.success('All caught up'); }
+            catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
+          }}>Mark all read</button>
+        )}
       </p>
       <div className={`${s.frame} ${showingConversation ? s.isOpen : ''}`}>
         <aside className={s.side} aria-label="Conversations">
@@ -444,6 +451,7 @@ function DiscussApp() {
               onLatest={() => loadLatest(active.id)}
               onSend={(text, files) => send(active, text, files)}
               onSchedule={(text, files, at) => schedule(active, text, files, at)}
+              channels={home.channels}
               onThread={(m) => { setThreadIncoming([]); setThreadId(m.id); }}
               onRetry={retry}
               onReplace={replaceMessage}
@@ -585,13 +593,25 @@ function NotJoined({ channelId, onBack, onJoined }: { channelId: string; onBack:
 
 // ---------- Conversation ----------
 
-function Conversation({ channel, title, stream, pinned, people, me, companyRole, readMark, flash, onBack, onOlder, onLatest, onSend, onSchedule, onRetry, onReplace, onPins, onDetails, onUnarchived, onThread }: {
+function Conversation({ channel, title, stream, pinned, people, me, companyRole, readMark, flash, onBack, onOlder, onLatest, onSend, onSchedule, onRetry, onReplace, onPins, onDetails, onUnarchived, onThread, channels }: {
   channel: Channel; title: string; stream: Stream | null; pinned: Message[]; people: Map<string, Person>; me: string; companyRole: string;
   readMark: number; flash: number | null;
   onBack: () => void; onOlder: () => void; onLatest: () => void; onSend: (text: string, files: FileRef[]) => void; onRetry: (m: Message) => void;
   onReplace: (m: Message) => void; onPins: () => void; onDetails: () => void; onUnarchived: () => Promise<void>;
-  onThread: (m: Message) => void; onSchedule: (text: string, files: FileRef[], at: string) => Promise<boolean>;
+  onThread: (m: Message) => void; onSchedule: (text: string, files: FileRef[], at: string) => Promise<boolean>; channels: Channel[];
 }) {
+  const [forwarding, setForwarding] = useState<Message | null>(null);
+  const [history, setHistory] = useState<Message | null>(null);
+  const [pollOpen, setPollOpen] = useState(false);
+  const createPoll = async (question: string, options: string[], multi: boolean) => {
+    try {
+      const m = await rpc<Message>('discuss', 'create_poll', { p_channel: channel.id, p_question: question, p_options: options, p_multi: multi });
+      onReplace(m);
+    } catch (err: any) {
+      toast.error('The poll wasn’t posted', { detail: err.message });
+      throw err;
+    }
+  };
   const scroller = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
   const prevHeight = useRef<number | null>(null);
@@ -721,6 +741,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
         </div>
         <div className={s.convActions}>
           <HuddleButton huddles={huddles} disabled={!!channel.archived} />
+          {!channel.archived && <button type="button" className="ghost small" onClick={() => setPollOpen(true)} aria-label="Start a poll"><Glyph name="poll" size={15} /> Poll</button>}
           <button type="button" className="ghost small" onClick={onDetails} aria-label={`${channel.member_count} members. Open details`}>
             <Glyph name="people" size={15} /> {channel.member_count}
           </button>
@@ -787,6 +808,9 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
                       onDelete={() => setConfirmDelete(m)}
                       onRetry={() => onRetry(m)}
                       onThread={() => onThread(m)}
+                      onForward={() => setForwarding(m)}
+                      onHistory={() => setHistory(m)}
+                      onChange={onReplace}
                     />
                     {huddles.byMessage.get(m.id) && <HuddleCard huddle={huddles.byMessage.get(m.id)!} huddles={huddles} nameOf={(id) => nameOf(people, id)} />}
                   </>)}
@@ -827,6 +851,9 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
         />
       )}
 
+      {forwarding && <ForwardDialog message={forwarding} channels={channels} people={people} me={me} onClose={() => setForwarding(null)} />}
+      {history && <HistoryDialog message={history} people={people} me={me} onClose={() => setHistory(null)} />}
+      {pollOpen && <PollDialog onClose={() => setPollOpen(false)} onCreate={createPoll} />}
       {confirmDelete && (
         <Modal title="Delete this message?" onClose={() => setConfirmDelete(null)}>
           <p className="muted" style={{ marginTop: 0 }}>It will be removed for everyone. This can’t be undone.</p>
@@ -845,11 +872,12 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
   );
 }
 
-function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onRemind, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry, onThread }: {
+function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onRemind, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry, onThread, onForward, onHistory, onChange }: {
   message: Message; grouped: boolean; people: Map<string, Person>; me: string; flash: boolean; selected: boolean; editing: boolean;
   canAct: boolean; canDelete: boolean; saved: boolean | null; onToggleSaved: () => void; onRemind: (at: string) => void;
   onSelect: () => void; onReact: (emoji: string) => void; onPin: () => void; onEdit: () => void; onCancelEdit: () => void;
   onSaveEdit: (text: string) => Promise<void>; onDelete: () => void; onRetry: () => void; onThread: () => void;
+  onForward: () => void; onHistory: () => void; onChange: (m: Message) => void;
 }) {
   const [picking, setPicking] = useState(false);
   const author = nameOf(people, m.user_id);
@@ -877,13 +905,16 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
         {editing ? (
           <EditBox initial={toDisplay(m.body, people)} onCancel={onCancelEdit} onSave={onSaveEdit} />
         ) : (
-          m.body ? (
+          m.body && !m.poll ? (
             <div className={s.text}>
               <Body body={m.body} people={people} me={me} />
-              {m.edited_at && <span className={s.edited} title={`Edited ${fullTime(m.edited_at)}`}> (edited)</span>}
+              {m.edited_at && <button type="button" className={`link ${s.edited}`} title={`Edited ${fullTime(m.edited_at)}. See earlier versions`} onClick={onHistory}> (edited)</button>}
             </div>
           ) : null
         )}
+        {m.forwarded && <ForwardedCard f={m.forwarded} people={people} me={me} />}
+        {m.poll && <PollCard message={m} poll={m.poll} people={people} me={me} onChange={onChange} />}
+        {!m.poll && !editing && m.body && <LinkPreview body={m.body} />}
         <FileList files={m.attachments} />
         {m.pending && <span className={s.status}>Sending…</span>}
         {m.failed && <span className={`${s.status} ${s.statusBad}`}>Not sent. <button type="button" className="link" onClick={onRetry}>Try again</button></span>}
@@ -929,6 +960,7 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
             </button>
           )}
           {saved !== null && <RemindButton onPick={onRemind} />}
+          <button type="button" className={s.tool} aria-label="Forward message" title="Forward" onClick={onForward}><Glyph name="forward" size={16} /></button>
           {mine && <button type="button" className={s.tool} aria-label="Edit message" title="Edit" onClick={onEdit}><Glyph name="pencil" size={16} /></button>}
           {canDelete && <button type="button" className={`${s.tool} ${s.toolDanger}`} aria-label="Delete message" title="Delete" onClick={onDelete}><Glyph name="trash" size={16} /></button>}
         </div>
