@@ -17,6 +17,8 @@ type Answer =
 
 const EXAMPLES = [
   'Unpaid invoices by customer this year',
+  'Profit by month this year',
+  'What did we spend on bad debts',
   'Top customers last quarter',
   'How many deals did we win this year',
   'Bookings per month by service',
@@ -95,7 +97,7 @@ export default function AskData({ dashboardId, canPin, onPinned }: { dashboardId
           type="search"
           value={text}
           maxLength={MAX}
-          placeholder="Ask about your data, for example “unpaid invoices by customer this year”"
+          placeholder="Ask about your data, for example “profit by month this year”"
           onChange={(e) => setText(e.target.value)}
           autoComplete="off"
         />
