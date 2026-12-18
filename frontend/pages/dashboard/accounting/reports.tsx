@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import k from '@/styles/accounting.module.css';
 import {
@@ -201,9 +201,11 @@ function ReportsApp() {
           </div>
         ) : (
           <div data-report>
+            <DrillPeriod.Provider value={cashBasis ? null : report.dates === 'range' ? { from, to } : { to: asOf }}>
             {reportId === 'profit-and-loss' && <ProfitAndLoss data={data} before={before} />}
             {reportId === 'balance-sheet' && <BalanceSheet data={data} before={before} />}
             {reportId === 'cash-flow' && <CashFlow data={data} before={before} />}
+            </DrillPeriod.Provider>
             {reportId.startsWith('aged') && <Aged data={data} payable={reportId === 'aged/payable'} />}
             {reportId === 'tax' && <TaxSummary data={data} />}
             {reportId === 'cost-centers' && <ByCostCenter rows={data} />}
@@ -214,7 +216,17 @@ function ReportsApp() {
   );
 }
 
-const ledgerLink = (row: any) => (row.account_id ? `/dashboard/accounting/ledger?account=${row.account_id}` : undefined);
+// Clicking an account line opens its ledger for the same period, so the total there matches the figure.
+// Off (null) for cash-basis reports, where the accrual ledger would not tie out.
+type Period = { from?: string; to?: string } | null;
+const DrillPeriod = createContext<Period>(null);
+const ledgerLink = (row: any, period: Period) => {
+  if (!row.account_id || !period) return undefined;
+  const q = new URLSearchParams({ account: row.account_id });
+  if (period.from) q.set('from', period.from);
+  if (period.to) q.set('to', period.to);
+  return `/dashboard/accounting/ledger?${q.toString()}`;
+};
 
 // With a comparison every money row reads: this period, the other period, the change
 const cells = (before: any, now: unknown, then: unknown) =>
@@ -222,12 +234,13 @@ const cells = (before: any, now: unknown, then: unknown) =>
 const columnsFor = (before: any) => (before ? ['', 'This period', 'Compared', 'Change'] : ['', 'Amount']);
 
 function AccountRows({ rows, previous, empty }: { rows: any[]; previous?: any[]; empty?: string }) {
+  const period = useContext(DrillPeriod);
   const shown = previous ? mergeRows(rows, previous) : rows;
   if (!shown.length) return <StatementEmpty text={empty || 'Nothing in this period'} span={previous ? 4 : 2} />;
   return (
     <>
       {shown.map((row) => (
-        <StatementLine key={row.code || row.name} code={row.account_id ? row.code : undefined} label={row.name} href={ledgerLink(row)}
+        <StatementLine key={row.code || row.name} code={row.account_id ? row.code : undefined} label={row.name} href={ledgerLink(row, period)}
           values={cells(previous, row.amount, row.previous)} />
       ))}
     </>
