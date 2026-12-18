@@ -41,15 +41,17 @@ type Detail = Omit<Row, 'lines' | 'units' | 'outstanding' | 'received' | 'summar
   shipped_by: string | null; received_by: string | null; created_by: string | null; lines: Line[];
   events: { kind: string; note: string | null; lines: { name: string; quantity: number }[] | null; at: string; by: string | null }[];
 };
-type Status = 'draft' | 'in_transit' | 'done' | 'cancelled';
+type Status = 'draft' | 'requested' | 'approved' | 'in_transit' | 'done' | 'cancelled';
 type Show = 'open' | Status | 'all';
 
-const STATUS_LABEL: Record<Status, string> = { draft: 'Draft', in_transit: 'In transit', done: 'Received', cancelled: 'Cancelled' };
-const STATUS_BADGE: Record<Status, string> = { draft: 'new', in_transit: 'pending', done: 'done', cancelled: 'cancelled' };
+const STATUS_LABEL: Record<Status, string> = { draft: 'Draft', requested: 'Requested', approved: 'Approved', in_transit: 'In transit', done: 'Received', cancelled: 'Cancelled' };
+const STATUS_BADGE: Record<Status, string> = { draft: 'new', requested: 'low', approved: 'active', in_transit: 'pending', done: 'done', cancelled: 'cancelled' };
 const EVENT_LABEL: Record<string, string> = {
   created: 'Draft started', updated: 'Draft changed', dispatched: 'Sent', received: 'Received',
-  returned: 'Sent back to the source', lost: 'Written off as lost in transit', cancelled: 'Cancelled'
+  returned: 'Sent back to the source', lost: 'Written off as lost in transit', cancelled: 'Cancelled',
+  requested: 'Requested', approved: 'Approved, stock held', rejected: 'Sent back to draft'
 };
+const OPEN: Status[] = ['draft', 'requested', 'approved', 'in_transit'];
 const msg = (err: unknown) => (err instanceof Error ? err.message : 'Something went wrong');
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -92,13 +94,15 @@ function TransfersApp() {
 
   const q = search.trim().toLowerCase();
   const rows = useMemo(() => (data?.transfers || []).filter((row) => {
-    if (show === 'open' && !(row.status === 'draft' || row.status === 'in_transit')) return false;
+    if (show === 'open' && !OPEN.includes(row.status)) return false;
     if (show !== 'open' && show !== 'all' && row.status !== show) return false;
     return !q || `${row.number} ${row.from_name} ${row.to_name} ${row.summary || ''} ${row.note || ''} ${row.carrier || ''} ${row.tracking_ref || ''}`.toLowerCase().includes(q);
   }), [data, show, q]);
   const sites = (data?.places || []).filter((p) => p.active);
   const overdue = (data?.transfers || []).filter((r) => r.overdue);
   const drafts = (data?.transfers || []).filter((r) => r.status === 'draft');
+  const waiting = (data?.transfers || []).filter((r) => r.status === 'requested').length;
+  const openCount = (data?.transfers || []).filter((r) => OPEN.includes(r.status)).length;
 
   const head = (
     <PageHead title="Transfers" line="Move stock between warehouses, shops and vans with a stage for goods on the road. Stock leaves the source when you send it and lands at the destination when it is received.">
@@ -122,7 +126,7 @@ function TransfersApp() {
           <div className={styles.statRow}>
             <Stat label="In transit" value={money(data.transit.value)} note={`${data.transit.units} units on ${data.counts.in_transit} ${data.counts.in_transit === 1 ? 'transfer' : 'transfers'}`} />
             <Stat label="Late" value={data.counts.overdue} tone={data.counts.overdue ? 'bad' : 'good'} note="Past the expected date" />
-            <Stat label="Drafts" value={data.counts.draft} tone={data.counts.draft ? 'warn' : undefined} note="Not sent yet" />
+            <Stat label="Drafts" value={data.counts.draft} tone={data.counts.draft ? 'warn' : undefined} note={waiting ? `${waiting} waiting for approval` : "Not sent yet"} />
             <Stat label="Received" value={data.counts.done} note={`${data.counts.cancelled} cancelled`} />
           </div>
           {account?.tenantId && <TransferGaps tenant={account.tenantId} />}
@@ -132,7 +136,9 @@ function TransfersApp() {
       <div className={styles.toolbar}>
         <SearchBox value={search} onChange={setSearch} label="Search transfers" placeholder="Number, place, item or tracking" />
         <Segmented label="Show" value={show} onChange={setShow} options={[
-          { value: 'open', label: `Open ${(data?.counts.draft || 0) + (data?.counts.in_transit || 0)}` },
+          { value: 'open', label: `Open ${openCount}` },
+          { value: 'requested', label: `Requests${waiting ? ` ${waiting}` : ''}` },
+          { value: 'approved', label: 'Approved' },
           { value: 'in_transit', label: 'In transit' },
           { value: 'draft', label: 'Drafts' },
           { value: 'done', label: 'Received' },
@@ -167,7 +173,8 @@ function TransfersApp() {
                   <td onClick={(e) => e.stopPropagation()}>
                     <div className="row-actions">
                       {canEdit && row.status === 'in_transit' && <button type="button" className="small" onClick={() => setOpenId(row.id)}>Receive</button>}
-                      {canEdit && row.status === 'draft' && <button type="button" className="small" onClick={() => setOpenId(row.id)}>Send</button>}
+                      {canEdit && (row.status === 'draft' || row.status === 'approved') && <button type="button" className="small" onClick={() => setOpenId(row.id)}>Send</button>}
+                      {manager && row.status === 'requested' && <button type="button" className="small" onClick={() => setOpenId(row.id)}>Review</button>}
                     </div>
                   </td>
                 </tr>
@@ -335,8 +342,27 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
         <button type="button" className="primary" disabled={busy || shortAtSource.length > 0}
           onClick={() => act(() => rpc('inventory', 'transfer_dispatch', { p_id: d.id, p_data: {} }), `Transfer ${d.number} sent`, 'The stock is now in transit.')}>Send now</button>
         <button type="button" disabled={busy} onClick={() => onEdit(d)}>Change</button>
+        {manager
+          ? <button type="button" disabled={busy} onClick={() => act(() => rpc('inventory', 'transfer_approve', { p_id: d.id, p_note: null }), `Transfer ${d.number} approved`, `The stock at ${d.from_name} is held for it.`)}>Approve and hold stock</button>
+          : <button type="button" disabled={busy} onClick={() => act(() => rpc('inventory', 'transfer_request', { p_id: d.id, p_note: null }), `Transfer ${d.number} requested`, 'A manager can now approve it.')}>Ask for approval</button>}
         <button type="button" disabled={busy} onClick={() => setAsk('cancel')}>Cancel transfer</button>
         <button type="button" className="danger" disabled={busy} onClick={() => setAsk('delete')}>Delete</button>
+      </>}
+      {d.status === 'requested' && <>
+        {manager
+          ? <>
+            <button type="button" className="primary" disabled={busy}
+              onClick={() => act(() => rpc('inventory', 'transfer_approve', { p_id: d.id, p_note: note || null }), `Transfer ${d.number} approved`, `The stock at ${d.from_name} is held for it.`)}>Approve and hold stock</button>
+            <button type="button" disabled={busy} onClick={() => act(() => rpc('inventory', 'transfer_reject', { p_id: d.id, p_note: note || null }), `Transfer ${d.number} sent back to draft`)}>Send back</button>
+          </>
+          : <span className="muted small">Waiting for a manager to approve.</span>}
+        <button type="button" disabled={busy} onClick={() => setAsk('cancel')}>Cancel transfer</button>
+      </>}
+      {d.status === 'approved' && <>
+        <button type="button" className="primary" disabled={busy}
+          onClick={() => act(() => rpc('inventory', 'transfer_dispatch', { p_id: d.id, p_data: {} }), `Transfer ${d.number} sent`, 'The stock is now in transit.')}>Send now</button>
+        {manager && <button type="button" disabled={busy} onClick={() => act(() => rpc('inventory', 'transfer_reject', { p_id: d.id, p_note: note || null }), `Transfer ${d.number} back to draft`, 'The stock is no longer held.')}>Undo approval</button>}
+        <button type="button" disabled={busy} onClick={() => setAsk('cancel')}>Cancel transfer</button>
       </>}
       {d.status === 'in_transit' && <>
         <button type="button" className="primary" disabled={busy || receiving.length === 0}
@@ -415,7 +441,7 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
       {ask && d && (
         <Modal title={ask === 'delete' ? `Delete transfer ${d.number}?` : ask === 'cancel' ? `Cancel transfer ${d.number}?` : `Close transfer ${d.number}`} onClose={() => setAsk(null)}>
           {ask === 'delete' && <p>The draft goes for good. No stock has moved on it.</p>}
-          {ask === 'cancel' && <p>{d.status === 'draft' ? 'The draft is kept as cancelled. No stock moves.' : `Everything on the road goes back to ${d.from_name}.`}</p>}
+          {ask === 'cancel' && <p>{d.status !== 'in_transit' ? 'The draft is kept as cancelled. No stock moves.' : `Everything on the road goes back to ${d.from_name}.`}</p>}
           {(ask === 'return' || ask === 'lost') && (
             <>
               <p>{outstanding} {outstanding === 1 ? 'unit has' : 'units have'} not arrived. What happened to {outstanding === 1 ? 'it' : 'them'}?</p>

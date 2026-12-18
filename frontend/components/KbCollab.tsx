@@ -168,7 +168,7 @@ export function PageMeta({ pageId, version, spaces, onMoved, onOpenComments }: {
         )}
       </div>
       <div className={d.inlineActions}>
-        <span className="muted" title="Total opens, and how many different people">{meta.views} views · {meta.viewers} {meta.viewers === 1 ? 'person' : 'people'}</span>
+        <span className="muted" title="Total opens, and how many different people">{meta.views} {meta.views === 1 ? 'view' : 'views'} · {meta.viewers} {meta.viewers === 1 ? 'person' : 'people'}</span>
         <button type="button" className="small" onClick={onOpenComments}>
           <Icon name="discuss" size={14} /> Comments{meta.open_comments ? ` (${meta.open_comments} open)` : ''}
         </button>
@@ -332,7 +332,7 @@ function CommentForm({ pageId, members, parent, quote, onQuoteUsed, onSaved }: {
           <button type="button" className="small" onClick={onQuoteUsed} aria-label="Don't quote the selected text">✕</button>
         </div>
       )}
-      <textarea aria-label={parent ? 'Reply' : 'New comment'} rows={parent ? 2 : 3} maxLength={4000} required value={body}
+      <textarea aria-label={parent ? 'Reply' : 'New comment'} rows={parent ? 2 : 3} maxLength={4000} value={body}
         onChange={(e) => setBody(e.target.value)} placeholder={parent ? 'Write a reply' : 'Write a comment'} />
       <div className={d.inlineActions}>
         {mentions.map((id) => {
