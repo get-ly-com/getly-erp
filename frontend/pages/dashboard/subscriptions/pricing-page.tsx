@@ -24,6 +24,7 @@ function PricingApp() {
   const [currency, setCurrency] = useState('');
   const [ids, setIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const [promo, setPromo] = useState(false);
 
   const fill = (d: any) => {
     setData(d);
@@ -31,6 +32,7 @@ function PricingApp() {
     setIntro(d.table?.intro || '');
     setCurrency(d.table?.currency || d.base_currency);
     setIds(d.table?.plan_ids || []);
+    setPromo(!!d.table?.allow_promo);
   };
   const load = async () => {
     try { fill(await rpc<any>('billing', 'pricing_table_get')); setError(''); } catch (err: any) { setError(err.message); }
@@ -40,7 +42,7 @@ function PricingApp() {
   const save = async (active: boolean) => {
     setBusy(true);
     try {
-      fill(await rpc<any>('billing', 'pricing_table_save', { p_data: { title, intro, currency, plan_ids: ids, is_active: active } }));
+      fill(await rpc<any>('billing', 'pricing_table_save', { p_data: { title, intro, currency, plan_ids: ids, is_active: active, allow_promo: promo } }));
       toast.success(active ? 'Pricing page is live' : 'Pricing page saved', { detail: active ? 'Copy the link and put it on your website.' : undefined });
     } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); } finally { setBusy(false); }
   };
@@ -68,7 +70,9 @@ function PricingApp() {
           )}
           {data.table?.is_active && link && (
             <div className="card stack">
-              <p style={{ margin: 0 }}><strong>Live</strong> · {data.table.signups} sign-up{data.table.signups === 1 ? '' : 's'} so far</p>
+              <p style={{ margin: 0 }}><strong>Live</strong> · {data.table.signups} sign-up{data.table.signups === 1 ? '' : 's'} so far
+                {Number(data.table.waiting) > 0 ? ` · ${data.table.waiting} waiting to confirm their email` : ''}</p>
+              <p className="muted small" style={{ margin: 0 }}>Each sign-up gets an email with a link. The subscription starts only when they open it, so nobody can sign up someone else.</p>
               <p className="small" style={{ margin: 0, wordBreak: 'break-all' }}><a href={link} target="_blank" rel="noreferrer">{link}</a></p>
               <div><button type="button" className="small" onClick={() => navigator.clipboard?.writeText(link).then(() => toast.success('Link copied'))}>Copy link</button></div>
             </div>
@@ -90,6 +94,7 @@ function PricingApp() {
                 </label>
               ))}
             </fieldset>
+            <label className="check"><input type="checkbox" checked={promo} onChange={(e) => setPromo(e.target.checked)} disabled={!canEdit} /> Let customers type a promo code (your coupons under Coupons)</label>
             {canEdit && (
               <div className="form-actions">
                 <button type="button" className="primary" disabled={busy || ids.length === 0} onClick={() => save(true)}>{data.table?.is_active ? 'Save' : 'Save and go live'}</button>
