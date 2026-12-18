@@ -6,7 +6,7 @@ import { celebrate } from '@/components/Celebrate';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import ClickCollectPicker, { CollectOptions, slotLabel } from '@/components/ClickCollectPicker';
-import { amount, cents } from '@/components/ShopNav';
+import { amount, cents } from '@/lib/shopMoney';
 import { getSupabase } from '@/lib/supabase';
 import type { StorefrontProps } from '@/lib/shopServer';
 import { store } from '@/lib/ui';
