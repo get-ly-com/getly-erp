@@ -16,6 +16,11 @@ export type WhoCan = {
   people: { user_id: string; email: string | null; base_role: string; allowed: boolean; why: string; sources: string[]; scopes: string[] }[];
 };
 
+export type DeviceRule = {
+  mode: 'off' | 'audit' | 'enforce';
+  devices?: { email: string | null; browser: string | null; first_seen: string; last_seen: string; verified: boolean }[];
+};
+
 export type CountryRules = {
   countries: string[]; mode: 'audit' | 'enforce'; scope: 'all' | 'finance'; my_country?: string | null;
   events?: { day: string; email: string | null; country: string; outcome: 'blocked' | 'would_block'; hits: number }[];
@@ -44,6 +49,9 @@ export const accessApi = {
   revokeDelegation: (id: string) => call('access_revoke_delegation', { p_id: id }),
   breakGlass: (reason: string, minutes: number) => call('access_break_glass', { p_reason: reason, p_minutes: minutes }),
   closeBreakGlass: (id: string) => call('access_close_break_glass', { p_id: id }),
+  // New-device rule (8621): off | audit | enforce; owner never blocked
+  deviceRule: () => call<DeviceRule>('access_device_rule'),
+  saveDeviceRule: (mode: DeviceRule['mode']) => call<DeviceRule>('access_device_rule_save', { p_mode: mode }),
   // Country rules (8622, applied live as 8620): audit first, owner only, never blocks the owner
   countryRules: () => call<CountryRules>('access_country_rules'),
   saveCountryRules: (countries: string[], mode: 'audit' | 'enforce', scope: 'all' | 'finance') =>
