@@ -21,6 +21,7 @@ import { DraftAi, PageAi } from '@/components/KbAi';
 import KbImport from '@/components/KbImport';
 import { KbInsightsPanel, NO_FILTERS, PageAnalytics, SearchFilterBar, SearchFilters, hasFilters, searchFiltered } from '@/components/KbInsights';
 // end kb-import
+import { KbEmbedLive } from '@/components/KbEmbeds';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -449,6 +450,7 @@ function KnowledgeApp() {
                   if (text.length >= 3) setQuote(text.slice(0, 500));
                 }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
+              <KbEmbedLive root={proseRef} html={body} />
 
               <PageAi page={current} body={body} canEdit={canEdit} onSaved={async () => { await load(); await loadBody(current.id); }} />{/* kb-import */}
               <PageTasks pageId={current.id} />
