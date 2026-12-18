@@ -49,6 +49,7 @@ export const SECTIONS = [
   { name: '360 feedback', path: '/dashboard/hr/feedback' },
   { name: 'Ongoing feedback', path: '/dashboard/hr/ongoing-feedback' },
   { name: 'My team', path: '/dashboard/hr/team' },
+  { name: 'Journeys', path: '/dashboard/hr/journeys' },
   { name: '1:1 check-ins', path: '/dashboard/hr/one-to-ones' },
   { name: 'Performance insights', path: '/dashboard/hr/performance-insights' },
   { name: 'Calibration', path: '/dashboard/hr/calibration' },
