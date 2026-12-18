@@ -8,6 +8,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import TileBody from '@/components/DashboardTile';
 import EmptyState from '@/components/EmptyState';
+import { DrillModal, Filters, SlicerBar, useDashboardFilters } from '@/components/DashboardFilters';
 import Modal from '@/components/Modal';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -158,6 +159,8 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
   const [overId, setOverId] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
   const [failed, setFailed] = useState<Record<string, string>>({});
+  const [drill, setDrill] = useState<Tile | null>(null);
+  const { filters, setFilters, togglePick } = useDashboardFilters();
   const report = useCallback((tileId: string, message: string) => setFailed((now) => {
     if ((now[tileId] || '') === message) return now;
     const next = { ...now };
@@ -255,6 +258,7 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
         </div>
       </div>
       <ErrorNotice message={error} onRetry={load} />
+      {dash.tiles.length > 0 && <SlicerBar dashboardId={dash.id} filters={filters} onChange={setFilters} />}
       {broken.length > 0 && (
         <Attention title="Tiles that didn't load" clear="" items={broken.map((t) => ({
           key: t.id, tone: 'danger', flag: 'Not loaded', text: <>{t.title}: {failed[t.id]}</>,
@@ -282,16 +286,20 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
               aria-label={tile.title}>
               <div className={s.tileHead}>
                 <h3 title={tile.title}>{dash.can_edit && <span className={s.handle} aria-hidden="true">⠿</span>}{tile.title}</h3>
+                {!dash.can_edit && tile.source === 'report' && (
+                  <div className={s.tileTools}><button className="small ghost" onClick={() => setDrill(tile)}>Records</button></div>
+                )}
                 {dash.can_edit && (
                   <div className={s.tileTools}>
                     <button className="small ghost" disabled={index === 0} onClick={() => step(tile, -1)} aria-label={`Move ${tile.title} earlier`}>←</button>
                     <button className="small ghost" disabled={index === dash.tiles.length - 1} onClick={() => step(tile, 1)} aria-label={`Move ${tile.title} later`}>→</button>
+                    {tile.source === 'report' && <button className="small ghost" onClick={() => setDrill(tile)}>Records</button>}
                     <button className="small ghost" onClick={() => setEditing(tile)}>Edit</button>
                     <button className="small ghost danger" onClick={() => removeTile(tile)}>Remove</button>
                   </div>
                 )}
               </div>
-              <TileRunner tile={tile} version={version} onState={report} />
+              <TileRunner tile={tile} version={version} onState={report} filters={filters} onPick={togglePick} />
             </section>
           ))}
         </div>
@@ -301,6 +309,7 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
         <TileForm dashboardId={dash.id} tile={editing === 'new' ? null : editing} reports={reports}
           onClose={() => setEditing(null)} onSaved={() => { setEditing(null); setVersion((v) => v + 1); load(); }} />
       )}
+      {drill && <DrillModal tileId={drill.id} title={drill.title} filters={filters} onClose={() => setDrill(null)} />}
       {renaming && (
         <DashboardForm title="Name and sharing" initial={{ name: dash.name, shared: dash.shared }} canPrivate={dash.mine} onClose={() => setRenaming(false)}
           onSave={async (name, shared) => {
@@ -314,7 +323,11 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
   );
 }
 
-function TileRunner({ tile, version, onState }: { tile: Tile; version: number; onState: (id: string, error: string) => void }) {
+function TileRunner({ tile, version, onState, filters, onPick }: {
+  tile: Tile; version: number; onState: (id: string, error: string) => void;
+  filters: Filters; onPick: (group: string, value: string, label?: string) => void;
+}) {
+  const pickKey = JSON.stringify(filters.pick.map(({ group, value }) => ({ group, value })));
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(true);
@@ -323,16 +336,21 @@ function TileRunner({ tile, version, onState }: { tile: Tile; version: number; o
     let live = true;
     setError('');
     setBusy(true);
-    rpc('analytics', 'run_tile', { p_tile: tile.id })
+    rpc('analytics', 'run_tile', { p_tile: tile.id, p_period: filters.period, p_pick: filters.pick.length ? JSON.parse(pickKey) : null })
       .then((r) => { if (live) { setResult(r); onState(tile.id, ''); } })
       .catch((err) => { if (live) { setError(err.message); onState(tile.id, err.message); } })
       .finally(() => live && setBusy(false));
     return () => { live = false; };
-  }, [tile.id, tile.kind, tile.params, tile.question, tile.report_id, version, again, onState]);
+  }, [tile.id, tile.kind, tile.params, tile.question, tile.report_id, version, again, onState, filters.period, pickKey]);
   const data = shape(result);
+  // Filters this tile could not take: questions take none, reports only fields their data has
+  const skipped = filters.pick.filter((p) => !data?.picked.some((x) => x.group === p.group));
+  const mine = data?.groupKey ? filters.pick.find((p) => p.group === data.groupKey)?.value ?? null : null;
   return (
     <div aria-busy={busy || undefined}>
-      {error ? <ErrorNotice title="This tile didn’t load" message={error} onRetry={() => setAgain((n) => n + 1)} /> : !data ? <Skeleton height={tile.kind === 'kpi' ? 56 : 140} radius={8} /> : <TileBody kind={tile.kind} data={data} />}
+      {error ? <ErrorNotice title="This tile didn’t load" message={error} onRetry={() => setAgain((n) => n + 1)} /> : !data ? <Skeleton height={tile.kind === 'kpi' ? 56 : 140} radius={8} /> : <TileBody kind={tile.kind} data={data} picked={mine}
+        onPick={data.groupKey ? (value) => onPick(data.groupKey!, value, data.groupLabel) : undefined} />}
+      {data && skipped.length > 0 && <div className={s.notFiltered}>Not filtered by {skipped.map((p) => p.label || p.group).join(', ')}: this tile’s data has no such field</div>}
       <div className={s.tileFoot}>{tile.source === 'report' ? `From the saved report ${tile.report_name || ''}` : QUESTIONS.find((q) => q.key === tile.question)?.title}{data?.source ? ` · ${data.source}` : ''}</div>
     </div>
   );

@@ -14,7 +14,14 @@ export type Shaped = {
   money: boolean;
   currency: string;
   source: string;
+  // Report tiles only: the field this tile groups by, every field its data can be filtered on,
+  // and the page filters that actually narrowed it
+  groupKey: string | null;
+  groupLabel: string;
+  groupsAvailable: string[];
+  picked: Pick[];
 };
+export type Pick = { group: string; value: string; label?: string };
 
 export const KINDS: { key: TileKind; label: string }[] = [
   { key: 'kpi', label: 'One number' },
@@ -88,7 +95,11 @@ export function shape(result: any): Shaped | null {
       rows: groups.map((g) => ({ label: g.label, value: num(g.value), records: Number(g.records) })),
       money: !!d.money,
       currency: d.currency || 'USD',
-      source: `${d.dataset}${d.from ? `, ${d.from} to ${d.to}` : ''}`
+      source: `${d.dataset}${d.from ? `, ${d.from} to ${d.to}` : ''}`,
+      groupKey: d.group_key && d.group_key !== 'none' ? d.group_key : null,
+      groupLabel: d.group || '',
+      groupsAvailable: d.groups_available || [],
+      picked: d.picked || []
     };
   }
 
@@ -115,7 +126,11 @@ export function shape(result: any): Shaped | null {
     rows,
     money: !!moneyKpi,
     currency: d.base || 'USD',
-    source: d.source || d.title || ''
+    source: d.source || d.title || '',
+    groupKey: null,
+    groupLabel: '',
+    groupsAvailable: [],
+    picked: []
   };
 }
 
