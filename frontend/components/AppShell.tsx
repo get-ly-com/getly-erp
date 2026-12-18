@@ -95,6 +95,9 @@ const needsTwoFactor = async (tenantId: string) => {
     // database gate): send them to set it up instead of letting pages fail
     const { data: required } = await supabase.rpc('my_mfa_required', { p_tenant: tenantId });
     if (required === true) { twoFactorReason = '&reason=required'; return true; }
+    // An automatic response (Security, Automatic responses) asked for a 2-step code after an alert
+    const { data: held } = await supabase.rpc('my_two_step_hold', { p_tenant: tenantId });
+    if (held === true) { twoFactorReason = '&reason=required'; return true; }
     return false;
   } catch {
     return false;
