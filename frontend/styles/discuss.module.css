@@ -345,3 +345,9 @@
   text-align: left; padding: 7px 10px; border: 0; border-radius: 6px; background: none; font: inherit; color: inherit; cursor: pointer;
 }
 .remindMenu button:hover, .remindMenu button:focus-visible { background: var(--hover, #f3f4f6); }
+
+.menuUp { top: auto; bottom: calc(100% + 6px); }
+.customTime { display: flex; gap: 6px; padding: 6px 6px 2px; border-top: 1px solid var(--border, #e5e7eb); margin-top: 4px; }
+.customTime input { flex: 1; min-width: 0; font: inherit; font-size: 13px; }
+.statusEmoji { margin-left: 4px; font-size: 13px; }
+.statusText { color: var(--muted, #6b7280); font-size: 12px; margin-left: 4px; }

@@ -11,6 +11,7 @@ import Modal from '@/components/Modal';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, money } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import { downloadCsv } from '@/lib/csv';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
@@ -22,13 +23,13 @@ type Choice = { key: string; label: string; money?: boolean; agg?: string };
 type Dataset = { key: string; label: string; module?: string; dates: Choice[]; groups: Choice[]; measures: Choice[]; filters: Choice[] | null };
 type Spec = {
   dataset: string; group: string; measure: string; date_field: string; filter: string;
-  by_month: boolean; period: string; from: string; to: string; chart: 'bar' | 'table';
+  by_month: boolean; col: string; period: string; from: string; to: string; chart: 'bar' | 'table';
 };
 type Saved = { id: string; name: string; spec: Partial<Spec>; created_by: string | null; can_change: boolean };
 
 const START: Spec = {
   dataset: 'invoices', group: 'status', measure: 'invoiced', date_field: 'invoice_date', filter: '',
-  by_month: false, period: 'year', from: '', to: '', chart: 'bar'
+  by_month: false, col: '', period: 'year', from: '', to: '', chart: 'bar'
 };
 
 function ReportBuilder() {
@@ -65,7 +66,11 @@ function ReportBuilder() {
     setRunning(true);
     setNotice('');
     try {
-      setResult(await api.post('/api/analytics/reports/run', { spec: { ...chosen, from: start, to: end } }));
+      const full = { ...chosen, from: start, to: end };
+      // A pivot (rows by one field, columns by another) runs straight in the database
+      setResult(chosen.col && chosen.group !== 'none'
+        ? await rpc('analytics', 'run_pivot', { p_spec: { ...full, by_month: false } })
+        : await api.post('/api/analytics/reports/run', { spec: { ...full, col: undefined } }));
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -77,7 +82,7 @@ function ReportBuilder() {
   // Run once the choices are loaded, and again whenever they change
   useEffect(() => {
     if (dataset) run();
-  }, [options, spec.dataset, spec.group, spec.measure, spec.date_field, spec.filter, spec.by_month, from, to]);
+  }, [options, spec.dataset, spec.group, spec.measure, spec.date_field, spec.filter, spec.by_month, spec.col, from, to]);
 
   const pickDataset = (key: string) => {
     const next = options.find((item) => item.key === key);
@@ -89,12 +94,13 @@ function ReportBuilder() {
       group: next.groups[0]?.key || 'none',
       measure: next.measures[0]?.key || 'count',
       date_field: next.dates[0]?.key || 'none',
-      filter: ''
+      filter: '',
+      col: ''
     });
   };
 
   const open = (report: Saved) => {
-    const next = { ...START, ...report.spec, filter: report.spec.filter || '', from: report.spec.from || '', to: report.spec.to || '' } as Spec;
+    const next = { ...START, ...report.spec, filter: report.spec.filter || '', col: report.spec.col || '', from: report.spec.from || '', to: report.spec.to || '' } as Spec;
     if (next.period === 'custom' && (!next.from || !next.to)) next.period = 'year';
     setOpenReport(report);
     setSpec(next);
@@ -103,7 +109,10 @@ function ReportBuilder() {
   const save = async (name: string): Promise<void> => {
     try {
       const body = { name, spec: spec.period === 'custom' ? spec : { ...spec, from: undefined, to: undefined } };
-      if (saving === 'update' && openReport) {
+      if (body.spec.col) {
+        // The analytics service doesn't pass columns on, so pivots are saved in the database directly
+        await rpc('analytics', 'save_report', { p_report: saving === 'update' && openReport ? openReport.id : null, p_name: name.trim(), p_spec: body.spec });
+      } else if (saving === 'update' && openReport) {
         await api.put(`/api/analytics/reports/${openReport.id}`, body);
       } else {
         await api.post('/api/analytics/reports', body);
@@ -139,6 +148,7 @@ function ReportBuilder() {
     if (!result) return null;
     const groups: any[] = result.result.groups;
     const months: string[] = result.months || [];
+    const colName = (m: string) => (result.col ? m : monthName(m));
     const cell = new Map<string, any>(result.result.cells.map((c: any) => [`${c.label}|${c.month}`, c]));
     const monthTotals = months.map((month) => {
       const inMonth = result.result.cells.filter((c: any) => c.month === month);
@@ -148,12 +158,12 @@ function ReportBuilder() {
         : inMonth.reduce((sum: number, c: any) => sum + Number(c.value), 0);
       return { month, value, records };
     });
-    return { groups, months, cell, monthTotals };
+    return { groups, months, cell, monthTotals, colName };
   }, [result]);
 
   const download = () => {
     if (!result || !table) return;
-    const head = [result.group, ...table.months.map((month) => monthName(month)), result.by_month ? 'Total' : result.measure, 'Records'];
+    const head = [result.col ? `${result.group} / ${result.col}` : result.group, ...table.months.map((month) => table.colName(month)), result.by_month || result.col ? 'Total' : result.measure, 'Records'];
     const rows = table.groups.map((group) => [
       group.label,
       ...table.months.map((month) => {
@@ -217,7 +227,7 @@ function ReportBuilder() {
             </select>
           </label>
           <label>Group by
-            <select value={spec.group} onChange={(e) => set({ group: e.target.value })}>
+            <select value={spec.group} onChange={(e) => set({ group: e.target.value, col: e.target.value === spec.col || e.target.value === 'none' ? '' : spec.col })}>
               <option value="none">Nothing (one total)</option>
               {dataset.groups.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
             </select>
@@ -261,7 +271,15 @@ function ReportBuilder() {
           )}
         </div>
         <div className="row-actions" style={{ justifyContent: 'flex-start', marginTop: 12 }}>
-          {hasDates && (
+          {spec.group !== 'none' && (
+            <label className="inline">Columns
+              <select aria-label="Put across the columns" value={spec.col} onChange={(e) => set({ col: e.target.value, by_month: e.target.value ? false : spec.by_month })}>
+                <option value="">Nothing</option>
+                {dataset.groups.filter((item) => item.key !== spec.group).map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
+              </select>
+            </label>
+          )}
+          {hasDates && !spec.col && (
             <label className="check"><input type="checkbox" checked={spec.by_month} onChange={(e) => set({ by_month: e.target.checked })} /> Split by month</label>
           )}
           <Segmented label="Show as" value={spec.chart} onChange={(chart) => set({ chart })}
@@ -299,9 +317,9 @@ function ReportBuilder() {
             <table>
               <thead>
                 <tr>
-                  <th>{result.group}</th>
-                  {table.months.map((month) => <th key={month} className="num">{monthName(month)}</th>)}
-                  <th className="num">{result.by_month ? 'Total' : result.measure}</th>
+                  <th>{result.col ? `${result.group} / ${result.col}` : result.group}</th>
+                  {table.months.map((month) => <th key={month} className="num">{table.colName(month)}</th>)}
+                  <th className="num">{result.by_month || result.col ? 'Total' : result.measure}</th>
                   <th className="num">Records</th>
                 </tr>
               </thead>

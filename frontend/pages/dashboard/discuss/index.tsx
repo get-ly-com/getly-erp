@@ -16,6 +16,7 @@ import Composer from '@/components/DiscussComposer';
 import { FileList, FileRef } from '@/components/DiscussFiles';
 import Thread from '@/components/DiscussThread';
 import { RemindButton, reminderTime } from '@/components/DiscussRemind';
+import StatusButton, { StatusBadge } from '@/components/DiscussStatus';
 import {
   Body, BrowseChannels, Channel, ChannelDetails, Glyph, Home, Message, NewChannel, NewDirect, Person, QUICK_EMOJI,
   channelTitle, dayLabel, fullTime, nameOf, sameDay, timeLabel, toDisplay, toWire
@@ -100,6 +101,14 @@ function DiscussApp() {
     clearTimeout(homeTimer.current);
     homeTimer.current = setTimeout(loadHome, 250);
   }, [loadHome]);
+
+  // Unread count in the browser tab, e.g. "(3) Team chat", so it shows from other tabs too
+  useEffect(() => {
+    if (!home) return;
+    const count = home.channels.filter((c) => !c.archived).reduce((sum, c) => sum + (c.muted ? c.mentions : c.unread), 0);
+    document.title = `${count > 0 ? `(${count > 99 ? '99+' : count}) ` : ''}Team chat • ErpJoy`;
+  }, [home]);
+  useEffect(() => () => { document.title = 'ErpJoy'; }, []);
 
   useEffect(() => {
     rpc('discuss', 'ensure_general').catch(() => undefined).finally(loadHome);
@@ -308,6 +317,19 @@ function DiscussApp() {
     }
   };
 
+  const schedule = async (channel: Channel, text: string, files: FileRef[], at: string) => {
+    try {
+      await rpc('discuss', 'schedule_message', {
+        p_channel: channel.id, p_body: toWire(text, home?.people || []), p_parent: null, p_attachments: files, p_send_at: at
+      });
+      toast.success(`Scheduled for ${reminderTime(at)}`, { action: { label: 'See scheduled', onClick: () => { router.push('/dashboard/discuss/activity?tab=scheduled'); } } });
+      return true;
+    } catch (err: any) {
+      toast.error('That wasn’t scheduled', { detail: err.message });
+      return false;
+    }
+  };
+
   const retry = (message: Message) => {
     if (!active) return;
     setStream((cur) => cur && { ...cur, list: cur.list.filter((m) => m.client_id !== message.client_id) });
@@ -354,7 +376,7 @@ function DiscussApp() {
 
   return (
     <div className="stack">
-      <Head onCreate={() => setDialog('create')} />
+      <Head onCreate={() => setDialog('create')} status={<StatusButton me={people.get(me)} onChanged={loadHome} />} />
       <p className={s.summary} role="status" aria-live="polite" aria-atomic="true">
         <span>
           <strong>{unreadChats.length === 0 ? 'You are all caught up' : `${unreadTotal} unread in ${unreadChats.length} ${unreadChats.length === 1 ? 'conversation' : 'conversations'}`}</strong>
@@ -421,6 +443,7 @@ function DiscussApp() {
               onOlder={loadOlder}
               onLatest={() => loadLatest(active.id)}
               onSend={(text, files) => send(active, text, files)}
+              onSchedule={(text, files, at) => schedule(active, text, files, at)}
               onThread={(m) => { setThreadIncoming([]); setThreadId(m.id); }}
               onRetry={retry}
               onReplace={replaceMessage}
@@ -487,14 +510,17 @@ function DiscussApp() {
   );
 }
 
-function Head({ onCreate }: { onCreate: () => void }) {
+function Head({ onCreate, status }: { onCreate: () => void; status?: ReactNode }) {
   return (
     <div className="page-head">
       <div>
         <h1>Team chat</h1>
         <p className="muted">Talk with your team in channels and direct messages.</p>
       </div>
-      <button type="button" onClick={onCreate}><Icon name="plus" size={15} /> New channel</button>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+        {status}
+        <button type="button" onClick={onCreate}><Icon name="plus" size={15} /> New channel</button>
+      </div>
     </div>
   );
 }
@@ -530,7 +556,7 @@ function SideRow({ channel, title, active, people, me }: { channel: Channel; tit
               </span>
             ) : <Glyph name="people" size={15} />}
         </span>
-        <span className={s.rowName}>{title}</span>
+        <span className={s.rowName}>{title}{other && <StatusBadge person={other} />}</span>
         {channel.muted && <span aria-hidden="true"><Glyph name="mute" size={13} /></span>}
         {channel.mentions > 0 ? <span className={s.mentionBadge} aria-hidden="true">@{channel.mentions}</span>
           : unread > 0 ? <span className={s.unreadBadge} aria-hidden="true">{unread > 99 ? '99+' : unread}</span> : null}
@@ -559,12 +585,12 @@ function NotJoined({ channelId, onBack, onJoined }: { channelId: string; onBack:
 
 // ---------- Conversation ----------
 
-function Conversation({ channel, title, stream, pinned, people, me, companyRole, readMark, flash, onBack, onOlder, onLatest, onSend, onRetry, onReplace, onPins, onDetails, onUnarchived, onThread }: {
+function Conversation({ channel, title, stream, pinned, people, me, companyRole, readMark, flash, onBack, onOlder, onLatest, onSend, onSchedule, onRetry, onReplace, onPins, onDetails, onUnarchived, onThread }: {
   channel: Channel; title: string; stream: Stream | null; pinned: Message[]; people: Map<string, Person>; me: string; companyRole: string;
   readMark: number; flash: number | null;
   onBack: () => void; onOlder: () => void; onLatest: () => void; onSend: (text: string, files: FileRef[]) => void; onRetry: (m: Message) => void;
   onReplace: (m: Message) => void; onPins: () => void; onDetails: () => void; onUnarchived: () => Promise<void>;
-  onThread: (m: Message) => void;
+  onThread: (m: Message) => void; onSchedule: (text: string, files: FileRef[], at: string) => Promise<boolean>;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -796,6 +822,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
           people={Array.from(people.values()).filter((p) => p.user_id !== me)}
           allowChannel={channel.kind === 'channel'}
           onSend={(text, files) => { stick.current = true; onSend(text, files); }}
+          onSchedule={onSchedule}
           onEditLast={lastMine ? () => setEditing(lastMine.id) : undefined}
         />
       )}
@@ -841,7 +868,7 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
       <div className={s.msgMain}>
         {!grouped && (
           <div className={s.msgHead}>
-            <strong>{author}</strong>
+            <strong>{author}</strong><StatusBadge person={m.user_id ? people.get(m.user_id) : undefined} />
             <time dateTime={m.created_at} title={fullTime(m.created_at)}>{timeLabel(m.created_at)}</time>
             {m.pinned && <span className={s.pinTag}><Glyph name="pin" size={12} /> Pinned</span>}
           </div>
