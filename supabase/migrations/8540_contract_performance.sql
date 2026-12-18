@@ -223,7 +223,7 @@ begin
     v_amount := (p_data->>'amount')::numeric;
   end if;
   if coalesce(p_data->>'tolerance_pct', '') <> '' then
-    if (p_data->>'tolerance_pct') !~ '^\d+(\.\d+)?$' or (p_data->>'tolerance_pct')::numeric > 100 then raise exception 'Tolerance is a % between 0 and 100'; end if;
+    if (p_data->>'tolerance_pct') !~ '^\d+(\.\d+)?$' or (p_data->>'tolerance_pct')::numeric > 100 then raise exception 'Tolerance is a %% between 0 and 100'; end if;
     v_tol := (p_data->>'tolerance_pct')::numeric;
   end if;
   if v_id is null then
