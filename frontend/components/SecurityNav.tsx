@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 const LINKS = [
   { href: '/dashboard/security/score', label: 'Security score' },
   { href: '/dashboard/access', label: 'Roles and access' },
+  { href: '/dashboard/security/connected-apps', label: 'Connected apps' },
   { href: '/dashboard/security/permission-audit', label: 'Permission audit' },
   { href: '/dashboard/security/permissions', label: 'Permission levels' },
   { href: '/dashboard/security/audit-trail', label: 'Access decisions' },
