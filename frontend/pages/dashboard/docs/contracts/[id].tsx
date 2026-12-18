@@ -20,6 +20,7 @@ import { contractLabel, type Clm, type KeyDate } from './index';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { ClauseCheck } from '@/components/ClausePlaybook';
 import ContractShare from '@/components/ContractShare';
+import ContractRedline from '@/components/ContractRedline';
 
 export default function ContractPage() {
   return <AppShell><ContractApp /></AppShell>;
@@ -57,6 +58,7 @@ function ContractApp() {
   const [versionNote, setVersionNote] = useState('');
   const [note, setNote] = useState('');
   const [showVersion, setShowVersion] = useState<number | null>(null);
+  const [tick, setTick] = useState(0);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -68,6 +70,7 @@ function ContractApp() {
     } catch (err) { setError(errorText(err)); }
   }, [id]);
   useEffect(() => { load(); }, [load]);
+  const changed = useCallback(() => { setTick((t) => t + 1); load(); }, [load]);
 
   const { busy, run } = useSubmit();
   const act = (fn: string, params: Record<string, unknown>, done: string, detail?: string) => run(async () => {
@@ -228,12 +231,13 @@ function ContractApp() {
               <button onClick={() => setEditing(false)}>Cancel</button>
             </div>
           </div>
-        ) : c.body ? <Paper text={c.body} /> : <p className="muted">No text yet. Edit the text to write it.</p>}
+        ) : c.body ? <ContractRedline contractId={c.id} title={c.title} body={c.body} status={c.status} canEdit={canEdit} refresh={tick} onChange={changed} fallback={<Paper text={c.body} />} />
+          : <p className="muted">No text yet. Edit the text to write it.</p>}
       </section>
 
       {c.template_id && <ClauseCheck contractId={c.id} version={c.version} />}
 
-      {!['terminated', 'expired'].includes(c.status) && <ContractShare contractId={c.id} canEdit={canEdit} hasText={!!c.body} onChange={load} />}
+      {!['terminated', 'expired'].includes(c.status) && <ContractShare contractId={c.id} canEdit={canEdit} hasText={!!c.body} refresh={tick} onChange={changed} />}
 
       <div className={`${r.grid} no-print`}>
         <section className="card">

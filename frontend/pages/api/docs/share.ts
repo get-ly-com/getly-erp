@@ -17,6 +17,7 @@ const ACTIONS: Record<string, [string, number]> = {
   send_code: ['contract_share_send_code', 3],
   verify: ['contract_share_verify', 10],
   comment: ['contract_share_comment', 20],
+  suggest: ['contract_share_suggest', 20],
   ready: ['contract_share_ready', 5]
 };
 
@@ -29,6 +30,7 @@ function argsFor(action: string, token: string, body: any): Record<string, unkno
     case 'send_code': return { p_token: token };
     case 'verify': return { p_token: token, p_code: text(body?.code, 12) };
     case 'comment': return { p_token: token, p_session: session, p_body: text(body?.body, 4000), p_anchor: text(body?.anchor, 1000), p_suggestion: text(body?.suggestion, 4000) };
+    case 'suggest': return { p_token: token, p_session: session, p_anchor: text(body?.anchor, 1000), p_at: Number.isInteger(body?.at) && body.at >= 0 && body.at < 1e7 ? body.at : null, p_new: text(body?.suggestion, 4000) ?? '', p_note: text(body?.note, 4000) };
     default: return { p_token: token, p_session: session };
   }
 }

@@ -2,6 +2,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import p from '@/styles/public.module.css';
+import { toCodePoints } from '@/lib/redline';
 
 // The page the other side of a contract opens from the link we email them (migration 8510, /api/docs/share).
 // No ErpJoy login. They read the contract as it was when it was shared. To comment, suggest new wording or say
@@ -9,9 +10,10 @@ import p from '@/styles/public.module.css';
 // secret for 12 hours (this tab only).
 
 type Comment = {
-  id: string; kind: 'comment' | 'suggestion'; anchor: string | null; suggestion: string | null; body: string;
-  author_kind: 'internal' | 'external'; author_name: string; resolved: boolean; created_at: string;
+  id: string; kind: 'comment' | 'suggestion'; anchor: string | null; anchor_at: number | null; suggestion: string | null; body: string;
+  author_kind: 'internal' | 'external'; author_name: string; resolved: boolean; status: 'open' | 'accepted' | 'rejected'; created_at: string;
 };
+const STATUS: Record<Comment['status'], string> = { open: 'waiting for their answer', accepted: 'accepted', rejected: 'not taken' };
 type Info = {
   title: string; body: string; version: number; company: string; number: number | null; message: string | null; name: string | null;
   email_hint: string; expires_at: string; can_comment: boolean; can_suggest: boolean; can_sign: boolean;
@@ -41,6 +43,7 @@ export default function SharedContractPage() {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [anchor, setAnchor] = useState('');
+  const [anchorAt, setAnchorAt] = useState<number | null>(null);
   const [suggestion, setSuggestion] = useState('');
   const [comment, setComment] = useState('');
   const paper = useRef<HTMLPreElement>(null);
@@ -79,8 +82,9 @@ export default function SharedContractPage() {
     await load(out.session);
   });
   const send = () => run(async () => {
-    await call('comment', token, { session, body: comment, anchor: anchor || null, suggestion: anchor ? suggestion : null });
-    setComment(''); setSuggestion(''); setAnchor('');
+    if (anchor) await call('suggest', token, { session, anchor, at: anchorAt, suggestion, note: comment });
+    else await call('comment', token, { session, body: comment });
+    setComment(''); setSuggestion(''); setAnchor(''); setAnchorAt(null);
     await load(session);
   });
   const ready = () => run(async () => {
@@ -93,9 +97,16 @@ export default function SharedContractPage() {
     if (!info?.can_suggest) return;
     const sel = window.getSelection();
     const text = sel?.toString().trim() || '';
-    if (!text || !sel?.anchorNode || !paper.current?.contains(sel.anchorNode)) return;
+    if (!text || !sel?.anchorNode || !paper.current?.contains(sel.anchorNode) || !info) return;
     if (text.length > 1000) { setNote('Select a shorter passage (up to 1,000 characters).'); return; }
-    setAnchor(text); setSuggestion(text);
+    const range = sel.getRangeAt(0);
+    const before = document.createRange();
+    before.selectNodeContents(paper.current);
+    before.setEnd(range.startContainer, range.startOffset);
+    const raw = range.toString();
+    const start = before.toString().length + (raw.length - raw.trimStart().length);
+    const exact = info.body.slice(start, start + text.length) === text;
+    setAnchor(text); setSuggestion(text); setAnchorAt(exact ? toCodePoints(info.body, start) : null);
   };
 
   const shell = (body: React.ReactNode) => (
@@ -152,8 +163,8 @@ export default function SharedContractPage() {
             <form onSubmit={(e) => { e.preventDefault(); send(); }}>
               {anchor && (
                 <div style={{ marginBottom: 8 }}>
-                  <div className="small"><strong>Change:</strong> <q>{anchor.length > 200 ? `${anchor.slice(0, 200)}…` : anchor}</q> <button type="button" className="ghost small" onClick={() => { setAnchor(''); setSuggestion(''); }}>Clear</button></div>
-                  <label className="small">To
+                  <div className="small"><strong>Change:</strong> <q>{anchor.length > 200 ? `${anchor.slice(0, 200)}…` : anchor}</q> <button type="button" className="ghost small" onClick={() => { setAnchor(''); setSuggestion(''); setAnchorAt(null); }}>Clear</button></div>
+                  <label className="small">To (leave empty to delete)
                     <textarea value={suggestion} maxLength={4000} rows={3} onChange={(e) => setSuggestion(e.target.value)} style={{ width: '100%' }} />
                   </label>
                 </div>
@@ -165,7 +176,7 @@ export default function SharedContractPage() {
               )}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
                 {(info.can_comment || anchor) && (
-                  <button type="submit" className="primary" disabled={busy || (anchor ? !suggestion.trim() || suggestion.trim() === anchor : !comment.trim())}>
+                  <button type="submit" className="primary" disabled={busy || (anchor ? suggestion === anchor : !comment.trim())}>
                     {anchor ? 'Send suggestion' : 'Send comment'}
                   </button>
                 )}
@@ -187,7 +198,7 @@ export default function SharedContractPage() {
               <div className="small"><strong>{c.author_name}</strong> <span className="muted">· {when(c.created_at)}{c.resolved ? ' · resolved' : ''}</span></div>
               {c.kind === 'suggestion' && (
                 <div className="small" style={{ margin: '4px 0' }}>
-                  <del>{c.anchor}</del> → <ins>{c.suggestion}</ins>
+                  <del>{c.anchor}</del> → <ins>{c.suggestion || '(delete)'}</ins> <span className="muted">· {STATUS[c.status || 'open']}</span>
                 </div>
               )}
               {c.kind === 'comment' && c.anchor && <div className="muted small">On: <q>{c.anchor}</q></div>}

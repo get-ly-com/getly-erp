@@ -18,6 +18,7 @@ type Share = {
 type Comment = {
   id: string; share_id: string; kind: 'comment' | 'suggestion'; anchor: string | null; suggestion: string | null; body: string;
   author_kind: 'internal' | 'external'; author_name: string; resolved_at: string | null; created_at: string;
+  status?: 'open' | 'accepted' | 'rejected';
 };
 type List = { shares: Share[]; comments: Comment[] };
 
@@ -29,7 +30,7 @@ function shareState(s: Share): [string, string] {
   return ['', 'Not opened yet'];
 }
 
-export default function ContractShare({ contractId, canEdit, hasText, onChange }: { contractId: string; canEdit: boolean; hasText: boolean; onChange?: () => void }) {
+export default function ContractShare({ contractId, canEdit, hasText, refresh = 0, onChange }: { contractId: string; canEdit: boolean; hasText: boolean; refresh?: number; onChange?: () => void }) {
   const [data, setData] = useState<List | null>(null);
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
@@ -40,7 +41,7 @@ export default function ContractShare({ contractId, canEdit, hasText, onChange }
   const load = useCallback(async () => {
     try { setData(await rpc<List>('docs', 'contract_share_list', { p_contract: contractId })); setError(''); } catch (e) { setError(errorText(e)); }
   }, [contractId]);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(); }, [load, refresh]);
 
   const act = async (fn: () => Promise<unknown>, done: string) => {
     setBusy(true);
@@ -60,7 +61,7 @@ export default function ContractShare({ contractId, canEdit, hasText, onChange }
   const resolve = (c: Comment) => act(() => rpc('docs', 'contract_comment_resolve', { p_comment: c.id, p_resolved: !c.resolved_at }), c.resolved_at ? 'Opened again' : 'Marked resolved');
 
   const shares = data?.shares || [];
-  const open_ = (data?.comments || []).filter((c) => c.author_kind === 'external' && !c.resolved_at).length;
+  const open_ = (data?.comments || []).filter((c) => c.author_kind === 'external' && (c.kind === 'suggestion' ? c.status === 'open' : !c.resolved_at)).length;
 
   return (
     <section className="card no-print">
@@ -73,6 +74,7 @@ export default function ContractShare({ contractId, canEdit, hasText, onChange }
       {shares.map((s) => {
         const [tone, label] = shareState(s);
         const comments = (data?.comments || []).filter((c) => c.share_id === s.id);
+        const STATUS: Record<string, string> = { open: 'waiting for you', accepted: 'accepted', rejected: 'not taken' };
         return (
           <div key={s.id} style={{ borderTop: '1px solid var(--border)', paddingTop: 'var(--s-3)', marginTop: 'var(--s-3)' }}>
             <div className={r.between}>
@@ -87,9 +89,9 @@ export default function ContractShare({ contractId, canEdit, hasText, onChange }
             {comments.map((c) => (
               <div key={c.id} style={{ margin: '8px 0 0 12px', opacity: c.resolved_at ? 0.6 : 1 }}>
                 <div className="small"><strong>{c.author_name}</strong> <span className="muted">· {day(c.created_at)}{c.resolved_at ? ' · resolved' : ''}</span>
-                  {canEdit && c.author_kind === 'external' && <button className="ghost small" disabled={busy} onClick={() => resolve(c)} style={{ marginLeft: 8 }}>{c.resolved_at ? 'Reopen' : 'Resolve'}</button>}
+                  {canEdit && c.author_kind === 'external' && c.kind === 'comment' && <button className="ghost small" disabled={busy} onClick={() => resolve(c)} style={{ marginLeft: 8 }}>{c.resolved_at ? 'Reopen' : 'Resolve'}</button>}
                 </div>
-                {c.kind === 'suggestion' && <div className="small"><del>{c.anchor}</del> → <ins>{c.suggestion}</ins></div>}
+                {c.kind === 'suggestion' && <div className="small"><del>{c.anchor}</del> → <ins>{c.suggestion || '(delete)'}</ins> <span className={`badge ${c.status === 'accepted' ? 'paid' : c.status === 'open' ? 'sent' : ''}`}>{STATUS[c.status || 'open']}</span></div>}
                 {c.kind === 'comment' && c.anchor && <div className="muted small">On: “{c.anchor}”</div>}
                 {c.body && <div className="small" style={{ whiteSpace: 'pre-wrap' }}>{c.body}</div>}
               </div>
