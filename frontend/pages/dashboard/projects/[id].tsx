@@ -9,6 +9,8 @@ import Icon from '@/components/Icon';
 import { Avatar, Avatars, BILLING_LABELS, BudgetMeter, Health, PRIORITY_LABELS, PriorityFlag, ProjectForm, ProjectStatus, TimeStatus, stageTone } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
 import ProjectTimeline from '@/components/ProjectTimeline';
+import ProjectViewHost, { DEFAULT_LAYOUT, ViewLayout } from '@/components/ProjectViewHost';
+import ProjectSavedViews from '@/components/ProjectSavedViews';
 import ProjectClientShare from '@/components/ProjectClientShare';
 import ProjectForecast from '@/components/ProjectForecast';
 import RepeatTask from '@/components/RepeatTask';
@@ -40,6 +42,7 @@ function ProjectApp() {
   const [openTask, setOpenTask] = useState<string | null>(null);
   const [filter, setFilter] = useState<TaskFilter>('all');
   const [search, setSearch] = useState('');
+  const [layout, setLayout] = useState<ViewLayout>(DEFAULT_LAYOUT);
 
   // Deep link: /dashboard/projects/<id>?view=timeline
   useEffect(() => {
@@ -222,7 +225,7 @@ function ProjectApp() {
 
       <div className={s.toolbar}>
         <Segmented label="View" value={view} onChange={setView}
-          options={[{ value: 'board', label: 'Board' }, { value: 'list', label: 'List' }, { value: 'timeline', label: 'Timeline' }, { value: 'billing', label: 'Time and billing' }]} />
+          options={[{ value: 'board', label: 'Board' }, { value: 'list', label: 'List' }, { value: 'calendar', label: 'Calendar' }, { value: 'table', label: 'Table' }, { value: 'timeline', label: 'Timeline' }, { value: 'billing', label: 'Time and billing' }]} />
         <span className={s.toolbarEnd} aria-live="polite">{view === 'billing' ? `${stats.tasks_done || 0} of ${stats.tasks_total || 0} tasks done` : `${shownTasks.length} of ${tasks.length} tasks shown`}</span>
       </div>
       {view !== 'billing' && tasks.length > 0 && (
@@ -239,12 +242,19 @@ function ProjectApp() {
         </div>
       )}
 
+      {view !== 'billing' && (
+        <ProjectSavedViews projectId={project.id} editable={!!editable} current={{ view, group: layout.group, sort: layout.sort, dir: layout.dir, filter, search }}
+          onApply={(c) => { setView(c.view as View); setLayout({ group: c.group as ViewLayout['group'], sort: c.sort as ViewLayout['sort'], dir: c.dir === -1 ? -1 : 1 }); setFilter((c.filter || 'all') as TaskFilter); setSearch(c.search || ''); }} />
+      )}
+
       <ErrorNotice message={error} onRetry={() => load()} />
 
       {view === 'billing' ? (
         <Billing detail={detail} onChanged={load} />
       ) : tasks.length > 0 && shownTasks.length === 0 ? (
         <div className="card"><EmptyState compact icon="search" title="No tasks match" line="Try another word or filter." action={{ label: 'Clear filters', onClick: clearFilters }} /></div>
+      ) : view === 'calendar' || view === 'table' ? (
+        <ProjectViewHost view={view} tasks={shownTasks} stages={sortedStages} people={people} names={names} editable={!!editable} layout={layout} onLayout={setLayout} onOpen={setOpenTask} onChanged={load} />
       ) : view === 'timeline' ? (
         <ProjectTimeline stages={sortedStages} tasks={shownTasks} milestones={detail.milestones || []} editable={!!editable} names={names} onOpen={setOpenTask} onChanged={load} />
       ) : (
@@ -258,8 +268,8 @@ function ProjectApp() {
   );
 }
 
-type View = 'board' | 'list' | 'timeline' | 'billing';
-const VIEWS: View[] = ['board', 'list', 'timeline', 'billing'];
+type View = 'board' | 'list' | 'calendar' | 'table' | 'timeline' | 'billing';
+const VIEWS: View[] = ['board', 'list', 'calendar', 'table', 'timeline', 'billing'];
 type TaskFilter = 'all' | 'open' | 'late' | 'mine';
 
 function TaskMeta({ task, names, waiting, subs, parent }: {

@@ -105,6 +105,39 @@ module.exports = function projectsRouter({ sendError }) {
   }, 201));
   router.delete('/comments/:id', rpc('delete_comment', (req) => ({ p_comment: id(req.params.id, 'Comment') })));
 
+  // ---- ClickUp-parity wave 1 (8700+): saved views, bulk and task operations ----
+  const BULK_ACTIONS = ['move', 'assign', 'unassign', 'priority', 'due_date', 'add_tags', 'remove_tags', 'delete'];
+  router.post('/tasks/bulk', rpc('bulk_update_tasks', (req) => {
+    const body = object(req.body);
+    const taskIds = ids(body.ids, 'Task');
+    if (!taskIds.length) throw new Error('Choose some tasks first');
+    if (taskIds.length > 200) throw new Error('Change up to 200 tasks at a time');
+    if (!BULK_ACTIONS.includes(body.action)) throw new Error('Choose what to change');
+    return { p_ids: taskIds, p_action: body.action, p_value: object(body.value) };
+  }));
+  router.post('/tasks/:id/duplicate', rpc('duplicate_task', (req) => ({ p_task: id(req.params.id, 'Task') }), 201));
+  router.post('/tasks/:id/move-project', rpc('move_task_to_project', (req) => ({
+    p_task: id(req.params.id, 'Task'), p_project: id(object(req.body).project_id, 'Project')
+  })));
+  router.post('/tasks/:id/convert', rpc('convert_task', (req) => {
+    const body = object(req.body);
+    if (!['task', 'subtask'].includes(body.to)) throw new Error('Choose task or subtask');
+    return { p_task: id(req.params.id, 'Task'), p_to: body.to, p_parent: optionalId(body.parent_id, 'Parent task') };
+  }));
+  router.get('/views/:project', rpc('saved_views_list', (req) => ({ p_project: id(req.params.project, 'Project') })));
+  router.post('/views/:project', rpc('saved_view_save', (req) => {
+    const body = object(req.body);
+    return {
+      p_project: id(req.params.project, 'Project'), p_id: optionalId(body.id, 'View'),
+      p_name: String(body.name || '').trim().slice(0, 60), p_config: object(body.config), p_shared: body.shared === true
+    };
+  }, 201));
+  router.post('/views/:project/default', rpc('saved_view_default', (req) => ({
+    p_project: id(req.params.project, 'Project'), p_view: optionalId(object(req.body).view_id, 'View')
+  })));
+  router.delete('/views/item/:id', rpc('saved_view_delete', (req) => ({ p_view: id(req.params.id, 'View') })));
+  // ---- end wave 1 ----
+
   // Stages and milestones on a project
   router.post('/:id/stages', rpc('save_stage', (req) => ({
     p_project: id(req.params.id, 'Project'), p_id: null,
