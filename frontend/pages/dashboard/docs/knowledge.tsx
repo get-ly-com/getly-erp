@@ -11,6 +11,11 @@ import Drawer from '@/components/Drawer';
 import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePicker, Template, TemplatePicker, UpdatesDrawer, saveAsTemplate, useInboxCount } from '@/components/KbCollab';
 import EmptyState from '@/components/EmptyState';
 import { ExportMenu, PageTasks } from '@/components/KbExtras';
+// kb-import (8475): import, opt-in AI, analytics, search filters
+import { DraftAi, PageAi } from '@/components/KbAi';
+import KbImport from '@/components/KbImport';
+import { KbInsightsPanel, NO_FILTERS, PageAnalytics, SearchFilterBar, SearchFilters, hasFilters, searchFiltered } from '@/components/KbInsights';
+// end kb-import
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -72,6 +77,10 @@ function KnowledgeApp() {
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [quote, setQuote] = useState('');
   const [updatesOpen, setUpdatesOpen] = useState(false);
+  // kb-import
+  const [importOpen, setImportOpen] = useState(false);
+  const [filters, setFilters] = useState<SearchFilters>(NO_FILTERS);
+  // end kb-import
   const [unread, setUnread] = useInboxCount(router.asPath);
 
   const pageId = typeof router.query.page === 'string' ? router.query.page : '';
@@ -117,12 +126,14 @@ function KnowledgeApp() {
 
   useEffect(() => {
     const words = search.trim();
-    if (!words) return setResults(null);
+    const filtered = hasFilters(filters); // kb-import
+    if (!words && !filtered) return setResults(null);
     const timer = setTimeout(() => {
-      rpc<any[]>('docs', 'kb_search', { p_query: words, p_limit: 20 }).then(setResults).catch((err) => setError(err.message));
+      (filtered ? searchFiltered(words, filters) : rpc<any[]>('docs', 'kb_search', { p_query: words, p_limit: 20 }))
+        .then(setResults).catch((err) => setError(err.message));
     }, 250);
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [search, filters]);
 
   const go = (id: string | null) => {
     setMode('view');
@@ -248,6 +259,7 @@ function KnowledgeApp() {
           <button type="button" onClick={() => setUpdatesOpen(true)} aria-label={`Updates for you${unread ? `, ${unread} new` : ''}`}>
             <Icon name="bell" size={16} /> Updates{unread ? <span className={d.countBadge}>{unread}</span> : null}
           </button>
+          {canEdit && <button type="button" onClick={() => setImportOpen(true)}><DocsIcon name="layers" size={16} /> Import</button>}{/* kb-import */}
           {canEdit && <button className="primary" onClick={() => startNew(current?.id || null)}><Icon name="plus" size={16} /> New page</button>}
         </div>
       </div>
@@ -261,9 +273,10 @@ function KnowledgeApp() {
               onChanged={(id) => { loadSpaces(); if (id !== undefined) setSpace(id); }} />
           )}
           <input type="search" aria-label="Search the knowledge base" placeholder="Search pages" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <SearchFilterBar value={filters} onChange={setFilters} spaces={spaces} people={people} />{/* kb-import */}
           <span className="sr-only" role="status" aria-live="polite">{results ? `${results.length} ${results.length === 1 ? 'page' : 'pages'} found` : ''}</span>
           {results ? (
-            results.length === 0 ? <div style={{ padding: '4px 8px' }}><p className="muted" style={{ margin: '0 0 6px' }}>No page mentions “{search.trim()}”.</p><button type="button" className="small" onClick={() => setSearch('')}>Clear search</button></div> : (
+            results.length === 0 ? <div style={{ padding: '4px 8px' }}><p className="muted" style={{ margin: '0 0 6px' }}>{search.trim() ? `No page mentions “${search.trim()}”${hasFilters(filters) ? ' with these filters' : ''}.` : 'No page matches these filters.'}</p><button type="button" className="small" onClick={() => { setSearch(''); setFilters(NO_FILTERS); }}>Clear search</button></div> : (
               <ul className={d.tree}>
                 {results.map((r) => (
                   <li key={r.id}>
@@ -335,6 +348,7 @@ function KnowledgeApp() {
                   <Stat label="Updated this month" value={thisMonth} tone={thisMonth ? 'good' : undefined} note="Kept fresh in the last 30 days" />
                   <Stat label="Needs a review" value={stale.length} tone={stale.length ? 'warn' : 'good'} note={stale.length ? 'Not changed in 6 months or more' : 'Every page is recent'} />
                 </div>
+                <KbInsightsPanel onGo={go} />{/* kb-import */}
                 {stale.length > 0 && homeView !== 'stale' && (
                   <section className={`card ${d.attention}`} aria-labelledby="kb-attention">
                     <h2 id="kb-attention"><Icon name="warn" size={16} /> Might be out of date</h2>
@@ -407,6 +421,7 @@ function KnowledgeApp() {
                   </button>
                   {canEdit && <button type="button" onClick={() => setMode('edit')}><DocsIcon name="pen" size={15} /> Edit</button>}
                   <button type="button" onClick={() => setHistory(true)}><DocsIcon name="history" size={15} /> History</button>
+                  <PageAnalytics pageId={current.id} pageTitle={current.title} people={people} />{/* kb-import */}
                   <ExportMenu title={current.title} icon={current.icon} html={body}
                     meta={`Version ${current.version} · updated ${formatDate(current.updated_at)}`} />
                   {canEdit && body !== null && <button type="button" onClick={() => saveAsTemplate(current.title, current.icon, body)}><DocsIcon name="layers" size={15} /> Save as template</button>}
@@ -427,6 +442,7 @@ function KnowledgeApp() {
                 }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
 
+              <PageAi page={current} body={body} canEdit={canEdit} onSaved={async () => { await load(); await loadBody(current.id); }} />{/* kb-import */}
               <PageTasks pageId={current.id} />
 
               {((children.get(current.id) || []).length > 0 || canEdit) && (
@@ -460,6 +476,10 @@ function KnowledgeApp() {
         <CommentsDrawer open={commentsOpen} pageId={current.id} pageTitle={current.title} quote={quote}
           onClose={() => setCommentsOpen(false)} onQuoteUsed={() => setQuote('')} />
       )}
+      {/* kb-import */}
+      <KbImport open={importOpen} pages={(pages || []).map((p) => ({ id: p.id, title: p.title }))} spaces={spaces} parentId={current?.id || null}
+        onClose={() => setImportOpen(false)} onDone={async (first) => { await load(); if (first) { setImportOpen(false); go(first); } }} />
+      {/* end kb-import */}
       <UpdatesDrawer open={updatesOpen} onClose={() => setUpdatesOpen(false)} onGo={go} onCount={setUnread} />
       {current && (
         <HistoryDrawer open={history} page={current} currentBody={body || ''} people={people} canEdit={canEdit} onClose={() => setHistory(false)}
@@ -532,6 +552,8 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
         <label style={{ flex: 1 }}>Title<input required autoFocus={!page} maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Returns and refunds policy" /></label>
       </div>
       <DocsEditor ref={editor} initial={body || ''} label="Page text" />
+      {/* kb-import: opt-in AI draft; inserted only when the person accepts it */}
+      <DraftAi title={title} onInsert={(html) => { editor.current?.focus(); document.execCommand('insertHTML', false, cleanHtml(html)); }} />
       <details className={d.more}>
         <summary>Where it lives and who can read it</summary>
         <div className="stack" style={{ marginTop: 12 }}>

@@ -32,7 +32,8 @@ const BILL_STATUS: Record<string, string> = { paid: 'done', pending: 'pending', 
 
 const FEATURES: Record<string, string> = {
   marketing_copy: 'Marketing: writing suggestions', marketing_assistant: 'Marketing: segment and journey assistant',
-  meeting_notes: 'Meetings: notes and actions from a transcript', lead_scoring: 'Discovery: lead scoring', bank_matching: 'Banking: smart matching'
+  meeting_notes: 'Meetings: notes and actions from a transcript', lead_scoring: 'Discovery: lead scoring', bank_matching: 'Banking: smart matching',
+  kb_summarise: 'Knowledge base: page summary', kb_simplify: 'Knowledge base: explain simply', kb_ask: 'Knowledge base: ask a page', kb_draft: 'Knowledge base: draft from outline'
 };
 const OPTION_STYLE: CSSProperties = { display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 10, cursor: 'pointer' };
 const NOTE_STYLE: CSSProperties = { display: 'block', marginTop: 6 };
