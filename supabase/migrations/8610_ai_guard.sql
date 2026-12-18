@@ -269,3 +269,19 @@ begin
              for each row execute function security.ai_log_staff_run()';
   end if;
 end $$;
+
+-- Railway services have no service-role key (migration 3214): the Brain and Discovery services reach the
+-- database with their own keys through public.svc_call, which runs only allow-listed functions. Let them read
+-- the AI guard switches and log events. Service names are assumed ('brain', 'discovery'); if the allow-list
+-- is not there or the names differ, nothing changes and those services use the guard's safe defaults, unlogged.
+do $$
+begin
+  if to_regclass('sysadmin.server_key_functions') is not null then
+    insert into sysadmin.server_key_functions (service, fn)
+    select s, f from unnest(array['brain', 'discovery']) s
+      cross join unnest(array['public.ai_guard_srv_settings', 'public.ai_guard_srv_record']) f
+    where not exists (select 1 from sysadmin.server_key_functions k where k.service = s and k.fn = f);
+  end if;
+exception when others then
+  raise warning 'AI guard: could not add the service-key allow-list entries: %', sqlerrm;
+end $$;
