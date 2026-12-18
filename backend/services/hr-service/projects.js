@@ -133,6 +133,19 @@ module.exports = function projectsRouter({ sendError }) {
   router.delete('/forms/:form', rpc('delete_form', (req) => ({ p_form: id(req.params.form, 'Form') })));
   router.get('/forms/:form/log', rpc('form_log', (req) => ({ p_form: id(req.params.form, 'Form') })));
   router.post('/forms/:form/submit', rpc('submit_form', (req) => ({ p_form: id(req.params.form, 'Form'), p_data: object(req.body) }), 201));
+  // ----- Task relationships and merge (8760) -----
+  router.get('/tasks/:id/relations', rpc('task_relations_of', (req) => ({ p_task: id(req.params.id, 'Task') })));
+  router.post('/tasks/:id/relations', rpc('add_task_relation', (req) => ({
+    p_task: id(req.params.id, 'Task'), p_other: id(object(req.body).other_id, 'Task'), p_kind: String(object(req.body).kind || '')
+  }), 201));
+  router.delete('/relations/:id', rpc('remove_task_relation', (req) => ({ p_relation: id(req.params.id, 'Link') })));
+  router.post('/tasks/merge', rpc('merge_tasks', (req) => ({ p_keep: id(object(req.body).keep_id, 'Task'), p_dup: id(object(req.body).duplicate_id, 'Task') })));
+  // ----- Folders (8770) -----
+  router.get('/folders', rpc('folders_list'));
+  router.post('/folders', rpc('save_folder', (req) => ({ p_id: null, p_data: pick(req.body, ['name', 'parent_id']) }), 201));
+  router.put('/folders/:id', rpc('save_folder', (req) => ({ p_id: id(req.params.id, 'Folder'), p_data: pick(req.body, ['name', 'parent_id']) })));
+  router.delete('/folders/:id', rpc('delete_folder', (req) => ({ p_folder: id(req.params.id, 'Folder') })));
+  router.post('/:id/folder', rpc('move_project_to_folder', (req) => ({ p_project: id(req.params.id, 'Project'), p_folder: optionalId(object(req.body).folder_id, 'Folder') })));
   // ===== END WAVE 2 =====
 
   // Tasks

@@ -11,6 +11,7 @@ import ProjectsNav from '@/components/ProjectsNav';
 import ProjectTimeline from '@/components/ProjectTimeline';
 import ProjectClientShare from '@/components/ProjectClientShare';
 import ProjectForecast from '@/components/ProjectForecast';
+import ProjectTaskRelations from '@/components/ProjectTaskRelations';
 import RepeatTask from '@/components/RepeatTask';
 import MentionInput, { mentionedIds, withMentions } from '@/components/MentionInput';
 import { RunningTimer, TaskTimer } from '@/components/TaskTimer';
@@ -637,6 +638,7 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
             <section className={s.section}>
               <h3>Log time</h3>
               <TaskTimer taskId={task.id} editable={editable} onLogged={async () => { await Promise.all([load(task.id), onChanged()]); }} />
+              <ProjectTaskRelations taskId={task.id} projectId={task.project_id} editable={editable} onMerged={onChanged} />
               <p className="stat-label" style={{ margin: 'var(--s-2) 0' }}>Or type the hours in:</p>
               <form onSubmit={logTime} className="form-grid">
                 <label>Hours<input required type="number" min="0.25" max="24" step="0.25" value={time.hours} onChange={(e) => setTime({ ...time, hours: e.target.value })} /></label>

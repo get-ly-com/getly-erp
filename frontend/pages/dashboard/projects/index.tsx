@@ -9,6 +9,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { Avatars, BudgetMeter, Health, ProjectForm, ProjectStatus, Progress, STATUS_LABELS } from '@/components/ProjectForms';
 import ProjectProfitGuard from '@/components/ProjectProfitGuard';
+import ProjectFolderBar from '@/components/ProjectFolderBar';
 import ProjectsNav from '@/components/ProjectsNav';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
@@ -46,6 +47,8 @@ function ProjectsApp() {
   const [show, setShowState] = useState<Show>('open');
   const [search, setSearch] = useState('');
   const [peek, setPeek] = useState<any>(null);
+  const [folder, setFolder] = useState('');
+  const [folderIds, setFolderIds] = useState<Set<string> | null>(null);
 
   const load = async () => {
     try {
@@ -81,8 +84,9 @@ function ProjectsApp() {
         if (show === 'all') return true;
         return row.status === show;
       })
+      .filter((row) => !folderIds || folderIds.has(row.id))
       .filter((row) => !words || `${row.number} ${row.name} ${row.customer_name || ''} ${row.manager_name || ''}`.toLowerCase().includes(words));
-  }, [projects, show, search]);
+  }, [projects, show, search, folderIds]);
 
   const byStatus = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -163,6 +167,7 @@ function ProjectsApp() {
         </div>
       )}
 
+      <ProjectFolderBar selected={folder} onSelect={setFolder} onFiltered={setFolderIds} />
       <div className={s.toolbar}>
         <input type="search" aria-label="Search projects" placeholder="Search by name, customer or manager" value={search} onChange={(e) => setSearch(e.target.value)} />
         <Segmented label="Show projects" value={show} onChange={setShow}
@@ -188,7 +193,7 @@ function ProjectsApp() {
               {shown.map((row) => {
                 const late = OPEN.includes(row.status) && row.end_date && row.end_date < today();
                 return (
-                  <tr key={row.id} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) setPeek(row); }} style={{ cursor: 'pointer' }}>
+                  <tr key={row.id} draggable onDragStart={(e) => e.dataTransfer.setData('text/project', row.id)} onClick={(e) => { if (!(e.target as HTMLElement).closest('a')) setPeek(row); }} style={{ cursor: 'pointer' }}>
                     <td className="wrap">
                       <div className={s.projectName}>
                         <Link href={`/dashboard/projects/${row.id}`} onClick={(e) => { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); setPeek(row); } }}>{row.name}</Link>
