@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { slotLabel } from '@/components/ClickCollectPicker';
-import { amount } from '@/components/ShopNav';
+import { amount } from '@/lib/shopMoney';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
 

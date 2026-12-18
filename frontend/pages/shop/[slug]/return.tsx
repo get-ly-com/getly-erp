@@ -2,7 +2,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
-import { amount } from '@/components/ShopNav';
+import { amount } from '@/lib/shopMoney';
 import { themeAttrs, themeStyle } from '@/lib/shopTheme';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
