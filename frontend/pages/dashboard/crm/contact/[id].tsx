@@ -11,6 +11,7 @@ import { CustomValues } from '@/components/CustomFields';
 import { CrmIcon, RecordHeader, RecordSkeleton } from '@/components/CrmRecord';
 import EmailTracking from '@/components/EmailTracking';
 import ContactPageViews from '@/components/tracking/ContactPageViews';
+import ContactScore from '@/components/ContactScore';
 import EmptyState from '@/components/EmptyState';
 import { toast } from '@/components/Toast';
 import NextActions from '@/components/NextActions';
@@ -149,6 +150,7 @@ function ContactApp() {
           <ClientForms contactId={contact.id} />
           <RecordTimeline kind="contact" id={contact.id} name={contact.name} />
           <EmailTracking contactId={contact.id} />
+          <ContactScore contactId={contact.id} />
           <ContactPageViews contactId={contact.id} />
           <Timeline links={{ contact_id: contact.id }} />
           {editing && <ContactForm initial={contact} onClose={() => setEditing(false)} onSaved={async () => { toast.success('Saved'); await load(); }} />}
