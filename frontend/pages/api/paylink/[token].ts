@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { GATEWAY_NAME, checkPayment, startPayment, type Ctx } from '@/lib/payAdapters';
+import { GATEWAY_NAME, checkPayment, startPayment, startWalletPayment, type Ctx } from '@/lib/payAdapters';
 import { RouteError, appOrigin, clientIp, limitShared, sendError, shortHash, userClient } from '@/lib/serverDb';
 import { serviceKey } from '@/lib/serverKeys';
 
@@ -115,6 +115,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const origin = appOrigin(req);
       const number = String(c.invoice_number || 'INV').replace(/[^A-Za-z0-9]/g, '').slice(-16) || 'INV';
       const reference = `${number}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`.slice(0, 40);
+
+      // Wallet checkout from the shop page: the browser confirms this PaymentIntent with Apple Pay / Google Pay
+      if (req.body?.wallet === true) {
+        const w = await startWalletPayment(ctx, {
+          amount, currency: c.currency, reference, origin,
+          description: `Invoice ${c.invoice_number} from ${c.company}`.slice(0, 120),
+          customer_email: typeof c.customer_email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.customer_email) ? c.customer_email : undefined
+        });
+        await rpc(db, 'paylink_started', {
+          p_key: key, p_token: token, p_provider: ctx.provider, p_mode: ctx.mode, p_ref: w.provider_ref,
+          p_amount: amount, p_currency: c.currency, p_pay_url: null
+        });
+        return res.status(201).json({ status: 'wallet', client_secret: w.client_secret });
+      }
 
       const started = await startPayment(ctx, {
         amount, currency: c.currency, reference,

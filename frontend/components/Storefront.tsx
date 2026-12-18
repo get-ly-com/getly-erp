@@ -20,6 +20,7 @@ import useSubmit from '@/lib/useSubmit';
 import ProductQuestions from '@/components/ProductQuestions';
 import { BagDrawer, Facet, FilterBar, Gallery, HeartIcon, Mini, RatingLine, Related, ReviewsBlock, StickyBuy, StoreFooter, StoreHeader, ReviewRow } from '@/components/StoreChrome';
 import { AddressInput, GrowthLayer, GrowthProvider, useGrowth as useGrowthCtx, InstagramGrid, PersonalFields, ShareBar, SwatchPicker, attachPersonal, expandTerm, logSearch, missingPersonal, readPersonal, searchRedirect, track, useExtras, useGrowthData, useRecommend } from '@/components/ShopGrowth';
+import WalletButton, { type WalletAddress } from '@/components/WalletButton';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
 import c from '@/styles/storeChrome.module.css';
@@ -133,6 +134,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
       const info = await call('shop_info', { p_slug: slug });
       setShop(info);
       setMissing('');
+      // Apple Pay / Google Pay through the company's own Stripe account (migration 6978)
+      if (info?.payment?.card) call('shop_wallet', { p_slug: slug }).then((w) => setWallet(w || null)).catch(() => setWallet(null));
       const methods = ['card_online', 'bank_transfer', 'pay_on_delivery'].filter((m) => (m === 'card_online' ? info.payment.card : info.payment[m]));
       setForm((current) => ({ ...current, payment_method: methods.includes(current.payment_method) ? current.payment_method : methods[0] || '' }));
       // Logo, colour and pickup come from Shop > Settings > Look and pickup
@@ -296,6 +299,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   }, [!!shop, products.length]);
   // Signed-in shoppers: fill in their details, and trade customers get their wholesale code at checkout
   const [trade, setTrade] = useState<{ code: string; name: string; percent: number } | null>(null);
+  const [wallet, setWallet] = useState<{ publishable_key: string; currency: string; country: string | null } | null>(null);
   // Signed-in trade customers: their price per product (item id -> price), only where below the shop price
   const [tradePrices, setTradePrices] = useState<Record<string, number>>({});
   useEffect(() => {
@@ -405,6 +409,49 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
 
   const set = (key: string, value: string) => setForm((current) => ({ ...current, [key]: value }));
 
+  // After any placed order (form or wallet): affiliate credit, personalisation, analytics, empty the cart
+  const afterOrder = (result: any, email: string) => {
+    if (result?.number) {
+      fetch('/api/affiliate/attach', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, number: result.number, email }) }).catch(() => undefined);
+      attachPersonal(slug, result.number, email, lines.map((l) => ({ item_id: l.product.id, product_id: parentOf(l.product.id), name: l.product.name })));
+      track('purchase', { transaction_id: String(result.number), currency: result.currency || shop?.currency, value: Number(result.total ?? total),
+        items: lines.map((l) => ({ item_id: l.product.id, item_name: l.product.name, price: Number(l.product.price), quantity: l.quantity })) });
+    }
+    saveCart([]);
+    setCartToken('');
+    store.set(tokenKey, '');
+    setApplied(null);
+    setCodeInput('');
+  };
+
+  // Wallet checkout: the sheet's details become the order; card payment is confirmed on the order's pay link
+  const walletGoods = cents(applied ? Number(applied.total) - Number(applied.shipping) : subtotal + tax);
+  const walletRates = async (country: string, postcode: string) => {
+    if (!zones) {
+      const flat = applied ? Number(applied.shipping) : shop?.free_shipping_over && subtotal >= Number(shop.free_shipping_over) ? 0 : Number(shop?.shipping_fee || 0);
+      return { rates: [{ id: '', label: 'Delivery', amount: flat }], country };
+    }
+    const names = [country];
+    try { const n = new Intl.DisplayNames(['en'], { type: 'region' }).of(country); if (n && n !== country) names.push(n); } catch { /* old browser */ }
+    for (const name of names) {
+      const q: Quote = await call('shop_shipping_quote', { p_slug: slug, p_data: { country: name, postcode, lines: lines.map((l) => ({ item_id: l.product.item || l.product.id, quantity: l.quantity })) } });
+      if (q?.rates?.length) return { rates: q.rates.map((r) => ({ id: r.id, label: r.name, amount: freeCode ? 0 : Number(r.price) })), country: name };
+    }
+    return { rates: [], country };
+  };
+  const walletOrder = async (a: WalletAddress, rateId: string, expected: number) => {
+    setError('');
+    const data = { ...form, name: a.name, email: a.email, phone: a.phone || form.phone, address_line1: a.line1, address_line2: a.line2, city: a.city,
+      postcode: a.postcode, country: a.country, fulfilment: 'delivery', shipping_rate_id: rateId, payment_method: 'card_online' };
+    const result = await call('shop_checkout', {
+      p_slug: slug,
+      p_data: { ...data, discount_code: applied?.code || null, session: shopSession(), expected_total: expected, lines: lines.map(wire) }
+    });
+    if (!result?.pay_token) throw new Error('Your order was placed, but card payment isn’t available. Check your email for how to pay.');
+    afterOrder(result, a.email);
+    return String(result.pay_token);
+  };
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
@@ -414,19 +461,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
           p_slug: slug,
           p_data: { ...form, discount_code: applied?.code || null, session: shopSession(), expected_total: total, lines: lines.map(wire) }
         });
-        if (result?.number) {
-          // Credit an affiliate link click to this order, if the shopper came through one (best effort)
-          fetch('/api/affiliate/attach', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, number: result.number, email: form.email }) }).catch(() => undefined);
-          // Personalisation typed on product pages (Shop > Product extras) goes on the order
-          attachPersonal(slug, result.number, form.email, lines.map((l) => ({ item_id: l.product.id, product_id: parentOf(l.product.id), name: l.product.name })));
-          track('purchase', { transaction_id: String(result.number), currency: result.currency || shop?.currency, value: Number(result.total ?? total),
-            items: lines.map((l) => ({ item_id: l.product.id, item_name: l.product.name, price: Number(l.product.price), quantity: l.quantity })) });
-        }
-        saveCart([]);
-        setCartToken('');
-        store.set(tokenKey, '');
-        setApplied(null);
-        setCodeInput('');
+        afterOrder(result, form.email);
         if (result.pay_token) {
           window.location.assign(`/pay/${result.pay_token}`);
           return;
@@ -716,6 +751,10 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
           <form className={s.checkoutGrid} onSubmit={submit} aria-labelledby="checkout-title">
             <h1 id="checkout-title" className="sr-only">Checkout</h1>
             <div className="stack">
+              {wallet && !pickup && lines.length > 0 && (
+                <WalletButton slug={slug} publishableKey={wallet.publishable_key} currency={cur || wallet.currency} country={wallet.country}
+                  label={shopName} goods={walletGoods} delivery ratesFor={walletRates} placeOrder={walletOrder} onError={setError} />
+              )}
               <section className="card">
                 <h2 className={s.title}>{pickup ? 'Your details' : 'Where should we send it?'}</h2>
                 {brand?.pickup_enabled && (

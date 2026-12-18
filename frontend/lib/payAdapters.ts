@@ -897,6 +897,14 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       return { status: s === 'completed' ? 'approved' : s === 'expired' ? 'cancelled' : 'pending', detail: null };
     }
     case 'stripe': {
+      if (ref.startsWith('pi_')) {
+        // A wallet payment (Apple Pay / Google Pay) taken in the shop: see startWalletPayment
+        const pi = await providerFetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(ref)}`, { headers: { Authorization: `Bearer ${secret}` } });
+        if (!pi.ok) throw providerError('Stripe', pi);
+        if (pi.json?.status === 'succeeded') return { status: 'approved', detail: null };
+        if (pi.json?.status === 'canceled') return { status: 'cancelled', detail: 'The payment was cancelled' };
+        return { status: 'pending', detail: null };
+      }
       const r = await providerFetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(ref)}`, { headers: { Authorization: `Bearer ${secret}` } });
       if (!r.ok) throw providerError('Stripe', r);
       if (r.json?.payment_status === 'paid') return { status: 'approved', detail: null };
@@ -1218,3 +1226,24 @@ export const GATEWAY_NAME: Record<string, string> = {
 // The extra gateways (lib/payExtra, one file per region) are built in too
 for (const code of Object.keys(EXTRA_ADAPTERS)) BUILT_IN.add(code);
 for (const spec of EXTRA_SPECS) if (!GATEWAY_NAME[spec.code]) GATEWAY_NAME[spec.code] = spec.name;
+
+// Wallet checkout (Apple Pay, Google Pay, Link) on the shop's own page, Stripe only (migration 6978).
+// Creates a PaymentIntent the browser confirms with the wallet's payment method. Nothing is recorded as
+// paid here: checkPayment reads the PaymentIntent back from Stripe before the invoice is marked paid.
+export async function startWalletPayment(ctx: Ctx, input: StartInput): Promise<{ provider_ref: string; client_secret: string }> {
+  if (ctx.provider !== 'stripe') throw new RouteError('Wallet payments need a Stripe account', 400);
+  if (!ctx.secret) throw new RouteError('This company’s payment gateway is missing its key.', 400);
+  const body = new URLSearchParams({
+    amount: String(minor(input.amount, input.currency)),
+    currency: input.currency.toLowerCase(),
+    'payment_method_types[]': 'card',
+    description: input.description.slice(0, 120),
+    'metadata[reference]': input.reference
+  });
+  if (input.customer_email) body.set('receipt_email', input.customer_email);
+  const r = await providerFetch('https://api.stripe.com/v1/payment_intents', {
+    method: 'POST', headers: { Authorization: `Bearer ${ctx.secret}`, 'Content-Type': 'application/x-www-form-urlencoded', 'Idempotency-Key': `w-${input.reference}` }, body
+  });
+  if (!r.ok || !r.json?.id || !r.json?.client_secret) throw providerError('Stripe', r);
+  return { provider_ref: r.json.id, client_secret: r.json.client_secret };
+}

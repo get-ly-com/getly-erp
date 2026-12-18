@@ -35,7 +35,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
     email: '', consumer_key: '', shortcode: '', kind: 'paybill', party_b: '', passkey: '', merchant_code: '', merchant_account: '', live_prefix: '',
     client_id: '', location_id: '', profile_id: '', region: 'sa', country: '', processing_channel_id: '',
     login: '', api_key: '', merchant_id: '', extra_secret: '',
-    store_id: '', username: '', app_key: '', public_key: '', integration_id: '', paymob_region: 'egypt', contract_code: '', tmn_code: '', partner_code: '', access_key: '', collection_id: '', antom_region: 'sea', antom_method: 'ALIPAY_CN', settlement_currency: '', extra: {} as Record<string, string> });
+    store_id: '', username: '', app_key: '', public_key: '', publishable_key: '', integration_id: '', paymob_region: 'egypt', contract_code: '', tmn_code: '', partner_code: '', access_key: '', collection_id: '', antom_region: 'sea', antom_method: 'ALIPAY_CN', settlement_currency: '', extra: {} as Record<string, string> });
   const { busy, run } = useSubmit();
 
   const load = () => rpc<Data>('commerce', 'card_connector').then((d) => {
@@ -47,7 +47,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
       client_id: c.config.client_id || '', location_id: c.config.location_id || '', profile_id: c.config.profile_id || '', region: c.config.region || 'sa',
       country: c.config.country || '', processing_channel_id: c.config.processing_channel_id || '',
       login: c.config.login || '', api_key: c.config.api_key || '', merchant_id: c.config.merchant_id || '', extra_secret: '',
-      store_id: c.config.store_id || '', username: c.config.username || '', app_key: c.config.app_key || '', public_key: c.config.public_key || '',
+      store_id: c.config.store_id || '', username: c.config.username || '', app_key: c.config.app_key || '', public_key: c.config.public_key || '', publishable_key: c.config.publishable_key || '',
       integration_id: c.config.integration_id || '', paymob_region: c.config.region || 'egypt', contract_code: c.config.contract_code || '',
       tmn_code: c.config.tmn_code || '', partner_code: c.config.partner_code || '', access_key: c.config.access_key || '', collection_id: c.config.collection_id || '',
       antom_region: c.provider === 'antom' ? c.config.region || 'sea' : 'sea', antom_method: c.config.method || 'ALIPAY_CN', settlement_currency: c.config.settlement_currency || '', extra: EXTRA_SPEC[c.provider] ? { ...c.config } : {} });
@@ -68,7 +68,8 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
     event.preventDefault();
     run(async () => {
       try {
-        const config: Record<string, string> = form.provider === 'razorpay' ? { key_id: form.key_id.trim() }
+        const config: Record<string, string> = form.provider === 'stripe' ? (form.publishable_key.trim() ? { publishable_key: form.publishable_key.trim() } : {})
+          : form.provider === 'razorpay' ? { key_id: form.key_id.trim() }
           : form.provider === 'custom' ? { create_url: form.create_url.trim(), status_url: form.status_url.trim(), auth_header: form.auth_header.trim() || 'Authorization' }
           : form.provider === 'paystack' || form.provider === 'flutterwave' ? { email: form.email.trim() }
           : form.provider === 'mpesa' ? { consumer_key: form.consumer_key.trim(), shortcode: form.shortcode.trim(), kind: form.kind, ...(form.party_b.trim() ? { party_b: form.party_b.trim() } : {}) }
@@ -352,6 +353,13 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : TWO_KEYS[form.provider] ? TWO_KEYS[form.provider].first : form.provider === 'sslcommerz' ? 'Store password' : form.provider === 'pesapal' ? 'Consumer secret' : form.provider === 'midtrans' ? 'Server key' : form.provider === 'vnpay' ? 'Hash secret' : form.provider === 'billplz' ? 'API secret key' : form.provider === 'hitpay' ? 'Business API key' : form.provider === 'tamara' ? 'API token' : form.provider === 'antom' ? 'Your RSA private key' : EXTRA_SPEC[form.provider]?.secretLabel || 'Secret key'}
                 <input id="card-secret" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === form.provider ? 'Saved. Type a new one to replace it' : form.provider === 'stripe' ? `sk_${form.mode}_…` : ''}
                   value={form.secret} onChange={(e) => setForm({ ...form, secret: e.target.value })} />
+              </label>
+            )}
+            {form.provider === 'stripe' && (
+              <label style={{ gridColumn: '1 / -1' }}>Publishable key (optional)
+                <input id="card-publishable-key" autoComplete="off" placeholder={`pk_${form.mode}_…`} value={form.publishable_key}
+                  onChange={(e) => setForm({ ...form, publishable_key: e.target.value })} />
+                <span className="muted small">Adds Apple Pay and Google Pay buttons to your online shop’s checkout. Find it in Stripe under Developers, API keys.</span>
               </label>
             )}
           </div>
