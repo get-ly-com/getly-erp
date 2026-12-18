@@ -494,7 +494,8 @@ begin
     alter table security.threat_alerts drop constraint if exists threat_alerts_rule_check;
     alter table security.threat_alerts add constraint threat_alerts_rule_check
       check (rule in ('new_country', 'odd_hours', 'impossible_travel', 'failed_logins',
-                      'bulk_export', 'mass_delete', 'role_grant', 'login_rule', 'connected_app'));
+                      'bulk_export', 'mass_delete', 'role_grant', 'login_rule', 'connected_app',
+                      'file_quarantined', 'file_scan_failed'));
   end if;
 end $$;
 
