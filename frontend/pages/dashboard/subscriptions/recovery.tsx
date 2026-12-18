@@ -55,6 +55,13 @@ function RecoveryApp() {
   const reasons: any[] = report?.by_reason || [];
   const byMonth: any[] = report?.by_month || [];
   const events: any[] = hook?.events || [];
+  const repost = async (id: string) => {
+    try {
+      const r = await rpc<any>('billing', 'repost_charge_event', { p_event: id });
+      if (r?.error) toast.error('Still not booked', { detail: r.error }); else toast.success('Booked as a credit note');
+      setHook(await rpc<any>('billing', 'gateway_hook_info', { p_create: false }));
+    } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
+  };
   return (
     <div className="stack">
       <SubscriptionsNav />
@@ -111,20 +118,24 @@ function RecoveryApp() {
         <h2 id="events-title" style={{ margin: 0, fontSize: 'var(--text-md)' }}>Disputes and refunds from your payment provider</h2>
         {hook && !hook.supported ? (
           <p className="muted small" style={{ margin: 0 }}>
-            {hook.provider ? `Automatic dispute and refund updates work with Stripe for now. You use ${hook.provider}: check disputes in its dashboard.` : 'Connect Stripe in Shop settings to get dispute and refund updates here.'}
+            {hook.provider ? `Automatic updates work with Stripe, Adyen, Mollie and Tap. You use ${hook.provider}: check disputes and refunds in its dashboard.` : 'Connect your payment provider in Shop settings to get dispute and refund updates here.'}
           </p>
         ) : hook?.token ? (
-          <p className="small" style={{ margin: 0 }}>
-            In Stripe, add a webhook to <code style={{ wordBreak: 'break-all' }}>{hookUrl}</code> for <code>charge.dispute.created</code>, <code>charge.dispute.closed</code> and <code>charge.refunded</code>.
-            {' '}{hook.last_event_at ? `Last update ${formatDate(hook.last_event_at)}.` : 'No update received yet.'}
-          </p>
+          <div className="stack" style={{ gap: 6 }}>
+            <p className="small" style={{ margin: 0 }}>
+              In {PROVIDER_NAMES[hook.provider] || hook.provider}, add a webhook to <code style={{ wordBreak: 'break-all' }}>{hookUrl}</code>{' '}{HOOK_HELP[hook.provider] || ''}
+              {' '}{hook.last_event_at ? `Last update ${formatDate(hook.last_event_at)}.` : 'No update received yet.'}
+            </p>
+            {hook.needs_key && canEdit && <AdyenKey set={!!hook.key_set} onSaved={setHook} />}
+            <p className="muted small" style={{ margin: 0 }}>Refunds and lost disputes are booked as a credit note on the bill, paid out of the bank account the card payment went into.</p>
+          </div>
         ) : canEdit ? (
           <div><button type="button" className="small" onClick={makeHook}>Get the webhook address</button></div>
         ) : null}
         {events.length > 0 && (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>When</th><th>What</th><th>Subscription</th><th>Bill</th><th className="num">Amount</th></tr></thead>
+              <thead><tr><th>When</th><th>What</th><th>Subscription</th><th>Bill</th><th className="num">Amount</th><th>In the books</th></tr></thead>
               <tbody>{events.map((e, i) => (
                 <tr key={i}>
                   <td>{formatDate(e.at)}</td>
@@ -132,12 +143,43 @@ function RecoveryApp() {
                   <td>{e.subscription_id ? <a href={`/dashboard/subscriptions/${e.subscription_id}`}>{e.subscription}</a> : '—'}</td>
                   <td>{e.invoice_number || '—'}</td>
                   <td className="num">{e.amount == null ? '—' : money(e.amount, e.currency)}</td>
+                  <td>{e.credit_note ? `Credit note ${e.credit_note}` : e.post_error ? (
+                    <span className="small"><span className="badge danger">Not booked</span> {e.post_error}
+                      {canEdit && <> <button type="button" className="small" onClick={() => repost(e.id)}>Try again</button></>}</span>
+                  ) : (e.kind === 'refunded' || e.kind === 'dispute_lost') ? '—' : 'Nothing to book'}</td>
                 </tr>
               ))}</tbody>
             </table>
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+const PROVIDER_NAMES: Record<string, string> = { stripe: 'Stripe', adyen: 'Adyen', mollie: 'Mollie', tap: 'Tap' };
+const HOOK_HELP: Record<string, string> = {
+  stripe: 'for charge.dispute.created, charge.dispute.closed, charge.refunded, and (for bank debits) payment_intent.succeeded and payment_intent.payment_failed.',
+  adyen: 'as a Standard webhook with HMAC, then paste its HMAC key below.',
+  mollie: 'as the webhook for payments (Mollie calls it on refunds and chargebacks).',
+  tap: 'as the webhook for refunds.'
+};
+
+// Adyen signs its notifications; the key stays with us and is never shown again
+function AdyenKey({ set, onSaved }: { set: boolean; onSaved: (h: any) => void }) {
+  const [key, setKey] = useState('');
+  const [busy, setBusy] = useState(false);
+  const save = async () => {
+    setBusy(true);
+    try { onSaved(await rpc<any>('billing', 'gateway_hook_set_key', { p_key: key })); setKey(''); toast.success('Adyen key saved'); }
+    catch (err: any) { toast.error('That didn’t work', { detail: err.message }); } finally { setBusy(false); }
+  };
+  return (
+    <div style={{ display: 'flex', gap: 8, alignItems: 'end', flexWrap: 'wrap' }}>
+      <label style={{ flex: 1, minWidth: 240 }}>Adyen HMAC key {set ? <span className="muted small">(saved; paste a new one to replace it)</span> : null}
+        <input value={key} onChange={(e) => setKey(e.target.value.trim())} autoComplete="off" spellCheck={false} placeholder="44A2B…" />
+      </label>
+      <button type="button" className="small" disabled={busy || !key} onClick={save}>Save key</button>
     </div>
   );
 }

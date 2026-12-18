@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { amount } from '@/components/ShopNav';
+import { amount } from '@/lib/shopMoney';
 import PayMethods from '@/components/PayMethods';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/shopSections.module.css';
