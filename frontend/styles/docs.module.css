@@ -437,3 +437,33 @@ button.treeToggle:hover { background: var(--hover); color: var(--text); }
 .embedHits button { width: 100%; text-align: left; background: none; border: 0; padding: 6px 10px; cursor: pointer; }
 .embedHits button:hover, .embedHits button:focus-visible { background: var(--surface-2); }
 .embedActions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* kb-media (8482): pictures, file cards, videos */
+.prose figure { margin: 0.4em 0 0.8em; max-width: 100%; }
+.prose figure img[data-kb-image] { width: 100%; margin: 0; }
+.prose figure[data-kb-align="center"] { margin-left: auto; margin-right: auto; }
+.prose figure[data-kb-align="right"] { margin-left: auto; margin-right: 0; }
+.prose figcaption { font-size: 13px; color: var(--muted, var(--faint)); text-align: center; margin-top: 4px; }
+.prose img[data-kb-image] { cursor: zoom-in; }
+.prose div[data-kb-file] { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin: 0.4em 0; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2); max-width: 560px; }
+.prose div[data-kb-file][data-kb-player] { display: grid; background: none; max-width: 720px; }
+.prose div[data-kb-file] video { width: 100%; border-radius: var(--r-sm); }
+.prose div[data-kb-video] { margin: 0.4em 0; max-width: 720px; display: flex; align-items: center; gap: 8px; }
+.prose div[data-kb-video] iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-sm); }
+.kbMediaBadge { display: inline-grid; place-items: center; min-width: 36px; height: 28px; padding: 0 4px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; background: var(--tone, var(--accent)); }
+.kbMediaInfo { display: grid; flex: 1; min-width: 0; }
+.kbMediaInfo strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kbMediaCard { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.kbAttachList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.kbPictureBar { position: fixed; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: min(720px, 96vw); padding: 6px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
+.kbPictureBar button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+.kbMediaDialog { width: min(960px, 96vw); max-height: 92vh; padding: 0; border: 1px solid var(--border); border-radius: var(--r-md, 10px); background: var(--surface); color: inherit; }
+.kbMediaDialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.kbMediaDialogHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.kbMediaDialogBody { padding: 12px; overflow: auto; max-height: calc(92vh - 60px); }
+.kbMediaDialogBody pre { white-space: pre-wrap; margin: 0; }
+.kbMediaLightbox { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; }
+.kbMediaPdf { width: 100%; height: 75vh; border: 0; }
+.kbMediaTableWrap { overflow: auto; }
+.kbMediaTableWrap table { border-collapse: collapse; font-size: 13px; }
+.kbMediaTableWrap th, .kbMediaTableWrap td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }

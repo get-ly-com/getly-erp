@@ -14,6 +14,7 @@ import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePick
 import EmptyState from '@/components/EmptyState';
 import { ExportMenu, PageTasks } from '@/components/KbExtras';
 import { DraftOffer, useKbDraft, useKbView } from '@/components/KbEditorKit';
+import { KbAttachments } from '@/components/KbMedia';   // kb-media
 // kb-share (8474): sharing, restrictions, archive, drag and drop, space home, activity
 import { ActivityFeed, ArchivedDrawer, KbPageTools, SpaceHome, useTreeDrag } from '@/components/KbShare';
 // kb-import (8475): import, opt-in AI, analytics, search filters
@@ -451,6 +452,7 @@ function KnowledgeApp() {
                 }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
               <KbEmbedLive root={proseRef} html={body} />
+              <KbAttachments html={body} />{/* kb-media */}
 
               <PageAi page={current} body={body} canEdit={canEdit} onSaved={async () => { await load(); await loadBody(current.id); }} />{/* kb-import */}
               <PageTasks pageId={current.id} />

@@ -70,7 +70,7 @@ const DocsEditor = forwardRef<EditorHandle, { initial: string; label: string; on
   // Pasted text keeps its words, not the formatting of the place it came from
   const onPaste = (event: ClipboardEvent<HTMLDivElement>) => {
     const files = Array.from(event.clipboardData.files || []);
-    if (files.some((f) => f.type.startsWith('image/'))) {
+    if (files.length > 0) {   // kb-media: any file, not only pictures
       event.preventDefault();
       kit.insertFiles(files);
       return;
@@ -85,7 +85,7 @@ const DocsEditor = forwardRef<EditorHandle, { initial: string; label: string; on
 
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     const files = Array.from(event.dataTransfer.files || []);
-    if (!files.some((f) => f.type.startsWith('image/'))) return;
+    if (files.length === 0) return;   // kb-media: any file, not only pictures
     event.preventDefault();
     const at = (document as any).caretRangeFromPoint?.(event.clientX, event.clientY) as Range | undefined;
     if (at) { const sel = window.getSelection(); sel?.removeAllRanges(); sel?.addRange(at); }
@@ -101,6 +101,9 @@ const DocsEditor = forwardRef<EditorHandle, { initial: string; label: string; on
             onClick={(e) => { if (e.detail === 0) { tool.run(); box.current?.focus(); } }}>{tool.label}</button>
         ))}
         <button type="button" title="Add a picture" aria-label="Add a picture" onMouseDown={(e) => e.preventDefault()} onClick={kit.pickImage}>Picture</button>
+        {/* kb-media */}
+        <button type="button" title="Attach a file" aria-label="Attach a file" onMouseDown={(e) => e.preventDefault()} onClick={kit.pickFile}>File</button>
+        <button type="button" title="Embed a YouTube, Vimeo or Loom video" aria-label="Embed a video link" onMouseDown={(e) => e.preventDefault()} onClick={kit.embedVideo}>Video</button>
         <button type="button" title="Link to another page" aria-label="Link to another page" onMouseDown={(e) => e.preventDefault()} onClick={kit.linkPage}>Page link</button>
         <span className="muted" style={{ fontSize: 12, alignSelf: 'center' }}>Type / for more</span>
         {/* kb-embeds: live ERP data */}

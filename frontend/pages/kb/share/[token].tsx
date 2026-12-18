@@ -1,8 +1,9 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { cleanHtml } from '@/components/DocsUi';
 import { getSupabase } from '@/lib/supabase';
+import { hydrateSharedMedia } from '@/components/KbMedia';   // kb-media
 import d from '@/styles/docs.module.css';
 import s from '@/styles/customer-onboarding.module.css';
 
@@ -29,6 +30,16 @@ export default function SharedKbPage() {
   const all = useMemo(() => (data?.page ? [data.page, ...(data.children || [])] : []), [data]);
   const shown = all.find((p) => p.id === openId) || data?.page;
   const html = useMemo(() => cleanHtml(shown?.html || ''), [shown]);
+
+  // kb-media (8482): short links for this page's pictures and files, only if the page is inside this share
+  const proseRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!shown || !html.trim()) return;
+    let off: (() => void) | undefined;
+    let live = true;
+    hydrateSharedMedia(proseRef.current, token, shown.id).then((stop) => { if (live) off = stop; else stop(); });
+    return () => { live = false; off?.(); };
+  }, [html, shown, token]);
 
   return (
     <div className={s.publicShell}>
@@ -59,7 +70,7 @@ export default function SharedKbPage() {
             <article className="card">
               <h1 style={{ marginTop: 0 }}>{shown.icon} {shown.title}</h1>
               <p className="muted small">Last updated {day(shown.updated_at)}</p>
-              {html.trim() ? <div className={d.prose} dangerouslySetInnerHTML={{ __html: html }} /> : <p className="muted">This page is empty.</p>}
+              {html.trim() ? <div ref={proseRef} className={d.prose} dangerouslySetInnerHTML={{ __html: html }} /> : <p className="muted">This page is empty.</p>}
             </article>
           </>
         )}

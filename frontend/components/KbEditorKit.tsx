@@ -3,6 +3,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import { ago, select } from '@/components/DocsUi';
 import d from '@/styles/docs.module.css';
+import { attachMediaClicks, hydrateKbMedia, useKbMediaTools } from '@/components/KbMedia';   // kb-media
 
 // Editor extras for knowledge base pages (migration 8472):
 //   pictures (upload, paste, drag and drop), saved drafts, the "/" menu and Confluence-style blocks
@@ -40,6 +41,7 @@ async function signedLink(path: string): Promise<string> {
 // Fills in the picture links inside a page (only for pictures that have none yet)
 export async function hydrateKbImages(root: HTMLElement | null) {
   if (!root) return;
+  hydrateKbMedia(root);   // kb-media: picture sizes, file cards, videos
   const images = Array.from(root.querySelectorAll<HTMLImageElement>('img[data-kb-image]')).filter((img) => !img.getAttribute('src'));
   await Promise.all(images.map(async (img) => {
     try {
@@ -115,7 +117,8 @@ export function useKbView(ref: RefObject<HTMLElement | null>, html: string | nul
       }
     };
     root.addEventListener('click', onClick);
-    return () => root.removeEventListener('click', onClick);
+    const offMedia = attachMediaClicks(root);   // kb-media: lightbox, file preview and download
+    return () => { root.removeEventListener('click', onClick); offMedia(); };
   }, [ref, html]);
 }
 
@@ -128,7 +131,7 @@ const panel = (kind: string) => html(`<div data-kb-panel="${kind}"><p>Write here
 const status = (colour: string, label: string) => html(`<span data-kb-status="${colour}">${label}</span>&nbsp;`);
 const TABLE = '<table><thead><tr><th>Heading</th><th>Heading</th><th>Heading</th></tr></thead><tbody><tr><td><br></td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td></tr></tbody></table><p><br></p>';
 
-type Action = 'image' | 'page-link' | (() => void);
+type Action = 'image' | 'page-link' | 'file' | 'video' | 'video-link' | (() => void);   // kb-media: file, video, video-link
 type Command = { id: string; label: string; hint: string; words: string; run: Action };
 
 const COMMANDS: Command[] = [
@@ -142,6 +145,10 @@ const COMMANDS: Command[] = [
   { id: 'hr', label: 'Divider', hint: 'A line across the page', words: 'divider line rule hr', run: () => html('<hr><p><br></p>') },
   { id: 'quote', label: 'Quote', hint: 'Quoted words', words: 'quote blockquote', run: () => block('blockquote') },
   { id: 'image', label: 'Picture', hint: 'Upload a picture (up to 10 MB)', words: 'image picture photo upload', run: 'image' },
+  // kb-media
+  { id: 'file', label: 'File', hint: 'Attach a PDF, Office, CSV, text or ZIP file (up to 25 MB)', words: 'file attachment attach pdf upload document', run: 'file' },
+  { id: 'video', label: 'Video', hint: 'Upload an MP4 or WebM video (up to 100 MB)', words: 'video movie upload mp4', run: 'video' },
+  { id: 'video-link', label: 'Embed video link', hint: 'YouTube, Vimeo or Loom', words: 'video embed youtube vimeo loom link', run: 'video-link' },
   { id: 'info', label: 'Info panel', hint: 'Blue box for useful facts', words: 'info panel callout', run: () => panel('info') },
   { id: 'note', label: 'Note panel', hint: 'Purple box for side notes', words: 'note panel callout', run: () => panel('note') },
   { id: 'warning', label: 'Warning panel', hint: 'Amber box for things to watch', words: 'warning caution panel callout', run: () => panel('warning') },
@@ -192,9 +199,14 @@ export function useEditorKit(box: RefObject<HTMLDivElement | null>, changed: () 
     if (saved.current && sel) { sel.removeAllRanges(); sel.addRange(saved.current); }
   };
 
+  // kb-media: picture tools, files and videos
+  const media = useKbMediaTools(box, changed, { putRange: () => putRange(), keepRange: () => keepRange(), uploadImage: (f) => uploadKbImage(f), hydrate: () => { hydrateKbImages(box.current); } });
+
   const insertFiles = useCallback(async (files: File[]) => {
     const pictures = files.filter((f) => f.type.startsWith('image/'));
-    if (pictures.length === 0) return false;
+    const others = files.filter((f) => !f.type.startsWith('image/'));   // kb-media
+    if (others.length) await media.insertFiles(others);
+    if (pictures.length === 0) return others.length > 0;
     setError('');
     for (const file of pictures) {
       try {
@@ -211,7 +223,7 @@ export function useEditorKit(box: RefObject<HTMLDivElement | null>, changed: () 
     await hydrateKbImages(box.current);
     changed();
     return true;
-  }, [box, changed]);
+  }, [box, changed, media.insertFiles]);
 
   const choose = (command: Command) => {
     const state = slash;
@@ -231,6 +243,9 @@ export function useEditorKit(box: RefObject<HTMLDivElement | null>, changed: () 
     keepRange();
     if (command.run === 'image') fileInput.current?.click();
     else if (command.run === 'page-link') setPicking(true);
+    else if (command.run === 'file') media.pickFile();   // kb-media
+    else if (command.run === 'video') media.pickVideo();
+    else if (command.run === 'video-link') media.embedVideo();
     else { command.run(); changed(); }
   };
 
@@ -263,6 +278,7 @@ export function useEditorKit(box: RefObject<HTMLDivElement | null>, changed: () 
       <input ref={fileInput} type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden
         onChange={(e) => { const files = Array.from(e.target.files || []); e.target.value = ''; insertFiles(files); }} />
       {(busy || error) && <p className={error ? d.flag : 'muted'} role="status" style={{ margin: '6px 0' }}>{error || busy}</p>}
+      {media.overlays}
       {slash && (
         <div className={d.slashMenu} style={{ left: slash.x, top: slash.y }} role="listbox" id={listId} aria-label="Insert a block">
           {matches.length === 0 ? <p className="muted" style={{ margin: 8 }}>Nothing matches “{slash.query}”</p> : matches.map((c, i) => (
@@ -292,6 +308,7 @@ export function useEditorKit(box: RefObject<HTMLDivElement | null>, changed: () 
     insertFiles,
     pickImage: () => { keepRange(); fileInput.current?.click(); },
     linkPage: () => { keepRange(); setPicking(true); },
+    pickFile: media.pickFile, pickVideo: media.pickVideo, embedVideo: media.embedVideo,   // kb-media
     menuOpen: !!slash,
     activeId: slash && matches[active] ? `${listId}-${matches[active].id}` : undefined,
     overlays

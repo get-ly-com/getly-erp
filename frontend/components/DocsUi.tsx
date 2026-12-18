@@ -4,6 +4,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import d from '@/styles/docs.module.css';
 import { cleanEmbedNode } from '@/components/KbEmbeds';
+import { kbMediaAttrs, kbMediaContent } from '@/components/KbMediaClean';   // kb-media
 
 // Shared by the Documents pages: a few extra icons, the words for each status, file helpers,
 // the upload flow and a small HTML cleaner for knowledge base pages.
@@ -185,7 +186,8 @@ export const DOC_COLUMNS = 'id,name,workspace_id,folder_id,mime_type,size_bytes,
 // ---------- Knowledge base HTML ----------
 
 const ALLOWED = new Set(['P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'A', 'CODE', 'PRE', 'HR',
-  'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'DIV', 'SPAN', 'IMG', 'DETAILS', 'SUMMARY', 'TIME']);
+  'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'DIV', 'SPAN', 'IMG', 'DETAILS', 'SUMMARY', 'TIME',
+  'FIGURE', 'FIGCAPTION']);   // kb-media: picture with caption
 const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'FORM', 'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'SVG', 'MATH', 'LINK', 'META', 'TEMPLATE']);
 
 // ---- kb editor blocks (8472): the only data attributes a page may keep, each checked against a fixed shape ----
@@ -228,13 +230,14 @@ export function cleanHtml(html: string): string {
         return;
       }
       const href = child.tagName === 'A' ? (child.getAttribute('href') || '').trim() : '';
-      const keep = kbBlockAttrs(child);
+      const keep = { ...kbBlockAttrs(child), ...kbMediaAttrs(child) };   // kb-media
       Array.from(child.attributes).forEach((attr) => child.removeAttribute(attr.name));
       if (child.tagName === 'IMG' && !keep['data-kb-image']) {
         child.remove();
         return;
       }
       Object.entries(keep).forEach(([name, value]) => child.setAttribute(name, value));
+      kbMediaContent(child, keep);   // kb-media
       if (child.tagName === 'A' && keep['data-kb-page']) {
         child.setAttribute('href', `/dashboard/docs/knowledge?page=${keep['data-kb-page']}`);
       } else if (child.tagName === 'A') {
