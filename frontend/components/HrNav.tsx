@@ -5,6 +5,7 @@ import navStyles from '@/styles/hr.module.css';
 export const SECTIONS = [
   { name: 'People', path: '/dashboard/hr' },
   { name: 'Org chart', path: '/dashboard/hr/org-chart' },
+  { name: 'Reorg planning', path: '/dashboard/hr/reorg' },
   { name: 'Leave', path: '/dashboard/hr/leave' },
   { name: 'Leave policies', path: '/dashboard/hr/leave-policies' },
   { name: 'Team calendar', path: '/dashboard/hr/calendar' },
