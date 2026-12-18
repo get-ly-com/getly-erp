@@ -161,6 +161,7 @@ function CampaignApp() {
         {editable && <button onClick={() => save()} disabled={busy || !dirty}>{dirty ? 'Save' : 'Saved'}</button>}
         {editable && <button onClick={sendTest} disabled={busy || blocked} title={blocked ? 'Email can’t be sent from here yet' : `Sends a copy to ${detail.me || 'you'}`}>Send a test</button>}
         {editable && <button className="primary" onClick={() => setScheduling(true)} disabled={busy}>{status === 'scheduled' ? 'Change time' : 'Schedule or send'}</button>}
+        {editable && status === 'draft' && <ApprovalAsk id={c.id} dirty={dirty} />}
       </PageHead>
       <p className="sr-only" role="status" aria-live="polite">{st.label}</p>
 
@@ -484,4 +485,22 @@ function ScheduleModal({ detail, form, dirty, save, ab, onClose, onDone }: {
       </form>
     </Modal>
   );
+}
+
+// Approval before send (8610): shows only when the company turned approval on.
+function ApprovalAsk({ id, dirty }: { id: string; dirty: boolean }) {
+  const [state, setState] = useState<{ enabled: boolean; status: string | null; note: string | null } | null>(null);
+  const load = useCallback(async () => {
+    try { setState(await rpc('marketing', 'approval_state', { p_kind: 'email', p_id: id })); } catch { setState(null); }
+  }, [id]);
+  useEffect(() => { load(); }, [load, dirty]);
+  if (!state?.enabled) return null;
+  if (state.status === 'approved') return <span className="badge paid">Approved</span>;
+  if (state.status === 'pending') return <Link href="/dashboard/marketing/approvals" className="badge pending">Waiting for approval</Link>;
+  const ask = async () => {
+    if (dirty) { toast.error('Save your changes first'); return; }
+    try { await rpc('marketing', 'approval_submit', { p_kind: 'email', p_id: id }); toast.success('Sent for approval'); await load(); }
+    catch (err: any) { toast.error('Couldn’t send it for approval', { detail: err.message }); }
+  };
+  return <button onClick={ask} title={state.status === 'rejected' && state.note ? `Rejected: ${state.note}` : undefined}>{state.status === 'rejected' ? 'Ask for approval again' : 'Send for approval'}</button>;
 }
