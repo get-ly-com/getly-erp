@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useEffect, useState } from 'react';
+import { DragEvent, FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
@@ -93,6 +93,14 @@ function ProjectApp() {
   const words = search.trim().toLowerCase();
   const shownTasks = tasks.filter(tests[filter]).filter((task: any) => !words || `${task.title} ${task.description || ''}`.toLowerCase().includes(words));
   const clearFilters = () => { setFilter('all'); setSearch(''); };
+  // Open tasks waiting on unfinished tasks, worked out from all tasks so filters don't hide a blocker.
+  const taskById = new Map<string, any>(tasks.map((task: any) => [task.id, task]));
+  const waitingOn = new Map<string, string[]>();
+  for (const task of tasks) {
+    if (task.is_done) continue;
+    const open = (task.blocked_by || []).map((b: string) => taskById.get(b)).filter((b: any) => b && !b.is_done).map((b: any) => b.title);
+    if (open.length) waitingOn.set(task.id, open);
+  }
   const stageParts = perStage.filter((row: any) => row.count).map((row: any, index: number, all: any[]) => ({
     label: `${row.stage.name} ${row.count}`, amount: row.count,
     tone: (row.stage.is_done || row.stage.id === sortedStages[sortedStages.length - 1]?.id ? 'good' : index === 0 && all.length > 1 ? 'neutral' : 'accent') as Tone
@@ -219,7 +227,7 @@ function ProjectApp() {
       ) : view === 'timeline' ? (
         <ProjectTimeline stages={sortedStages} tasks={shownTasks} milestones={detail.milestones || []} editable={!!editable} names={names} onOpen={setOpenTask} onChanged={load} />
       ) : (
-        <Board stages={sortedStages} tasks={shownTasks} projectId={project.id} editable={!!editable} names={names} list={view === 'list'} onChanged={load} onOpen={setOpenTask} />
+        <Board stages={sortedStages} tasks={shownTasks} projectId={project.id} editable={!!editable} names={names} list={view === 'list'} onChanged={load} onOpen={setOpenTask} waitingOn={waitingOn} filtered={shownTasks.length !== tasks.length} />
       )}
 
       {editing && <ProjectForm project={project} onClose={() => setEditing(false)} onSaved={load} />}
@@ -233,12 +241,13 @@ type View = 'board' | 'list' | 'timeline' | 'billing';
 const VIEWS: View[] = ['board', 'list', 'timeline', 'billing'];
 type TaskFilter = 'all' | 'open' | 'late' | 'mine';
 
-function TaskMeta({ task, names }: { task: any; names: Map<string, string> }) {
+function TaskMeta({ task, names, waiting }: { task: any; names: Map<string, string>; waiting?: string[] }) {
   const now = today();
   const late = !task.is_done && task.due_date && task.due_date < now;
   const checklist: any[] = task.checklist || [];
   return (
     <>
+      {waiting && waiting.length > 0 && <span className={s.late} title={`Waiting on: ${waiting.join(', ')}`}>Blocked · waits on {waiting.length}</span>}
       <PriorityFlag priority={task.priority} />
       {task.due_date && <span className={late ? s.late : ''}><Icon name="scheduler" size={12} />{late ? 'Late · ' : ''}{formatDate(task.due_date)}</span>}
       {(task.estimated_hours || task.logged_hours) ? <span><Icon name="clock" size={12} />{Number(task.logged_hours || 0)}/{Number(task.estimated_hours || 0)} h</span> : null}
@@ -249,17 +258,19 @@ function TaskMeta({ task, names }: { task: any; names: Map<string, string> }) {
   );
 }
 
-function Board({ stages, tasks, projectId, editable, names, list, onChanged, onOpen }: {
+function Board({ stages, tasks, projectId, editable, names, list, onChanged, onOpen, waitingOn, filtered }: {
   stages: any[]; tasks: any[]; projectId: string; editable: boolean; names: Map<string, string>; list: boolean;
-  onChanged: () => Promise<void>; onOpen: (id: string) => void;
+  onChanged: () => Promise<void>; onOpen: (id: string) => void; waitingOn: Map<string, string[]>; filtered: boolean;
 }) {
   const { busy, run } = useSubmit();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [adding, setAdding] = useState<string | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dropAt, setDropAt] = useState<{ stageId: string; index: number } | null>(null);
 
-  const move = (task: any, stageId: string) => run(async () => {
+  const move = (task: any, stageId: string, index = 0) => run(async () => {
     try {
-      await api.post(`/api/projects/tasks/${task.id}/move`, { stage_id: stageId, index: 0 });
+      await api.post(`/api/projects/tasks/${task.id}/move`, { stage_id: stageId, index });
       await onChanged();
       const stage = stages.find((row) => row.id === stageId);
       toast.success(stage?.is_done ? 'Task done' : 'Task moved', { detail: `${task.title} → ${stage?.name}` });
@@ -314,7 +325,7 @@ function Board({ stages, tasks, projectId, editable, names, list, onChanged, onO
                 <div key={task.id} className={s.row} onClick={(e) => { if (!(e.target as HTMLElement).closest('select')) onOpen(task.id); }}>
                   <div style={{ display: 'grid', gap: 4, minWidth: 0 }}>
                     <button type="button" className={s.rowTitle} onClick={(e) => { e.stopPropagation(); onOpen(task.id); }}>{task.title}</button>
-                    <div className={s.cardMeta}><TaskMeta task={task} names={names} /></div>
+                    <div className={s.cardMeta}><TaskMeta task={task} names={names} waiting={waitingOn.get(task.id)} /></div>
                   </div>
                   <div className={s.cardFoot}>{stageSelect(task)}</div>
                 </div>
@@ -327,23 +338,54 @@ function Board({ stages, tasks, projectId, editable, names, list, onChanged, onO
     );
   }
 
+  const endDrag = () => { setDragId(null); setDropAt(null); };
+  const drop = (stageId: string, index: number) => {
+    const task = tasks.find((row) => row.id === dragId);
+    endDrag();
+    if (!task) return;
+    // The server counts the slot after taking the card out, so a same-column move down shifts by one.
+    const items = tasks.filter((row) => row.stage_id === stageId).sort((a, b) => a.position - b.position);
+    const from = items.findIndex((row) => row.id === task.id);
+    // With a filter on, hidden tasks make slot numbers unreliable, so drop at the top.
+    const target = filtered ? 0 : from >= 0 && from < index ? index - 1 : index;
+    if (from === target && task.stage_id === stageId) return;
+    move(task, stageId, target);
+  };
+  const lineStyle = { boxShadow: '0 -3px 0 0 var(--accent, #2563eb)' };
+
   return (
     <div className={s.board}>
       {stages.map((stage, index) => {
         const items = tasks.filter((task) => task.stage_id === stage.id).sort((a, b) => a.position - b.position);
+        const columnDrop = editable && dragId ? {
+          onDragOver: (e: DragEvent) => { e.preventDefault(); if (dropAt?.stageId !== stage.id) setDropAt({ stageId: stage.id, index: items.length }); },
+          onDrop: (e: DragEvent) => { e.preventDefault(); drop(stage.id, dropAt?.stageId === stage.id ? dropAt.index : items.length); }
+        } : {};
         return (
-          <section key={stage.id} className={s.column} style={{ ['--tone' as any]: stageTone(stage, index, stages.length) }} aria-label={stage.name}>
+          <section key={stage.id} className={s.column} {...columnDrop}
+            style={{ ['--tone' as any]: stageTone(stage, index, stages.length), ...(dragId && dropAt?.stageId === stage.id ? { outline: '2px dashed var(--accent, #2563eb)', outlineOffset: -2 } : {}) }} aria-label={stage.name}>
             <div className={s.columnHead}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className={s.stagePill}>{stage.name}</span><span className={s.count}>{items.length}</span></span>
               {editable && <button type="button" className={s.iconButton} aria-label={`Add task to ${stage.name}`} onClick={() => setAdding(stage.id)}><Icon name="plus" size={16} /></button>}
             </div>
             {items.length === 0 && adding !== stage.id && <div className={s.empty}>{editable ? 'Nothing here yet. Use “Add task” below.' : 'Nothing here yet'}</div>}
-            {items.map((task) => {
+            {items.map((task, at) => {
               const late = !task.is_done && task.due_date && task.due_date < today();
+              const lineHere = dragId && dragId !== task.id && dropAt?.stageId === stage.id && dropAt.index === at;
               return (
-                <article key={task.id} className={`${s.card} ${late ? s.isLate : ''} ${task.is_done ? s.isDone : ''}`}>
+                <article key={task.id} className={`${s.card} ${late ? s.isLate : ''} ${task.is_done ? s.isDone : ''}`}
+                  draggable={editable && !busy}
+                  onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', task.id); setDragId(task.id); }}
+                  onDragEnd={endDrag}
+                  onDragOver={editable && dragId ? (e) => {
+                    e.preventDefault(); e.stopPropagation();
+                    const box = e.currentTarget.getBoundingClientRect();
+                    const index = e.clientY > box.top + box.height / 2 ? at + 1 : at;
+                    if (dropAt?.stageId !== stage.id || dropAt.index !== index) setDropAt({ stageId: stage.id, index });
+                  } : undefined}
+                  style={{ cursor: editable ? 'grab' : undefined, opacity: dragId === task.id ? 0.4 : undefined, ...(lineHere ? lineStyle : {}) }}>
                   <button type="button" className={s.cardTitle} onClick={() => onOpen(task.id)}>{task.title}</button>
-                  <div className={s.cardMeta}><TaskMeta task={task} names={names} /></div>
+                  <div className={s.cardMeta}><TaskMeta task={task} names={names} waiting={waitingOn.get(task.id)} /></div>
                   {editable && <div className={s.cardFoot}><span className={s.count} style={{ fontSize: 'var(--text-xs)' }}>Move to</span>{stageSelect(task)}</div>}
                 </article>
               );
