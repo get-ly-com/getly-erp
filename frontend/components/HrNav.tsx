@@ -20,6 +20,7 @@ export const SECTIONS = [
   { name: 'Staff surveys', path: '/dashboard/hr/surveys' },
   { name: 'Guarding', path: '/dashboard/hr/security' },
   { name: 'Expenses', path: '/dashboard/hr/expenses' },
+  { name: 'Benefits', path: '/dashboard/hr/benefits' },
   { name: 'Benefits checks', path: '/dashboard/hr/benefits-checks' },
   { name: 'Help me choose a benefit', path: '/dashboard/hr/benefits-advisor' },
   { name: 'Payroll', path: '/dashboard/hr/payroll' },
