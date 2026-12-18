@@ -16,6 +16,11 @@ export type WhoCan = {
   people: { user_id: string; email: string | null; base_role: string; allowed: boolean; why: string; sources: string[]; scopes: string[] }[];
 };
 
+export type CountryRules = {
+  countries: string[]; mode: 'audit' | 'enforce'; scope: 'all' | 'finance'; my_country?: string | null;
+  events?: { day: string; email: string | null; country: string; outcome: 'blocked' | 'would_block'; hits: number }[];
+};
+
 export const accessApi = {
   overview: () => call('access_overview'),
   me: () => call('access_me'),
@@ -39,6 +44,10 @@ export const accessApi = {
   revokeDelegation: (id: string) => call('access_revoke_delegation', { p_id: id }),
   breakGlass: (reason: string, minutes: number) => call('access_break_glass', { p_reason: reason, p_minutes: minutes }),
   closeBreakGlass: (id: string) => call('access_close_break_glass', { p_id: id }),
+  // Country rules (8620): audit first, owner only, never blocks the owner
+  countryRules: () => call<CountryRules>('access_country_rules'),
+  saveCountryRules: (countries: string[], mode: 'audit' | 'enforce', scope: 'all' | 'finance') =>
+    call<CountryRules>('access_country_save', { p_countries: countries, p_mode: mode, p_scope: scope }),
   advisor: () => call<any[]>('access_advisor'),
   // AI draft from a server route (falls back to the built-in keyword draft there); checked against the real permission list
   suggest: async (title: string): Promise<RoleDraft & { ai?: boolean }> => {
