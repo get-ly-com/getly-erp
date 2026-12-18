@@ -61,6 +61,7 @@ export const SECTIONS = [
   { name: 'Opportunities', path: '/dashboard/hr/opportunities' },
   { name: 'Internal moves', path: '/dashboard/hr/moves' },
   { name: 'Job history', path: '/dashboard/hr/job-history' },
+  { name: 'Pay rounds', path: '/dashboard/hr/pay-rounds' },
   { name: 'Roles and job descriptions', path: '/dashboard/hr/roles' },
   { name: 'Positions', path: '/dashboard/hr/positions' },
   { name: 'Exit interviews', path: '/dashboard/hr/exit-interviews' },
