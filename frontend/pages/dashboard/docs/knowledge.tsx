@@ -1,7 +1,7 @@
 import type React from 'react';
 import { useRouter } from 'next/router';
 import ErrorNotice from '@/components/ErrorNotice';
-import { FormEvent, Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import DocsEditor, { EditorHandle } from '@/components/DocsEditor';
 import { RoleChecks } from '@/components/DocsForms';
@@ -11,6 +11,7 @@ import Drawer from '@/components/Drawer';
 import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePicker, Template, TemplatePicker, UpdatesDrawer, saveAsTemplate, useInboxCount } from '@/components/KbCollab';
 import EmptyState from '@/components/EmptyState';
 import { ExportMenu, PageTasks } from '@/components/KbExtras';
+import { DraftOffer, useKbDraft, useKbView } from '@/components/KbEditorKit';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -128,6 +129,10 @@ function KnowledgeApp() {
     setMode('view');
     router.push(id ? { pathname: '/dashboard/docs/knowledge', query: { page: id } } : '/dashboard/docs/knowledge', undefined, { shallow: true });
   };
+
+  // kb editor kit (8472): pictures, contents list and page links in the reading view
+  const proseRef = useRef<HTMLDivElement>(null);
+  useKbView(proseRef, mode === 'view' ? body : null, (id) => go(id));
 
   const children = useMemo(() => {
     const map = new Map<string | null, Page[]>();
@@ -421,7 +426,7 @@ function KnowledgeApp() {
                 </div>
               )}
               {body === null ? <SkeletonText lines={6} /> : body.trim() ? (
-                <div className={d.prose} onMouseUp={() => {
+                <div ref={proseRef} className={d.prose} onMouseUp={() => {
                   const text = (window.getSelection()?.toString() || '').trim();
                   if (text.length >= 3) setQuote(text.slice(0, 500));
                 }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
@@ -498,6 +503,18 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
 
+  // Saved drafts (8472)
+  const live = useRef({ title, icon });
+  live.current = { title, icon };
+  const draft = useKbDraft(page?.id || 'new', page?.version ?? null, { title: page?.title || '', icon: page?.icon || startIcon || '', body_html: body || '' },
+    useCallback(() => ({ ...live.current, body_html: editor.current?.html() || '' }), []));
+  useEffect(() => { draft.changed(); }, [title, icon]);
+  const cancel = async () => {
+    if (draft.isDirty() && !window.confirm('Discard your changes to this page?')) return;
+    await draft.clear();
+    onCancel();
+  };
+
   // A page cannot go inside itself or anything under it
   const blocked = useMemo(() => {
     const out = new Set<string>();
@@ -518,6 +535,7 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
         if (page) data.version = page.version;
         const saved = await rpc<{ id: string }>('docs', 'kb_save', { p_page: page?.id || null, p_data: data });
         toast.success(page ? 'Page saved' : 'Page published', { detail: title });
+        await draft.clear();
         await onSaved(saved.id);
       } catch (err: any) {
         setError(err.message);
@@ -527,11 +545,19 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
 
   return (
     <form className={`card stack ${d.article}`} onSubmit={submit}>
+      {draft.offer && (
+        <DraftOffer when={draft.offer.updated_at}
+          onRestore={() => {
+            const o = draft.offer!;
+            setTitle(o.title); setIcon(o.icon); editor.current?.setHtml(o.body_html); draft.dismissOffer();
+          }}
+          onDiscard={() => { draft.clear(); }} />
+      )}
       <div className={d.titleRow}>
         <label className={d.iconField}>Icon<input value={icon} onChange={(e) => setIcon(e.target.value)} maxLength={16} placeholder="Optional" /></label>
         <label style={{ flex: 1 }}>Title<input required autoFocus={!page} maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Returns and refunds policy" /></label>
       </div>
-      <DocsEditor ref={editor} initial={body || ''} label="Page text" />
+      <DocsEditor ref={editor} initial={body || ''} label="Page text" onChange={draft.changed} />
       <details className={d.more}>
         <summary>Where it lives and who can read it</summary>
         <div className="stack" style={{ marginTop: 12 }}>
@@ -547,7 +573,8 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
       <ErrorNotice message={error} />
       <div className="form-actions">
         <button disabled={busy} aria-busy={busy} className="primary">{busy ? 'Saving…' : page ? 'Save page' : 'Publish page'}</button>
-        <button type="button" onClick={onCancel}>Cancel</button>
+        <button type="button" onClick={cancel}>Cancel</button>
+        {draft.status && <span className="muted" role="status" style={{ alignSelf: 'center', fontSize: 12 }}>{draft.status}</span>}
       </div>
     </form>
   );

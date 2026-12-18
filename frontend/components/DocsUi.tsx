@@ -184,8 +184,29 @@ export const DOC_COLUMNS = 'id,name,workspace_id,folder_id,mime_type,size_bytes,
 // ---------- Knowledge base HTML ----------
 
 const ALLOWED = new Set(['P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'A', 'CODE', 'PRE', 'HR',
-  'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'DIV', 'SPAN']);
+  'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'DIV', 'SPAN', 'IMG', 'DETAILS', 'SUMMARY', 'TIME']);
 const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'FORM', 'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'SVG', 'MATH', 'LINK', 'META', 'TEMPLATE']);
+
+// ---- kb editor blocks (8472): the only data attributes a page may keep, each checked against a fixed shape ----
+const KB_UUID = /^[0-9a-f-]{36}$/;
+const KB_IMAGE = /^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(png|jpe?g|gif|webp)$/;
+const KB_PANELS = ['info', 'note', 'warning', 'success'];
+const KB_STATUS = ['grey', 'blue', 'green', 'yellow', 'red', 'purple'];
+function kbBlockAttrs(el: Element): Record<string, string> {
+  const out: Record<string, string> = {};
+  const get = (name: string) => (el.getAttribute(name) || '').trim();
+  if (el.tagName === 'IMG' && KB_IMAGE.test(get('data-kb-image'))) {
+    out['data-kb-image'] = get('data-kb-image');
+    out.alt = get('alt').slice(0, 200);
+  }
+  if (el.tagName === 'DIV' && KB_PANELS.includes(get('data-kb-panel'))) out['data-kb-panel'] = get('data-kb-panel');
+  if (el.tagName === 'DIV' && get('data-kb-toc') === '1') out['data-kb-toc'] = '1';
+  if (el.tagName === 'SPAN' && KB_STATUS.includes(get('data-kb-status'))) out['data-kb-status'] = get('data-kb-status');
+  if (el.tagName === 'A' && KB_UUID.test(get('data-kb-page'))) out['data-kb-page'] = get('data-kb-page');
+  if (el.tagName === 'TIME' && /^\d{4}-\d{2}-\d{2}$/.test(get('datetime'))) out.datetime = get('datetime');
+  return out;
+}
+// ---- end kb editor blocks ----
 
 // Keeps simple formatting only. Every attribute goes except a safe link address, so a page
 // written by one person can never run code in another person's browser.
@@ -204,8 +225,16 @@ export function cleanHtml(html: string): string {
         return;
       }
       const href = child.tagName === 'A' ? (child.getAttribute('href') || '').trim() : '';
+      const keep = kbBlockAttrs(child);
       Array.from(child.attributes).forEach((attr) => child.removeAttribute(attr.name));
-      if (child.tagName === 'A') {
+      if (child.tagName === 'IMG' && !keep['data-kb-image']) {
+        child.remove();
+        return;
+      }
+      Object.entries(keep).forEach(([name, value]) => child.setAttribute(name, value));
+      if (child.tagName === 'A' && keep['data-kb-page']) {
+        child.setAttribute('href', `/dashboard/docs/knowledge?page=${keep['data-kb-page']}`);
+      } else if (child.tagName === 'A') {
         if (/^(https?:|mailto:|\/(?!\/)|#)/i.test(href)) {
           child.setAttribute('href', href);
           child.setAttribute('target', '_blank');
