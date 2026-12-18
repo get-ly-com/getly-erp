@@ -25,6 +25,11 @@ export const LINK_ENV: Record<LinkProvider, string[]> = {
 
 const GOOGLE_SCOPES = 'openid email profile https://www.googleapis.com/auth/gmail.send';
 const MS_SCOPES = 'offline_access openid email profile User.Read Mail.Send';
+// mode "read": also read mail, for email logging (crmEmailSync) and reply detection (crmReplies)
+const GOOGLE_READ = ' https://www.googleapis.com/auth/gmail.readonly';
+const MS_READ = ' Mail.Read';
+const googleScopes = (mode?: string) => GOOGLE_SCOPES + (mode === 'read' ? GOOGLE_READ : '');
+const msScopes = (mode?: string) => MS_SCOPES + (mode === 'read' ? MS_READ : '');
 const SLACK_SCOPES = 'chat:write,channels:read,groups:read';
 const msTenant = () => process.env.MICROSOFT_TENANT || 'common';
 
@@ -38,14 +43,14 @@ function requireKeys(p: LinkProvider) {
 export function linkAuthorizeUrl(p: LinkProvider, state: string, origin: string, mode?: string) {
   requireKeys(p);
   const redirect = encodeURIComponent(linkRedirect(origin));
-  const s = encodeURIComponent(`${p}${mode === 'person' ? '-person' : ''}.${state}`);
+  const s = encodeURIComponent(`${p}${mode === 'person' || mode === 'read' ? `-${mode}` : ''}.${state}`);
   if (p === 'gmail') {
     return `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(process.env.GOOGLE_CLIENT_ID!)}&redirect_uri=${redirect}`
-      + `&response_type=code&scope=${encodeURIComponent(GOOGLE_SCOPES)}&access_type=offline&prompt=consent&include_granted_scopes=true&state=${s}`;
+      + `&response_type=code&scope=${encodeURIComponent(googleScopes(mode))}&access_type=offline&prompt=consent&include_granted_scopes=true&state=${s}`;
   }
   if (p === 'outlook') {
     return `https://login.microsoftonline.com/${msTenant()}/oauth2/v2.0/authorize?client_id=${encodeURIComponent(process.env.MICROSOFT_CLIENT_ID!)}`
-      + `&redirect_uri=${redirect}&response_type=code&response_mode=query&scope=${encodeURIComponent(MS_SCOPES)}&state=${s}`;
+      + `&redirect_uri=${redirect}&response_type=code&response_mode=query&scope=${encodeURIComponent(msScopes(mode))}&state=${s}`;
   }
   const scope = mode === 'person' ? `user_scope=${encodeURIComponent('identity.basic')}` : `scope=${encodeURIComponent(SLACK_SCOPES)}`;
   return `https://slack.com/oauth/v2/authorize?client_id=${encodeURIComponent(process.env.SLACK_CLIENT_ID!)}&${scope}&redirect_uri=${redirect}&state=${s}`;
@@ -78,7 +83,7 @@ export async function linkExchange(p: LinkProvider, code: string, origin: string
   if (p === 'outlook') {
     const t = await json(await fetch(`https://login.microsoftonline.com/${msTenant()}/oauth2/v2.0/token`, {
       method: 'POST', headers: formHeaders,
-      body: form({ code, client_id: process.env.MICROSOFT_CLIENT_ID!, client_secret: process.env.MICROSOFT_CLIENT_SECRET!, redirect_uri, grant_type: 'authorization_code', scope: MS_SCOPES })
+      body: form({ code, client_id: process.env.MICROSOFT_CLIENT_ID!, client_secret: process.env.MICROSOFT_CLIENT_SECRET!, redirect_uri, grant_type: 'authorization_code', scope: msScopes(mode) })
     }), 'Microsoft');
     const me = await json(await fetch('https://graph.microsoft.com/v1.0/me', { headers: { Authorization: `Bearer ${t.access_token}` } }), 'Microsoft');
     return { tokens: t, link: { email: me.mail || me.userPrincipalName, name: me.displayName, scopes: t.scope, expires_at: expiry(t.expires_in) } };
