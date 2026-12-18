@@ -30,7 +30,7 @@ export default function CustomerDisplay() {
     const { data, error } = await getSupabase().schema('commerce').rpc('pos_display_pair', { p_code: code.trim() });
     setBusy(false);
     if (error || !data?.channel_key) {
-      setProblem(error?.message?.includes('expired') ? 'That code has expired. Make a new one on the till' : 'That code is not right. Check the till and try again');
+      setProblem(error?.message || 'That code is not right. Check the till and try again');
       return;
     }
     setSnapshot(null);
