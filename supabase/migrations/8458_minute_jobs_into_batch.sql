@@ -10,3 +10,13 @@ with moved as (
    and not exists (select 1 from sysadmin.minute_batch b where b.jobname = j.jobname)),
 ins as (insert into sysadmin.minute_batch (jobname, command, position, enabled) select jobname, cmd, pos, true from moved returning jobname)
 select jobname, cron.unschedule(jobname) from ins;
+
+-- Part 2: every 5 minutes ~25 jobs started in the same second and slowed each other to 9-11 s
+-- (a chat request took 29 s). Jobs on */5, */10, */15, */30 now start on spread-out minutes; same frequency.
+-- Undo: cron.alter_job(jobid, schedule := '*/N * * * *') for each.
+with j as (
+  select jobid, (substring(schedule from '^\*/(\d+) '))::int n,
+         row_number() over (partition by schedule order by jobname) rn
+  from cron.job where active and schedule ~ '^\*/(5|10|15|30) \* \* \* \*$'),
+s as (select jobid, (select string_agg(m::text, ',') from generate_series(1 + (rn - 1) % (n - 1), 59, n) m) || ' * * * *' new_schedule from j)
+select cron.alter_job(jobid, schedule := new_schedule) from s;
