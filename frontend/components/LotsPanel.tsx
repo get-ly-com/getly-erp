@@ -27,6 +27,7 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
   const [using, setUsing] = useState<Lot | null>(null);
+  const [tracing, setTracing] = useState<Lot | null>(null);
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
@@ -63,7 +64,7 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
       {data && (
         <div style={{ display: 'grid', gap: 8, marginBottom: 20 }}>
           <div className="row-actions" style={{ justifyContent: 'space-between' }}>
-            <span className="muted small">{data.tracks_lots ? 'Tracked by lot. Use the soonest expiry first.' : 'Not tracked by lot. Turn it on for food, medicine or anything with a use-by date.'}</span>
+            <span className="muted small">{data.tracks_lots ? 'Tracked by lot. Sales take the soonest expiry first, and expired lots can\'t be sold.' : 'Not tracked by lot. Turn it on for food, medicine or anything with a use-by date.'}</span>
             <span className="row-actions">
               {data.tracks_lots && <button type="button" className="small" onClick={() => setAdding(true)}>Add lot</button>}
               <button type="button" className="small" disabled={busy} aria-busy={busy || undefined} onClick={toggle}>{busy ? 'Saving…' : data.tracks_lots ? 'Stop tracking' : 'Track lots'}</button>
@@ -85,7 +86,10 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
                           <span className="muted small" style={{ display: 'block' }}>in {formatDate(lot.received_on)}{lot.receipt ? ` · ${lot.receipt}` : ''}{lot.location ? ` · ${lot.location}` : ''}</span></td>
                         <td>{lot.expiry_date ? formatDate(lot.expiry_date) : '—'}<span className={`badge ${badge.tone}`} style={{ display: 'table', marginTop: 4 }}>{badge.word}</span></td>
                         <td className="num">{lot.quantity}</td>
-                        <td><button type="button" className="small" aria-label={`Take out of lot ${lot.lot_number}`} onClick={() => setUsing(lot)}>Take out</button></td>
+                        <td className="row-actions">
+                          <button type="button" className="small" aria-label={`Who got lot ${lot.lot_number}`} onClick={() => setTracing(lot)}>Who got it</button>
+                          <button type="button" className="small" aria-label={`Take out of lot ${lot.lot_number}`} onClick={() => setUsing(lot)}>Take out</button>
+                        </td>
                       </tr>
                     );
                   })}
@@ -100,6 +104,7 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
 
       {adding && <AddLot item={item} places={places} room={unassigned} onClose={() => setAdding(false)}
         onSaved={async () => { setAdding(false); await load(); toast.success('Lot added'); }} />}
+      {tracing && <LotCustomers lot={tracing} onClose={() => setTracing(null)} />}
       {using && <TakeOut lot={using} item={item} onClose={() => setUsing(null)}
         onSaved={async () => { setUsing(null); await load(); onChanged(); toast.success(`Taken out of lot ${using.lot_number}`); }} />}
     </>
@@ -185,6 +190,52 @@ function TakeOut({ lot, item, onClose, onSaved }: { lot: Lot; item: any; onClose
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
+    </Modal>
+  );
+}
+
+type LotSale = { invoice_id: string; number: string; customer: string | null; date: string; quantity: number };
+
+// Recall list: which invoices (and customers) a lot was sold on
+function LotCustomers({ lot, onClose }: { lot: Lot; onClose: () => void }) {
+  const [sales, setSales] = useState<LotSale[] | null>(null);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      setSales(await rpc('inventory', 'lot_customers', { p_lot: lot.id }));
+      setError('');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  }, [lot.id]);
+
+  useEffect(() => { load(); }, [load]);
+
+  return (
+    <Modal title={`Who got lot ${lot.lot_number}`} onClose={onClose}>
+      <p className="muted small">Every sale that took stock from this lot. Use it if you need to recall the lot.</p>
+      <ErrorNotice message={error} onRetry={load} />
+      {!sales && !error && <Skeleton height={28} />}
+      {sales && sales.length === 0 && <p className="muted small">Nothing from this lot has been sold yet.</p>}
+      {sales && sales.length > 0 && (
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th className="num">Qty</th></tr></thead>
+            <tbody>
+              {sales.map((s) => (
+                <tr key={s.invoice_id}>
+                  <td>{s.number}</td>
+                  <td>{s.customer || '—'}</td>
+                  <td>{formatDate(s.date)}</td>
+                  <td className="num">{s.quantity}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <div className="form-actions"><button type="button" onClick={onClose}>Close</button></div>
     </Modal>
   );
 }
