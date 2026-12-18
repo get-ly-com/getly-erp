@@ -7,7 +7,29 @@ import { SkeletonTable } from '@/components/Skeleton';
 import ShopNav from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
+import { canRecall, newItemIds } from '@/lib/posTabs';
 import s from '@/styles/restaurant.module.css';
+
+const SOUND_KEY = 'kitchen-sound';
+const FALLBACK_REFRESH_MS = 20000;
+
+// A short two-tone chime for a new order. Sound is an extra, so if the browser refuses it the ticket still shows.
+function playChime() {
+  try {
+    const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = 880;
+    gain.gain.value = 0.15;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.25);
+  } catch { /* no sound this time */ }
+}
 
 export default function ShopKitchen() {
   return <AppShell><KitchenApp /></AppShell>;
@@ -47,15 +69,47 @@ function KitchenApp() {
       setError('');
     } catch (err: any) { setError(err.message); }
   }, [station]);
-  // Refreshes every 5 seconds, and the timers every 30
-  useEffect(() => { load(); const t = window.setInterval(load, 5000); return () => window.clearInterval(t); }, [load]);
+  // Live: any change to a tab item refreshes the screen at once. A slower refresh is kept as a fallback.
+  useEffect(() => {
+    const channel = getSupabase().channel('kitchen-tab-items')
+      .on('postgres_changes', { event: '*', schema: 'commerce', table: 'tab_items' }, () => { load(); })
+      .subscribe();
+    return () => { getSupabase().removeChannel(channel); };
+  }, [load]);
+  useEffect(() => { load(); const t = window.setInterval(load, FALLBACK_REFRESH_MS); return () => window.clearInterval(t); }, [load]);
   useEffect(() => { const t = window.setInterval(() => setNow(Date.now()), 30000); return () => window.clearInterval(t); }, []);
+
+  // Sound: one chime per new order, switched on and off by the screen and remembered on this device
+  const [soundOn, setSoundOn] = useState(false);
+  useEffect(() => { setSoundOn(window.localStorage.getItem(SOUND_KEY) === 'on'); }, []);
+  const seenNew = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (!data) return;
+    const previous = seenNew.current;
+    seenNew.current = new Set(data.tickets.flatMap((t: any) => (t.items || []).filter((i: any) => i.status === 'new').map((i: any) => i.id)));
+    // The first load only records what is already on the screen; no chime for old orders
+    if (previous && soundOn && newItemIds(previous, data.tickets).length) playChime();
+  }, [data, soundOn]);
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    window.localStorage.setItem(SOUND_KEY, next ? 'on' : 'off');
+  };
+
+  // Undo: the last step this screen made can be taken back for 10 minutes
+  const [lastStep, setLastStep] = useState<{ ids: string[]; at: string } | null>(null);
+  const recall = async () => {
+    if (!lastStep) return;
+    try { await rpc('commerce', 'kitchen_recall', { p_items: lastStep.ids }); setLastStep(null); }
+    catch (err: any) { toast.error('That can’t be undone', { detail: err.message }); }
+    load();
+  };
 
   const bump = async (ids: string[], status: string) => {
     if (!canEdit || !ids.length) return;
     // Move it on screen at once; the next refresh confirms it
     setData((d: any) => d && ({ ...d, tickets: d.tickets.map((t: any) => ({ ...t, items: (t.items || []).map((i: any) => ids.includes(i.id) ? { ...i, status } : i).filter((i: any) => i.status !== 'served') })).filter((t: any) => t.items.length) }));
-    try { await rpc('commerce', 'kitchen_bump', { p_items: ids, p_status: status }); }
+    try { await rpc('commerce', 'kitchen_bump', { p_items: ids, p_status: status }); setLastStep({ ids, at: new Date().toISOString() }); }
     catch (err: any) { toast.error('That didn’t move', { detail: err.message }); }
     load();
   };
@@ -82,6 +136,8 @@ function KitchenApp() {
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <span className="muted" role="status" aria-live="polite">{data ? `${data.tickets.length} open ${data.tickets.length === 1 ? 'order' : 'orders'}` : 'Loading…'}</span>
             {data && late > 0 && <span className="badge overdue">{late} late, over {LATE_MINUTES} min</span>}
+            {canEdit && lastStep && canRecall(lastStep.at, now) && <button type="button" onClick={recall}>Undo last step</button>}
+            <button type="button" aria-pressed={soundOn} onClick={toggleSound}>{soundOn ? 'Sound on' : 'Sound off'}</button>
             <button type="button" onClick={fullScreen}>Full screen</button>
           </div>
         </div>

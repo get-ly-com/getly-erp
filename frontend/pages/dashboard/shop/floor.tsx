@@ -14,6 +14,7 @@ import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/restaurant.module.css';
 import TipPicker, { NO_TIP, TipValue } from '@/components/TipPicker';
 import { DEFAULT_TIP_SETTINGS, TipSettings, normaliseSettings, tipBase } from '@/lib/tips';
+import { courseOptions, heldCourses, mergeTargets, moveTargets, seatOptions, sendableNow } from '@/lib/posTabs';
 
 export default function ShopFloor() {
   return <AppShell><FloorApp /></AppShell>;
@@ -133,7 +134,7 @@ function FloorApp() {
       )}
 
       {setup && <Setup kind={setup} areas={data.areas} area={current?.id} onClose={() => setSetup(null)} onDone={(opened) => { setSetup(null); if (opened) setTab(opened); load(); }} />}
-      {tab && <TabPanel tab={tab} menu={data.menu} currency={data.currency} canEdit={canEdit} shiftOpen={data.shift_open} onChange={(t) => { setTab(t); load(); }} onClose={() => { setTab(null); load(); }} />}
+      {tab && <TabPanel tab={tab} menu={data.menu} currency={data.currency} canEdit={canEdit} shiftOpen={data.shift_open} moveTo={moveTargets(data.areas)} mergeWith={mergeTargets(data.areas, data.other_tabs, tab.id)} onChange={(t) => { setTab(t); load(); }} onClose={() => { setTab(null); load(); }} />}
     </div>
   );
 }
@@ -188,14 +189,17 @@ const billOf = (items: any[]) => {
   return { net, tax, total: cents(net + tax) };
 };
 
-function TabPanel({ tab, menu, currency, canEdit, shiftOpen, onChange, onClose }: { tab: any; menu: any[]; currency: string; canEdit: boolean; shiftOpen: boolean; onChange: (t: any) => void; onClose: () => void }) {
+function TabPanel({ tab, menu, currency, canEdit, shiftOpen, moveTo, mergeWith, onChange, onClose }: { tab: any; menu: any[]; currency: string; canEdit: boolean; shiftOpen: boolean; moveTo: { id: string; name: string }[]; mergeWith: { id: string; label: string }[]; onChange: (t: any) => void; onClose: () => void }) {
   const [search, setSearch] = useState('');
   const [note, setNote] = useState('');
   const [paying, setPaying] = useState(false);
+  const [targetTable, setTargetTable] = useState('');
+  const [targetTab, setTargetTab] = useState('');
   const { busy, run } = useSubmit();
   const open = tab.status === 'open' || tab.status === 'bill';
   const unpaid = tab.items.filter((i: any) => !i.order_id);
-  const pending = unpaid.filter((i: any) => i.kitchen_status === 'pending').length;
+  const firstCourse = sendableNow(unpaid);
+  const held = heldCourses(unpaid);
   const bill = billOf(unpaid.filter((i: any) => i.item_id));
   const list = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -220,6 +224,21 @@ function TabPanel({ tab, menu, currency, canEdit, shiftOpen, onChange, onClose }
                   <li key={i.id}>
                     <span>{i.quantity} × {i.name}{i.note && <><br /><small className="muted">{i.note}</small></>}</span>
                     <span style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                      {canEdit && open && !i.order_id && (
+                        <>
+                          <select aria-label={`Seat for ${i.name}`} value={i.seat ?? ''} disabled={busy} style={{ width: 'auto' }}
+                            onChange={(e) => act(() => rpc('commerce', 'tab_set_seat', { p_item: i.id, p_seat: e.target.value ? Number(e.target.value) : null }))}>
+                            <option value="">No seat</option>
+                            {seatOptions().map((n) => <option key={n} value={n}>Seat {n}</option>)}
+                          </select>
+                          {i.kitchen_status === 'pending' && (
+                            <select aria-label={`Course for ${i.name}`} value={i.course ?? 1} disabled={busy} style={{ width: 'auto' }}
+                              onChange={(e) => act(() => rpc('commerce', 'tab_set_course', { p_item: i.id, p_course: Number(e.target.value) }))}>
+                              {courseOptions().map((n) => <option key={n} value={n}>Course {n}</option>)}
+                            </select>
+                          )}
+                        </>
+                      )}
                       <span className={`badge ${tone}`}>{label}</span>
                       <span className={s.num}>{amount(i.quantity * i.unit_price, currency)}</span>
                       {canEdit && open && !i.order_id && <button type="button" className="small" aria-label={`Remove ${i.name}`} disabled={busy} onClick={() => act(() => rpc('commerce', 'tab_action', { p_tab: tab.id, p_action: 'void_item', p_item: i.id }))}>×</button>}
@@ -233,12 +252,39 @@ function TabPanel({ tab, menu, currency, canEdit, shiftOpen, onChange, onClose }
           {Number(tab.tips) > 0 && <p className="muted small">Tips on this bill: {amount(tab.tips, currency)}</p>}
           {canEdit && open && (
             <div className="form-actions" style={{ flexWrap: 'wrap' }}>
-              <button type="button" className="primary" disabled={busy || pending === 0} onClick={() => act(() => rpc('commerce', 'tab_action', { p_tab: tab.id, p_action: 'send' }), 'Sent to the kitchen')}>Send to kitchen{pending ? ` (${pending})` : ''}</button>
+              <button type="button" className="primary" disabled={busy || firstCourse === 0} onClick={() => act(() => rpc('commerce', 'tab_action', { p_tab: tab.id, p_action: 'send' }), 'Sent to the kitchen')}>Send to kitchen{firstCourse ? ` (${firstCourse})` : ''}</button>
+              {held.map((n) => (
+                <button key={n} type="button" disabled={busy} onClick={() => act(() => rpc('commerce', 'tab_fire_course', { p_tab: tab.id, p_course: n }), `Course ${n} sent to the kitchen`)}>Fire course {n}</button>
+              ))}
               {tab.status === 'open'
                 ? <button type="button" disabled={busy || unpaid.length === 0} onClick={() => act(() => rpc('commerce', 'tab_action', { p_tab: tab.id, p_action: 'bill' }))}>Bill requested</button>
                 : <button type="button" disabled={busy} onClick={() => act(() => rpc('commerce', 'tab_action', { p_tab: tab.id, p_action: 'reopen' }))}>Back to occupied</button>}
               <button type="button" disabled={busy || unpaid.length === 0 || !shiftOpen} title={shiftOpen ? '' : 'Open the till first'} onClick={() => setPaying(true)}>Take payment</button>
               {unpaid.length === 0 && <button type="button" disabled={busy} onClick={() => act(() => rpc('commerce', 'tab_action', { p_tab: tab.id, p_action: 'close_empty' }), 'Table is free again')}>Free the table</button>}
+            </div>
+          )}
+          {canEdit && open && (
+            <div className="form-grid" style={{ marginTop: 12 }}>
+              {tab.table_id && (
+                <label>Move this bill to a free table
+                  <span style={{ display: 'flex', gap: 6 }}>
+                    <select value={targetTable} onChange={(e) => setTargetTable(e.target.value)} disabled={busy}>
+                      <option value="">Choose a table</option>
+                      {moveTo.map((t) => <option key={t.id} value={t.id}>Table {t.name}</option>)}
+                    </select>
+                    <button type="button" disabled={busy || !targetTable} onClick={() => act(() => rpc('commerce', 'tab_move', { p_tab: tab.id, p_table: targetTable }), 'Bill moved')}>Move</button>
+                  </span>
+                </label>
+              )}
+              <label>Merge another open bill into this one
+                <span style={{ display: 'flex', gap: 6 }}>
+                  <select value={targetTab} onChange={(e) => setTargetTab(e.target.value)} disabled={busy}>
+                    <option value="">Choose a bill</option>
+                    {mergeWith.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+                  </select>
+                  <button type="button" disabled={busy || !targetTab} onClick={() => act(() => rpc('commerce', 'tab_merge', { p_from: targetTab, p_into: tab.id }), 'Bills merged')}>Merge</button>
+                </span>
+              </label>
             </div>
           )}
           {!open && <p className="notice">This bill is closed.</p>}
