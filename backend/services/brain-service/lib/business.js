@@ -9,6 +9,7 @@
 // Nothing here reads the database. Callers fetch rows (the analytics assistant as the signed-in
 // person, the Brain through brain.company_facts) and pass them in, so both show the same thing.
 
+const { guardBody, unmaskDeep } = require('./ai-guard');
 const DAY = 24 * 60 * 60 * 1000;
 
 // How long a restock usually takes. Items have no lead time of their own yet, so one figure is used.
@@ -280,8 +281,12 @@ const notSwitchedOn = () => userError('The assistant uses AI, which is off for y
 // accept) is asked once more as a plain request. Only the status and error type are ever logged.
 // key and onUsage come from the company's AI gate (./ai-gate: its own key or ErpJoy AI, metered); there is no
 // fallback to the server's key, so without the company's opt-in there is no call.
-const callClaude = async (body, { model, label = 'Assistant', timeoutMs = 60000, plain = false, key, onUsage } = {}) => {
+// guard: the company's AI guard from the gate (ai.guard); without it the guard still runs on its safe defaults.
+const callClaude = async (body, { model, label = 'Assistant', timeoutMs = 60000, plain = false, key, onUsage, guard } = {}) => {
   if (!key) throw notSwitchedOn();
+  // AI guard (8610): injection check and personal data masking before the call; logged once, not on the retry
+  const guarded = await guardBody(body, guard, { log: !plain });
+  body = guarded.body;
   const fallback = !plain && FALLBACK_MODELS.test(model);
   if (plain) {
     const { output_config, ...rest } = body;
@@ -317,12 +322,12 @@ const callClaude = async (body, { model, label = 'Assistant', timeoutMs = 60000,
     console.error(`${label} API error:`, response.status, payload?.error?.type || '');
     if (response.status === 401 || response.status === 403) throw notSwitchedOn();
     if (response.status === 429 || response.status === 529) throw userError('The assistant is busy right now. Please try again in a minute.', 503);
-    if (response.status === 400 && !plain) return callClaude(body, { model, label, timeoutMs, plain: true, key, onUsage });
+    if (response.status === 400 && !plain) return callClaude(body, { model, label, timeoutMs, plain: true, key, onUsage, guard });
     throw userError('The assistant couldn’t answer that. Please try again.', 502);
   }
   if (payload?.stop_reason === 'refusal') throw userError('The assistant can’t help with that one.', 422);
 
-  return (payload?.content || []).filter((block) => block.type === 'text').map((block) => block.text).join('\n').trim();
+  return unmaskDeep((payload?.content || []).filter((block) => block.type === 'text').map((block) => block.text).join('\n').trim(), guarded.vault);
 };
 
 module.exports = {

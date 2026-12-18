@@ -4,6 +4,7 @@ if (process.env.AI_ENABLED !== 'true') delete process.env.ANTHROPIC_API_KEY;
 const crypto = require('crypto');
 const express = require('express');
 const { svcClient } = require('./svc-client');
+const { guardBody, guardOptions, unmaskDeep } = require('./ai-guard');
 
 // Discovery agents: each agent asks Claude to search the web for REAL companies in one industry
 // that fit a tenant's ideal customer, then saves them as scored prospects in discovery.prospects
@@ -56,8 +57,13 @@ const rpc = async (name, params) => {
 };
 
 // Claude with web search; continues while the server pauses a long search turn
+// AI guard (8610): the prompt carries record content (company profile, offer, known prospects), so it is checked
+// for injection and personal data is masked before it leaves; the reply gets the real values back. Uses the
+// Discovery company's AI guard switches and logs to its AI guard screen when this service's key may (fails open).
 const searchWithClaude = async (prompt) => {
-  const messages = [{ role: 'user', content: prompt }];
+  const guard = await guardOptions(db, TENANT, 'discovery_prospects', { srv: true });
+  const guarded = await guardBody({ messages: [{ role: 'user', content: prompt }] }, guard);
+  const messages = guarded.body.messages;
   let payload;
   for (let turn = 0; turn < 5; turn++) {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
@@ -84,7 +90,7 @@ const searchWithClaude = async (prompt) => {
     messages.push({ role: 'assistant', content: payload.content });
   }
   if (payload?.stop_reason === 'refusal') throw new Error('Claude declined this search');
-  return (payload?.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
+  return unmaskDeep((payload?.content || []).filter((b) => b.type === 'text').map((b) => b.text).join(''), guarded.vault);
 };
 
 const findProspects = async (code) => {

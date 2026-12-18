@@ -10,6 +10,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import CartFollowups from '@/components/CartFollowups';
 
 export default function ShopAbandoned() {
   return <AppShell><AbandonedApp /></AppShell>;
@@ -30,7 +31,7 @@ type Data = {
 
 const STATUS: Record<Cart['status'], [string, string]> = {
   open: ['pending', 'Waiting'],
-  emailed: ['due', 'Reminder sent'],
+  emailed: ['due', 'Reminders sent'],
   recovered: ['paid', 'Recovered'],
   completed: ['delivered', 'Bought, no reminder needed'],
   expired: ['void', 'Closed']
@@ -168,8 +169,10 @@ function AbandonedApp() {
           </fieldset>
           {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save</button></div>}
         </form>
-        <p className="muted small">One reminder per cart, only to shoppers who ticked the box, never to anyone who unsubscribed from your emails. Carts close after 30 days.</p>
+        <p className="muted small">Only to shoppers who ticked the box, never to anyone who unsubscribed from your emails. Carts close after 30 days.</p>
       </section>
+
+      <CartFollowups canEdit={canEdit} firstHours={data.settings.abandoned_hours} />
     </div>
   );
 }

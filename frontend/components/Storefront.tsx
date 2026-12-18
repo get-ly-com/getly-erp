@@ -16,6 +16,7 @@ import ShopSections, { ShopSection } from '@/components/ShopSections';
 import DeliveryPromise from '@/components/DeliveryPromise';
 import { CardPayNote } from '@/components/PayMethods';
 import useSubmit from '@/lib/useSubmit';
+import ProductQuestions from '@/components/ProductQuestions';
 import { BagDrawer, Facet, FilterBar, Gallery, HeartIcon, Mini, RatingLine, Related, ReviewsBlock, StickyBuy, StoreFooter, StoreHeader, ReviewRow } from '@/components/StoreChrome';
 import { AddressInput, GrowthLayer, GrowthProvider, useGrowth as useGrowthCtx, InstagramGrid, PersonalFields, ShareBar, SwatchPicker, attachPersonal, expandTerm, logSearch, missingPersonal, readPersonal, searchRedirect, track, useExtras, useGrowthData, useRecommend } from '@/components/ShopGrowth';
 import s from '@/styles/shop.module.css';
@@ -51,7 +52,7 @@ type Rate = { id: string; name: string; price: number; free_over: number | null;
 type Quote = { zones_on: boolean; matched?: boolean; rates: Rate[] };
 type CartLine = { id: string; quantity: number };
 type Step = 'shop' | 'checkout' | 'done' | 'saved';
-type ShopReview = { id: string; item_id: string; rating: number; title: string | null; body: string | null; author: string; verified: boolean; reply: string | null; created_at: string };
+type ShopReview = { id: string; item_id: string; rating: number; title: string | null; body: string | null; author: string; verified: boolean; reply: string | null; created_at: string; helpful?: number };
 type Reviews = { summary: Record<string, { average: number; count: number }>; reviews: ShopReview[] };
 type Lines = { product: Product; quantity: number }[];
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -989,7 +990,7 @@ function VariantCard({ product, alts, href, currency, picked, lines, rating, slu
 function ProductDetail({ product, alts, slug, currency, lines, collections, products, accentStyle, wished, onWish, summary, reviewsList, onReviews, picked, onPick, onAdd, onQty }: {
   product: Product; alts: Alts | null; slug: string; currency?: string; lines: Lines; collections: Collection[]; products: Product[]; accentStyle?: CSSProperties;
   wished: boolean; onWish: () => void;
-  summary?: { average: number; count: number }; reviewsList: ShopReview[]; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
+  summary?: { average: number; count: number; stars?: Record<string, number> }; reviewsList: ShopReview[]; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
   onAdd: (id: string, quantity: number) => void; onQty: (id: string, quantity: number) => void;
 }) {
   const { base, home: allHref } = useShopBase(slug);
@@ -1088,7 +1089,9 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
           <ShareBar slug={slug} url={typeof window !== 'undefined' ? window.location.href.split('?')[0] : ''} name={product.name} />
         </div>
       </div>
-      <ReviewsBlock summary={summary} list={reviewsList} />
+      <ReviewsBlock summary={summary} list={reviewsList}
+        onHelpful={async (id, voter) => Number((await call('shop_review_helpful', { p_slug: slug, p_review: id, p_voter: voter }))?.helpful || 0)} />
+      <ProductQuestions slug={slug} itemId={product.id} name={product.name} call={call} />
       {growth?.recs?.on !== false && (
         <Related title={growth?.recs?.title || 'Often bought together'} money={(n) => amount(n, currency)}
           items={recIds.map((id) => products.find((x) => x.id === id)).filter((x): x is Product => !!x).slice(0, 4)

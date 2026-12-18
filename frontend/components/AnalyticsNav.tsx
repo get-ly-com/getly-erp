@@ -175,11 +175,14 @@ export function Ring({ percent, size = 72, stroke = 7, behind = false, label }: 
 }
 
 // Horizontal bars, one row per label, so long names stay readable. Several values make a group.
-export function HBarChart({ rows, series, format, title }: {
+export function HBarChart({ rows, series, format, title, onPick, picked }: {
   rows: Bar[];
   series: string[];
   format: (value: number) => string;
   title: string;
+  // Optional: clicking a bar (or Enter on it) filters by it; picked marks the chosen bar
+  onPick?: (label: string) => void;
+  picked?: string | null;
 }) {
   const [active, setActive] = useState<number | null>(null);
   const values = rows.flatMap((row) => row.values);
@@ -204,7 +207,7 @@ export function HBarChart({ rows, series, format, title }: {
         <span className={a.readout} aria-live="polite">
           {shown
             ? <><b>{shown.label}</b>: {shown.values.map((value, n) => `${series.length > 1 ? `${series[n]} ` : ''}${format(value)}`).join(', ')}</>
-            : 'Point at a bar, or focus the chart and use the arrow keys'}
+            : onPick ? 'Click a bar to filter the page by it' : 'Point at a bar, or focus the chart and use the arrow keys'}
         </span>
       </figcaption>
       {series.length > 1 && (
@@ -215,7 +218,10 @@ export function HBarChart({ rows, series, format, title }: {
       <svg viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0}
         aria-label={`${title || series.join(', ')}. ${rows.length} bars. Use the arrow keys to read each one.`}
         onMouseLeave={() => setActive(null)} onBlur={() => setActive(null)}
-        onKeyDown={(e) => { const n = stepKey(e, active, rows.length); if (n !== null) setActive(n); }}>
+        onKeyDown={(e) => {
+          if (onPick && active !== null && e.key === 'Enter') { e.preventDefault(); onPick(rows[active].label); return; }
+          const n = stepKey(e, active, rows.length); if (n !== null) setActive(n);
+        }}>
         {[0.25, 0.5, 0.75, 1].map((share) => (
           <line key={share} x1={x(min + span * share)} x2={x(min + span * share)} y1={0} y2={height} className={a.grid} />
         ))}
@@ -223,7 +229,8 @@ export function HBarChart({ rows, series, format, title }: {
         {rows.map((row, index) => {
           const top = index * rowHeight + 5;
           return (
-            <g key={`${row.label}-${index}`} className={active === index ? a.on : ''}>
+            <g key={`${row.label}-${index}`} className={active === index || picked === row.label ? a.on : ''}
+              opacity={picked && picked !== row.label ? 0.4 : undefined}>
               <rect className={a.column} x={0} y={top - 3} width={width} height={rowHeight - 2} rx={6} />
               <text x={labelWidth - 10} y={top + (rowHeight - 12) / 2 + 4} textAnchor="end" className={a.tick}>
                 {row.label.length > 24 ? `${row.label.slice(0, 23)}…` : row.label}
@@ -239,7 +246,8 @@ export function HBarChart({ rows, series, format, title }: {
                 <text x={Math.max(x(row.values[0]), x(0)) + 6} y={top + barHeight - 4} className={a.tick}>{format(row.values[0])}</text>
               )}
               <rect className={a.hit} x={0} y={top - 3} width={width} height={rowHeight}
-                onMouseEnter={() => setActive(index)} onClick={() => setActive(index)}>
+                style={onPick ? { cursor: 'pointer' } : undefined}
+                onMouseEnter={() => setActive(index)} onClick={() => { setActive(index); onPick?.(row.label); }}>
                 <title>{`${row.label}: ${row.values.map((value, n) => `${series[n]} ${format(value)}`).join(', ')}`}</title>
               </rect>
             </g>

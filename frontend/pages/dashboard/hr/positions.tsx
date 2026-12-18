@@ -194,6 +194,7 @@ function PositionDetail({ pos, data, canEdit, onChanged, onDeleted }: { pos: Pos
           </div>
         </div>
       )}
+      {manage && pos.state === 'vacant' && <InsideFirst pos={pos} onPick={setPerson} />}
       {pos.state === 'vacant' && canEdit && (
         <div className={g.section}>
           {pos.open_req_id ? (
@@ -229,6 +230,69 @@ function PositionDetail({ pos, data, canEdit, onChanged, onDeleted }: { pos: Pos
           {pos.state === 'frozen' && <button className="small" disabled={busy} onClick={() => act('position_save', { p_id: pos.id, p_data: formOf(pos, { status: 'active' }) }, 'Position reopened')}>Reopen</button>}
           {pos.state === 'vacant' && <button className="small" disabled={busy} onClick={() => act('position_save', { p_id: pos.id, p_data: formOf(pos, { status: 'frozen' }) }, 'Position frozen')}>Freeze</button>}
           {!pos.employee_id && <button className="small danger" disabled={busy} onClick={remove}>Delete</button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type Inside = {
+  skill_count: number;
+  posting: { id: string; closes_on: string | null; interested: number } | null;
+  matches: { employee_id: string; name: string; job_title: string | null; match: { score: number | null; why: string } }[];
+};
+
+const IN_TWO_WEEKS = () => new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+
+// Staff get first look at a vacant seat: best skill matches inside, and a posting on the Opportunities board.
+function InsideFirst({ pos, onPick }: { pos: Position; onPick: (employeeId: string) => void }) {
+  const [info, setInfo] = useState<Inside | null>(null);
+  const [error, setError] = useState('');
+  const [closes, setCloses] = useState(IN_TWO_WEEKS());
+  const { busy, run } = useSubmit();
+  const load = useCallback(async () => {
+    try { setInfo(await rpc('hr', 'position_inside', { p_id: pos.id })); setError(''); } catch (err: any) { setError(err.message); }
+  }, [pos.id]);
+  useEffect(() => { setInfo(null); load(); }, [load]);
+  const post = () => run(async () => {
+    try { await rpc('hr', 'position_post_inside', { p_id: pos.id, p_closes: closes || null }); toast.success('Posted to staff'); load(); }
+    catch (err: any) { toast.error('Couldn’t post it', { detail: err.message }); }
+  });
+
+  if (error) return <div className={g.section}><ErrorNotice message={error} /></div>;
+  if (!info) return null;
+  return (
+    <div className={g.section}>
+      <h4>Look inside first</h4>
+      {info.skill_count === 0 ? (
+        <p className="muted small">This role has no skills set, so we can’t suggest people. <Link href="/dashboard/hr/skills">Add skills to the role</Link>.</p>
+      ) : info.matches.length === 0 ? (
+        <p className="muted small">Nobody on staff has the skills for this role yet.</p>
+      ) : (
+        <ul className={g.list}>
+          {info.matches.map((m) => (
+            <li key={m.employee_id}>
+              <strong>{m.name}</strong>{m.job_title ? <span className="muted"> · {m.job_title}</span> : null}{' '}
+              <Pill tone={(m.match.score ?? 0) >= 70 ? 'good' : 'warn'}>{m.match.score}% match</Pill>
+              <div className="muted small">{m.match.why}</div>
+              <button className="small" onClick={() => onPick(m.employee_id)}>Choose for this seat</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {info.posting ? (
+        <p className="notice" style={{ margin: 0 }}>
+          Posted to staff{info.posting.closes_on ? ` until ${day(info.posting.closes_on)}` : ''}. {info.posting.interested} interested.{' '}
+          <Link href="/dashboard/hr/opportunities">See who</Link>. Accepting someone there puts them in this seat.
+        </p>
+      ) : (
+        <div className={g.fields}>
+          <div className="form-grid">
+            <label>Open to staff until<input type="date" value={closes} min={todayIso()} onChange={(e) => setCloses(e.target.value)} /></label>
+          </div>
+          <div className={g.actions}>
+            <button className="small" disabled={busy} onClick={post}>Post to staff first</button>
+          </div>
         </div>
       )}
     </div>
