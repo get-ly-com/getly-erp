@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import d from '@/styles/docs.module.css';
+import { EmailSetting, MyTasks, Reaction, Reactions } from '@/components/KbExtras';
 
 // Team-wiki parts of the knowledge base (migration 8470): spaces, labels, watching, views,
 // comments with @mentions, an "updates for you" inbox, templates and version compare.
@@ -24,14 +25,16 @@ type Comment = {
   id: string; parent_id: string | null; quote: string | null; body: string; deleted: boolean;
   resolved: boolean; resolved_at: string | null; resolved_by: string | null;
   author_id: string; author: string; created_at: string; edited_at: string | null; mine: boolean; can_manage: boolean;
+  reactions?: Reaction[];
 };
 type InboxItem = {
-  id: string; kind: 'edit' | 'comment' | 'reply' | 'mention'; page_id: string; page_title: string; page_icon: string;
+  id: string; kind: 'edit' | 'comment' | 'reply' | 'mention' | 'task' | 'task_done'; page_id: string; page_title: string; page_icon: string;
   snippet: string; actor: string | null; created_at: string; read: boolean;
 };
 
 const KIND_TEXT: Record<InboxItem['kind'], string> = {
-  edit: 'changed', comment: 'commented on', reply: 'replied on', mention: 'mentioned you on'
+  edit: 'changed', comment: 'commented on', reply: 'replied on', mention: 'mentioned you on',
+  task: 'gave you a task on', task_done: 'finished your task on'
 };
 
 // ---------- Spaces ----------
@@ -287,6 +290,7 @@ function CommentItem({ c, pageId, onChanged }: { c: Comment; pageId: string; onC
           </div>
         </form>
       ) : <p className={d.commentBody}>{c.body}</p>}
+      {!editing && <Reactions commentId={c.id} reactions={c.reactions || []} onChanged={onChanged} />}
       {!editing && (
         <div className={d.inlineActions}>
           {!c.parent_id && <button type="button" className={d.linkButton} disabled={busy} onClick={() => act(c.resolved ? 'reopen' : 'resolve')}>{c.resolved ? 'Reopen' : 'Resolve'}</button>}
@@ -386,7 +390,8 @@ export function UpdatesDrawer({ open, onClose, onGo, onCount }: {
   };
 
   return (
-    <Drawer open={open} title="Updates for you" subtitle="Edits and comments on pages you watch, and mentions." onClose={onClose}>
+    <Drawer open={open} title="Updates for you" subtitle="Your tasks, and edits, comments and mentions on pages you watch." onClose={onClose}>
+      {open && <div className="stack" style={{ marginBottom: 'var(--s-4)' }}><MyTasks onGo={(id) => { onClose(); onGo(id); }} /></div>}
       {!items ? <SkeletonText lines={4} /> : items.length === 0 ? (
         <EmptyState compact icon="bell" title="Nothing new" line="Press Watch on a page to hear when it changes." />
       ) : (
@@ -406,6 +411,7 @@ export function UpdatesDrawer({ open, onClose, onGo, onCount }: {
           </ul>
         </div>
       )}
+      {open && <div style={{ marginTop: 'var(--s-4)' }}><EmailSetting /></div>}
     </Drawer>
   );
 }
