@@ -53,6 +53,7 @@ export const SECTIONS = [
   { name: '1:1 check-ins', path: '/dashboard/hr/one-to-ones' },
   { name: 'Performance insights', path: '/dashboard/hr/performance-insights' },
   { name: 'Calibration', path: '/dashboard/hr/calibration' },
+  { name: 'Pay equity', path: '/dashboard/hr/pay-equity' },
   { name: 'Cases', path: '/dashboard/hr/cases' },
   { name: 'People compliance', path: '/dashboard/hr/compliance' },
   { name: 'Succession', path: '/dashboard/hr/succession' },
