@@ -48,7 +48,7 @@ module.exports = function projectsRouter({ sendError }) {
   const PROJECT_FIELDS = ['name', 'description', 'customer_id', 'company_id', 'deal_id', 'manager_id', 'status',
     'billing_type', 'start_date', 'end_date', 'fixed_price', 'hourly_rate', 'budget_hours', 'budget_amount', 'stages'];
   const TASK_FIELDS = ['project_id', 'stage_id', 'milestone_id', 'title', 'description', 'assignees', 'start_date',
-    'due_date', 'priority', 'tags', 'estimated_hours', 'checklist', 'blocked_by', 'parent_id'];
+    'due_date', 'priority', 'tags', 'estimated_hours', 'checklist', 'blocked_by', 'parent_id', 'points'];
   const TIME_FIELDS = ['project_id', 'task_id', 'user_id', 'entry_date', 'hours', 'note', 'billable'];
   const MILESTONE_FIELDS = ['name', 'due_date', 'amount', 'reached'];
   const GROUPS = ['task', 'person', 'day', 'none'];
@@ -86,6 +86,27 @@ module.exports = function projectsRouter({ sendError }) {
     if (!entries.length) throw new Error('Choose some time first');
     return { p_entries: entries, p_status: body.status, p_note: typeof body.note === 'string' ? body.note.slice(0, 1000) : null };
   }));
+
+  // ===== WAVE 2 (ClickUp parity): sprints (8730). Self-contained block; fixed paths must stay above /:id =====
+  const SPRINT_FIELDS = ['name', 'goal', 'start_date', 'end_date'];
+  router.get('/sprint-board/:project', rpc('sprint_board', (req) => ({ p_project: id(req.params.project, 'Project') })));
+  router.get('/sprint-insights/:project', rpc('sprint_insights', (req) => ({ p_project: id(req.params.project, 'Project') })));
+  router.post('/sprints', rpc('save_sprint', (req) => ({
+    p_project: id(object(req.body).project_id, 'Project'), p_id: null, p_data: pick(req.body, SPRINT_FIELDS)
+  }), 201));
+  router.put('/sprints/:id', rpc('save_sprint', (req) => ({
+    p_project: id(object(req.body).project_id, 'Project'), p_id: id(req.params.id, 'Sprint'), p_data: pick(req.body, SPRINT_FIELDS)
+  })));
+  router.delete('/sprints/:id', rpc('delete_sprint', (req) => ({ p_sprint: id(req.params.id, 'Sprint') })));
+  router.post('/sprints/assign', rpc('assign_sprint', (req) => ({
+    p_tasks: ids(object(req.body).tasks, 'Task'), p_sprint: optionalId(object(req.body).sprint_id, 'Sprint')
+  })));
+  router.post('/sprints/:id/start', rpc('start_sprint', (req) => ({ p_sprint: id(req.params.id, 'Sprint') })));
+  router.post('/sprints/:id/complete', rpc('complete_sprint', (req) => ({
+    p_sprint: id(req.params.id, 'Sprint'), p_next: optionalId(object(req.body).next_sprint_id, 'Sprint')
+  })));
+  router.get('/sprints/:id/burndown', rpc('sprint_burndown', (req) => ({ p_sprint: id(req.params.id, 'Sprint') })));
+  // ===== END WAVE 2 =====
 
   // Tasks
   router.post('/tasks', rpc('save_task', (req) => ({ p_id: null, p_data: pick(req.body, TASK_FIELDS) }), 201));
