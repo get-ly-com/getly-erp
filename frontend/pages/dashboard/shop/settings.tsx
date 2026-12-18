@@ -6,6 +6,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import ShopDomain from '@/components/ShopDomain';
 import DeliveryTimes from '@/components/DeliveryTimes';
+import TipSettingsCard from '@/components/TipSettingsCard';
 import ShopNav, { Attention } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -174,6 +175,7 @@ function SettingsApp() {
       <ShopDomain />
       <DeliveryTimes />
       <StoreLook canEdit={canEdit} />
+      <TipSettingsCard />
       <div id="card-payments"><CardConnector canManage={!!account?.isManager} /></div>
     </div>
   );
