@@ -16,6 +16,7 @@ export const SECTIONS = [
   { name: 'Recovery', path: '/dashboard/subscriptions/recovery' },
   { name: 'Pricing page', path: '/dashboard/subscriptions/pricing-page' },
   { name: 'Usage pricing', path: '/dashboard/subscriptions/usage-pricing' },
+  { name: 'Plan features', path: '/dashboard/subscriptions/plan-features' },
   { name: 'What if', path: '/dashboard/subscriptions/what-if' },
   { name: 'Emails', path: '/dashboard/subscriptions/emails' },
   { name: 'Settings', path: '/dashboard/subscriptions/settings' }

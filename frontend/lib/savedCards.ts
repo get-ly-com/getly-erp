@@ -16,6 +16,12 @@ export type { CardSaver, FeeCharge, Gateway } from '@/lib/cardSavers/common';
 
 const STRIPE = 'https://api.stripe.com/v1';
 
+// Bank debits a company can offer through its own Stripe account (billing.settings.bank_debit, migration 6972)
+export const BANK_METHODS = new Set(['sepa_debit', 'us_bank_account', 'bacs_debit', 'au_becs_debit']);
+const BANK_NAMES: Record<string, string> = {
+  sepa_debit: 'SEPA Direct Debit', us_bank_account: 'US bank account', bacs_debit: 'Bacs Direct Debit', au_becs_debit: 'BECS Direct Debit'
+};
+
 // Stripe takes form-encoded bodies with bracketed keys
 const form = (data: Record<string, unknown>) => {
   const out = new URLSearchParams();
@@ -64,7 +70,7 @@ const email = (value: unknown) => (typeof value === 'string' && /^[^\s@]+@[^\s@]
 // A Stripe Checkout page in setup mode that shows the consent wording above the button
 export async function startCardSetup(secret: string, input: {
   customer_ref: string | null; name: string; email: string | null; consent: string; success_url: string; cancel_url: string; booking: string;
-  purpose?: string;
+  purpose?: string; methods?: string[]; currency?: string;
 }) {
   let customer = input.customer_ref;
   if (!customer) {
@@ -74,10 +80,15 @@ export async function startCardSetup(secret: string, input: {
     if (!created.ok || !created.json?.id) throw fail(created);
     customer = String(created.json.id);
   }
+  // a card, plus any bank debits the company switched on (each works in one currency, checked in the database)
+  const banks = (input.methods || []).filter((m) => BANK_METHODS.has(m));
+  const types: Record<string, string> = { 'payment_method_types[0]': 'card' };
+  banks.forEach((m, i) => { types[`payment_method_types[${i + 1}]`] = m; });
   const session = await stripe(secret, 'POST', '/checkout/sessions', {
     mode: 'setup',
     customer,
-    'payment_method_types[0]': 'card',
+    ...types,
+    currency: banks.length && input.currency ? input.currency.toLowerCase() : undefined,
     success_url: input.success_url,
     cancel_url: input.cancel_url,
     'custom_text[submit][message]': input.consent.slice(0, 1200),
@@ -98,6 +109,11 @@ export async function finishCardSetup(secret: string, sessionId: string, expecte
   if (s?.status !== 'complete' || s?.setup_intent?.status !== 'succeeded') return null;
   const pm = s.setup_intent.payment_method;
   if (!pm?.id) return null;
+  if (pm.type && pm.type !== 'card' && BANK_METHODS.has(pm.type)) {
+    // a bank account: no expiry; the brand names the kind of debit
+    const bank = pm[pm.type] || {};
+    return { method: String(pm.id), brand: BANK_NAMES[pm.type], last4: bank.last4 || null, exp_month: null, exp_year: null };
+  }
   return { method: String(pm.id), brand: pm.card?.brand || null, last4: pm.card?.last4 || null, exp_month: pm.card?.exp_month || null, exp_year: pm.card?.exp_year || null };
 }
 
@@ -119,6 +135,8 @@ export async function chargeSavedCard(secret: string, input: {
   }, `getly-fee-${input.fee_id}-${input.method_ref}`);   // same fee + same card can never be charged twice, even if a run is retried
   const pi = r.ok ? r.json : r.json?.error?.payment_intent;
   if (r.ok && pi?.status === 'succeeded') return { status: 'charged', ref: String(pi.id), detail: null };
+  // bank debits: Stripe accepted it, the bank confirms in a few days (payment_intent.succeeded / payment_failed webhook)
+  if (r.ok && pi?.status === 'processing' && pi?.id) return { status: 'pending', ref: String(pi.id), detail: 'Bank debit sent. The bank takes a few days to confirm it.' };
   const code = r.json?.error?.code || r.json?.error?.decline_code || pi?.last_payment_error?.code || '';
   const message = String(r.json?.error?.message || pi?.last_payment_error?.message || '').slice(0, 200);
   if (pi?.status === 'requires_action' || code === 'authentication_required') {
@@ -139,7 +157,7 @@ export const stripeSaver: CardSaver = {
       customer_ref: input.customer_ref, name: input.name, email: input.email, consent: input.consent,
       // Stripe fills in its own session id
       success_url: input.return_url.replace(input.setup_id, '{CHECKOUT_SESSION_ID}'),
-      cancel_url: input.cancel_url, booking: input.booking, purpose: input.purpose
+      cancel_url: input.cancel_url, booking: input.booking, purpose: input.purpose, methods: input.methods, currency: input.currency
     });
     return { session: s.session, provider_ref: null, url: s.url, customer: s.customer };
   },

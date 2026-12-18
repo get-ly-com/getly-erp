@@ -29,7 +29,7 @@ async function rpc<T = any>(db: SupabaseClient, name: string, args: Record<strin
 
 // The retry rules are per decline reason; the adapters give a sentence, so read the reason back out of it
 export const declineCode = (result: FeeCharge): string | null => {
-  if (result.status === 'charged') return null;
+  if (result.status === 'charged' || result.status === 'pending') return null;
   const text = String(result.detail || '').toLowerCase();
   if (/insufficient|not enough/.test(text)) return 'insufficient_funds';
   if (/expired/.test(text)) return 'expired_card';
@@ -83,6 +83,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         ? { status: 'failed', ref: null, detail: 'Ran out of time; it will be tried again.' }
         : await chargeOne(item, origin);
       try {
+        if (result.status === 'pending' && result.ref) {
+          // a bank debit: it stays pending until the gateway's webhook says it arrived (subhook_settle)
+          await rpc(db, 'subcharge_pending', { p_key: key, p_charge: item.charge_id, p_ref: result.ref });
+          done.push({ charge: item.charge_id, status: 'pending' });
+          continue;
+        }
         await rpc(db, 'subcharge_result', {
           p_key: key, p_charge: item.charge_id, p_status: result.status, p_ref: result.ref, p_detail: result.detail, p_decline: declineCode(result)
         });
