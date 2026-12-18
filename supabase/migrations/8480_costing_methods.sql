@@ -230,6 +230,7 @@ DECLARE
   moved inventory.movements;
   difference NUMERIC;
 BEGIN
+  /*genome-track*/ BEGIN PERFORM platform.track('inventory.set_item_cost', p_tenant); EXCEPTION WHEN OTHERS THEN NULL; END; /*genome-track-end*/
   PERFORM accounting.require_manager(p_tenant);
   IF p_unit_cost IS NULL OR p_unit_cost < 0 OR p_unit_cost >= 1e10 THEN
     RAISE EXCEPTION 'Enter a valid unit cost';
