@@ -19,6 +19,7 @@ import { SIGNER_STATUS } from '@/components/DocsUi';
 import { contractLabel, type Clm, type KeyDate } from './index';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { ClauseCheck } from '@/components/ClausePlaybook';
+import ContractShare from '@/components/ContractShare';
 
 export default function ContractPage() {
   return <AppShell><ContractApp /></AppShell>;
@@ -231,6 +232,8 @@ function ContractApp() {
       </section>
 
       {c.template_id && <ClauseCheck contractId={c.id} version={c.version} />}
+
+      {!['terminated', 'expired'].includes(c.status) && <ContractShare contractId={c.id} canEdit={canEdit} hasText={!!c.body} onChange={load} />}
 
       <div className={`${r.grid} no-print`}>
         <section className="card">
