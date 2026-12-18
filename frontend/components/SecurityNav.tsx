@@ -11,7 +11,8 @@ const LINKS = [
   { href: '/dashboard/security/login-rules', label: 'Login rules' },
   { href: '/dashboard/security/encryption', label: 'Encryption' },
   { href: '/dashboard/security/secrets-vault', label: 'Secrets vault' },
-  { href: '/dashboard/security/ai-guard', label: 'AI guard' }
+  { href: '/dashboard/security/ai-guard', label: 'AI guard' },
+  { href: '/dashboard/security/export-guard', label: 'Export guard' }
 ];
 
 export default function SecurityNav() {
