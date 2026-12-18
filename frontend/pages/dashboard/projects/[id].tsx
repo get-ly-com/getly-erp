@@ -11,6 +11,7 @@ import ProjectsNav from '@/components/ProjectsNav';
 import ProjectTimeline from '@/components/ProjectTimeline';
 import ProjectClientShare from '@/components/ProjectClientShare';
 import ProjectForecast from '@/components/ProjectForecast';
+import { FieldChips, FieldManager, TaskFields, fieldFilterChoices, matchesFieldFilter } from '@/components/ProjectFields';
 import RepeatTask from '@/components/RepeatTask';
 import MentionInput, { mentionedIds, withMentions } from '@/components/MentionInput';
 import { RunningTimer, TaskTimer } from '@/components/TaskTimer';
@@ -38,6 +39,8 @@ function ProjectApp() {
   const [sharing, setSharing] = useState(false);
   const [openTask, setOpenTask] = useState<string | null>(null);
   const [filter, setFilter] = useState<TaskFilter>('all');
+  const [fieldFilter, setFieldFilter] = useState('');
+  const [managingFields, setManagingFields] = useState(false);
   const [search, setSearch] = useState('');
 
   // Deep link: /dashboard/projects/<id>?view=timeline
@@ -98,8 +101,11 @@ function ProjectApp() {
   };
   const taskCounts = Object.fromEntries((Object.keys(tests) as TaskFilter[]).map((key) => [key, tasks.filter(tests[key]).length])) as Record<TaskFilter, number>;
   const words = search.trim().toLowerCase();
-  const shownTasks = tasks.filter(tests[filter]).filter((task: any) => !words || `${task.title} ${task.description || ''}`.toLowerCase().includes(words));
-  const clearFilters = () => { setFilter('all'); setSearch(''); };
+  const fields: any[] = detail.fields || [];
+  const fieldChoices = fieldFilterChoices(fields);
+  const activeFieldFilter = fieldChoices.some((c) => c.key === fieldFilter) ? fieldFilter : '';
+  const shownTasks = tasks.filter(tests[filter]).filter((task: any) => !activeFieldFilter || matchesFieldFilter(task, activeFieldFilter)).filter((task: any) => !words || `${task.title} ${task.description || ''}`.toLowerCase().includes(words));
+  const clearFilters = () => { setFilter('all'); setSearch(''); setFieldFilter(''); };
   // Open tasks waiting on unfinished tasks, worked out from all tasks so filters don't hide a blocker.
   const taskById = new Map<string, any>(tasks.map((task: any) => [task.id, task]));
   const waitingOn = new Map<string, string[]>();
@@ -118,7 +124,7 @@ function ProjectApp() {
     subtaskCounts.set(task.parent_id, { done: row.done + (task.is_done ? 1 : 0), total: row.total + 1 });
     parentTitles.set(task.id, taskById.get(task.parent_id)?.title || 'another task');
   }
-  const boardTasks = filter === 'all' && !words ? shownTasks.filter((task: any) => !task.parent_id) : shownTasks;
+  const boardTasks = filter === 'all' && !words && !activeFieldFilter ? shownTasks.filter((task: any) => !task.parent_id) : shownTasks;
   const stageParts = perStage.filter((row: any) => row.count).map((row: any, index: number, all: any[]) => ({
     label: `${row.stage.name} ${row.count}`, amount: row.count,
     tone: (row.stage.is_done || row.stage.id === sortedStages[sortedStages.length - 1]?.id ? 'good' : index === 0 && all.length > 1 ? 'neutral' : 'accent') as Tone
@@ -158,6 +164,7 @@ function ProjectApp() {
             <ProjectStatus status={project.status} />
             <Health stats={stats} />
             {canEdit && detail.can_lead && <button type="button" onClick={() => setEditing(true)}><Icon name="settings" size={15} /> Edit project</button>}
+            {canEdit && detail.can_lead && <button type="button" onClick={() => setManagingFields(true)}>Custom fields{fields.length ? ` (${fields.length})` : ''}</button>}
             {canEdit && <Link href={`/dashboard/projects/templates?copy=${project.id}`} className="button"><Icon name="copy" size={15} /> Copy</Link>}
             {canEdit && <Link href={`/dashboard/projects/templates?save=${project.id}`} className="button">Save as template</Link>}
             {canEdit && detail.can_lead && <button type="button" onClick={() => setSharing(true)}>{project.shared ? 'Client view (shared)' : 'Share with client'}</button>}
@@ -234,7 +241,13 @@ function ProjectApp() {
               { value: 'late', label: `Late ${taskCounts.late}` },
               ...(me ? [{ value: 'mine' as TaskFilter, label: `Mine ${taskCounts.mine}` }] : [])
             ]} />
-          {(filter !== 'all' || search) && <button type="button" className="small ghost always" onClick={clearFilters}>Clear filters</button>}
+          {fieldChoices.length > 0 && (
+            <select aria-label="Filter by custom field" value={activeFieldFilter} onChange={(e) => setFieldFilter(e.target.value)}>
+              <option value="">Any field value</option>
+              {fieldChoices.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
+            </select>
+          )}
+          {(filter !== 'all' || search || activeFieldFilter) && <button type="button" className="small ghost always" onClick={clearFilters}>Clear filters</button>}
         </div>
       )}
 
@@ -247,12 +260,13 @@ function ProjectApp() {
       ) : view === 'timeline' ? (
         <ProjectTimeline stages={sortedStages} tasks={shownTasks} milestones={detail.milestones || []} editable={!!editable} names={names} onOpen={setOpenTask} onChanged={load} />
       ) : (
-        <Board stages={sortedStages} tasks={boardTasks} allTasks={tasks} projectId={project.id} editable={!!editable} names={names} list={view === 'list'} onChanged={load} onOpen={setOpenTask} waitingOn={waitingOn} subtaskCounts={subtaskCounts} parentTitles={parentTitles} />
+        <Board stages={sortedStages} tasks={boardTasks} allTasks={tasks} projectId={project.id} editable={!!editable} names={names} list={view === 'list'} onChanged={load} onOpen={setOpenTask} waitingOn={waitingOn} subtaskCounts={subtaskCounts} parentTitles={parentTitles} fields={fields} people={people} />
       )}
 
+      {managingFields && <FieldManager open projectId={project.id} fields={fields} onClose={() => setManagingFields(false)} onChanged={load} />}
       {editing && <ProjectForm project={project} onClose={() => setEditing(false)} onSaved={load} />}
       {sharing && <ProjectClientShare projectId={project.id} onClose={() => { setSharing(false); load(); }} />}
-      <TaskDrawer taskId={openTask} stages={sortedStages} tasks={tasks} people={people} editable={!!editable} onClose={() => setOpenTask(null)} onChanged={load} onOpen={setOpenTask} />
+      <TaskDrawer taskId={openTask} stages={sortedStages} tasks={tasks} people={people} fields={fields} editable={!!editable} onClose={() => setOpenTask(null)} onChanged={load} onOpen={setOpenTask} />
     </div>
   );
 }
@@ -261,8 +275,8 @@ type View = 'board' | 'list' | 'timeline' | 'billing';
 const VIEWS: View[] = ['board', 'list', 'timeline', 'billing'];
 type TaskFilter = 'all' | 'open' | 'late' | 'mine';
 
-function TaskMeta({ task, names, waiting, subs, parent }: {
-  task: any; names: Map<string, string>; waiting?: string[]; subs?: { done: number; total: number }; parent?: string;
+function TaskMeta({ task, names, waiting, subs, parent, fields, people }: {
+  task: any; names: Map<string, string>; waiting?: string[]; subs?: { done: number; total: number }; parent?: string; fields?: any[]; people?: any[];
 }) {
   const now = today();
   const late = !task.is_done && task.due_date && task.due_date < now;
@@ -273,6 +287,7 @@ function TaskMeta({ task, names, waiting, subs, parent }: {
       {subs && <span title="Subtasks done"><Icon name="projects" size={12} />{subs.done} of {subs.total} subtasks</span>}
       {waiting && waiting.length > 0 && <span className={s.late} title={`Waiting on: ${waiting.join(', ')}`}>Blocked · waits on {waiting.length}</span>}
       <PriorityFlag priority={task.priority} />
+      {fields && fields.length > 0 && <FieldChips fields={fields} task={task} people={people || []} />}
       {task.due_date && <span className={late ? s.late : ''}><Icon name="scheduler" size={12} />{late ? 'Late · ' : ''}{formatDate(task.due_date)}</span>}
       {(task.estimated_hours || task.logged_hours) ? <span><Icon name="clock" size={12} />{Number(task.logged_hours || 0)}/{Number(task.estimated_hours || 0)} h</span> : null}
       {checklist.length > 0 && <span><Icon name="check" size={12} />{checklist.filter((item) => item.done).length} of {checklist.length}</span>}
@@ -282,10 +297,10 @@ function TaskMeta({ task, names, waiting, subs, parent }: {
   );
 }
 
-function Board({ stages, tasks, allTasks, projectId, editable, names, list, onChanged, onOpen, waitingOn, subtaskCounts, parentTitles }: {
+function Board({ stages, tasks, allTasks, projectId, editable, names, list, onChanged, onOpen, waitingOn, subtaskCounts, parentTitles, fields, people }: {
   stages: any[]; tasks: any[]; projectId: string; editable: boolean; names: Map<string, string>; list: boolean;
   onChanged: () => Promise<void>; onOpen: (id: string) => void; waitingOn: Map<string, string[]>; allTasks: any[];
-  subtaskCounts: Map<string, { done: number; total: number }>; parentTitles: Map<string, string>;
+  subtaskCounts: Map<string, { done: number; total: number }>; parentTitles: Map<string, string>; fields: any[]; people: any[];
 }) {
   const { busy, run } = useSubmit();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -350,7 +365,7 @@ function Board({ stages, tasks, allTasks, projectId, editable, names, list, onCh
                 <div key={task.id} className={s.row} onClick={(e) => { if (!(e.target as HTMLElement).closest('select')) onOpen(task.id); }}>
                   <div style={{ display: 'grid', gap: 4, minWidth: 0 }}>
                     <button type="button" className={s.rowTitle} onClick={(e) => { e.stopPropagation(); onOpen(task.id); }}>{task.title}</button>
-                    <div className={s.cardMeta}><TaskMeta task={task} names={names} waiting={waitingOn.get(task.id)} subs={subtaskCounts.get(task.id)} parent={parentTitles.get(task.id)} /></div>
+                    <div className={s.cardMeta}><TaskMeta task={task} names={names} waiting={waitingOn.get(task.id)} subs={subtaskCounts.get(task.id)} parent={parentTitles.get(task.id)} fields={fields} people={people} /></div>
                   </div>
                   <div className={s.cardFoot}>{stageSelect(task)}</div>
                 </div>
@@ -415,7 +430,7 @@ function Board({ stages, tasks, allTasks, projectId, editable, names, list, onCh
                   } : undefined}
                   style={{ cursor: editable ? 'grab' : undefined, opacity: dragId === task.id ? 0.4 : undefined, ...(lineHere ? lineStyle : {}) }}>
                   <button type="button" className={s.cardTitle} onClick={() => onOpen(task.id)}>{task.title}</button>
-                  <div className={s.cardMeta}><TaskMeta task={task} names={names} waiting={waitingOn.get(task.id)} subs={subtaskCounts.get(task.id)} parent={parentTitles.get(task.id)} /></div>
+                  <div className={s.cardMeta}><TaskMeta task={task} names={names} waiting={waitingOn.get(task.id)} subs={subtaskCounts.get(task.id)} parent={parentTitles.get(task.id)} fields={fields} people={people} /></div>
                   {editable && <div className={s.cardFoot}><span className={s.count} style={{ fontSize: 'var(--text-xs)' }}>Move to</span>{stageSelect(task)}</div>}
                 </article>
               );
@@ -428,8 +443,8 @@ function Board({ stages, tasks, allTasks, projectId, editable, names, list, onCh
   );
 }
 
-function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChanged, onOpen }: {
-  taskId: string | null; stages: any[]; tasks: any[]; people: any[]; editable: boolean; onClose: () => void; onChanged: () => Promise<void>;
+function TaskDrawer({ taskId, stages, tasks, people, fields, editable, onClose, onChanged, onOpen }: {
+  taskId: string | null; stages: any[]; tasks: any[]; people: any[]; fields: any[]; editable: boolean; onClose: () => void; onChanged: () => Promise<void>;
   onOpen: (id: string) => void;
 }) {
   const [task, setTask] = useState<any>(null);
@@ -627,6 +642,8 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
           </form>
 
           <ErrorNotice message={error} />
+
+          <TaskFields fields={fields} task={task} people={people} editable={editable} onSaved={async () => { await Promise.all([load(task.id), onChanged()]); }} />
 
           <Subtasks task={task} tasks={tasks} stages={stages} editable={editable} onOpen={onOpen} onChanged={onChanged} />
 
