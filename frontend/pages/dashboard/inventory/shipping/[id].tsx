@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -14,6 +14,7 @@ import { SkeletonPage } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, queryId, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import ScanBar, { ScannedItem } from '@/components/ScanBar';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PickListPage() {
@@ -112,6 +113,24 @@ function PickSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
     setLines(list.lines.map((line: any) => ({ ...line, picked: String(line.picked), from: line.picked_location_id })));
   }, [list]);
   const set = (index: number, changes: any) => setLines(lines.map((line, i) => (i === index ? { ...line, ...changes } : line)));
+  // Scan as you pick: each scan adds one to the first line for that item that still needs more
+  const latest = useRef(lines);
+  latest.current = lines;
+  const scan = (code: string, item: ScannedItem) => {
+    const rows = latest.current;
+    const same = (line: any) => (item && line.item_id === item.item_id) || line.barcode === code || (line.sku && String(line.sku).toLowerCase() === code.toLowerCase());
+    const open = rows.findIndex((line) => same(line) && Number(line.picked || 0) < Number(line.quantity));
+    if (open < 0) {
+      const done = rows.find(same);
+      return done ? `${done.description}: all ${qty(done.quantity)} already picked` : '';
+    }
+    const line = rows[open];
+    const next = Number(line.picked || 0) + 1;
+    const updated = rows.map((row, i) => (i === open ? { ...row, picked: String(next) } : row));
+    latest.current = updated;
+    setLines(updated);
+    return `${next} of ${qty(line.quantity)} × ${line.description}${line.bin ? ` from ${line.bin}` : ''}`;
+  };
   const save = (all: boolean) => run(async () => {
     try {
       const rows = all ? lines.map((line) => ({ ...line, picked: String(line.quantity) })) : lines;
@@ -128,6 +147,7 @@ function PickSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
         <h2 style={{ margin: 0 }}>Pick</h2>
         <span className="muted small">In bin order, so you walk the shelves once</span>
       </div>
+      <div style={{ marginTop: 'var(--s-3)' }}><ScanBar label="Scan as you pick" onScan={scan} /></div>
       <div className="table-wrap" style={{ marginTop: 'var(--s-3)' }}>
         <table>
           <thead><tr><th>Bin</th><th>Item</th><th className="num">Take</th><th className="num">Picked</th><th className={styles.hideSm}>From</th></tr></thead>
