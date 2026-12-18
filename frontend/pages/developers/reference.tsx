@@ -21,6 +21,7 @@ export default function ApiReference() {
           {RESOURCES.map((r) => <a key={r.name} href={`#${r.name}`}>{r.label}</a>)}
           <a href="#errors">Errors</a>
           <a href="#webhooks">Webhooks</a>
+          <a href="#outgoing-events">Outgoing events</a>
           <a href="#signing">Verifying signatures</a>
           <a href="/api/openapi">OpenAPI JSON</a>
         </nav>
@@ -86,6 +87,12 @@ export default function ApiReference() {
             <tbody>{EVENTS.map((e) => <tr key={e.name}><td><code>{e.name}</code></td><td>{e.when}</td><td>{e.fields}</td></tr>)}</tbody></table>
         </section>
 
+        <section id="outgoing-events">
+          <h2>Outgoing events</h2>
+          <p>Under Integrations → Outgoing events you connect an address once and pick record changes to send: customers, suppliers, products, contacts, deals, orders, employees, jobs, bookings, projects, tickets and more, each as <code>created</code>, <code>updated</code> or <code>deleted</code> (for example <code>customer.updated</code>; <code>customer.*</code> takes all three). The Event list tab shows every event with its fields and a sample.</p>
+          <p>Messages are signed like other webhooks (see below). The body&apos;s <code>data</code> holds <code>event_type</code>, <code>record_table</code>, <code>record_id</code>, <code>occurred_at</code>, <code>idempotency_key</code>, <code>replay</code> and <code>payload</code>. For changes, <code>payload.record</code> is the record, and on updates <code>payload.changed</code> lists the changed fields and <code>payload.previous</code> their old values. Tokens, secrets and bank or card numbers are never included. A record over 32 KB is cut to its id and the changed fields, with <code>trimmed: true</code>.</p>
+          <p>Use <code>idempotency_key</code> to ignore repeats: it stays the same on every retry and when you send an event again from Deliveries (where <code>replay</code> is <code>true</code>). Test sends carry <code>test: true</code>. A connection can have a filter (for example <code>total</code> is more than 10000); events that don&apos;t pass are not sent.</p>
+        </section>
         <section id="signing">
           <h2>Verifying signatures</h2>
           <p>Each message has <code>X-Webhook-Id</code>, <code>X-Webhook-Event</code>, <code>X-Webhook-Timestamp</code> and <code>X-Webhook-Signature</code>. The signature is <code>sha256=</code> followed by the hex HMAC-SHA256 of <code>timestamp + "." + raw body</code>, keyed with the webhook’s secret. Check it against the raw bytes, compare in constant time, and reject old timestamps. Use <code>X-Webhook-Id</code> to ignore repeats.</p>

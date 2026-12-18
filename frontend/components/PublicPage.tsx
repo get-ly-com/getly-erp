@@ -7,8 +7,10 @@ import styles from '@/styles/core.module.css';
 // Shared shell for the no-sign-in pages (member banking, policyholder, quotes, permit applications, tenders).
 // The link's token is the key; every call goes to a public accounting function.
 
+// Anonymous visitors can't use the accounting schema, so every function these pages call has a wrapper
+// with the same name in public (8632, 8633).
 export const publicRpc = async <T = any>(name: string, args: Record<string, unknown>): Promise<T> => {
-  const { data, error } = await getSupabase().schema('accounting').rpc(name, args);
+  const { data, error } = await getSupabase().rpc(name, args);
   if (error) throw new Error(error.message || 'That didn’t work. Please try again.');
   return data as T;
 };
