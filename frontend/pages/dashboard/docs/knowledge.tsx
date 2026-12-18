@@ -530,10 +530,10 @@ function PageEditor({ page, body, startIcon, pages, parentId, onCancel, onSaved 
   const { busy, run } = useSubmit();
 
   // Saved drafts (8472)
-  const live = useRef({ title, icon });
-  live.current = { title, icon };
+  const meta = useRef({ title, icon });
+  meta.current = { title, icon };
   const draft = useKbDraft(page?.id || (parentId ? `new:${parentId}` : 'new'), page?.version ?? null, { title: page?.title || '', icon: page?.icon || startIcon || '', body_html: body || '' },
-    useCallback(() => ({ ...live.current, body_html: editor.current?.html() || '' }), []));
+    useCallback(() => ({ ...meta.current, body_html: editor.current?.html() || '' }), []));
   useEffect(() => { draft.changed(); }, [title, icon]);
   const cancel = async () => {
     if (draft.isDirty() && !window.confirm('Discard your changes to this page?')) return;
