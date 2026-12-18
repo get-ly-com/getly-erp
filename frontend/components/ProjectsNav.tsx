@@ -5,6 +5,7 @@ import { pluralize } from '@/lib/industry';
 
 export const SECTIONS = [
   { name: 'Projects', path: '/dashboard/projects' }, // label is swapped for the industry's word at render time
+  { name: 'Inbox', path: '/dashboard/projects/inbox' },
   { name: 'My tasks', path: '/dashboard/projects/my-tasks' },
   { name: 'Timesheet', path: '/dashboard/projects/timesheet' },
   { name: 'Fill my timesheet', path: '/dashboard/projects/time-suggestions' },
