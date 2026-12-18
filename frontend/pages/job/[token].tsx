@@ -22,6 +22,7 @@ export default function PublicJob() {
   const [comment, setComment] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [track, setTrack] = useState<any>(null);
 
   const load = () => getSupabase().schema('field').rpc('job_by_token', { p_token: token }).then(({ data, error: err }) => {
     if (err) setMissing(failure(err));
@@ -34,6 +35,20 @@ export default function PublicJob() {
     if (!TOKEN.test(token)) { setMissing('This link is not available.'); return; }
     load();
   }, [router.isReady, token]);
+
+  // While the technician is on the way, check how far away they are every minute
+  useEffect(() => {
+    if (job?.status !== 'travelling') { setTrack(null); return; }
+    let stop = false;
+    const check = () => getSupabase().schema('field').rpc('track_by_token', { p_token: token }).then(({ data }) => {
+      if (stop || !data) return;
+      setTrack(data);
+      if (data.status !== 'travelling') load();
+    });
+    check();
+    const timer = window.setInterval(check, 60000);
+    return () => { stop = true; window.clearInterval(timer); };
+  }, [job?.status, token]);
 
   const rate = async (event: FormEvent) => {
     event.preventDefault();
@@ -66,6 +81,13 @@ export default function PublicJob() {
                 {job.status === 'travelling' && job.eta_time ? ` · arriving about ${job.eta_time}` : ''}
                 {job.technician ? ` · ${job.technician}` : ''}
               </p>
+              {job.status === 'travelling' && track?.minutes && (
+                <p style={{ margin: '8px 0 0' }} role="status" aria-live="polite">
+                  About <strong>{track.minutes} {track.minutes === 1 ? 'minute' : 'minutes'}</strong> away
+                  {track.km !== null && track.km !== undefined ? ` (${track.km} km)` : ''}
+                  {track.live ? '' : ' · estimate'}
+                </p>
+              )}
               {job.work_summary && job.status === 'completed' && <p style={{ marginBottom: 0, whiteSpace: 'pre-wrap' }}>{job.work_summary}</p>}
             </div>
             {job.can_rate && (

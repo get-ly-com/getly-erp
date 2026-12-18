@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useEffect, useState } from 'react';
+import { DragEvent, FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
@@ -93,6 +93,25 @@ function ProjectApp() {
   const words = search.trim().toLowerCase();
   const shownTasks = tasks.filter(tests[filter]).filter((task: any) => !words || `${task.title} ${task.description || ''}`.toLowerCase().includes(words));
   const clearFilters = () => { setFilter('all'); setSearch(''); };
+  // Open tasks waiting on unfinished tasks, worked out from all tasks so filters don't hide a blocker.
+  const taskById = new Map<string, any>(tasks.map((task: any) => [task.id, task]));
+  const waitingOn = new Map<string, string[]>();
+  for (const task of tasks) {
+    if (task.is_done) continue;
+    const open = (task.blocked_by || []).map((b: string) => taskById.get(b)).filter((b: any) => b && !b.is_done).map((b: any) => b.title);
+    if (open.length) waitingOn.set(task.id, open);
+  }
+  // Subtasks live inside their parent card. With no filter or search the board shows top-level
+  // tasks only; once you filter, matching subtasks show too, labelled with their parent.
+  const subtaskCounts = new Map<string, { done: number; total: number }>();
+  const parentTitles = new Map<string, string>();
+  for (const task of tasks) {
+    if (!task.parent_id) continue;
+    const row = subtaskCounts.get(task.parent_id) || { done: 0, total: 0 };
+    subtaskCounts.set(task.parent_id, { done: row.done + (task.is_done ? 1 : 0), total: row.total + 1 });
+    parentTitles.set(task.id, taskById.get(task.parent_id)?.title || 'another task');
+  }
+  const boardTasks = filter === 'all' && !words ? shownTasks.filter((task: any) => !task.parent_id) : shownTasks;
   const stageParts = perStage.filter((row: any) => row.count).map((row: any, index: number, all: any[]) => ({
     label: `${row.stage.name} ${row.count}`, amount: row.count,
     tone: (row.stage.is_done || row.stage.id === sortedStages[sortedStages.length - 1]?.id ? 'good' : index === 0 && all.length > 1 ? 'neutral' : 'accent') as Tone
@@ -219,12 +238,12 @@ function ProjectApp() {
       ) : view === 'timeline' ? (
         <ProjectTimeline stages={sortedStages} tasks={shownTasks} milestones={detail.milestones || []} editable={!!editable} names={names} onOpen={setOpenTask} onChanged={load} />
       ) : (
-        <Board stages={sortedStages} tasks={shownTasks} projectId={project.id} editable={!!editable} names={names} list={view === 'list'} onChanged={load} onOpen={setOpenTask} />
+        <Board stages={sortedStages} tasks={boardTasks} allTasks={tasks} projectId={project.id} editable={!!editable} names={names} list={view === 'list'} onChanged={load} onOpen={setOpenTask} waitingOn={waitingOn} subtaskCounts={subtaskCounts} parentTitles={parentTitles} />
       )}
 
       {editing && <ProjectForm project={project} onClose={() => setEditing(false)} onSaved={load} />}
       {sharing && <ProjectClientShare projectId={project.id} onClose={() => { setSharing(false); load(); }} />}
-      <TaskDrawer taskId={openTask} stages={sortedStages} tasks={tasks} people={people} editable={!!editable} onClose={() => setOpenTask(null)} onChanged={load} />
+      <TaskDrawer taskId={openTask} stages={sortedStages} tasks={tasks} people={people} editable={!!editable} onClose={() => setOpenTask(null)} onChanged={load} onOpen={setOpenTask} />
     </div>
   );
 }
@@ -233,12 +252,17 @@ type View = 'board' | 'list' | 'timeline' | 'billing';
 const VIEWS: View[] = ['board', 'list', 'timeline', 'billing'];
 type TaskFilter = 'all' | 'open' | 'late' | 'mine';
 
-function TaskMeta({ task, names }: { task: any; names: Map<string, string> }) {
+function TaskMeta({ task, names, waiting, subs, parent }: {
+  task: any; names: Map<string, string>; waiting?: string[]; subs?: { done: number; total: number }; parent?: string;
+}) {
   const now = today();
   const late = !task.is_done && task.due_date && task.due_date < now;
   const checklist: any[] = task.checklist || [];
   return (
     <>
+      {parent && <span title={`Subtask of ${parent}`}>↳ {parent}</span>}
+      {subs && <span title="Subtasks done"><Icon name="projects" size={12} />{subs.done} of {subs.total} subtasks</span>}
+      {waiting && waiting.length > 0 && <span className={s.late} title={`Waiting on: ${waiting.join(', ')}`}>Blocked · waits on {waiting.length}</span>}
       <PriorityFlag priority={task.priority} />
       {task.due_date && <span className={late ? s.late : ''}><Icon name="scheduler" size={12} />{late ? 'Late · ' : ''}{formatDate(task.due_date)}</span>}
       {(task.estimated_hours || task.logged_hours) ? <span><Icon name="clock" size={12} />{Number(task.logged_hours || 0)}/{Number(task.estimated_hours || 0)} h</span> : null}
@@ -249,17 +273,20 @@ function TaskMeta({ task, names }: { task: any; names: Map<string, string> }) {
   );
 }
 
-function Board({ stages, tasks, projectId, editable, names, list, onChanged, onOpen }: {
+function Board({ stages, tasks, allTasks, projectId, editable, names, list, onChanged, onOpen, waitingOn, subtaskCounts, parentTitles }: {
   stages: any[]; tasks: any[]; projectId: string; editable: boolean; names: Map<string, string>; list: boolean;
-  onChanged: () => Promise<void>; onOpen: (id: string) => void;
+  onChanged: () => Promise<void>; onOpen: (id: string) => void; waitingOn: Map<string, string[]>; allTasks: any[];
+  subtaskCounts: Map<string, { done: number; total: number }>; parentTitles: Map<string, string>;
 }) {
   const { busy, run } = useSubmit();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [adding, setAdding] = useState<string | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dropAt, setDropAt] = useState<{ stageId: string; index: number } | null>(null);
 
-  const move = (task: any, stageId: string) => run(async () => {
+  const move = (task: any, stageId: string, index = 0) => run(async () => {
     try {
-      await api.post(`/api/projects/tasks/${task.id}/move`, { stage_id: stageId, index: 0 });
+      await api.post(`/api/projects/tasks/${task.id}/move`, { stage_id: stageId, index });
       await onChanged();
       const stage = stages.find((row) => row.id === stageId);
       toast.success(stage?.is_done ? 'Task done' : 'Task moved', { detail: `${task.title} → ${stage?.name}` });
@@ -314,7 +341,7 @@ function Board({ stages, tasks, projectId, editable, names, list, onChanged, onO
                 <div key={task.id} className={s.row} onClick={(e) => { if (!(e.target as HTMLElement).closest('select')) onOpen(task.id); }}>
                   <div style={{ display: 'grid', gap: 4, minWidth: 0 }}>
                     <button type="button" className={s.rowTitle} onClick={(e) => { e.stopPropagation(); onOpen(task.id); }}>{task.title}</button>
-                    <div className={s.cardMeta}><TaskMeta task={task} names={names} /></div>
+                    <div className={s.cardMeta}><TaskMeta task={task} names={names} waiting={waitingOn.get(task.id)} subs={subtaskCounts.get(task.id)} parent={parentTitles.get(task.id)} /></div>
                   </div>
                   <div className={s.cardFoot}>{stageSelect(task)}</div>
                 </div>
@@ -327,23 +354,59 @@ function Board({ stages, tasks, projectId, editable, names, list, onChanged, onO
     );
   }
 
+  const endDrag = () => { setDragId(null); setDropAt(null); };
+  const drop = (stageId: string, index: number) => {
+    const task = tasks.find((row) => row.id === dragId);
+    endDrag();
+    if (!task) return;
+    // The board may hide tasks (subtasks, filters). The server counts slots over every task in the
+    // stage with the moved card taken out, so map the visible slot onto that full list.
+    const byPos = (a: any, b: any) => a.position - b.position;
+    const visible = tasks.filter((row) => row.stage_id === stageId).sort(byPos);
+    const full = allTasks.filter((row) => row.stage_id === stageId && row.id !== task.id).sort(byPos);
+    const before = visible.slice(0, index).filter((row) => row.id !== task.id);
+    const after = visible.slice(index).filter((row) => row.id !== task.id);
+    const target = after.length ? full.findIndex((row) => row.id === after[0].id)
+      : before.length ? full.findIndex((row) => row.id === before[before.length - 1].id) + 1 : full.length;
+    const fromFull = allTasks.filter((row) => row.stage_id === stageId).sort(byPos).findIndex((row) => row.id === task.id);
+    if (task.stage_id === stageId && fromFull === target) return;
+    move(task, stageId, Math.max(0, target));
+  };
+  const lineStyle = { boxShadow: '0 -3px 0 0 var(--accent, #2563eb)' };
+
   return (
     <div className={s.board}>
       {stages.map((stage, index) => {
         const items = tasks.filter((task) => task.stage_id === stage.id).sort((a, b) => a.position - b.position);
+        const columnDrop = editable && dragId ? {
+          onDragOver: (e: DragEvent) => { e.preventDefault(); if (dropAt?.stageId !== stage.id) setDropAt({ stageId: stage.id, index: items.length }); },
+          onDrop: (e: DragEvent) => { e.preventDefault(); drop(stage.id, dropAt?.stageId === stage.id ? dropAt.index : items.length); }
+        } : {};
         return (
-          <section key={stage.id} className={s.column} style={{ ['--tone' as any]: stageTone(stage, index, stages.length) }} aria-label={stage.name}>
+          <section key={stage.id} className={s.column} {...columnDrop}
+            style={{ ['--tone' as any]: stageTone(stage, index, stages.length), ...(dragId && dropAt?.stageId === stage.id ? { outline: '2px dashed var(--accent, #2563eb)', outlineOffset: -2 } : {}) }} aria-label={stage.name}>
             <div className={s.columnHead}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className={s.stagePill}>{stage.name}</span><span className={s.count}>{items.length}</span></span>
               {editable && <button type="button" className={s.iconButton} aria-label={`Add task to ${stage.name}`} onClick={() => setAdding(stage.id)}><Icon name="plus" size={16} /></button>}
             </div>
             {items.length === 0 && adding !== stage.id && <div className={s.empty}>{editable ? 'Nothing here yet. Use “Add task” below.' : 'Nothing here yet'}</div>}
-            {items.map((task) => {
+            {items.map((task, at) => {
               const late = !task.is_done && task.due_date && task.due_date < today();
+              const lineHere = dragId && dragId !== task.id && dropAt?.stageId === stage.id && dropAt.index === at;
               return (
-                <article key={task.id} className={`${s.card} ${late ? s.isLate : ''} ${task.is_done ? s.isDone : ''}`}>
+                <article key={task.id} className={`${s.card} ${late ? s.isLate : ''} ${task.is_done ? s.isDone : ''}`}
+                  draggable={editable && !busy}
+                  onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', task.id); setDragId(task.id); }}
+                  onDragEnd={endDrag}
+                  onDragOver={editable && dragId ? (e) => {
+                    e.preventDefault(); e.stopPropagation();
+                    const box = e.currentTarget.getBoundingClientRect();
+                    const index = e.clientY > box.top + box.height / 2 ? at + 1 : at;
+                    if (dropAt?.stageId !== stage.id || dropAt.index !== index) setDropAt({ stageId: stage.id, index });
+                  } : undefined}
+                  style={{ cursor: editable ? 'grab' : undefined, opacity: dragId === task.id ? 0.4 : undefined, ...(lineHere ? lineStyle : {}) }}>
                   <button type="button" className={s.cardTitle} onClick={() => onOpen(task.id)}>{task.title}</button>
-                  <div className={s.cardMeta}><TaskMeta task={task} names={names} /></div>
+                  <div className={s.cardMeta}><TaskMeta task={task} names={names} waiting={waitingOn.get(task.id)} subs={subtaskCounts.get(task.id)} parent={parentTitles.get(task.id)} /></div>
                   {editable && <div className={s.cardFoot}><span className={s.count} style={{ fontSize: 'var(--text-xs)' }}>Move to</span>{stageSelect(task)}</div>}
                 </article>
               );
@@ -356,8 +419,9 @@ function Board({ stages, tasks, projectId, editable, names, list, onChanged, onO
   );
 }
 
-function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChanged }: {
+function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChanged, onOpen }: {
   taskId: string | null; stages: any[]; tasks: any[]; people: any[]; editable: boolean; onClose: () => void; onChanged: () => Promise<void>;
+  onOpen: (id: string) => void;
 }) {
   const [task, setTask] = useState<any>(null);
   const [form, setForm] = useState<any>(null);
@@ -555,6 +619,8 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
 
           <ErrorNotice message={error} />
 
+          <Subtasks task={task} tasks={tasks} stages={stages} editable={editable} onOpen={onOpen} onChanged={onChanged} />
+
           <RepeatTask task={task} editable={editable} onChanged={async () => { await Promise.all([load(task.id), onChanged()]); }} />
 
           {editable && (
@@ -709,5 +775,77 @@ function Billing({ detail, onChanged }: { detail: any; onChanged: () => Promise<
         )}
       </div>
     </div>
+  );
+}
+
+// Subtasks are normal tasks with parent_id set, one level deep. Ticking one moves it to the first
+// "done" stage (the server still checks what it waits on); unticking moves it back to the first open stage.
+function Subtasks({ task, tasks, stages, editable, onOpen, onChanged }: {
+  task: any; tasks: any[]; stages: any[]; editable: boolean; onOpen: (id: string) => void; onChanged: () => Promise<void>;
+}) {
+  const { busy, run } = useSubmit();
+  const [title, setTitle] = useState('');
+  const doneStage = stages.find((row) => row.is_done);
+  const openStage = stages.find((row) => !row.is_done) || stages[0];
+  const parent = task.parent_id ? tasks.find((row) => row.id === task.parent_id) : null;
+  const subs = tasks.filter((row) => row.parent_id === task.id).sort((a, b) => a.position - b.position);
+
+  if (parent) {
+    return (
+      <section className={s.section}>
+        <p className={s.tileNote}>Subtask of <button type="button" className="link" onClick={() => onOpen(parent.id)}>{parent.title}</button></p>
+      </section>
+    );
+  }
+  if (!editable && subs.length === 0) return null;
+
+  const toggle = (sub: any) => run(async () => {
+    const target = sub.is_done ? openStage : doneStage;
+    if (!target) { toast.error('Add a stage marked as done first'); return; }
+    try {
+      await api.post(`/api/projects/tasks/${sub.id}/move`, { stage_id: target.id });
+      await onChanged();
+    } catch (err: any) {
+      toast.error('Could not update the subtask', { detail: err.message });
+    }
+  });
+  const add = (event: FormEvent) => {
+    event.preventDefault();
+    const text = title.trim();
+    if (!text) return;
+    return run(async () => {
+      try {
+        await api.post('/api/projects/tasks', { project_id: task.project_id, parent_id: task.id, stage_id: openStage?.id, title: text });
+        setTitle('');
+        await onChanged();
+      } catch (err: any) {
+        toast.error('Could not add the subtask', { detail: err.message });
+      }
+    });
+  };
+
+  const done = subs.filter((row) => row.is_done).length;
+  return (
+    <section className={s.section}>
+      <h3>Subtasks{subs.length > 0 && ` · ${done} of ${subs.length} done`}</h3>
+      {subs.length > 0 && !task.is_done && done < subs.length && (
+        <p className={s.tileNote}>{subs.length - done} still open. You can finish this task anyway.</p>
+      )}
+      <div className={s.checklist}>
+        {subs.map((sub) => (
+          <div key={sub.id} className={s.checkItem}>
+            <input type="checkbox" aria-label={`Done: ${sub.title}`} checked={!!sub.is_done} disabled={!editable || busy} onChange={() => toggle(sub)} />
+            <button type="button" className={`link ${sub.is_done ? s.done : ''}`} style={{ flex: 1, textAlign: 'left' }} onClick={() => onOpen(sub.id)}>{sub.title}</button>
+            {sub.due_date && <span className={s.tileNote}>{formatDate(sub.due_date)}</span>}
+          </div>
+        ))}
+        {editable && (
+          <form onSubmit={add} style={{ display: 'flex', gap: 'var(--s-2)' }}>
+            <input aria-label="New subtask" placeholder="Add a subtask" maxLength={300} value={title} onChange={(e) => setTitle(e.target.value)} style={{ flex: 1 }} />
+            <button disabled={busy || !title.trim()} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add'}</button>
+          </form>
+        )}
+      </div>
+    </section>
   );
 }

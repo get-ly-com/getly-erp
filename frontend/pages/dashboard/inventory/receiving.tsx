@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import ReceivedNotBilled from '@/components/ReceivedNotBilled';
 import AppShell from '@/components/AppShell';
@@ -19,15 +19,19 @@ import { TraceButton } from '@/components/TraceChain';
 import { api, formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import ScanBar, { ScannedItem } from '@/components/ScanBar';
 
 export default function Receiving() {
   return <AppShell><ReceivingApp /></AppShell>;
 }
 
 function ReceivingApp() {
-  const { data, error, reload } = useProcure<any>('receiving_overview');
+  const { data, error, reload: reloadOrders } = useProcure<any>('receiving_overview');
+  // Delivery notices suppliers sent from their portal: what is on the way, with lots and dates
+  const { data: noticeData, reload: reloadNotices } = useProcure<any[]>('delivery_notices_open');
+  const reload = async () => { await Promise.all([reloadOrders(), reloadNotices()]); };
   const [places, setPlaces] = useState<any[]>([]);
-  const [receiving, setReceiving] = useState<any>(null);
+  const [receiving, setReceiving] = useState<{ order: any; notice?: any } | null>(null);
   const [lotItems, setLotItems] = useState<string[]>([]);
 
   useEffect(() => {
@@ -39,6 +43,9 @@ function ReceivingApp() {
   }, []);
 
   const orders: any[] = data?.orders || [];
+  // Only notices whose order still has something to receive
+  const notices: any[] = (noticeData || []).filter((n: any) => orders.some((o) => o.id === n.po_id));
+  const noticeFor = (order: any) => notices.find((n) => n.po_id === order.id);
   const late = orders.filter((order) => order.late).length;
   // ?late=1 (from the command palette) shows only orders past their expected date
   const router = useRouter();
@@ -56,6 +63,16 @@ function ReceivingApp() {
   const partly = orders.filter((o) => o.partly).length;
   const filtered = Boolean(q) || view !== 'all';
   const clear = () => { setSearch(''); setShow('all'); };
+  const dropNotice = async (notice: any) => {
+    if (!window.confirm(`Drop ${notice.number}? Use this if the supplier's notice was wrong or the goods aren't coming. The order stays open.`)) return;
+    try {
+      await call('close_delivery_notice', { p_notice: notice.id, p_cancel: true });
+      await reloadNotices();
+      toast.success(`${notice.number} dropped`);
+    } catch (err: any) {
+      toast.error('Could not drop it', { detail: err.message });
+    }
+  };
 
   return (
     <div className={`stack ${styles.screen}`}>
@@ -84,6 +101,42 @@ function ReceivingApp() {
       </p>
 
       <ReceivedNotBilled />
+
+      {notices.length > 0 && (
+        <>
+          <h2>On the way</h2>
+          <p className="muted small" style={{ marginTop: 0 }}>Suppliers told you about these in their portal. Receiving one opens with what they said they sent; change anything that's different.</p>
+          <div className="card table-wrap">
+            <table>
+              <thead><tr><th>Notice</th><th>Order</th><th className={styles.hideSm}>Supplier</th><th>Arrives</th><th className={styles.hideSm}>Sent</th><th><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                {notices.map((notice) => {
+                  const order = orders.find((o) => o.id === notice.po_id);
+                  return (
+                    <tr key={notice.id}>
+                      <td><span className={ops.ref}>{notice.number}</span>{notice.tracking && <span className={ops.sub}>{notice.carrier ? `${notice.carrier} · ` : ''}{notice.tracking}</span>}</td>
+                      <td>{notice.po_number}</td>
+                      <td className={styles.hideSm}>{notice.vendor}</td>
+                      <td>{formatDate(notice.arrive_date)}{notice.arrive_date < today() && <span className="badge overdue" style={{ marginLeft: 6 }}>Due</span>}</td>
+                      <td className={`wrap small ${styles.hideSm}`}>
+                        {(notice.lines || []).map((l: any) => {
+                          const line = order?.lines.find((x: any) => x.po_line === l.po_line);
+                          return `${qty(l.quantity)} × ${line?.description || `line ${l.po_line}`}${l.lot_number ? ` (lot ${l.lot_number})` : ''}`;
+                        }).join(', ')}
+                        {notice.note && <span className={ops.sub}>{notice.note}</span>}
+                      </td>
+                      <td><div className="row-actions">
+                        <button type="button" className="small" aria-label={`Drop notice ${notice.number}`} onClick={() => dropNotice(notice)}>Drop</button>
+                        <button type="button" className="primary small" aria-label={`Receive notice ${notice.number}`} onClick={() => order && setReceiving({ order, notice })}>Receive</button>
+                      </div></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
 
       {data && orders.length > 0 && (
         <div className={styles.toolbar}>
@@ -121,8 +174,9 @@ function ReceivingApp() {
                       {order.late && <span className="badge overdue" style={{ marginLeft: 6 }}>Late</span>}
                     </td>
                     <td className={`wrap small ${styles.hideSm}`}>{left.map((line: any) => `${qty(line.outstanding)} × ${line.description}`).join(', ')}
-                      {order.partly && <span className={ops.sub}>Part delivered</span>}</td>
-                    <td><div className="row-actions"><TraceButton kind="po" id={order.id} label={order.po_number} /><button type="button" className="primary small" aria-label={`Receive ${order.po_number}`} onClick={() => setReceiving(order)}>Receive</button></div></td>
+                      {order.partly && <span className={ops.sub}>Part delivered</span>}
+                      {noticeFor(order) && <span className={ops.sub}>Supplier sent {noticeFor(order).number}</span>}</td>
+                    <td><div className="row-actions"><TraceButton kind="po" id={order.id} label={order.po_number} /><button type="button" className="primary small" aria-label={`Receive ${order.po_number}`} onClick={() => setReceiving({ order, notice: noticeFor(order) })}>Receive</button></div></td>
                   </tr>
                 );
               })}
@@ -164,22 +218,35 @@ function ReceivingApp() {
       )}
 
       {receiving && (
-        <ReceiveForm order={receiving} places={places} lotItems={lotItems} bins={data?.bins || []} onClose={() => setReceiving(null)}
-          onDone={async (result) => { setReceiving(null); await reload(); toast.success(`${result.number} recorded`, { detail: `Goods for ${result.po_number} are in stock` }); }} />
+        <ReceiveForm order={receiving.order} notice={receiving.notice} places={places} lotItems={lotItems} bins={data?.bins || []} onClose={() => setReceiving(null)}
+          onDone={async (result) => {
+            const notice = receiving.notice;
+            setReceiving(null);
+            // The delivery is in, so the supplier's notice is done. The receipt is already saved, so a failure here only leaves the notice listed.
+            if (notice) await call('close_delivery_notice', { p_notice: notice.id }).catch(() => undefined);
+            await reload();
+            toast.success(`${result.number} recorded`, { detail: `Goods for ${result.po_number} are in stock` });
+          }} />
       )}
     </div>
   );
 }
 
-function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order: any; places: any[]; bins: any[]; lotItems: string[]; onClose: () => void; onDone: (result: any) => void }) {
+function ReceiveForm({ order, notice, places, bins, lotItems, onClose, onDone }: { order: any; notice?: any; places: any[]; bins: any[]; lotItems: string[]; onClose: () => void; onDone: (result: any) => void }) {
   const main = places.find((p) => p.is_main)?.id || places[0]?.id || '';
   const [place, setPlace] = useState(main);
   const [date, setDate] = useState(today());
-  const [ref, setRef] = useState('');
+  const [ref, setRef] = useState(notice ? [notice.number, notice.tracking].filter(Boolean).join(' ').slice(0, 60) : '');
   const [notes, setNotes] = useState('');
-  const [lines, setLines] = useState<any[]>(order.lines.map((line: any) => ({
-    ...line, arriving: '', rejected: '', reason: '', bin_id: line.home_bin || '', lot_number: '', expiry_date: '', entry_unit: line.uom || ''
-  })));
+  // From a supplier's notice: what they said they sent, in base units, with their lot and expiry
+  const said = (line: any) => (notice?.lines || []).find((l: any) => l.po_line === line.po_line);
+  const [lines, setLines] = useState<any[]>(order.lines.map((line: any) => {
+    const sent = said(line);
+    return {
+      ...line, arriving: sent ? String(Math.min(Number(sent.quantity), Number(line.outstanding))) : '', rejected: '', reason: '', bin_id: line.home_bin || '',
+      lot_number: sent?.lot_number || '', expiry_date: sent?.expiry_date || '', entry_unit: sent ? '' : line.uom || ''
+    };
+  }));
   // Lines can be counted in a case or box; the server turns that into base units (migration 893)
   const units = useItemUnits();
   const ordered = (line: any) => (line.uom ? { name: line.uom, factor: Number(line.uom_factor) } : undefined);
@@ -190,6 +257,28 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
   const { busy, run } = useSubmit();
   const placeBins = bins.filter((bin) => bin.location_id === place);
   const set = (index: number, changes: any) => setLines(lines.map((line, i) => (i === index ? { ...line, ...changes } : line)));
+
+  // Each scan adds one (in the unit shown on the line) to the first line for that item that still has room
+  // Read and write through a ref so quick scans in a row each see the last one
+  const latest = useRef(lines);
+  latest.current = lines;
+  const scan = (_code: string, item: ScannedItem) => {
+    if (!item) return '';
+    const lines = latest.current;
+    const room = (line: any) => Number(line.arriving || 0) * factor(line) < Number(line.outstanding);
+    const index = lines.findIndex((line) => line.item_id === item.item_id && room(line));
+    const any = lines.findIndex((line) => line.item_id === item.item_id);
+    if (index < 0 && any < 0) return '';
+    const at = index >= 0 ? index : any;
+    const line = lines[at];
+    const next = Number(line.arriving || 0) + 1;
+    const updated = lines.map((row, i) => (i === at ? { ...row, arriving: String(next) } : row));
+    latest.current = updated;
+    setLines(updated);
+    return index >= 0
+      ? `${next} × ${line.description}${line.entry_unit ? ` (${line.entry_unit})` : ''}`
+      : `${next} × ${line.description}: more than is still to come`;
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -221,8 +310,10 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
           <label>Date<input type="date" required max={today()} min={order.order_date} value={date} onChange={(e) => setDate(e.target.value)} /></label>
           <label>Delivery note<input maxLength={60} placeholder="Optional" value={ref} onChange={(e) => setRef(e.target.value)} /></label>
         </div>
+        {notice && <p className="muted small" style={{ margin: 'var(--s-3) 0 0' }}>Filled in from {notice.vendor}'s notice {notice.number}. Count what's really there and change anything that's different.</p>}
+        <div style={{ margin: 'var(--s-3) 0 0' }}><ScanBar label="Scan what arrived" onScan={scan} /></div>
         <div className={ops.spread} style={{ margin: 'var(--s-3) 0 var(--s-2)' }}>
-          <span className="muted small">Enter what arrived. Leave a line blank if none of it came.</span>
+          <span className="muted small">Enter or scan what arrived. Leave a line blank if none of it came.</span>
           <button type="button" className="small" onClick={() => setLines(lines.map((line) => {
             const whole = Number(line.outstanding) / factor(line);
             return Number.isInteger(whole) ? { ...line, arriving: String(whole) } : { ...line, entry_unit: '', arriving: String(Number(line.outstanding)) };
