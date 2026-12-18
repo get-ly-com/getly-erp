@@ -2,6 +2,7 @@ import { CSSProperties, FormEvent, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import SubscriptionPrepaid from '@/components/SubscriptionPrepaid';
 
 // On the subscription screen (migration 6972):
 //   Planned changes - on a future date the plans, quantities or a coupon change by themselves (run each morning)
@@ -117,6 +118,8 @@ export default function SubscriptionPlanning({ subId, canEdit }: { subId: string
           )}
         </section>
       )}
+
+      {info.has_usage && <SubscriptionPrepaid subId={subId} currency={cur} canEdit={canEdit} />}
 
       {features.length > 0 && (
         <section className="card" aria-labelledby="incl-title" style={SECTION_STYLE}>
