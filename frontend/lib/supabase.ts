@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { scanUploads } from '@/lib/fileScanClient';
 
 let client: SupabaseClient | undefined;
 
@@ -9,6 +10,8 @@ export const getSupabase = () => {
       process.env.NEXT_PUBLIC_SUPABASE_URL as string,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string
     );
+    // Every upload to a company bucket is checked for dangerous files before it can be opened (migration 8680)
+    scanUploads(client.storage);
   }
   return client;
 };
