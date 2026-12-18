@@ -5,6 +5,7 @@ import Icon from '@/components/Icon';
 import { SkeletonText } from '@/components/Skeleton';
 import { RunBillingForm } from '@/components/SubscriptionForms';
 import SubscriptionBankDebit from '@/components/SubscriptionBankDebit';
+import SubscriptionPortalOptions from '@/components/SubscriptionPortalOptions';
 import SubscriptionsNav from '@/components/SubscriptionsNav';
 import { toast } from '@/components/Toast';
 import { money } from '@/lib/api';
@@ -91,6 +92,7 @@ function SettingsApp() {
           </form>
 
           <SubscriptionBankDebit canEdit={!!account?.canEdit} />
+          <SubscriptionPortalOptions canEdit={!!account?.canEdit} />
 
           {account?.canEdit && (
             <section className="card" style={{ display: 'grid', gap: 10, maxWidth: 720 }} aria-labelledby="run-title">

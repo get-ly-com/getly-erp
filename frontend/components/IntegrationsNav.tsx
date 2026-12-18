@@ -41,7 +41,15 @@ export const EVENTS = [
   { name: 'booking.cancelled', label: 'Booking cancelled' },
   { name: 'chat.started', label: 'Chat started' },
   { name: 'chat.handed_over', label: 'Chat asked for a person' },
-  { name: 'social.posted', label: 'Social post posted' }
+  { name: 'social.posted', label: 'Social post posted' },
+  { name: 'subscription.created', label: 'Subscription started' },
+  { name: 'subscription.updated', label: 'Subscription changed' },
+  { name: 'subscription.paused', label: 'Subscription paused' },
+  { name: 'subscription.resumed', label: 'Subscription resumed' },
+  { name: 'subscription.cancelled', label: 'Subscription ended' },
+  { name: 'subscription.invoiced', label: 'Subscription billed' },
+  { name: 'subscription.payment_failed', label: 'Subscription payment failed' },
+  { name: 'subscription.payment_recovered', label: 'Subscription payment recovered' }
 ];
 
 export const eventLabel = (name: string) => EVENTS.find((event) => event.name === name)?.label || (name === 'test' ? 'Test' : name);

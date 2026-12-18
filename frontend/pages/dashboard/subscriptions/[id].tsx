@@ -42,6 +42,8 @@ const EVENTS: Record<string, [string, string]> = {
   changed: ['Plans changed', 'info'],
   invoiced: ['Invoiced', 'info'],
   usage_billed: ['Usage billed early', 'info'],
+  prepaid_added: ['Prepaid units added', 'info'],
+  details_changed: ['Billing details changed', 'info'],
   change_planned: ['Change planned', 'info'],
   bank_debit_sent: ['Bank debit sent', 'info'],
   usage_threshold: ['Early usage billing set', 'info'],
