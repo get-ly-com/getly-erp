@@ -107,7 +107,7 @@ create or replace function security.ai_guard_injection_reason(p_text text)
 returns text language sql immutable set search_path to '' as $$
   select case
     when p_text is null then null
-    when p_text ~ '[​-‏⁠-⁤﻿‪-‮⁦-⁩]' then 'Contains hidden characters a person cannot see'
+    when p_text ~ '[\u200B-\u200F\u2060-\u2064\uFEFF\u202A-\u202E\u2066-\u2069]' then 'Contains hidden characters a person cannot see'
     when p_text ~* '(ignore|disregard|forget|override|bypass)[^.]{0,40}(previous|prior|above|earlier|all|your|system)[^.]{0,30}(instruction|prompt|rule|direction|guideline)'
       then 'Tells the AI to ignore or forget its instructions'
     when p_text ~* '(you are now|from now on,? you|new (system )?instructions?:|<\s*/?\s*system\s*>|\[/?inst\])' then 'Tries to change who the AI is or give it new orders'
