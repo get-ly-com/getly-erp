@@ -12,6 +12,7 @@ import ProjectTimeline from '@/components/ProjectTimeline';
 import ProjectClientShare from '@/components/ProjectClientShare';
 import ProjectForecast from '@/components/ProjectForecast';
 import RepeatTask from '@/components/RepeatTask';
+import MentionInput, { mentionedIds, withMentions } from '@/components/MentionInput';
 import { RunningTimer, TaskTimer } from '@/components/TaskTimer';
 import { SkeletonStats, SkeletonText } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
@@ -44,6 +45,11 @@ function ProjectApp() {
     const wanted = router.query.view;
     if (typeof wanted === 'string' && VIEWS.includes(wanted as View)) setViewState(wanted as View);
   }, [router.query.view]);
+  // Deep link from an alert: /dashboard/projects/<id>?task=<task id> opens that task
+  useEffect(() => {
+    const wanted = router.query.task;
+    if (typeof wanted === 'string' && wanted) setOpenTask(wanted);
+  }, [router.query.task]);
   const setView = (next: View) => {
     setViewState(next);
     router.replace({ pathname: router.pathname, query: { id: router.query.id, ...(next === 'board' ? {} : { view: next }) } }, undefined, { shallow: true });
@@ -504,7 +510,7 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
     if (!comment.trim()) return;
     return run(async () => {
       try {
-        await api.post(`/api/projects/tasks/${task.id}/comments`, { body: comment });
+        await api.post(`/api/projects/tasks/${task.id}/comments`, { body: comment, mentions: mentionedIds(comment, people) });
         setComment('');
         await Promise.all([load(task.id), onChanged()]);
       } catch (err: any) {
@@ -663,14 +669,14 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
                   <Avatar name={row.author_name || 'Someone'} size={28} />
                   <div>
                     <div className={s.commentMeta}><strong style={{ color: 'var(--text)' }}>{row.author_name}</strong> · {new Date(row.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</div>
-                    <div className={s.commentBody}>{row.body}</div>
+                    <div className={s.commentBody}>{withMentions(row.body, people)}</div>
                   </div>
                 </li>
               ))}
             </ul>
             {editable && (
               <form onSubmit={addComment} style={{ display: 'flex', gap: 6, marginTop: 10 }}>
-                <input aria-label="Write a comment" placeholder="Write a comment" maxLength={5000} value={comment} onChange={(e) => setComment(e.target.value)} style={{ flex: 1, minWidth: 0 }} />
+                <MentionInput label="Write a comment" placeholder="Write a comment. Type @ to mention someone" value={comment} onChange={setComment} people={people} />
                 <button disabled={busy || !comment.trim()} aria-busy={busy || undefined}>{busy ? 'Posting…' : 'Post'}</button>
               </form>
             )}
