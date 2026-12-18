@@ -318,6 +318,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   const parentOf = (id: string) => products.find((p) => p.id === id || p.variants?.some((v) => v.id === id))?.id || id;
   const bagRecs = useRecommend(slug, Array.from(new Set(lines.map((l) => parentOf(l.product.id)))));
   const cartSig = lines.map((l) => `${l.product.id}:${l.quantity}:${l.product.price}`).join('|');
+  // Trade prices need the signed-in shop session (see commerce.wholesale_list_for)
+  const shopSession = () => { try { return localStorage.getItem(sessionKey(slug)) || null; } catch { return null; } };
   const checkCode = async (code: string) => {
     if (!code.trim()) return;
     setChecking(true);
@@ -325,7 +327,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     try {
       const result = await call('shop_check_discount', {
         p_slug: slug,
-        p_data: { code: code.trim(), email: form.email, lines: lines.map(wire) }
+        p_data: { code: code.trim(), email: form.email, session: shopSession(), lines: lines.map(wire) }
       });
       setApplied(result);
     } catch (err: any) {
@@ -399,7 +401,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
       try {
         const result = await call('shop_checkout', {
           p_slug: slug,
-          p_data: { ...form, discount_code: applied?.code || null, expected_total: total, lines: lines.map(wire) }
+          p_data: { ...form, discount_code: applied?.code || null, session: shopSession(), expected_total: total, lines: lines.map(wire) }
         });
         if (result?.number) {
           // Credit an affiliate link click to this order, if the shopper came through one (best effort)
