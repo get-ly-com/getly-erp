@@ -10,6 +10,8 @@ import { Avatar, Avatars, BILLING_LABELS, BudgetMeter, Health, PRIORITY_LABELS, 
 import ProjectsNav from '@/components/ProjectsNav';
 import ProjectTimeline from '@/components/ProjectTimeline';
 import ProjectViewHost, { DEFAULT_LAYOUT, ViewLayout } from '@/components/ProjectViewHost';
+import { ProjectComments, ProjectTaskTools } from '@/components/ProjectTaskExtras';
+import { ProjectActivityFeed, ProjectSinceBanner, ProjectTemplatePicker } from '@/components/ProjectWaveExtras';
 import ProjectSavedViews from '@/components/ProjectSavedViews';
 import ProjectClientShare from '@/components/ProjectClientShare';
 import ProjectForecast from '@/components/ProjectForecast';
@@ -221,6 +223,11 @@ function ProjectApp() {
 
       <RunningTimer onOpen={setOpenTask} onLogged={load} />
 
+      <div className={s.toolbar}>
+        <ProjectTemplatePicker projectId={project.id} onChanged={load} onOpen={setOpenTask} />
+        <ProjectActivityFeed projectId={project.id} onOpen={setOpenTask} />
+      </div>
+
       <ProjectForecast projectId={project.id} refreshKey={`${stats.hours || 0}-${stats.tasks_done || 0}-${project.budget_hours || ''}-${project.budget_amount || ''}-${project.end_date || ''}-${project.status}`} />
 
       <div className={s.toolbar}>
@@ -247,6 +254,7 @@ function ProjectApp() {
           onApply={(c) => { setView(c.view as View); setLayout({ group: c.group as ViewLayout['group'], sort: c.sort as ViewLayout['sort'], dir: c.dir === -1 ? -1 : 1 }); setFilter((c.filter || 'all') as TaskFilter); setSearch(c.search || ''); }} />
       )}
 
+      <ProjectSinceBanner projectId={project.id} onOpen={setOpenTask} />
       <ErrorNotice message={error} onRetry={() => load()} />
 
       {view === 'billing' ? (
@@ -673,18 +681,7 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
 
           <section className={s.section}>
             <h3>Comments</h3>
-            {(task.comments || []).length === 0 && <p className="muted" style={{ margin: 0 }}>No comments yet. Ask a question or share an update.</p>}
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 14 }}>
-              {(task.comments || []).map((row: any) => (
-                <li key={row.id} className={s.comment}>
-                  <Avatar name={row.author_name || 'Someone'} size={28} />
-                  <div>
-                    <div className={s.commentMeta}><strong style={{ color: 'var(--text)' }}>{row.author_name}</strong> · {new Date(row.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</div>
-                    <div className={s.commentBody}>{withMentions(row.body, people)}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <ProjectComments task={task} people={people} editable={editable} />
             {editable && (
               <form onSubmit={addComment} style={{ display: 'flex', gap: 6, marginTop: 10 }}>
                 <MentionInput label="Write a comment" placeholder="Write a comment. Type @ to mention someone" value={comment} onChange={setComment} people={people} />
@@ -692,6 +689,7 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
               </form>
             )}
           </section>
+          <ProjectTaskTools task={task} tasks={tasks} editable={editable} onChanged={onChanged} onOpen={onOpen} />
         </div>
       )}
     </Drawer>

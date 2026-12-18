@@ -136,6 +136,44 @@ module.exports = function projectsRouter({ sendError }) {
     p_project: id(req.params.project, 'Project'), p_view: optionalId(object(req.body).view_id, 'View')
   })));
   router.delete('/views/item/:id', rpc('saved_view_delete', (req) => ({ p_view: id(req.params.id, 'View') })));
+  // Activity, watchers, reminders, comment extras, task templates (8710)
+  router.get('/task-templates', rpc('task_templates_list'));
+  router.post('/task-templates', rpc('task_template_save', (req) => ({
+    p_task: id(object(req.body).task_id, 'Task'), p_name: String(object(req.body).name || '').trim().slice(0, 80)
+  }), 201));
+  router.delete('/task-templates/:id', rpc('task_template_delete', (req) => ({ p_template: id(req.params.id, 'Template') })));
+  router.post('/task-templates/:id/create', rpc('task_from_template', (req) => ({
+    p_template: id(req.params.id, 'Template'), p_project: id(object(req.body).project_id, 'Project'),
+    p_stage: optionalId(object(req.body).stage_id, 'Stage')
+  }), 201));
+  router.get('/tasks/:id/extras', rpc('task_extras', (req) => ({ p_task: id(req.params.id, 'Task') })));
+  router.post('/tasks/:id/watch', rpc('task_watch', (req) => ({ p_task: id(req.params.id, 'Task'), p_on: object(req.body).on !== false })));
+  router.post('/tasks/:id/reminder', rpc('task_reminder_set', (req) => {
+    const body = object(req.body);
+    const days = body.days_before === null || body.days_before === undefined || body.days_before === '' ? null : Number(body.days_before);
+    if (days !== null && !Number.isInteger(days)) throw new Error('Choose 0 to 30 days before');
+    const at = body.remind_at ? new Date(body.remind_at) : null;
+    if (at && Number.isNaN(at.getTime())) throw new Error('Choose a valid time');
+    return { p_task: id(req.params.id, 'Task'), p_days: days, p_at: at ? at.toISOString() : null };
+  }));
+  router.get('/activity/:project', rpc('project_activity', (req) => ({
+    p_project: id(req.params.project, 'Project'), p_limit: Math.min(Number.parseInt(req.query.limit, 10) || 50, 200)
+  })));
+  router.get('/since/:project', rpc('project_since', (req) => ({ p_project: id(req.params.project, 'Project'), p_mark: req.query.mark === '1' })));
+  const commentBody = (value, message) => {
+    const text = String(value || '').trim();
+    if (!text) throw new Error(message);
+    return text.slice(0, 5000);
+  };
+  router.post('/comments/:id/reply', rpc('comment_reply', (req) => ({
+    p_parent: id(req.params.id, 'Comment'), p_body: commentBody(object(req.body).body, 'Write a reply first')
+  }), 201));
+  router.put('/comments/:id', rpc('comment_edit', (req) => ({
+    p_comment: id(req.params.id, 'Comment'), p_body: commentBody(object(req.body).body, 'Write a comment first')
+  })));
+  router.post('/comments/:id/react', rpc('comment_react', (req) => ({ p_comment: id(req.params.id, 'Comment'), p_emoji: String(object(req.body).emoji || '') })));
+  router.post('/comments/:id/assign', rpc('comment_assign', (req) => ({ p_comment: id(req.params.id, 'Comment'), p_user: optionalId(object(req.body).user_id, 'Person') })));
+  router.post('/comments/:id/resolve', rpc('comment_resolve', (req) => ({ p_comment: id(req.params.id, 'Comment'), p_resolved: object(req.body).resolved !== false })));
   // ---- end wave 1 ----
 
   // Stages and milestones on a project
