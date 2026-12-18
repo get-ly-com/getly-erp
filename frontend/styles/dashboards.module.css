@@ -68,3 +68,13 @@
 .pickRow[aria-selected='true'] td { background: var(--accent-soft); font-weight: 600; }
 .notFiltered { font-size: var(--text-xs); color: var(--muted); }
 .drillTable { max-height: 60vh; overflow: auto; }
+
+/* Ask about your data */
+.ask { display: grid; gap: 10px; }
+.askForm { display: flex; gap: 8px; }
+.askForm input { flex: 1; min-width: 0; }
+.askExamples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.askAnswer { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-xs); }
+.askHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.askChips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.askChips .chip { padding: 4px 10px; }
