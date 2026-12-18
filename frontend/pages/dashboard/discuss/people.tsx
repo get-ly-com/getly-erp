@@ -12,7 +12,7 @@ import useSubmit from '@/lib/useSubmit';
 
 // Everyone in the company: who's online, who's on do-not-disturb, and a button to message them.
 
-type Person = { user_id: string; name: string; email: string; role: string; presence: string; last_seen_at: string | null; dnd: boolean };
+type Person = { user_id: string; name: string; email: string; role: string; presence: string; last_seen_at: string | null; dnd: boolean; status_text?: string | null; status_emoji?: string | null };
 
 const seen = (p: Person) => {
   if (p.presence === 'online') return 'Online';
@@ -81,7 +81,8 @@ function PeopleApp() {
                   <strong>{p.name}</strong>{p.email === myEmail && <span className="muted"> (you)</span>}
                   <div className="muted small">{[p.role, p.email].filter(Boolean).join(' · ')}</div>
                 </div>
-                <span className="muted small">{seen(p)}{p.dnd ? ' · Do not disturb' : ''}</span>
+                <span className="muted small">{seen(p)}{p.dnd ? ' · Alerts paused' : ''}</span>
+                {(p.status_text || p.status_emoji) && <span className="small">{p.status_emoji} {p.status_text}</span>}
                 {p.email !== myEmail && <button type="button" className="small" disabled={busy} onClick={() => message(p)} aria-label={`Message ${p.name}`}>Message</button>}
               </li>
             ))}

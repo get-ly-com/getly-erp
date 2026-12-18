@@ -57,6 +57,7 @@ module.exports = function projectsRouter({ sendError }) {
   router.get('/', rpc('list_projects'));
   router.get('/summary', rpc('summary'));
   router.get('/my-tasks', rpc('my_tasks'));
+  router.get('/inbox', rpc('my_inbox'));
   // Start/stop timer: one running per person; stopping logs the time as a draft entry (8650)
   router.get('/timer', rpc('my_timer'));
   router.post('/timer/start', rpc('start_timer', (req) => ({ p_task: id(object(req.body).task_id, 'Task') })));
@@ -99,7 +100,8 @@ module.exports = function projectsRouter({ sendError }) {
   router.post('/tasks/:id/comments', rpc('add_comment', (req) => {
     const body = String(object(req.body).body || '').trim();
     if (!body) throw new Error('Write a comment first');
-    return { p_task: id(req.params.id, 'Task'), p_body: body.slice(0, 5000) };
+    const mentions = Array.isArray(object(req.body).mentions) ? object(req.body).mentions.slice(0, 20).map((m) => id(m, 'Person')) : null;
+    return { p_task: id(req.params.id, 'Task'), p_body: body.slice(0, 5000), p_mentions: mentions };
   }, 201));
   router.delete('/comments/:id', rpc('delete_comment', (req) => ({ p_comment: id(req.params.id, 'Comment') })));
 

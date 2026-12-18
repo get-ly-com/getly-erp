@@ -356,3 +356,27 @@ button.treeToggle:hover { background: var(--hover); color: var(--text); }
 .diffAdd { background: color-mix(in srgb, var(--good, #16a34a) 18%, transparent); text-decoration: none; border-radius: 2px; }
 .diffDel { background: color-mix(in srgb, var(--bad, #dc2626) 16%, transparent); text-decoration: line-through; border-radius: 2px; }
 .prose th { background: var(--surface-2); }
+
+/* Knowledge base round 2 (8471): tasks, reactions, email setting, export */
+.taskList { list-style: none; margin: 0; padding: 0; display: grid; }
+.taskList li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.taskList li:last-child { border-bottom: 0; }
+.taskList li > input[type='checkbox'] { margin-top: 3px; width: 16px; height: 16px; flex: none; }
+.taskList li > .nameStack { flex: 1; }
+.taskDone > .nameStack > span:first-child { text-decoration: line-through; color: var(--text-muted, #59636e); }
+.overdue { color: var(--danger, #b42318); font-weight: 600; }
+.taskForm { padding: var(--s-3); border: 1px solid var(--border); border-radius: var(--r-sm, 8px); }
+.taskForm label { display: grid; gap: 4px; }
+.reactions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.reaction { font-size: 13px; line-height: 1; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface, #fff); cursor: pointer; }
+.reaction:hover { border-color: var(--text-muted, #59636e); }
+.reactionMine { border-color: var(--accent, #1f6feb); background: color-mix(in srgb, var(--accent, #1f6feb) 10%, transparent); }
+.reactionPicker { display: inline-flex; gap: 4px; }
+.emailSetting { border: 1px solid var(--border); border-radius: var(--r-sm, 8px); padding: var(--s-3); margin: 0; display: grid; gap: 8px; }
+.emailSetting legend { font-weight: 600; padding: 0 4px; }
+.radioRow { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.radioRow input { margin-top: 3px; }
+.exportMenu { position: relative; display: inline-flex; }
+.exportList { position: absolute; top: calc(100% + 4px); right: 0; z-index: 20; display: grid; min-width: 190px; padding: 4px; background: var(--surface, #fff); border: 1px solid var(--border); border-radius: var(--r-sm, 8px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.exportList button { text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 6px; }
+.exportList button:hover, .exportList button:focus-visible { background: var(--surface-2, #f3f4f6); }
