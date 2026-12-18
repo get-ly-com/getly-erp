@@ -3,6 +3,7 @@
 // database (supabase-migration-118-migration-import.sql). The AI step runs only when the company switched AI on in
 // Settings → AI (./ai-gate, same rules as frontend/lib/aiGate.ts); otherwise the person matches the columns by hand.
 const aiGate = require('./ai-gate');
+const { guardBody, unmaskDeep } = require('./ai-guard');
 const SAMPLE_ROWS = 20;
 
 const SOURCES = ['quickbooks', 'xero', 'tally', 'sage', 'zoho', 'sap_b1', 'odoo', 'excel'];
@@ -58,7 +59,9 @@ const SCHEMA = {
 const callClaude = async (ai, body, plain = false) => {
   const key = ai?.key;
   if (!key) throw notConfigured();
-  const send = plain ? (({ output_config, ...rest }) => rest)(body) : body;
+  // AI guard (8610): injection check and personal data masking before the call; logged once, not on the retry
+  const guarded = await guardBody(plain ? (({ output_config, ...rest }) => rest)(body) : body, ai.guard, { log: !plain });
+  const send = guarded.body;
   let response;
   try {
     response = await fetch('https://api.anthropic.com/v1/messages', {
@@ -81,7 +84,7 @@ const callClaude = async (ai, body, plain = false) => {
     throw userError('The AI helper couldn’t read that file. Match the columns by hand.', 502);
   }
   if (payload?.stop_reason === 'refusal') return '';
-  return (payload?.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+  return unmaskDeep((payload?.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim(), guarded.vault);
 };
 
 const cell = (v) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 120);
