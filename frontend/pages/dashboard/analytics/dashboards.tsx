@@ -7,6 +7,7 @@ import a from '@/styles/analytics.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import TileBody from '@/components/DashboardTile';
+import AskData from '@/components/AskData';
 import EmptyState from '@/components/EmptyState';
 import { DrillModal, Filters, SlicerBar, useDashboardFilters } from '@/components/DashboardFilters';
 import Modal from '@/components/Modal';
@@ -70,6 +71,7 @@ function DashboardsApp() {
         </div>
       </div>
       {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
+      <AskData />
       {list && all.length > 0 && empty.length > 0 && (
         <Attention clear="" items={empty.map((d) => ({
           key: d.id, flag: 'No tiles', text: <>{d.name} is empty</>,
@@ -258,6 +260,7 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
         </div>
       </div>
       <ErrorNotice message={error} onRetry={load} />
+      <AskData dashboardId={dash.id} canPin={dash.can_edit} onPinned={() => { load(); setVersion((v) => v + 1); }} />
       {dash.tiles.length > 0 && <SlicerBar dashboardId={dash.id} filters={filters} onChange={setFilters} />}
       {broken.length > 0 && (
         <Attention title="Tiles that didn't load" clear="" items={broken.map((t) => ({
