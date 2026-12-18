@@ -6,7 +6,9 @@ import s from '@/styles/dashboards.module.css';
 
 // What one tile draws. Charts are inline SVG on a true zero baseline, coloured with theme
 // tokens so they read the same in light and dark mode.
-export default function TileBody({ kind, data }: { kind: TileKind; data: Shaped }) {
+// onPick: clicking a bar or a table row filters the whole page by that value (report tiles only).
+export default function TileBody({ kind, data, onPick, picked }: { kind: TileKind; data: Shaped; onPick?: (value: string) => void; picked?: string | null }) {
+  const pickable = !!onPick && !!data.groupKey;
   const fmt = (v: number) => formatValue(v, data.money, data.currency);
   if (kind === 'kpi') {
     return (
@@ -25,7 +27,12 @@ export default function TileBody({ kind, data }: { kind: TileKind; data: Shaped 
           <thead><tr>{data.columns.map((c) => <th key={c.key} className={c.kind && c.kind !== 'date' && c.kind !== 'text' ? 'num' : ''}>{c.label}</th>)}</tr></thead>
           <tbody>
             {data.rows.slice(0, 50).map((row, i) => (
-              <tr key={i}>{data.columns.map((c) => <td key={c.key} className={c.kind && c.kind !== 'date' && c.kind !== 'text' ? 'num' : 'wrap'}>{formatCell(row[c.key], c.kind, data.currency)}</td>)}</tr>
+              <tr key={i}
+                className={pickable ? s.pickRow : undefined}
+                aria-selected={pickable ? picked === String(row.label) : undefined}
+                tabIndex={pickable ? 0 : undefined}
+                onClick={pickable ? () => onPick!(String(row.label)) : undefined}
+                onKeyDown={pickable ? (e) => { if (e.key === 'Enter') onPick!(String(row.label)); } : undefined}>{data.columns.map((c) => <td key={c.key} className={c.kind && c.kind !== 'date' && c.kind !== 'text' ? 'num' : 'wrap'}>{formatCell(row[c.key], c.kind, data.currency)}</td>)}</tr>
             ))}
           </tbody>
         </table>
@@ -34,7 +41,8 @@ export default function TileBody({ kind, data }: { kind: TileKind; data: Shaped 
   }
   if (!data.points.length) return <p className="muted">Nothing to show for this period.</p>;
   if (kind === 'bar') {
-    return <HBarChart title="" series={[data.kpi.label]} format={fmt} rows={data.points.slice(0, 20).map((p) => ({ label: p.label, values: [p.value] }))} />;
+    return <HBarChart title="" series={[data.kpi.label]} format={fmt} rows={data.points.slice(0, 21).map((p) => ({ label: p.label, values: [p.value] }))}
+      onPick={pickable && !data.overTime ? onPick : undefined} picked={picked} />;
   }
   return <LineChart points={data.points} money={data.money} currency={data.currency} label={data.kpi.label} />;
 }
