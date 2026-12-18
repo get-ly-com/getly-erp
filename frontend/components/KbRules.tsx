@@ -35,7 +35,8 @@ export const ACTIONS: Record<string, string> = {
 };
 const ROLES: Record<string, string> = { owner: 'Owners', admin: 'Admins', accountant: 'Accountants', viewer: 'Viewers' };
 
-const EMPTY = { name: '', space_id: '', trigger_kind: 'page_created', action: 'notify', cond_field: '', cond_value: '', args: {} as Record<string, any> };
+type RuleFormState = { name: string; space_id: string; trigger_kind: string; action: string; cond_field: string; cond_value: string; args: Record<string, any> };
+const EMPTY: RuleFormState = { name: '', space_id: '', trigger_kind: 'page_created', action: 'notify', cond_field: '', cond_value: '', args: {} };
 
 function describe(r: Rule, spaces: Option[], pages: Option[], members: Member[]) {
   const who = (id: string) => members.find((m) => m.id === id)?.email || 'someone';
@@ -144,7 +145,7 @@ function RuleForm({ rule, spaces, pages, members, channels, onCancel, onSaved }:
   rule: Rule | null; spaces: Option[]; pages: Option[]; members: Member[]; channels: Option[]; onCancel: () => void; onSaved: () => void;
 }) {
   const firstCond = rule ? Object.entries(rule.conditions || {})[0] : undefined;
-  const [f, setF] = useState(rule ? {
+  const [f, setF] = useState<RuleFormState>(rule ? {
     name: rule.name, space_id: rule.space_id || '', trigger_kind: rule.trigger_kind, action: rule.action,
     cond_field: firstCond?.[0] || '', cond_value: firstCond?.[1] || '', args: { ...rule.args }
   } : { ...EMPTY, args: { who: ['owner'] } });
