@@ -11,6 +11,7 @@ import Drawer from '@/components/Drawer';
 import { CommentsDrawer, CompareView, PageMeta, RecentlyViewed, Space, SpacePicker, Template, TemplatePicker, UpdatesDrawer, saveAsTemplate, useInboxCount } from '@/components/KbCollab';
 import EmptyState from '@/components/EmptyState';
 import { ExportMenu, PageTasks } from '@/components/KbExtras';
+import { KbEmbedLive } from '@/components/KbEmbeds';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -57,6 +58,7 @@ function KnowledgeApp() {
   const [favourites, setFavourites] = useState<Set<string>>(new Set());
   const [people, setPeople] = useState<Map<string, string>>(new Map());
   const [body, setBody] = useState<string | null>(null);
+  const proseRef = useRef<HTMLDivElement>(null); // kb-embeds
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [results, setResults] = useState<any[] | null>(null);
@@ -421,11 +423,12 @@ function KnowledgeApp() {
                 </div>
               )}
               {body === null ? <SkeletonText lines={6} /> : body.trim() ? (
-                <div className={d.prose} onMouseUp={() => {
+                <div ref={proseRef} className={d.prose} onMouseUp={() => {
                   const text = (window.getSelection()?.toString() || '').trim();
                   if (text.length >= 3) setQuote(text.slice(0, 500));
                 }} dangerouslySetInnerHTML={{ __html: cleanHtml(body) }} />
               ) : <p className="muted">This page is empty. {canEdit ? 'Press Edit to write it.' : ''}</p>}
+              <KbEmbedLive root={proseRef} html={body} />
 
               <PageTasks pageId={current.id} />
 

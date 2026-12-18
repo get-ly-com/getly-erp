@@ -1,5 +1,6 @@
 import { ClipboardEvent, forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { cleanHtml } from '@/components/DocsUi';
+import { openEmbedPicker } from '@/components/KbEmbeds';
 import d from '@/styles/docs.module.css';
 
 // A small writing area for knowledge base pages: headings, bold, lists, to-dos, tables, code, quotes and links.
@@ -43,6 +44,18 @@ const DocsEditor = forwardRef<EditorHandle, { initial: string; label: string }>(
     focus: () => box.current?.focus()
   }));
 
+  // kb-embeds: remember where the cursor was, open the picker, put the embed back there
+  const insertEmbed = () => {
+    const sel = window.getSelection();
+    const range = sel && sel.rangeCount && box.current?.contains(sel.anchorNode) ? sel.getRangeAt(0).cloneRange() : null;
+    openEmbedPicker((html) => {
+      box.current?.focus();
+      const now = window.getSelection();
+      if (range && now) { now.removeAllRanges(); now.addRange(range); }
+      document.execCommand('insertHTML', false, cleanHtml(html));
+    });
+  };
+
   // Pasted text keeps its words, not the formatting of the place it came from
   const onPaste = (event: ClipboardEvent<HTMLDivElement>) => {
     const html = event.clipboardData.getData('text/html');
@@ -59,6 +72,8 @@ const DocsEditor = forwardRef<EditorHandle, { initial: string; label: string }>(
             onMouseDown={(e) => { e.preventDefault(); tool.run(); }}
             onClick={(e) => { if (e.detail === 0) { tool.run(); box.current?.focus(); } }}>{tool.label}</button>
         ))}
+        {/* kb-embeds: live ERP data */}
+        <button type="button" title="Insert ERP data" aria-label="Insert ERP data" onMouseDown={(e) => e.preventDefault()} onClick={insertEmbed}>ERP data</button>
       </div>
       <div ref={box} className={`${d.prose} ${d.editor}`} contentEditable suppressContentEditableWarning role="textbox"
         aria-multiline="true" aria-label={label} tabIndex={0} onPaste={onPaste} />
