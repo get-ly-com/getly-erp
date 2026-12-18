@@ -1,11 +1,13 @@
-import { Head, Html, Main, NextScript } from 'next/document';
+import { DocumentProps, Head, Html, Main, NextScript } from 'next/document';
 import { THEME_COLOURS, THEME_SCRIPT } from '@/lib/theme';
 
-export default function Document() {
+export default function Document(props: DocumentProps) {
+  // kb-mobile: the phone knowledge base (/m/...) installs as its own app with its own start page
+  const manifest = props.__NEXT_DATA__?.page?.startsWith('/m/') ? '/kb.webmanifest' : '/manifest.webmanifest';
   return (
     <Html lang="en">
       <Head>
-        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="manifest" href={manifest} />
         <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />

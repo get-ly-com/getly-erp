@@ -1,0 +1,20 @@
+{
+  "name": "ErpJoy Knowledge",
+  "short_name": "ErpJoy KB",
+  "description": "Your company knowledge base, readable offline.",
+  "id": "/m/kb",
+  "start_url": "/m/kb",
+  "scope": "/m/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "background_color": "#f7f7f9",
+  "theme_color": "#5145e5",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

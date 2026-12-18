@@ -437,3 +437,14 @@ button.treeToggle:hover { background: var(--hover); color: var(--text); }
 .embedHits button { width: 100%; text-align: left; background: none; border: 0; padding: 6px 10px; cursor: pointer; }
 .embedHits button:hover, .embedHits button:focus-visible { background: var(--surface-2); }
 .embedActions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* kb-mobile: phone widths. The editor toolbar scrolls sideways instead of wrapping into many rows,
+   buttons are finger-sized, and wide tables/code scroll inside the page. */
+@media (max-width: 640px) {
+  .editorBar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: sticky; top: 0; z-index: 2; }
+  .editorBar button { flex: none; min-height: 40px; min-width: 40px; }
+  .prose { font-size: 17px; }
+  .prose img { max-width: 100%; height: auto; }
+  .prose table, .prose pre { display: block; max-width: 100%; overflow-x: auto; }
+  .articleHead .inlineActions button { min-height: 40px; }
+}

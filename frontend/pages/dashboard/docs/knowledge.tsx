@@ -18,6 +18,8 @@ import { DraftOffer, useKbDraft, useKbView } from '@/components/KbEditorKit';
 import { ActivityFeed, ArchivedDrawer, KbPageTools, SpaceHome, useTreeDrag } from '@/components/KbShare';
 // kb-import (8475): import, opt-in AI, analytics, search filters
 import { DraftAi, PageAi } from '@/components/KbAi';
+import KbTranslations, { TranslationHits } from '@/components/KbTranslations'; // kb-mobile
+import { KbOfflineButton } from '@/components/KbOfflineButton'; // kb-mobile
 import KbImport from '@/components/KbImport';
 import { KbInsightsPanel, NO_FILTERS, PageAnalytics, SearchFilterBar, SearchFilters, hasFilters, searchFiltered } from '@/components/KbInsights';
 // end kb-import
@@ -90,6 +92,7 @@ function KnowledgeApp() {
   const [unread, setUnread] = useInboxCount(router.asPath);
   const [archivedPages, setArchivedPages] = useState<Page[]>([]); // kb-share
   const [archiveOpen, setArchiveOpen] = useState(false); // kb-share
+  const [trLang, setTrLang] = useState(''); // kb-mobile: page language shown ('' = English original)
 
   const pageId = typeof router.query.page === 'string' ? router.query.page : '';
   const current = pages?.find((p) => p.id === pageId) || archivedPages.find((p) => p.id === pageId) || null;
@@ -130,6 +133,7 @@ function KnowledgeApp() {
 
   useEffect(() => {
     setMode((m) => (m === 'new' ? m : 'view'));
+    setTrLang(typeof router.query.lang === 'string' ? router.query.lang : ''); // kb-mobile
     if (pageId) loadBody(pageId);
   }, [pageId]);
 
@@ -288,6 +292,7 @@ function KnowledgeApp() {
           )}
           <input type="search" aria-label="Search the knowledge base" placeholder="Search pages" value={search} onChange={(e) => setSearch(e.target.value)} />
           <SearchFilterBar value={filters} onChange={setFilters} spaces={spaces} people={people} />{/* kb-import */}
+          <TranslationHits query={search} onGo={(id, lang) => router.push({ pathname: router.pathname, query: { ...router.query, page: id, lang } })} />{/* kb-mobile */}
           <span className="sr-only" role="status" aria-live="polite">{results ? `${results.length} ${results.length === 1 ? 'page' : 'pages'} found` : ''}</span>
           {results ? (
             results.length === 0 ? <div style={{ padding: '4px 8px' }}><p className="muted" style={{ margin: '0 0 6px' }}>{search.trim() ? `No page mentions “${search.trim()}”${hasFilters(filters) ? ' with these filters' : ''}.` : 'No page matches these filters.'}</p><button type="button" className="small" onClick={() => { setSearch(''); setFilters(NO_FILTERS); }}>Clear search</button></div> : (
@@ -430,6 +435,7 @@ function KnowledgeApp() {
                   {canEdit && <button type="button" onClick={() => setMode('edit')}><DocsIcon name="pen" size={15} /> Edit</button>}
                   <button type="button" onClick={() => setHistory(true)}><DocsIcon name="history" size={15} /> History</button>
                   <PageAnalytics pageId={current.id} pageTitle={current.title} people={people} />{/* kb-import */}
+                  <KbOfflineButton pageId={current.id} />{/* kb-mobile */}
                   <ExportMenu title={current.title} icon={current.icon} html={body}
                     meta={`Version ${current.version} · updated ${formatDate(current.updated_at)}`} />
                   {canEdit && body !== null && <button type="button" onClick={() => saveAsTemplate(current.title, current.icon, body)}><DocsIcon name="layers" size={15} /> Save as template</button>}
@@ -444,7 +450,8 @@ function KnowledgeApp() {
                   <button type="button" className="small" onClick={() => setQuote('')}>Clear</button>
                 </div>
               )}
-              {body === null ? <SkeletonText lines={6} /> : body.trim() ? (
+              <KbTranslations page={current} canEdit={canEdit} lang={trLang} onLang={setTrLang} />{/* kb-mobile */}
+              {trLang ? null : body === null ? <SkeletonText lines={6} /> : body.trim() ? (
                 <div ref={proseRef} className={d.prose} onMouseUp={() => {
                   const text = (window.getSelection()?.toString() || '').trim();
                   if (text.length >= 3) setQuote(text.slice(0, 500));
