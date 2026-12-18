@@ -6,7 +6,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { confirmDialog } from '@/components/ConfirmDialog';
-import { post } from '@/lib/connectClient';
+import { connectApi, post } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
@@ -55,6 +55,12 @@ function EmailSyncApp() {
   const [error, setError] = useState('');
   const [list, setList] = useState('');
   const { busy, run } = useSubmit();
+
+  // Same sign-in as CRM settings, plus the read scope (mode "read" in lib/accountLinks.ts)
+  const connectRead = (provider: 'gmail' | 'outlook') => run(async () => {
+    try { const { url } = await connectApi<{ url: string }>('start', { provider, mode: 'read' }); window.location.assign(url); }
+    catch (err: any) { toast.error('Couldn’t start connecting', { detail: err.message }); }
+  });
 
   const load = useCallback(async () => {
     try {
@@ -139,7 +145,14 @@ function EmailSyncApp() {
           Keep my mailboxes out of email logging
         </label>
         <MailboxTable rows={s.mailboxes} empty="You have no Gmail or Outlook connected." />
-        <p className="muted small" style={{ margin: 0 }}>Connect or reconnect a mailbox in <Link href="/dashboard/crm/settings">CRM settings</Link>.</p>
+        <p className="muted small" style={{ margin: 0 }}>
+          Logging needs permission to read your mail. Connecting here asks Google or Microsoft for read access as well as sending.
+          To connect for sending only, use <Link href="/dashboard/crm/settings">CRM settings</Link>.
+        </p>
+        <div className="row" style={{ gap: 8 }}>
+          <button className="btn btn-ghost" disabled={busy} onClick={() => connectRead('gmail')}>Connect Gmail with read access</button>
+          <button className="btn btn-ghost" disabled={busy} onClick={() => connectRead('outlook')}>Connect Outlook with read access</button>
+        </div>
         <div className="row" style={{ gap: 8 }}>
           <button className="btn" disabled={busy || !s.enabled || s.opted_out} onClick={syncNow}>Sync now</button>
           <button className="btn btn-ghost" disabled={busy} onClick={forget}>Remove what was logged from my mailboxes</button>
