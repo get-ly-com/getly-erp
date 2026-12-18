@@ -51,6 +51,9 @@ async function stripe(secret: string, method: 'GET' | 'POST', path: string, body
   }
 }
 
+// Read-only Stripe call with the company's own key (gateway events are fetched back from Stripe, never trusted from the request)
+export const stripeGet = (secret: string, path: string) => stripe(secret, 'GET', path);
+
 const fail = (r: { status: number; json: any }) => {
   if (r.status === 401 || r.status === 403) return new RouteError('Stripe refused the company’s key. Check it in Shop settings.', 502);
   return new RouteError(`Stripe said: ${String(r.json?.error?.message || `error ${r.status}`).slice(0, 200)}`, 502);

@@ -12,6 +12,7 @@ import {
 } from '@/components/SubscriptionForms';
 import SubscriptionsNav from '@/components/SubscriptionsNav';
 import SubscriptionAutopay from '@/components/SubscriptionAutopay';
+import SubscriptionCredit from '@/components/SubscriptionCredit';
 import { toast } from '@/components/Toast';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { useSort, SortTh } from '@/components/AccountingKit';
@@ -341,6 +342,7 @@ function SubscriptionApp() {
 
         <div className="stack">
           <SubscriptionAutopay subId={sub.id} customerName={sub.customer_name} canEdit={canEdit} />
+          <SubscriptionCredit subId={sub.id} canEdit={canEdit} />
 
           <section className="card" aria-labelledby="history-title" style={SECTION_STYLE}>
             <h2 id="history-title" style={TITLE_STYLE}>History</h2>
