@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 
 // Links between the security screens
 const LINKS = [
+  { href: '/dashboard/security/score', label: 'Security score' },
   { href: '/dashboard/access', label: 'Roles and access' },
   { href: '/dashboard/security/permission-audit', label: 'Permission audit' },
   { href: '/dashboard/security/permissions', label: 'Permission levels' },
