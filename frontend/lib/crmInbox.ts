@@ -144,3 +144,11 @@ export async function setStatus(row: InboxRow, status: Status) {
   }
   throw new Error('Campaign messages have no status');
 }
+
+// Website chat and WhatsApp: attach a contact to the conversation (chat.link_contact, the same call as Chat > Inbox).
+// That also links the chat's website visitor, so their page views show on the contact (migration 8455).
+export async function linkContact(row: InboxRow, contactId: string) {
+  if (row.channel !== 'chat' && row.channel !== 'whatsapp') return false;
+  await rpc('chat', 'link_contact', { p_conversation: chatId(row), p_contact: contactId });
+  return true;
+}
