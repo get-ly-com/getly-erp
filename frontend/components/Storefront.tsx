@@ -1002,6 +1002,15 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
   const [shown, setShown] = useState(0);
   const [want, setWant] = useState(1);
   useEffect(() => { setShown(0); setWant(1); }, [product.id]);
+  // Recently viewed: kept only in this browser, newest first, this shop only
+  const [seen, setSeen] = useState<string[]>([]);
+  useEffect(() => {
+    const key = `erpjoy-seen:${slug}`;
+    let before: string[] = [];
+    try { const raw = JSON.parse(localStorage.getItem(key) || '[]'); if (Array.isArray(raw)) before = raw.filter((x) => typeof x === 'string').slice(0, 12); } catch { before = []; }
+    setSeen(before.filter((x) => x !== product.id));
+    try { localStorage.setItem(key, JSON.stringify([product.id, ...before.filter((x) => x !== product.id)].slice(0, 12))); } catch { /* private mode: nothing to keep */ }
+  }, [slug, product.id]);
   const hasVariants = !!product.variants?.length;
   const { chosen, match, from } = useVariant(product, picked);
   const buyId = hasVariants ? match?.id : product.id;
@@ -1099,6 +1108,9 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
       )}
       <Related title="You may also like" money={(n) => amount(n, currency)}
         items={others.map((x) => ({ id: x.id, name: x.name, price: Number(x.price), photo: photosOf(x)[0] || null, href: `${base}/p/${keyOf(x)}`, was: x.offer?.was ?? null }))} />
+      <Related title="Recently viewed" money={(n) => amount(n, currency)}
+        items={seen.map((id) => products.find((x) => x.id === id)).filter((x): x is Product => !!x).slice(0, 4)
+          .map((x) => ({ id: x.id, name: x.name, price: Number(x.price), photo: photosOf(x)[0] || null, href: `${base}/p/${keyOf(x)}`, was: x.offer?.was ?? null }))} />
       <StickyBuy watch={buyBox as RefObject<HTMLElement>} name={product.name} photo={photos[0] || null} price={amount(shownPrice, currency)}
         label={have > 0 ? 'In your bag' : every ? 'Subscribe' : buyLabel(offer, have)} disabled={!lineId || available <= 0}
         onBuy={() => lineId && addChecked(lineId, Math.min(want, available))} accentStyle={accentStyle} />
