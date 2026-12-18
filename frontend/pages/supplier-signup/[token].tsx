@@ -1,11 +1,20 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { publicRpc, PublicShell, usePublicData } from '@/components/PublicPage';
+import { useRouter } from 'next/router';
+import { PublicShell } from '@/components/PublicPage';
+import { getSupabase } from '@/lib/supabase';
 
 // Public supplier registration (8630). The supplier fills in their own company, tax, bank and insurance
 // details. The form lands on the company's supplier onboarding checklist, where staff check each step.
 
 type Info = { company: string; invited: boolean; name: string | null; email: string | null; decided: boolean; sent_at: string | null };
 type Form = Record<string, string | boolean>;
+
+// Anonymous visitors can only call functions in the public schema (8631).
+const call = async <T,>(name: string, args: Record<string, unknown>): Promise<T> => {
+  const { data, error } = await getSupabase().rpc(name, args);
+  if (error) throw new Error(error.message || 'That didn’t work. Please try again.');
+  return data as T;
+};
 
 const FIELDS: { key: string; label: string; required?: boolean; type?: string; wide?: boolean; hint?: string }[] = [
   { key: 'legal_name', label: 'Legal company name', required: true },
@@ -32,7 +41,14 @@ const MORE: typeof FIELDS = [
 ];
 
 export default function SupplierSignup() {
-  const { token, data, error } = usePublicData<Info>('supplier_signup_info');
+  const router = useRouter();
+  const token = typeof router.query.token === 'string' ? router.query.token : '';
+  const [data, setData] = useState<Info | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    if (!token) return;
+    call<Info>('supplier_signup_info', { p_token: token }).then(setData, (err) => setError(err.message));
+  }, [token]);
   const [form, setForm] = useState<Form>({});
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
@@ -56,7 +72,7 @@ export default function SupplierSignup() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true); setNote('');
-    try { await publicRpc('supplier_signup_submit', { p_token: token, p_data: form }); setDone(true); window.scrollTo(0, 0); }
+    try { await call('supplier_signup_submit', { p_token: token, p_data: form }); setDone(true); window.scrollTo(0, 0); }
     catch (err: any) { setNote(err.message); }
     finally { setBusy(false); }
   };
