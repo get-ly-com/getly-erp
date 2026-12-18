@@ -13,6 +13,7 @@ import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import ProfitCentreTagging from '@/components/ProfitCentreTagging';
 
 export default function Segments() {
   return <AppShell><SegmentsApp /></AppShell>;
@@ -117,6 +118,8 @@ function SegmentsApp() {
           <FieldError block>Reportable segments cover less than 75% of external revenue. IFRS 8.15: identify more reportable segments (or map more cost centres) until they reach 75%.</FieldError>
         )}
       </div>
+
+      <ProfitCentreTagging from={from} to={to} costCenters={data.cost_centers} onChange={() => { load(); }} />
 
       {form && (
         <form className="card" onSubmit={save}>

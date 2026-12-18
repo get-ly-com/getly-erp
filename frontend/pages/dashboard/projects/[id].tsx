@@ -12,6 +12,7 @@ import ProjectTimeline from '@/components/ProjectTimeline';
 import ProjectClientShare from '@/components/ProjectClientShare';
 import ProjectForecast from '@/components/ProjectForecast';
 import RepeatTask from '@/components/RepeatTask';
+import { RunningTimer, TaskTimer } from '@/components/TaskTimer';
 import { SkeletonStats, SkeletonText } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
 import { CompareBars, ShareBar, Tone } from '@/components/ui/DataViz';
@@ -207,6 +208,8 @@ function ProjectApp() {
           ]} note={behind ? 'Work is behind the calendar. Look at late and unassigned tasks first.' : 'Work is keeping pace with the calendar.'} />
         </div>
       )}
+
+      <RunningTimer onOpen={setOpenTask} onLogged={load} />
 
       <ProjectForecast projectId={project.id} refreshKey={`${stats.hours || 0}-${stats.tasks_done || 0}-${project.budget_hours || ''}-${project.budget_amount || ''}-${project.end_date || ''}-${project.status}`} />
 
@@ -626,6 +629,8 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
           {editable && (
             <section className={s.section}>
               <h3>Log time</h3>
+              <TaskTimer taskId={task.id} editable={editable} onLogged={async () => { await Promise.all([load(task.id), onChanged()]); }} />
+              <p className="stat-label" style={{ margin: 'var(--s-2) 0' }}>Or type the hours in:</p>
               <form onSubmit={logTime} className="form-grid">
                 <label>Hours<input required type="number" min="0.25" max="24" step="0.25" value={time.hours} onChange={(e) => setTime({ ...time, hours: e.target.value })} /></label>
                 <label>Day<input required type="date" value={time.entry_date} onChange={(e) => setTime({ ...time, entry_date: e.target.value })} /></label>

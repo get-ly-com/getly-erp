@@ -32,7 +32,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
       case 'start': {
         needProvider();
-        const mode = b.mode === 'person' ? 'person' : undefined;
+        const mode = b.mode === 'person' ? 'person' : b.mode === 'read' && (provider === 'gmail' || provider === 'outlook') ? 'read' : undefined;
         if (!linkConfigured(provider)) linkAuthorizeUrl(provider, '', origin); // throws the "needs keys" message
         const begun = await call<any>(db, 'link_begin', { p_tenant: tenant, p_provider: provider });
         return res.json({ url: linkAuthorizeUrl(provider, begun.state, origin, mode) });
@@ -42,7 +42,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         limit(`link:${subOf(token)}`, 10);
         const code = String(b.code || '');
         if (!code) throw new RouteError('The sign-in didn’t finish');
-        const mode = b.mode === 'person' ? 'person' : undefined;
+        const mode = b.mode === 'person' ? 'person' : b.mode === 'read' && (provider === 'gmail' || provider === 'outlook') ? 'read' : undefined;
         const got = await linkExchange(provider, code, origin, mode);
         if (mode === 'person') {
           await call(db, 'slack_link_person', { p_tenant: tenant, p_state: String(b.state || ''), p_team: got.link.external_id, p_slack_user: got.link.slack_user });
