@@ -27,12 +27,16 @@ export const SECTIONS = [
   { name: 'Onboarding', path: '/dashboard/crm/onboarding' },
   { name: 'Pricing', path: '/dashboard/crm/pricing' },
   { name: 'Activities', path: '/dashboard/crm/tasks' },
+  { name: 'Inbox', path: '/dashboard/crm/inbox' },
   { name: 'Calls', path: '/dashboard/crm/calls' },
   { name: 'Reports', path: '/dashboard/crm/reports' },
   { name: 'Duplicates', path: '/dashboard/crm/duplicates' },
   { name: 'Sequences', path: '/dashboard/crm/sequences' },
   { name: 'Lead nurture', path: '/dashboard/crm/lead-nurture' },
   { name: 'Automation', path: '/dashboard/crm/automation' },
+  { name: 'Website forms', path: '/dashboard/crm/forms' },
+  { name: 'Website visits', path: '/dashboard/crm/tracking' },
+  { name: 'Email logging', path: '/dashboard/crm/email-sync' },
   { name: 'Settings', path: '/dashboard/crm/settings' }
 ];
 
