@@ -17,6 +17,8 @@ import { FileList, FileRef } from '@/components/DiscussFiles';
 import Thread from '@/components/DiscussThread';
 import { RemindButton, reminderTime } from '@/components/DiscussRemind';
 import StatusButton, { StatusBadge } from '@/components/DiscussStatus';
+import { BotsDialog, CanvasDialog, PhoneAlertsLink, SlashHelp, runSlash } from '@/components/DiscussTools';
+import { ApprovalsStrip, CatchUpButton, MessageLinks, TaskDialog } from '@/components/DiscussWork';
 import { ForwardDialog, ForwardedCard, HistoryDialog, LinkPreview, PollCard, PollDialog } from '@/components/DiscussExtras';
 import {
   Body, BrowseChannels, Channel, ChannelDetails, Glyph, Home, Message, NewChannel, NewDirect, Person, QUICK_EMOJI,
@@ -402,6 +404,8 @@ function DiscussApp() {
           <div className={s.sideTop}>
             <input type="search" aria-label="Find a conversation" placeholder="Find a conversation" value={filter} onChange={(e) => setFilter(e.target.value)} />
           </div>
+          <ApprovalsStrip />
+          <div className={s.sideHint}><PhoneAlertsLink /></div>
           <div className={s.sideFilter}>
             <Segmented label="Show conversations" value={view} onChange={setView} size="sm"
               options={[
@@ -603,6 +607,10 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
   const [forwarding, setForwarding] = useState<Message | null>(null);
   const [history, setHistory] = useState<Message | null>(null);
   const [pollOpen, setPollOpen] = useState(false);
+  const [tasking, setTasking] = useState<Message | null>(null);
+  const [canvasOpen, setCanvasOpen] = useState(false);
+  const [botsOpen, setBotsOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const createPoll = async (question: string, options: string[], multi: boolean) => {
     try {
       const m = await rpc<Message>('discuss', 'create_poll', { p_channel: channel.id, p_question: question, p_options: options, p_multi: multi });
@@ -742,6 +750,9 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
         <div className={s.convActions}>
           <HuddleButton huddles={huddles} disabled={!!channel.archived} />
           {!channel.archived && <button type="button" className="ghost small" onClick={() => setPollOpen(true)} aria-label="Start a poll"><Glyph name="poll" size={15} /> Poll</button>}
+          <CatchUpButton channelId={channel.id} />
+          <button type="button" className="ghost small" onClick={() => setCanvasOpen(true)}>Canvas</button>
+          {channel.kind === 'channel' && <button type="button" className="ghost small" onClick={() => setBotsOpen(true)}>Bots</button>}
           <button type="button" className="ghost small" onClick={onDetails} aria-label={`${channel.member_count} members. Open details`}>
             <Glyph name="people" size={15} /> {channel.member_count}
           </button>
@@ -811,6 +822,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
                       onForward={() => setForwarding(m)}
                       onHistory={() => setHistory(m)}
                       onChange={onReplace}
+                      onTask={() => setTasking(m)}
                     />
                     {huddles.byMessage.get(m.id) && <HuddleCard huddle={huddles.byMessage.get(m.id)!} huddles={huddles} nameOf={(id) => nameOf(people, id)} />}
                   </>)}
@@ -845,7 +857,21 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
           placeholder={`Message ${prefix}${title}`}
           people={Array.from(people.values()).filter((p) => p.user_id !== me)}
           allowChannel={channel.kind === 'channel'}
-          onSend={(text, files) => { stick.current = true; onSend(text, files); }}
+          onSend={async (text, files) => {
+            stick.current = true;
+            if (text.startsWith('/') && !files.length) {
+              try {
+                const r = await runSlash(text, channel.id, onReplace);
+                if (r?.kind === 'done') return;
+                if (r?.kind === 'open') { (r.what === 'canvas' ? setCanvasOpen : r.what === 'bots' ? setBotsOpen : setHelpOpen)(true); return; }
+                if (r?.kind === 'send') { onSend(r.text, files); return; }
+              } catch (err: any) {
+                toast.error('That command didn’t work', { detail: err.message });
+                return;
+              }
+            }
+            onSend(text, files);
+          }}
           onSchedule={onSchedule}
           onEditLast={lastMine ? () => setEditing(lastMine.id) : undefined}
         />
@@ -853,6 +879,10 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
 
       {forwarding && <ForwardDialog message={forwarding} channels={channels} people={people} me={me} onClose={() => setForwarding(null)} />}
       {history && <HistoryDialog message={history} people={people} me={me} onClose={() => setHistory(null)} />}
+      {canvasOpen && <CanvasDialog channelId={channel.id} onClose={() => setCanvasOpen(false)} />}
+      {botsOpen && <BotsDialog channelId={channel.id} onClose={() => setBotsOpen(false)} />}
+      {helpOpen && <SlashHelp onClose={() => setHelpOpen(false)} />}
+      {tasking && <TaskDialog message={tasking} onClose={() => setTasking(null)} onDone={onReplace} />}
       {pollOpen && <PollDialog onClose={() => setPollOpen(false)} onCreate={createPoll} />}
       {confirmDelete && (
         <Modal title="Delete this message?" onClose={() => setConfirmDelete(null)}>
@@ -872,12 +902,12 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
   );
 }
 
-function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onRemind, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry, onThread, onForward, onHistory, onChange }: {
+function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onRemind, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry, onThread, onForward, onHistory, onChange, onTask }: {
   message: Message; grouped: boolean; people: Map<string, Person>; me: string; flash: boolean; selected: boolean; editing: boolean;
   canAct: boolean; canDelete: boolean; saved: boolean | null; onToggleSaved: () => void; onRemind: (at: string) => void;
   onSelect: () => void; onReact: (emoji: string) => void; onPin: () => void; onEdit: () => void; onCancelEdit: () => void;
   onSaveEdit: (text: string) => Promise<void>; onDelete: () => void; onRetry: () => void; onThread: () => void;
-  onForward: () => void; onHistory: () => void; onChange: (m: Message) => void;
+  onForward: () => void; onHistory: () => void; onChange: (m: Message) => void; onTask: () => void;
 }) {
   const [picking, setPicking] = useState(false);
   const author = nameOf(people, m.user_id);
@@ -916,6 +946,7 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
         {m.poll && <PollCard message={m} poll={m.poll} people={people} me={me} onChange={onChange} />}
         {!m.poll && !editing && m.body && <LinkPreview body={m.body} />}
         <FileList files={m.attachments} />
+        <MessageLinks links={m.links} />
         {m.pending && <span className={s.status}>Sending…</span>}
         {m.failed && <span className={`${s.status} ${s.statusBad}`}>Not sent. <button type="button" className="link" onClick={onRetry}>Try again</button></span>}
         {m.reply_count > 0 && (
@@ -961,6 +992,7 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
           )}
           {saved !== null && <RemindButton onPick={onRemind} />}
           <button type="button" className={s.tool} aria-label="Forward message" title="Forward" onClick={onForward}><Glyph name="forward" size={16} /></button>
+          {!!m.body && <button type="button" className={s.tool} aria-label="Make a task from this message" title="Make a task" onClick={onTask}><Glyph name="task" size={16} /></button>}
           {mine && <button type="button" className={s.tool} aria-label="Edit message" title="Edit" onClick={onEdit}><Glyph name="pencil" size={16} /></button>}
           {canDelete && <button type="button" className={`${s.tool} ${s.toolDanger}`} aria-label="Delete message" title="Delete" onClick={onDelete}><Glyph name="trash" size={16} /></button>}
         </div>
