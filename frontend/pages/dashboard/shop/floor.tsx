@@ -195,7 +195,11 @@ function TabPanel({ tab, menu, currency, canEdit, shiftOpen, moveTo, mergeWith, 
   const [paying, setPaying] = useState(false);
   const [targetTable, setTargetTable] = useState('');
   const [targetTab, setTargetTab] = useState('');
+  const [staff, setStaff] = useState<{ user_id: string; email: string }[]>([]);
+  const [server, setServer] = useState('');
+  const [reason, setReason] = useState('');
   const { busy, run } = useSubmit();
+  useEffect(() => { rpc('commerce', 'tab_staff').then((list: any) => setStaff(list || [])).catch(() => setStaff([])); }, []);
   const open = tab.status === 'open' || tab.status === 'bill';
   const unpaid = tab.items.filter((i: any) => !i.order_id);
   const firstCourse = sendableNow(unpaid);
@@ -283,6 +287,17 @@ function TabPanel({ tab, menu, currency, canEdit, shiftOpen, moveTo, mergeWith, 
                     {mergeWith.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
                   </select>
                   <button type="button" disabled={busy || !targetTab} onClick={() => act(() => rpc('commerce', 'tab_merge', { p_from: targetTab, p_into: tab.id }), 'Bills merged')}>Merge</button>
+                </span>
+              </label>
+              <label>Hand this bill to another team member
+                <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <select value={server} onChange={(e) => setServer(e.target.value)} disabled={busy}>
+                    <option value="">Choose a person</option>
+                    {staff.map((p) => <option key={p.user_id} value={p.user_id}>{p.email}</option>)}
+                  </select>
+                  <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why, e.g. end of shift" maxLength={200} aria-label="Reason for handing over" />
+                  <button type="button" disabled={busy || !server || reason.trim().length < 3}
+                    onClick={() => act(() => rpc('commerce', 'tab_transfer_server', { p_tab: tab.id, p_server: server, p_reason: reason }), 'Bill handed over')}>Hand over</button>
                 </span>
               </label>
             </div>
