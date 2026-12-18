@@ -12,6 +12,21 @@ const KINDS: EmailKind[] = [
     key: 'shipped',
     title: 'Order shipped',
     line: 'Sent when an order is marked shipped or a courier label is booked, with the tracking details and the tracking link. Click and collect orders get the ready to collect message instead.'
+  },
+  {
+    key: 'out_for_delivery',
+    title: 'Out for delivery',
+    line: 'Sent when you or a courier import marks the shipment out for delivery, so the shopper knows it arrives today. Reminds them to have the money ready for cash on delivery.'
+  },
+  {
+    key: 'delivered',
+    title: 'Delivered',
+    line: 'Sent when the shipment is marked delivered, with a line inviting them to reply if anything is wrong.'
+  },
+  {
+    key: 'failed_delivery',
+    title: 'Delivery failed',
+    line: 'Sent when a delivery attempt fails, with the reason you or the courier gave and a request to reply to arrange another try.'
   }
 ];
 
