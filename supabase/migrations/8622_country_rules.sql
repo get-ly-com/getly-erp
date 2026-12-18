@@ -1,3 +1,4 @@
+-- Renumbered from 8620 (clashed with 8620_cron_minute_batch). Already applied LIVE as 8620 on 2026-12-18; safe to re-run.
 -- 8620: country sign-in rules ("only from UAE, UK"), whole company or finance only.
 --
 -- Built on the 3390 network-address rules (access.ipsso_block): same audit-then-enforce

@@ -1,20 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { clientIp, overLimit, tokenOf, userClient } from '@/lib/serverDb';
 import { serviceKey } from '@/lib/serverKeys';
-import { loginVerdict, sessionIdOf } from '@/lib/loginRules';
 
 // POST /api/security/login-event { email, success }
 // Records one sign-in attempt for Threat watch (grc.threat_login_record, migration 8600). The address, country,
 // city and rough position come from this server's own request headers, never from the body. A successful
 // sign-in must carry the new session's token, so the user id is the one Supabase vouches for. Failed sign-ins
 // only name an email (there is no session yet); they are rate limited per address.
-// Never blocks sign-in on its own errors: every problem answers 200 with recorded false.
-//
-// Login rules (migration 8650): after a successful sign-in this also asks grc.login_rules_srv_enforce whether the
-// company's rules allow this sign-in, using the same server-side address and country (never the body). The answer
-// comes back as { rules: { decision } }; on "block" the database has already ended the session and the page signs
-// the person out and says why. FAIL OPEN: if that check errors, the answer is "allow" and the error is logged, so
-// an outage can never lock everyone out.
+// Never blocks sign-in: every problem answers 200 with recorded false.
 
 const EMAIL = /^[^\s@]{1,200}@[^\s@]{1,118}$/;
 
@@ -56,37 +49,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const country = header(req, 'x-vercel-ip-country').toUpperCase();
-    const ip = clientIp(req).slice(0, 45) || null;
-    const knownCountry = /^[A-Z]{2}$/.test(country) ? country : null;
-    const userAgent = header(req, 'user-agent').slice(0, 300) || null;
-    const db = userClient('');
-    const { error } = await db.schema('grc').rpc('threat_login_record', {
+    const { error } = await userClient('').schema('grc').rpc('threat_login_record', {
       p_key: key,
       p_email: success ? null : email,
       p_user: userId,
       p_success: success,
-      p_ip: ip,
-      p_country: knownCountry,
+      p_ip: clientIp(req).slice(0, 45) || null,
+      p_country: /^[A-Z]{2}$/.test(country) ? country : null,
       p_city: decodeCity(header(req, 'x-vercel-ip-city')),
       p_latitude: coordinate(header(req, 'x-vercel-ip-latitude'), 90),
       p_longitude: coordinate(header(req, 'x-vercel-ip-longitude'), 180),
-      p_user_agent: userAgent,
+      p_user_agent: header(req, 'user-agent').slice(0, 300) || null,
       p_reason: success ? null : 'Wrong email or password'
     });
-    if (!success || !userId) return res.status(200).json({ recorded: !error });
-
-    let rules = loginVerdict(null, 'not checked');
-    try {
-      const check = await db.schema('grc').rpc('login_rules_srv_enforce', {
-        p_key: key, p_user: userId, p_ip: ip, p_country: knownCountry, p_user_agent: userAgent,
-        p_session: sessionIdOf(tokenOf(req))
-      });
-      rules = loginVerdict(check.data, check.error);
-      if (check.error) console.error('login rules check failed, letting sign-in through:', check.error.message);
-    } catch (err) {
-      console.error('login rules check failed, letting sign-in through:', (err as Error)?.message);
-    }
-    return res.status(200).json({ recorded: !error, rules: { decision: rules.decision } });
+    return res.status(200).json({ recorded: !error });
   } catch {
     return res.status(200).json({ recorded: false });
   }

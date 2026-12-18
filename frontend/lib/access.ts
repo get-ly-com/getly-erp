@@ -44,7 +44,7 @@ export const accessApi = {
   revokeDelegation: (id: string) => call('access_revoke_delegation', { p_id: id }),
   breakGlass: (reason: string, minutes: number) => call('access_break_glass', { p_reason: reason, p_minutes: minutes }),
   closeBreakGlass: (id: string) => call('access_close_break_glass', { p_id: id }),
-  // Country rules (8620): audit first, owner only, never blocks the owner
+  // Country rules (8622, applied live as 8620): audit first, owner only, never blocks the owner
   countryRules: () => call<CountryRules>('access_country_rules'),
   saveCountryRules: (countries: string[], mode: 'audit' | 'enforce', scope: 'all' | 'finance') =>
     call<CountryRules>('access_country_save', { p_countries: countries, p_mode: mode, p_scope: scope }),
