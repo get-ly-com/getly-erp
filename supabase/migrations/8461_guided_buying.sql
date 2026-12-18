@@ -1,4 +1,4 @@
--- 8460 Guided buying: buying rules, preferred suppliers, hints while asking, and one "I need..." search.
+-- 8461 (applied live as 8460_guided_buying) Guided buying: buying rules, preferred suppliers, hints while asking, and one "I need..." search.
 -- Builds on purchase requests (procure.requests), catalogues, blanket orders and purchase contracts.
 -- Rules first, no AI. Hints only advise; the one hard rule is "over X needs N suppliers asked for quotes",
 -- and only when a manager turns it on.
