@@ -11,6 +11,7 @@ export const SECTIONS = [
   { name: 'COO view', path: '/dashboard/analytics/coo' },
   { name: 'Weekly review', path: '/dashboard/analytics/review' },
   { name: 'Reports', path: '/dashboard/analytics/reports' },
+  { name: 'Your numbers', path: '/dashboard/analytics/uploads' },
   { name: 'At a glance', path: '/dashboard/analytics/at-a-glance' },
   { name: 'Saved KPIs', path: '/dashboard/analytics/kpis' },
   { name: 'Diagnostic', path: '/dashboard/analytics/diagnostic' },
