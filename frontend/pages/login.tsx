@@ -3,6 +3,7 @@ import { afterSignIn } from '@/lib/landing';
 import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 import { isLeakedPassword, LEAKED_PASSWORD_MESSAGE } from '@/lib/leakedPassword';
+import { BLOCK_MESSAGE, checkSignIn } from '@/lib/loginRules';
 
 type Mode = 'signin' | 'signup' | 'reset';
 
@@ -59,9 +60,15 @@ export default function Login() {
         if ((sso as any)?.enforced) { setBusy(false); await ssoSignIn(); return; }
       }
       const { data: signedIn, error } = await auth.signInWithPassword({ email, password });
-      recordSignIn(email, !error, signedIn?.session?.access_token);
-      if (error) setError(error.message);
-      else {
+      const token = signedIn?.session?.access_token;
+      if (error || !token) {
+        recordSignIn(email, false);
+        setError(error?.message || 'Sign-in did not finish. Try again.');
+      } else if ((await checkSignIn(email, token)).decision === 'block') {
+        // Login rules (8650) said no: the server already ended the session; clear it here too.
+        await auth.signOut().catch(() => undefined);
+        setError(BLOCK_MESSAGE);
+      } else {
         // Each person lands where their role starts; two-factor users give their code first
         router.push(await afterSignIn(router.query.next));
       }
@@ -84,6 +91,12 @@ export default function Login() {
       if (!data.session) return;
       const { error } = await db.schema('integrations').rpc('sso_join');
       if (error) setError(error.message);
+      // Login rules (8650) apply to single sign-on too; this also records the sign-in for Threat watch.
+      if ((await checkSignIn(data.session.user.email || '', data.session.access_token)).decision === 'block') {
+        await db.auth.signOut().catch(() => undefined);
+        setError(BLOCK_MESSAGE);
+        return;
+      }
       router.replace(await afterSignIn(router.query.next));
     })();
   }, [router.query.sso]);
