@@ -3,7 +3,7 @@ import { fmtMoney, publicRpc, PublicShell, usePublicData } from '@/components/Pu
 
 // Public tender page: open tenders, sealed bid submission with a receipt code, withdrawal, and results.
 export default function TenderPortal() {
-  const { token, data, error, reload } = usePublicData<any>('ps_public_tenders', 'public');
+  const { token, data, error, reload } = usePublicData<any>('ps_public_tenders');
   const [bid, setBid] = useState<any | null>(null);
   const [receipt, setReceipt] = useState<any | null>(null);
   const [withdraw, setWithdraw] = useState('');
@@ -12,12 +12,12 @@ export default function TenderPortal() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    try { setReceipt(await publicRpc('ps_tender_bid', { p_token: token, p_tender: bid.tender_id, p_data: bid }, 'public')); setBid(null); setNote(''); }
+    try { setReceipt(await publicRpc('ps_tender_bid', { p_token: token, p_tender: bid.tender_id, p_data: bid })); setBid(null); setNote(''); }
     catch (err: any) { setNote(err.message); }
   };
   const pull = async (e: FormEvent) => {
     e.preventDefault();
-    try { await publicRpc('ps_tender_withdraw', { p_token: token, p_receipt: withdraw }, 'public'); setWithdraw(''); setNote('Your bid was withdrawn.'); await reload(); }
+    try { await publicRpc('ps_tender_withdraw', { p_token: token, p_receipt: withdraw }); setWithdraw(''); setNote('Your bid was withdrawn.'); await reload(); }
     catch (err: any) { setNote(err.message); }
   };
 

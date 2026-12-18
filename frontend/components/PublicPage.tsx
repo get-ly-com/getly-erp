@@ -7,24 +7,23 @@ import styles from '@/styles/core.module.css';
 // Shared shell for the no-sign-in pages (member banking, policyholder, quotes, permit applications, tenders).
 // The link's token is the key; every call goes to a public accounting function.
 
-// Anonymous visitors can't use the accounting schema. Pages whose functions have public wrappers pass 'public'.
-type PublicSchema = 'accounting' | 'public';
-
-export const publicRpc = async <T = any>(name: string, args: Record<string, unknown>, schema: PublicSchema = 'accounting'): Promise<T> => {
-  const { data, error } = await getSupabase().schema(schema).rpc(name, args);
+// Anonymous visitors can't use the accounting schema, so every function these pages call has a wrapper
+// with the same name in public (8632, 8633).
+export const publicRpc = async <T = any>(name: string, args: Record<string, unknown>): Promise<T> => {
+  const { data, error } = await getSupabase().rpc(name, args);
   if (error) throw new Error(error.message || 'That didn’t work. Please try again.');
   return data as T;
 };
 
-export function usePublicData<T = any>(name: string, schema: PublicSchema = 'accounting') {
+export function usePublicData<T = any>(name: string) {
   const router = useRouter();
   const token = typeof router.query.token === 'string' ? router.query.token : '';
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState('');
   const reload = useCallback(async () => {
     if (!token) return;
-    try { setData(await publicRpc<T>(name, { p_token: token }, schema)); setError(''); } catch (err: any) { setError(err.message); }
-  }, [name, token, schema]);
+    try { setData(await publicRpc<T>(name, { p_token: token })); setError(''); } catch (err: any) { setError(err.message); }
+  }, [name, token]);
   useEffect(() => { reload(); }, [reload]);
   return { token, data, error, reload };
 }
