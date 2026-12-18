@@ -13,6 +13,7 @@ import { rpc } from '@/lib/db';
 import { formatDate } from '@/lib/api';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
+import ProductQuestionsAdmin from '@/components/ProductQuestionsAdmin';
 
 export default function ShopReviews() {
   return <AppShell><ReviewsApp /></AppShell>;
@@ -45,6 +46,7 @@ function ReviewsApp() {
   const [replying, setReplying] = useState<Review | null>(null);
   const [askNumber, setAskNumber] = useState('');
   const [find, setFind] = useState('');
+  const [questionsWaiting, setQuestionsWaiting] = useState(0);
   const [settings, setSettings] = useState({ reviews_on: true, review_days: '7', review_auto_publish: false });
   const { busy, run } = useSubmit();
 
@@ -111,8 +113,9 @@ function ReviewsApp() {
     <div className="stack">
       <ShopNav />
       {head}
-      <Attention clear="No review is waiting for you." items={[
-        data.counts.pending > 0 && { label: `${count(data.counts.pending)} ${data.counts.pending === 1 ? 'review waits' : 'reviews wait'} for approval`, onClick: () => setFilter('pending'), cta: 'Review', tone: 'warn' }
+      <Attention clear="No review or question is waiting for you." items={[
+        data.counts.pending > 0 && { label: `${count(data.counts.pending)} ${data.counts.pending === 1 ? 'review waits' : 'reviews wait'} for approval`, onClick: () => setFilter('pending'), cta: 'Review', tone: 'warn' },
+        questionsWaiting > 0 && { label: `${count(questionsWaiting)} ${questionsWaiting === 1 ? 'question needs' : 'questions need'} an answer`, onClick: () => document.getElementById('questions')?.scrollIntoView({ behavior: 'smooth' }), cta: 'Answer', tone: 'warn' }
       ]} />
       <div className="stats">
         <div className="card"><div className="stat-label">Average rating</div><div className="stat-value">{data.counts.average != null ? Number(data.counts.average).toLocaleString(undefined, { maximumFractionDigits: 1 }) : '-'}</div>{data.counts.average != null && <Stars value={data.counts.average} />}</div>
@@ -171,6 +174,8 @@ function ReviewsApp() {
           </div>
         )}
       </section>
+
+      <ProductQuestionsAdmin canEdit={canEdit} onPending={setQuestionsWaiting} />
 
       <div className="stats" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
         <section className="card">

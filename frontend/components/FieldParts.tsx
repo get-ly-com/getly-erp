@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
@@ -318,6 +319,10 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
   job: any; technicians: any[]; date?: string; techId?: string; time?: string; onClose: () => void; onSaved: (result: any) => void;
 }) {
   const active = technicians.filter((row) => row.active);
+  const manager = !!useAccount()?.isManager;
+  // Set when the server refuses a booking because the technician lacks a required certificate
+  const [certBlock, setCertBlock] = useState('');
+  const [overrideReason, setOverrideReason] = useState('');
   const [form, setForm] = useState({
     tech: techId || job.technician_id || '',
     date: date || job.date || job.window_date || today(),
@@ -329,29 +334,32 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
   const [error, setError] = useState('');
   const set = (key: string, value: string) => {
     setWarnings([]);
+    setCertBlock('');
     setForm((current) => ({ ...current, [key]: value }));
   };
 
   useEffect(() => {
     if (!form.date) return;
     setIdeas(null);
-    rpc('field', 'suggest', { p_job: job.id, p_date: form.date }).then((rows: any[]) => {
+    // Ranked by rules: certificates, skills, parts in the van, free time and distance
+    rpc('field', 'suggest_best', { p_job: job.id, p_date: form.date }).then((rows: any[]) => {
       setIdeas(rows);
       // Start with the best fit and their first free slot
       setForm((current) => {
         if (current.tech) return current;
-        const best = rows.find((row) => !row.away && row.first_free);
+        const best = rows.find((row) => !row.blocked && row.first_free);
         return best ? { ...current, tech: best.technician_id, time: current.time || best.first_free } : current;
       });
     }).catch(() => setIdeas([]));
   }, [form.date]);
 
   const { busy, run } = useSubmit();
-  const book = (force: boolean) => run(async () => {
+  const book = (force: boolean, uncertified = false) => run(async () => {
     try {
-      const result = await rpc('field', 'schedule_job', {
-        p_job: job.id, p_tech: form.tech, p_date: form.date, p_time: form.time, p_minutes: Number(form.minutes) || null, p_force: force
-      });
+      const args = { p_job: job.id, p_tech: form.tech, p_date: form.date, p_time: form.time, p_minutes: Number(form.minutes) || null, p_force: force };
+      const result = uncertified
+        ? await rpc('field', 'schedule_job_uncertified', { ...args, p_reason: overrideReason })
+        : await rpc('field', 'schedule_job', args);
       if (!result.saved) {
         setWarnings(result.warnings || []);
         return;
@@ -361,7 +369,12 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
       await onSaved(result.job);
       onClose();
     } catch (err: any) {
-      setError(err.message);
+      if (/has no valid .* for this job/.test(err.message || '')) {
+        setCertBlock(err.message);
+        setError('');
+      } else {
+        setError(err.message);
+      }
     }
   });
 
@@ -396,7 +409,10 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
                 const notes = idea ? [
                   idea.away ? idea.away : idea.first_free ? `Free from ${clock(idea.first_free)}` : 'No free slot that day',
                   idea.away ? null : `${duration(idea.free_minutes)} open`,
+                  idea.cert_missing?.length ? `No valid ${idea.cert_missing.join(', ')}` : null,
                   idea.missing_count ? `Missing ${idea.missing.join(', ')}` : idea.matched ? 'Has the skills' : null,
+                  idea.parts_missing ? `${idea.parts_missing} ${idea.parts_missing === 1 ? 'part' : 'parts'} not in the van`
+                    : idea.parts_needed ? 'Parts in the van' : null,
                   idea.distance_km !== null && idea.distance_km !== undefined ? `${Number(idea.distance_km).toFixed(1)} km away` : null
                 ].filter(Boolean).join(' · ') : (tech.skills || []).join(', ');
                 return (
@@ -404,7 +420,8 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
                     onClick={() => setForm((current) => ({ ...current, tech: tech.id, time: current.time || idea?.first_free || '' }))}>
                     <Glyph d={GLYPHS.van} size={18} />
                     <span className={fs.pickInfo}><strong>{tech.display_name}</strong><span>{notes}</span></span>
-                    {index === 0 && ideas && ideas.length > 1 && !idea?.away && <span className={`${fs.pill} ${fs.slaOk}`}>Best fit</span>}
+                    {idea?.best && ideas && ideas.length > 1 && <span className={`${fs.pill} ${fs.slaOk}`}>Best fit</span>}
+                    {idea?.cert_missing?.length > 0 && <span className={`${fs.pill} ${fs.slaBad}`}>Not certified</span>}
                   </button>
                 );
               })}
@@ -419,9 +436,21 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
             </ul>
           </div>
         )}
+        {certBlock && (
+          <div style={{ marginTop: 16, display: 'grid', gap: 8 }} role="alert">
+            <strong>{certBlock}</strong>
+            {manager && (
+              <label>Book anyway, because… (saved on the job)
+                <input value={overrideReason} maxLength={200} onChange={(e) => setOverrideReason(e.target.value)} placeholder="For example: working under a certified supervisor" />
+              </label>
+            )}
+          </div>
+        )}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          {warnings.length > 0
+          {certBlock && manager
+            ? <button type="button" className="primary" disabled={busy || overrideReason.trim().length < 5} aria-busy={busy} onClick={() => book(true, true)}>{busy ? 'Booking…' : 'Book without the certificate'}</button>
+            : warnings.length > 0
             ? <button type="button" className="primary" disabled={busy} aria-busy={busy} onClick={() => book(true)}>{busy ? 'Booking…' : 'Book anyway'}</button>
             : <button className="primary" disabled={busy || !active.length} aria-busy={busy}>{busy ? 'Booking…' : 'Book job'}</button>}
           <button type="button" onClick={onClose}>Cancel</button>

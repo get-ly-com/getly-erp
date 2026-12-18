@@ -211,6 +211,12 @@ a.rating:hover span:last-child { text-decoration: underline; }
 .verified { display: inline-flex; align-items: center; gap: 4px; color: var(--good, #1a7f4b); font-weight: 600; }
 .reviewList p.reply { padding: 12px 14px; border-radius: 10px; background: var(--sunken); font-size: 14px; }
 .moreRow { border: 0 !important; }
+.reviewSort { display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.reviewSort select { min-height: 36px; }
+.helpful { all: unset; box-sizing: border-box; cursor: pointer; align-self: flex-start; min-height: 32px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--text-2); }
+.helpful:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+.helpful:disabled { cursor: default; opacity: .7; }
+.helpful:focus-visible { box-shadow: 0 0 0 2px var(--text); }
 .moreRow button { border-radius: 999px; min-height: 44px; padding: 0 22px; }
 @media (max-width: 760px) {
   .reviewGrid { grid-template-columns: 1fr; gap: 28px; }

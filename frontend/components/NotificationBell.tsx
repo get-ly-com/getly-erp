@@ -13,8 +13,33 @@ type Alerts = { unread: number; items: any[] };
 let kept: { at: number; data: Alerts } | null = null;
 const shown = new Set<(data: Alerts) => void>();
 
+// Desktop pop-ups: opt-in, and only while this tab is in the background (the bell shows
+// them otherwise). The first list after a page load is only remembered, never popped up.
+const popped = new Set<string>();
+let primed = false;
+const canPop = () => typeof window !== 'undefined' && 'Notification' in window;
+const popNew = (items: any[]) => {
+  const fresh = items.filter((i) => !i.read_at && i.id && !popped.has(i.id));
+  fresh.forEach((i) => popped.add(i.id));
+  if (!primed) { primed = true; return; }
+  if (!canPop() || Notification.permission !== 'granted' || !document.hidden) return;
+  fresh.slice(0, 3).forEach((i) => {
+    try {
+      const n = new Notification(i.title, { body: i.body || '', tag: String(i.id) });
+      n.onclick = () => {
+        window.focus();
+        n.close();
+        if (i.link) window.location.assign(i.link);
+      };
+    } catch {
+      // Some browsers only allow pop-ups from a service worker; the bell still shows them
+    }
+  });
+};
+
 export const seedAlerts = (data: any) => {
   if (!data || typeof data.unread !== 'number' || !Array.isArray(data.items)) return;
+  popNew(data.items);
   kept = { at: Date.now(), data };
   shown.forEach((show) => show(data));
 };
@@ -32,6 +57,12 @@ export default function NotificationBell() {
   const box = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<Alerts>(() => kept?.data || { unread: 0, items: [] });
   const [open, setOpen] = useState(false);
+  const [permission, setPermission] = useState<string>('unsupported');
+  useEffect(() => { if (canPop()) setPermission(Notification.permission); }, []);
+  const askPermission = async () => {
+    if (!canPop()) return;
+    setPermission(await Notification.requestPermission());
+  };
 
   // A failed check just leaves the last list showing
   const load = () => { fetchAlerts(); };
@@ -46,7 +77,8 @@ export default function NotificationBell() {
       idle = later(load);
     }
     const timer = setInterval(() => {
-      if (!document.hidden) load();
+      // A background tab keeps checking only when desktop alerts are on, so they can pop up
+      if (!document.hidden || (canPop() && Notification.permission === 'granted')) load();
     }, CHECK_EVERY);
     // A CRM save can set off a rule, so check straight away too
     window.addEventListener(CRM_SAVED, load);
@@ -104,6 +136,8 @@ export default function NotificationBell() {
           ))}
           <div className="bell-head">
             <button className="link always" onClick={() => { setOpen(false); router.push('/dashboard/setup/notifications'); }}>Notification settings</button>
+            {permission === 'default' && <button className="link always" onClick={askPermission}>Turn on desktop alerts</button>}
+            {permission === 'denied' && <small>Desktop alerts are blocked in your browser settings</small>}
           </div>
         </div>
       )}

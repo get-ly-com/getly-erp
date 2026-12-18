@@ -13,6 +13,7 @@ import Icon from '@/components/Icon';
 import InventoryNav, { Attention, SearchBox, StockBar, stockLevel } from '@/components/InventoryNav';
 import LotsPanel from '@/components/LotsPanel';
 import CostMethodPanel from '@/components/CostMethodPanel';
+import StockStatusPanel from '@/components/StockStatusPanel';
 import ShrinkTracker from '@/components/ShrinkTracker';
 import StockBalancer from '@/components/StockBalancer';
 import DeadStock from '@/components/DeadStock';
@@ -444,6 +445,7 @@ function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; su
 
       <UnitsPanel item={item} />
       <CostMethodPanel item={item} reloadKey={moved} onChanged={() => setMoved((n) => n + 1)} />
+      <StockStatusPanel item={item} reloadKey={moved} />
       <LotsPanel item={item} places={places} onChanged={() => setMoved((n) => n + 1)} />
 
       <h3 className={styles.section}>Stock changes</h3>

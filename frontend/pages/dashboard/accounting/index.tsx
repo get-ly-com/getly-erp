@@ -10,6 +10,7 @@ import AccountingNav from '@/components/AccountingNav';
 import AuditReadiness from '@/components/AuditReadiness';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
+import CreditCheckPanel from '@/components/CreditCheckPanel';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -728,18 +729,10 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
     return sum + Math.round(lineNet(line) * Number(rate?.rate || 0)) / 100;
   }, 0);
 
-  // Sent invoices are already in the balance, so only new and draft ones add to it
   const picked = allCustomers.find(({ id }) => id === form.customer_id);
+  // Sent invoices are already in the balance, so only new and draft ones add to it
   const counts = !form.id || form.status === 'draft';
   const thisInvoice = Math.round((subtotal + tax) * Number(form.exchange_rate || 1) * 100) / 100;
-  const owedAfter = Number(picked?.balance || 0) + (counts ? thisInvoice : 0);
-  const limitWarning = picked?.credit_limit != null && owedAfter > Number(picked.credit_limit) ? (
-    <p className="error" role="status">
-      {picked.name} has a credit limit of {money(picked.credit_limit)} and already owes {money(Number(picked.balance || 0))}.
-      {counts ? <> With this invoice they would owe {money(owedAfter)}, {money(owedAfter - Number(picked.credit_limit))} over the limit.</> : null}
-      {' '}You can still save it.
-    </p>
-  ) : null;
 
   const { busy, run } = useSubmit();
   const submit = async (event: FormEvent) => {
@@ -811,7 +804,7 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
         </div>
         <button type="button" onClick={() => set('line_items', [...form.line_items, { ...blankLine, tax_rate_id: standardRateId(taxRates) }])}>Add line</button>
         <FormTotals subtotal={subtotal} tax={tax} currency={form.currency || undefined} />
-        {limitWarning}
+        <CreditCheckPanel customerId={form.customer_id} amount={thisInvoice} counts={counts} />
         <label>Notes<textarea rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
         <ErrorNotice message={error} />
         <div className="form-actions">

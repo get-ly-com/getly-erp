@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { accessApi, ACTIONS, Grant, RoleDraft, SCOPES, TIERS } from '@/lib/access';
 import useSubmit from '@/lib/useSubmit';
+import CountryRulesCard from '@/components/access/CountryRulesCard';
 import a from '@/styles/access.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import AccessWhoCan from '@/components/AccessWhoCan';
@@ -619,6 +620,8 @@ function ControlsTab({ data, run, busy }: Ctx) {
               )}
             </div>
           </div>
+
+          {data.my_role === 'owner' && <CountryRulesCard />}
         </>
       )}
     </div>
