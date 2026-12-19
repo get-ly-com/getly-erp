@@ -172,8 +172,11 @@ function Discovery() {
     if (!sequence) return;
     try {
       const r = await rpc<{ added: number; skipped: { name: string; reason: string }[] }>('discovery', 'prospect_to_sequence', { p_prospect: p.id, p_sequence: sequence });
-      if (r.added) toast.success(`${r.added} ${r.added === 1 ? 'person' : 'people'} from ${p.company} added to the sequence`);
-      else toast.info('No one was added', { detail: r.skipped?.[0] ? `${r.skipped[0].name || 'Someone'}: ${r.skipped[0].reason}` : undefined });
+      const skipped = r.skipped || [];
+      const why = skipped.slice(0, 3).map((s) => `${s.name || 'Someone'}: ${s.reason}`).join(' · ');
+      if (r.added) toast.success(`${r.added} ${r.added === 1 ? 'person' : 'people'} from ${p.company} added to the sequence`,
+        skipped.length ? { detail: `${skipped.length} skipped. ${why}` } : undefined);
+      else toast.info('No one was added', { detail: why || undefined });
     } catch (err: any) { toast.error('Not added', { detail: err.message }); }
   });
 
@@ -296,6 +299,9 @@ function Discovery() {
                             <option value="">Add to sequence…</option>
                             {research.sequences.map((q) => <option key={q.id} value={q.id}>{q.name}</option>)}
                           </select>
+                        )}
+                        {canEdit && research && !research.sequences.length && (
+                          <Link className="button small ghost" href="/dashboard/crm/sequences">Set up outreach</Link>
                         )}
                       </td>
                     </tr>
