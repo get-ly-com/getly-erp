@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
+import OrderStockPanel from '@/components/OrderStockPanel';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import InventoryNav, { SearchBox } from '@/components/InventoryNav';
@@ -22,6 +23,7 @@ export default function StockReserves() {
 
 function ReservesApp() {
   const { data, error, reload } = useRpc<any>('inventory', 'reserves_overview');
+  const account = useAccount();
   const [form, setForm] = useState(BLANK);
   const [filter, setFilter] = useState('');
   const [show, setShow] = useState<'reserved' | 'all'>('reserved');
@@ -63,6 +65,7 @@ function ReservesApp() {
       <PageHead title="Stock reserves" line="Put stock aside for a customer, a project, a safety buffer or a quality hold, and see how much of each item is still free to sell." />
       <InventoryNav />
       <ErrorNotice title="Could not load stock reserves" message={error} onRetry={reload} />
+      <OrderStockPanel canManage={Boolean(account?.isManager)} onChanged={reload} />
       {!data ? <SkeletonTable rows={4} columns={5} /> : (
         <>
           <div className={styles.statRow}>

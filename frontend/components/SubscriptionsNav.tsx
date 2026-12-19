@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
@@ -13,6 +13,7 @@ export const SECTIONS = [
   { name: 'Door check-in', path: '/dashboard/subscriptions/door' },
   { name: 'Internet service', path: '/dashboard/subscriptions/isp' },
   { name: 'Payment retries', path: '/dashboard/subscriptions/retries' },
+  { name: 'Billing health', path: '/dashboard/subscriptions/health' },
   { name: 'Recovery', path: '/dashboard/subscriptions/recovery' },
   { name: 'Pricing page', path: '/dashboard/subscriptions/pricing-page' },
   { name: 'Usage pricing', path: '/dashboard/subscriptions/usage-pricing' },

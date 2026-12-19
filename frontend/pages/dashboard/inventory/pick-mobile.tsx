@@ -59,10 +59,21 @@ function ChooseList() {
   );
 }
 
-const binOrder = (a: Line, b: Line) => `${a.location} ${a.bin || '~'}`.localeCompare(`${b.location} ${b.bin || '~'}`, undefined, { numeric: true }) || a.line_no - b.line_no;
+// The same walk as the wave pick: locations (main first), then each bin in its walk position. Unknown bins go last.
+const walkPosition = (walk: any[], location: string, bin: string | null) => {
+  const place = walk.findIndex((l) => l.name === location);
+  const at = place < 0 || !bin ? -1 : walk[place].bins.findIndex((b: any) => b.code === bin);
+  return [place < 0 ? 9999 : place, at < 0 ? 9999 : at];
+};
+const walkOrder = (walk: any[]) => (a: Line, b: Line) => {
+  const [pa, ba] = walkPosition(walk, a.location, a.bin);
+  const [pb, bb] = walkPosition(walk, b.location, b.bin);
+  return pa - pb || ba - bb || a.line_no - b.line_no;
+};
 const TONE: Record<Check['outcome'], string> = { match: 'var(--good, #1a7f37)', over_quantity: 'var(--warn, #9a6700)', wrong_item: 'var(--bad, #cf222e)', unknown_code: 'var(--bad, #cf222e)' };
 
 function Picker({ id }: { id: string }) {
+  const { data: walk } = useProcure<any[]>('walk_order');
   const router = useRouter();
   const [list, setList] = useState<List | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -87,7 +98,7 @@ function Picker({ id }: { id: string }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { load(); }, [id]);
 
-  const lines = useMemo(() => (list ? [...list.lines].sort(binOrder) : []), [list]);
+  const lines = useMemo(() => (list ? [...list.lines].sort(walkOrder(walk || [])) : []), [list, walk]);
   const line = lines[at];
   const left = lines.filter((row) => (counts[row.id] || 0) < row.quantity).length;
   const editable = list ? list.status === 'open' || list.status === 'picked' : false;

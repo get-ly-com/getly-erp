@@ -379,3 +379,6 @@
 .botRow { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border, #e5e7eb); }
 .canvas { width: 100%; min-height: 320px; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
 .sideHint { padding: 4px 12px 8px; }
+
+/* Guest chat */
+.guestMsg { padding: 8px 12px; border-radius: 10px; background: var(--surface-2, #f8fafc); display: grid; gap: 2px; }

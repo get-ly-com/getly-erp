@@ -13,6 +13,7 @@ type Portal = {
   deals: { id: string; customer_name: string; country: string; stage: string; annual_value: number; protected_until: string }[];
   commissions: { accrued: number; approved: number; paid: number };
   payouts: { amount: number; currency: string; status: string; created_at: string }[];
+  referral?: { code: string; signups: number; paying: number };
 };
 
 const STAGES = ['registered', 'demo', 'proposal', 'won', 'lost'];
@@ -68,7 +69,13 @@ function Dashboard() {
 
   const load = useCallback(async () => {
     const { data, error: err } = await db().rpc('portal_overview');
-    if (err) setError(err.message); else { setD(data as Portal); setError(''); }
+    if (err) setError(err.message); else {
+      const portal = data as Portal;
+      const { data: ref, error: refErr } = await db().rpc('portal_referral');
+      if (!refErr) portal.referral = ref as any;
+      setD(portal);
+      setError('');
+    }
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -92,6 +99,17 @@ function Dashboard() {
       <p>Last 12 months: {money(d.me.won_12m)} won from {d.me.customers_12m} customers.
         {nt && <> Next: <b>{nt.name}</b> at {money(nt.min_annual_revenue)} and {nt.min_active_customers} customers.</>}</p>
       <p>Commission: {money(d.commissions.accrued)} earned · {money(d.commissions.approved)} approved · {money(d.commissions.paid)} paid</p>
+
+      {d.referral && (
+        <div style={{ padding: 12, backgroundColor: '#f0f9ff', borderRadius: 4, marginBottom: 16 }}>
+          <h3 style={{ marginTop: 0 }}>Your referral link</h3>
+          <p><code style={{ backgroundColor: '#fff', padding: '4px 8px', borderRadius: 2, fontFamily: 'monospace', fontSize: 13 }}>
+            {typeof window !== 'undefined' && `${window.location.origin}/p/${d.referral.code}`}
+          </code></p>
+          <p>Signups: {d.referral.signups} · Paying: {d.referral.paying}</p>
+          <p style={{ fontSize: 13, color: '#666' }}>Anyone who signs up through this link becomes your customer automatically.</p>
+        </div>
+      )}
 
       <h2>Leads for you</h2>
       {d.leads.length === 0 ? <p>No new leads right now.</p> : (
