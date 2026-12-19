@@ -127,6 +127,9 @@ async function run(ctx: Ctx, candidates: Candidate[], trades: string) {
   const items: any[] = [];
   const queue = [...candidates];
   let failure: string | null = null;
+  // Searched for a website and none found: these wait for a later re-check; found ones leave the waiting list
+  const missed: Candidate[] = [];
+  const foundIds: string[] = [];
 
   const worker = async () => {
     while (queue.length && Date.now() - started < TIME_LIMIT_MS && !failure) {
@@ -138,6 +141,7 @@ async function run(ctx: Ctx, candidates: Candidate[], trades: string) {
         const r = await check(ctx, c, allowSearch, trades);
         checked++; searches += r.searches; fetches += r.fetches; tokensIn += r.tokensIn; tokensOut += r.tokensOut;
         if (r.item) items.push(r.item);
+        if (allowSearch) { if (r.item) foundIds.push(c.external_id); else missed.push(c); }
       } catch (err: any) {
         if (err instanceof RouteError && err.status === 503) failure = err.message;
       }
@@ -145,7 +149,7 @@ async function run(ctx: Ctx, candidates: Candidate[], trades: string) {
   };
   await Promise.all(Array.from({ length: PARALLEL }, worker));
   const cost = searches * SEARCH_PRICE + (tokensIn * inPrice + tokensOut * outPrice) / 1e6;
-  return { items, searches, fetches, cost, checked, error: items.length || !failure ? null : failure };
+  return { items, searches, fetches, cost, checked, missed, foundIds, error: items.length || !failure ? null : failure };
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -174,15 +178,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
     const { candidates, notes } = await newlyRegistered(countries.length ? countries : DEFAULT_COUNTRIES, since, max);
     const known = new Set(ctx.known.map((d) => d.toLowerCase()));
-    const fresh = candidates.filter((c) => !c.website || !known.has(host(c.website))).slice(0, max);
+    // Companies waiting for a website come first when due; ones already waiting are not checked again as new
+    const wl = await dcall<{ due: Candidate[]; listed: string[] }>(db, 'waitlist_due', { p_tenant: tenant, p_limit: Math.ceil(max / 3) }).catch(() => ({ due: [], listed: [] }));
+    const waiting = new Set(wl.listed || []);
+    const fresh = [...(wl.due || []), ...candidates.filter((c) => !waiting.has(c.external_id) && (!c.website || !known.has(host(c.website))))].slice(0, max);
 
     const outcome = await run(ctx, fresh, await tradeList(db));
     const queries = [`Registries since ${since}: ${notes.join('; ')}`];
     const saved = await finish(outcome, queries);
+    const queue = await dcall<any>(db, 'waitlist_record', { p_tenant: tenant, p_missed: outcome.missed, p_found: outcome.foundIds }).catch(() => null);
     // Tag each company with one of ErpJoy's trades (registry code first, then the model's description)
     const tags = await dcall<any>(db, 'tag_trades', { p_tenant: tenant, p_items: outcome.items.map((i) => ({ domain: i.domain, trade_code: i.trade_code, code: i.trade_hint_code, trade: `${i.trade} ${i.industry}` })) }).catch(() => ({ tagged: 0 }));
     if (outcome.error) throw new RouteError(outcome.error, 502);
-    res.status(200).json({ ...saved, tagged: tags?.tagged || 0, checked: outcome.checked, listed: candidates.length, sources: notes, cost: Math.round(outcome.cost * 100) / 100 });
+    res.status(200).json({ ...saved, waitlist: queue, rechecked: (wl.due || []).length, tagged: tags?.tagged || 0, checked: outcome.checked, listed: candidates.length, sources: notes, cost: Math.round(outcome.cost * 100) / 100 });
   } catch (err) {
     sendError(res, err);
   }

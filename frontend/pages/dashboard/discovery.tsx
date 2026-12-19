@@ -172,7 +172,7 @@ function Discovery() {
       const r = await route<any>('registry', { days: 90, max: 30 });
       if (r.skipped) toast.info('Nothing searched', { detail: r.message });
       else toast[r.added ? 'success' : 'info'](r.added ? `${r.added} newly registered ${r.added === 1 ? 'company' : 'companies'} found` : 'No new fits this time', {
-        detail: `${r.checked} of ${r.listed} checked, about ${money(r.cost)}. ${(r.sources || []).join(' · ')}` });
+        detail: `${r.checked} of ${r.listed} checked, about ${money(r.cost)}.${r.waitlist?.waiting_total ? ` ${r.waitlist.waiting_total} without a website yet will be checked again in 3 weeks.` : ''} ${(r.sources || []).join(' · ')}` });
     } catch (err: any) { toast.error('Registry research didn’t finish', { detail: err.message }); }
     finally { setResearching(false); await load(); }
   });
