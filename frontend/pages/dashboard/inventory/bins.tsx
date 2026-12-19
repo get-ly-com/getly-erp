@@ -64,6 +64,21 @@ function BinsApp() {
     }
   });
 
+  // Walk order: pick lists visit bins in this order. Moving a bin swaps it with its neighbour and saves the whole list.
+  const moveBin = (index: number, step: number) => run(async () => {
+    const bins = location.bins;
+    const to = index + step;
+    if (to < 0 || to >= bins.length) return;
+    const order = bins.map((b: any) => b.id);
+    [order[index], order[to]] = [order[to], order[index]];
+    try {
+      await call('set_bin_walk', { p_location: location.id, p_bin_ids: order });
+      await reload();
+    } catch (err: any) {
+      toast.error('Could not change the walk order', { detail: err.message });
+    }
+  });
+
   const toggle = (bin: any) => run(async () => {
     if (bin.active && !(await confirmDialog(`Retire bin ${bin.code}? Pick lists stop using it. You can bring it back later.`))) return;
     try {
@@ -108,20 +123,22 @@ function BinsApp() {
           <section className="card">
             <div className={ops.spread} style={{ marginBottom: 'var(--s-3)' }}>
               <h2 style={{ margin: 0 }}>Bins at {location.name}</h2>
-              <span className="muted small">Pick lists walk these in order</span>
+              <span className="muted small">Pick lists walk these in order: 1 is first</span>
             </div>
             {location.bins.length === 0 ? (
               <EmptyState compact icon="inventory" title="No bins yet" line="Add the codes on your shelves, like A-01, A-02. Pick lists then follow them." action={{ label: 'Add bins', onClick: () => setAdding(true) }} />
             ) : (
               <div className={ops.binGrid}>
-                {location.bins.map((bin: any) => (
+                {location.bins.map((bin: any, index: number) => (
                   <div key={bin.id} className={`${ops.binCard} ${bin.active ? '' : ops.off}`}>
-                    <div className={ops.spread}><span className={ops.binCode}>{bin.code}</span>{bin.zone && <span className="muted small">{bin.zone}</span>}</div>
+                    <div className={ops.spread}><span className={ops.binCode}>{index + 1}. {bin.code}</span>{bin.zone && <span className="muted small">{bin.zone}</span>}</div>
                     <div className={ops.binItems}>
                       {bin.items.length === 0 ? <span className="muted">Empty</span> : bin.items.map((item: any) => <span key={item.id}>{item.name} · {qty(item.quantity)}</span>)}
                     </div>
                     <div className={ops.row}>
                       {bin.active && bin.items.length > 0 && <button type="button" className="small" disabled={busy} aria-label={`Count bin ${bin.code}`} onClick={() => startCount(bin)}>Count this bin</button>}
+                      <button type="button" className="small ghost" disabled={busy || index === 0} aria-label={`Walk earlier: bin ${bin.code}`} onClick={() => moveBin(index, -1)}>Earlier</button>
+                      <button type="button" className="small ghost" disabled={busy || index === location.bins.length - 1} aria-label={`Walk later: bin ${bin.code}`} onClick={() => moveBin(index, 1)}>Later</button>
                       <button type="button" className="small ghost" disabled={busy} aria-label={`${bin.active ? 'Retire' : 'Bring back'} bin ${bin.code}`} onClick={() => toggle(bin)}>{bin.active ? 'Retire' : 'Bring back'}</button>
                       {!bin.active && <span className="badge inactive">Retired</span>}
                     </div>
