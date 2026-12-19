@@ -6,7 +6,7 @@
 //   Companies House  United Kingdom, only when COMPANIES_HOUSE_API_KEY is set (free key)
 
 export type Candidate = {
-  source: 'gleif' | 'brreg' | 'sec' | 'ukch';
+  source: 'gleif' | 'brreg' | 'prh' | 'sec' | 'ukch';
   external_id: string;
   company: string;
   country: string;          // ISO 3166 alpha-2
@@ -24,7 +24,7 @@ const NOT_A_BUSINESS = /\b(fund|funds|trust|spv|nominee|nominees|pension|foundat
 
 const NAME_TO_ISO: Record<string, string> = {
   'united arab emirates': 'AE', uae: 'AE', emirates: 'AE', dubai: 'AE', 'saudi arabia': 'SA', ksa: 'SA', saudi: 'SA',
-  pakistan: 'PK', 'united kingdom': 'GB', uk: 'GB', 'great britain': 'GB', england: 'GB', britain: 'GB',
+  pakistan: 'PK', finland: 'FI', 'united kingdom': 'GB', uk: 'GB', 'great britain': 'GB', england: 'GB', britain: 'GB',
   'united states': 'US', usa: 'US', us: 'US', norway: 'NO', qatar: 'QA', oman: 'OM', bahrain: 'BH', kuwait: 'KW',
   egypt: 'EG', india: 'IN', ireland: 'IE', germany: 'DE', france: 'FR', netherlands: 'NL', singapore: 'SG',
   canada: 'CA', australia: 'AU', 'south africa': 'ZA', nigeria: 'NG', kenya: 'KE', turkey: 'TR', jordan: 'JO'
@@ -92,6 +92,35 @@ export async function brreg(since: string, max: number): Promise<Candidate[]> {
   return out;
 }
 
+// Finland (PRH open data, no key): new companies with their TOL industry code (NACE based) and, for some, a website
+const FI_SKIP = /^(asunto|kiinteist|as oy|koy )/i;
+export async function prh(since: string, max: number): Promise<Candidate[]> {
+  const out: Candidate[] = [];
+  for (let page = 1; page <= 12 && out.length < max; page++) {
+    const json: any = await getJson(`https://avoindata.prh.fi/opendata-ytj-api/v3/companies?registrationDateStart=${since}&page=${page}`);
+    const rows: any[] = json?.companies || [];
+    if (!rows.length) break;
+    for (const c of rows) {
+      const name = String(c?.names?.[0]?.name || '').trim();
+      const url = String(c?.website?.url || '').trim();
+      if (!name || !url || FI_SKIP.test(name) || NOT_A_BUSINESS.test(name)) continue;
+      const line = c?.mainBusinessLine || {};
+      const what = (line.descriptions || []).find((d: any) => d.languageCode === '3')?.description || '';
+      const id = c?.businessId?.value;
+      const registered = day(c?.businessId?.registrationDate || c?.registrationDate);
+      if (!registered || registered < since) continue; // the API's date filter also matches later changes to old companies
+      out.push({
+        source: 'prh', external_id: `fi:${id}`, company: name, country: 'FI', registered_on: registered, website: site(url),
+        industry_code: line.type ? `NACE ${line.type}` : '',
+        registry_url: `https://tietopalvelu.ytj.fi/yritys/${id}`,
+        facts: `Registered ${registered} in Finland (business ID ${id}), ${what || 'activity not given'}`
+      });
+      if (out.length >= max) break;
+    }
+  }
+  return out;
+}
+
 const xmlTag = (xml: string, name: string) => xml.match(new RegExp(`<${name}>\\s*([^<]*?)\\s*</${name}>`, 'i'))?.[1] || '';
 
 export async function secFormD(since: string, max: number): Promise<Candidate[]> {
@@ -150,6 +179,7 @@ export async function newlyRegistered(countries: string[], since: string, max: n
   const per = Math.max(3, Math.ceil(max / Math.max(1, countries.length)));
   const jobs: [string, Promise<Candidate[]>][] = [['GLEIF', gleif(countries, since, per)]];
   if (countries.includes('NO')) jobs.push(['Norway register', brreg(since, per)]);
+  if (countries.includes('FI')) jobs.push(['Finland register', prh(since, per)]);
   if (countries.includes('US')) jobs.push(['SEC Form D', secFormD(since, per)]);
   if (countries.includes('GB')) jobs.push(['Companies House', companiesHouse(since, per)]);
   const settled = await Promise.allSettled(jobs.map(([, p]) => p));
