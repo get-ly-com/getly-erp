@@ -146,8 +146,13 @@ export default function Start() {
         await task(`Creating ${company.trim()}`, async () => { id = (await api.post('/api/tenants', { name: company.trim() })).id; }, true);
         setTenantId(id);
         rememberCompany(id);
-        // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
-        await task(`Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
+        // Redirect to plan selection (required before onboarding)
+        track('plan_selection_start');
+        router.push(`/dashboard/billing/plan-select?companyId=${id}`);
+        return;
+      }
+      // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
+      await task(`Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
           const { data, error: e } = await getSupabase().schema('core').rpc('start_setup', {
             p_tenant: id, p_country: country || null, p_trade: trade?.code || null,
             p_profile: {
@@ -163,11 +168,10 @@ export default function Start() {
             throw new Error(failed.map(([key, why]) => `${SETUP_STEPS[key] || key}: ${why}`).join('; '));
           }
         });
-        await task(`Switching on ${kept.length} modules`, async () => {
-          await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, ...kept] }).then(({ error: e }) => { if (e) throw e; });
-          setFocusModules(id, kept);
-        });
-      }
+      await task(`Switching on ${kept.length} modules`, async () => {
+        await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, ...kept] }).then(({ error: e }) => { if (e) throw e; });
+        setFocusModules(id, kept);
+      });
       await task('Sending your details to a specialist', async () => {
         const { error: e } = await getSupabase().schema('core').rpc('request_price', { p_tenant: id, p_brief: brief() });
         if (e) throw e;

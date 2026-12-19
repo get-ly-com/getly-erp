@@ -1,0 +1,47 @@
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+Vercel CLI 65.12.1
+  Inspect         https://vercel.com/boomboomlegacy25-4771s-projects/multi-saas-frontend/w2YokZhLemMppzCLiCHKy3bDADnp
+  Production      https://multi-saas-frontend-p5xku5vha-boomboomlegacy25-4771s-projects.vercel.app
+▲ Aliased         https://app.erpjoy.com
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_w2YokZhLemMppzCLiCHKy3bDADnp",
+    "url": "https://multi-saas-frontend-p5xku5vha-boomboomlegacy25-4771s-projects.vercel.app",
+    "productionUrl": "https://app.erpjoy.com",
+    "inspectorUrl": "https://vercel.com/boomboomlegacy25-4771s-projects/multi-saas-frontend/w2YokZhLemMppzCLiCHKy3bDADnp",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_w2YokZhLemMppzCLiCHKy3bDADnp",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment multi-saas-frontend-p5xku5vha-boomboomlegacy25-4771s-projects.vercel.app ready. Production URL: https://app.erpjoy.com",
+  "next": [
+    {
+      "command": "vercel git connect",
+      "when": "Automatically deploy changes on every push"
+    },
+    {
+      "command": "vercel curl https://app.erpjoy.com",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect multi-saas-frontend-p5xku5vha-boomboomlegacy25-4771s-projects.vercel.app",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod",
+      "when": "Promote to production"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+﻿================================================================================
+DEPLOYMENT AUDIT REPORT - Multi-SaaS Production
+Generated: 2026-12-19 14:08:14
+================================================================================
+
+1. CURRENT GIT STATE
+================================================================================
+Branch: build/module-visibility (tracking origin/build/module-visibility)
+Status: Up to date with remote
+
+Uncommitted Changes Detected:
+- frontend/components/PlatformNav.tsx
+- frontend/lib/installedModules.ts
+- frontend/pages/dashboard/countries.tsx
+- frontend/pages/dashboard/industries.tsx
+- frontend/pages/dashboard/setup/modules.tsx
+- frontend/pages/dashboard/team.tsx
+- frontend/pages/login.tsx
+- frontend/tsconfig.tsbuildinfo
+- scripts/trade-templates-written/in/* (multiple trade template files)
+
+Recent Commits:
+- f6e641e9f: fix: installing a trade classifies the company so trade screens show (4508)
+- 966990c4d: fix: general contractor and builder searches find building trades (4506)
+- f61f78cba: fix: rank trade search by rare words (4505)
+- 9fc8ff6dc: fix: new companies finish setup before two-step sign-in is set up
+- 90345303a: fix: brief says 'just the owner' instead of 'Just me people'
+- c7fe2aa97: feat: five-screen start that ends in a price request
+- f3c6f419e: feat: each company sees only the modules it uses
+- f2f4dc774: test: use the ErpJoy name in the read-back test and shipped guard copy
+- 62493599a: chore: keep the unused design-system stylesheet
+- ff9d4e71d: feat: accounting report comparison, journal paste and invoice preview
+
+2. RAILWAY DEPLOYMENT STATUS
+================================================================================
+Workspace: My Projects
+Project: multi-saas-production
+Environment: production
+
+Service: multi-saas-production
+- Status: ONLINE (●)
+- Region: sfo
+- Deployment ID: de102729-1ff6-431b-b04d-8152324fdc84
+- Service ID: 872b4655-4edf-47e4-8106-069277412b9f
+
+Overall Status: ALL SERVICES ONLINE ✓
+
+3. VERCEL DEPLOYMENT STATUS
+================================================================================
+Team/Account: boomboomlegacy25-4771s-projects
+Project: multi-saas-frontend
+
+ACTIVE DEPLOYMENTS (from newest):
+- 10m old   | QUEUED    | Production | dpl_72YWMboja5Ff9LLKKZQdyf1gyiRc
+  URL: https://multi-saas-frontend-h3sjsp0x5-boomboomlegacy25-4771s-projects.vercel.app
+  Build Machine: 2 vCPU, 8192 MiB RAM
+  Build Cache: Unavailable
+  Build Status: Queued (not started)
+  ⚠ ISSUE: Deployment queued for 10 minutes - awaiting build execution
+
+- 16m old   | BUILDING  | Production | dpl_3rP5oNwrMFixmswFNSi98AsmrDwN
+  URL: https://multi-saas-frontend-61t7tv9ux-boomboomlegacy25-4771s-projects.vercel.app
+  Build Machine: 2 vCPU, 8192 MiB RAM
+  Build Cache: Unavailable
+  Build Duration: 0ms (reported, but still building)
+  Build Status: Building (stuck or slow)
+  ⚠ CRITICAL: Deployment building for 16 minutes with 0ms reported duration
+
+Recent Ready Deployments:
+- 18m | Ready | Production | cb6hjxn99 (10m build)
+- 18m | Ready | Production | 3zacg5wwx (56s build)
+- 18m | Ready | Preview    | n6jcy46jd (6m build)
+- 20m | Ready | Production | 4827n2fv8 (1m build)
+- 22m | Ready | Production | q80f1r0dx (54s build)
+
+DEPLOYMENT SUMMARY:
+- Total Visible Deployments: 20+
+- Ready: ~16-18
+- Building: 1 (STUCK)
+- Queued: 1 (WAITING)
+- Failed: 0 (visible)
+
+4. KEY FINDINGS
+================================================================================
+
+✓ HEALTHY:
+  - Railway service is ONLINE and healthy
+  - Most Vercel deployments complete successfully
+  - Git repository tracking correctly
+
+⚠ ISSUES:
+  1. Vercel Build Queue Backlog
+     - 1 deployment queued for 10 minutes (waiting for build slot)
+     - 1 deployment stuck building for 16 minutes
+     - Potential causes:
+       a) Build concurrency limit reached
+       b) Build machine resource constraints
+       c) Long build duration blocking queue
+
+  2. Uncommitted Changes
+     - Current branch has uncommitted changes in frontend and scripts
+     - Risk: Changes not reflected in deployments
+     - Action: Commit or stash before next deployment
+
+  3. Build Cache Unavailable
+     - Both stuck deployments show no build cache
+     - This increases build time for every deployment
+
+4. RECOMMENDATIONS
+================================================================================
+
+1. IMMEDIATE ACTIONS:
+   [ ] Commit or stash uncommitted changes on build/module-visibility branch
+   [ ] Monitor Vercel build queue - check if 16m building completes
+   [ ] Verify build output logs for the stuck deployment
+   [ ] Check Vercel build concurrency settings
+
+2. TROUBLESHOOTING:
+   - Run: vercel logs multi-saas-frontend --runtime to check build output
+   - Check Vercel dashboard for build machine availability
+   - Verify .vercelignore is not filtering required files
+   - Check for large dependencies causing slow builds
+
+3. OPTIMIZATION:
+   - Enable build cache if disabled
+   - Reduce build duration if possible (code splitting, lazy loading)
+   - Consider increasing build machine size if consistent delays
+   - Set up deployment notifications for status changes
+
+4. PREVENTION:
+   - Set build timeout alerts
+   - Monitor Vercel analytics for build duration trends
+   - Implement pre-deployment validation checks
+
+5. NEXT STEPS
+================================================================================
+1. Wait for current stuck build (61t7tv9ux) to complete or timeout
+2. If timeout/failure, manually redeploy or investigate logs
+3. Clear build queue and monitor next deployment cycle
+4. Commit uncommitted changes to prevent deploy inconsistencies
+
+================================================================================
+END OF REPORT

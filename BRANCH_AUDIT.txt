@@ -1,0 +1,208 @@
+================================================================================
+MULTI-SAAS-PRODUCTION BUILD BRANCH AUDIT
+Generated: 2026-12-19
+================================================================================
+
+SUMMARY
+-------
+Total build branches: 76
+Merged into master: 60
+Active (working, <3 commits ahead): 8
+Stale (not merged, ≥3 commits ahead, appears abandoned): 8
+
+================================================================================
+STATUS: MERGED (60 branches) - Ready to remove or archived
+================================================================================
+
+These branches have been merged into master. They can be safely deleted:
+
+✓ approval-engine-4600          Last: 2026-12-13
+✓ auto-response-8690            Last: 2026-12-18
+✓ backend-zero-access-sync      Last: 2026-12-17
+✓ bi-ask                         Last: 2026-12-18
+✓ bi-filters                     Last: 2026-12-17
+✓ bi-ledger                      Last: 2026-12-18
+✓ bi-pivot                       Last: 2026-12-18
+✓ bi-uploads                     Last: 2026-12-18
+✓ books-check                    Last: 2026-12-18
+✓ business-twin                  Last: 2026-12-14
+✓ chat-visitor-link              Last: 2026-12-17
+✓ connected-apps-8700           Last: 2026-12-18
+✓ consolidate-signin-rules       Last: 2026-12-18
+✓ costing-methods                Last: 2026-12-18
+✓ credit-limit-guard             Last: 2026-12-18
+✓ crm-hubspot-gaps               Last: 2026-12-17
+✓ crm-score-route-sla            Last: 2026-12-18
+✓ custom-fields                  Last: 2026-12-18
+✓ export-guard-8660              Last: 2026-12-18
+✓ fsm-bill-draft                 Last: 2026-12-19
+✓ fsm-gaps                        Last: 2026-12-19
+✓ fsm-wave2                       Last: 2026-12-18
+✓ godmode-phase2-codegen         Last: 2026-12-08
+✓ godmode-phase3-deployment      Last: 2026-12-08
+✓ golive-limits-vector           Last: 2026-11-29
+✓ guided-buying                  Last: 2026-12-18
+✓ hr-reorg                        Last: 2026-12-18
+✓ inbox-fixes                    Last: 2026-12-18
+✓ kb-round2                       Last: 2026-12-18
+✓ live-gaps                       Last: 2026-12-17
+✓ log-stream-8710                Last: 2026-12-18
+✓ login-rules-8650               Last: 2026-12-18
+✓ lot-on-sale                    Last: 2026-12-17
+✓ mail-read-scope                Last: 2026-12-18
+✓ mkt-sf-gaps                    Last: 2026-12-18
+✓ module-visibility              Last: 2026-12-12
+✓ odoo-trial                     Last: 2026-12-17
+✓ order-stock                    Last: 2026-12-18
+✓ outgoing-events                Last: 2026-12-18
+✓ pages-wiki                     Last: 2026-12-18
+✓ partner-optout                 Last: 2026-12-17
+✓ patterns-complete              Last: 2026-12-08
+✓ payroll-sources-safe           Last: 2026-12-01
+✓ profit-centres                 Last: 2026-12-18
+✓ projects-board-drag            Last: 2026-12-18
+✓ projects-inbox                 Last: 2026-12-18
+✓ projects-subtasks              Last: 2026-12-18
+✓ projects-timer                 Last: 2026-12-18
+✓ sap-finance-2                  Last: 2026-12-19
+✓ security-score-8670            Last: 2026-12-18
+✓ start-free                     Last: 2026-12-17
+✓ stock-status                   Last: 2026-12-18
+✓ sub-autopay                    Last: 2026-12-18
+✓ sub-gaps                        Last: 2026-12-18
+✓ sub-gaps2                       Last: 2026-12-18
+✓ sub-gaps3                       Last: 2026-12-18
+✓ supplier-consignment           Last: 2026-12-18
+✓ supplier-signup                Last: 2026-12-18
+✓ transfer-approval              Last: 2026-12-18
+✓ weighted-bid-scoring           Last: 2026-12-18
+
+================================================================================
+STATUS: ACTIVE (8 branches) - Currently being worked on (< 3 commits ahead)
+================================================================================
+
+! contracts-ironclad              Last: 2026-12-19  Commits ahead: 1
+! file-scan-8680                  Last: 2026-12-18  Commits ahead: 2
+! kb-coedit                       Last: 2026-12-18  Commits ahead: 1
+! kb-editor                       Last: 2026-12-18  Commits ahead: 1
+! kb-embeds                       Last: 2026-12-18  Commits ahead: 1
+! kb-import                       Last: 2026-12-18  Commits ahead: 1
+! kb-share                        Last: 2026-12-18  Commits ahead: 1
+! pos-square-gaps                 Last: 2026-12-18  Commits ahead: 2
+! wallet-checkout                 Last: 2026-12-18  Commits ahead: 1
+
+Action: These branches are either recently updated or actively being merged.
+Monitor for completion and merge to master.
+
+================================================================================
+STATUS: STALE (8 branches) - NOT MERGED, 3+ commits ahead, appears abandoned
+================================================================================
+
+THESE ARE LIKELY STUCK AND NEED REVIEW:
+
+✗ cu-wave1                       Last: 2026-12-18  Commits ahead: 3
+  → UAE cleaning wave 1 - check if still needed
+
+✗ cu-wave2                       Last: 2026-12-18  Commits ahead: 4
+  → UAE cleaning wave 2 - check if still needed
+
+✗ kb-blog                        Last: 2026-12-18  Commits ahead: 14
+  → KB blog feature - 14 commits behind master, significant drift
+
+✗ kb-coedit2                     Last: 2026-12-18  Commits ahead: 13
+  → KB collaborative editing (v2) - 13 commits behind, may conflict with kb-parity merge
+
+✗ kb-database                    Last: 2026-12-18  Commits ahead: 13
+  → KB database integration - 13 commits behind, significant drift
+
+✗ kb-media                       Last: 2026-12-18  Commits ahead: 13
+  → KB media support - 13 commits behind, significant drift
+
+✗ kb-mobile                      Last: 2026-12-18  Commits ahead: 13
+  → KB mobile responsiveness - 13 commits behind, significant drift
+
+✗ kb-parity                      Last: 2026-12-18  Commits ahead: 13
+  → KB parity merge (W1) per memory - merging 6 feature branches; watch parallel agent
+
+✗ kb-whiteboard                  Last: 2026-12-18  Commits ahead: 13
+  → KB whiteboard feature - 13 commits behind, significant drift
+
+✗ module-check-9-27              Last: 2026-12-12  Commits ahead: 10
+  → Module check 9-27 - 10 commits behind, 7 days old without update
+
+================================================================================
+RECOMMENDATIONS
+================================================================================
+
+1. IMMEDIATE ACTION: kb-parity merge
+   - Per memory: kb-parity merging 6 feature branches (whiteboard, database, blog, media, mobile, coedit2)
+   - 3 of 6 merged (whiteboard, database, blog); 3 merging in parallel agent
+   - Wait for parallel agent to complete
+   - Then merge kb-parity to master
+
+2. RESOLVE KB CONFLICTS
+   - After kb-parity merges, delete: kb-blog, kb-database, kb-media, kb-mobile, kb-whiteboard
+   - kb-coedit and kb-editor appear to be working (1 commit ahead)
+   - kb-coedit2 may become redundant after kb-parity merge
+
+3. VERIFY ACTIVE STATUS OF:
+   - cu-wave1 (3 commits) - check if UAE cleaning is still on roadmap
+   - cu-wave2 (4 commits) - check if UAE cleaning wave 2 is still on roadmap
+   - module-check-9-27 (10 commits, 7 days old) - check if still being worked on
+
+4. MERGE ACTIVE BRANCHES
+   - contracts-ironclad (1 commit)
+   - file-scan-8680 (2 commits)
+   - pos-square-gaps (2 commits)
+   - wallet-checkout (1 commit)
+
+5. CLEANUP
+   - Delete merged branches: git push origin --delete build/<name>
+   - Review and merge stale branches before deleting
+   - Set branch protection to require PR review before merge
+
+================================================================================
+BRANCH CONFLICT ANALYSIS
+================================================================================
+
+KB-RELATED BRANCHES (High Risk of Conflicts):
+- Master contains KB module (8470-8477 live per memory)
+- kb-parity: W1 merging 6 branches; in progress
+- kb-coedit, kb-editor, kb-share, kb-import: 1 commit each, likely compatible
+- kb-blog, kb-coedit2, kb-database, kb-media, kb-mobile, kb-whiteboard: 13-14 commits each
+  → High conflict risk due to age and KB module drift in master
+
+CU-RELATED BRANCHES (May Need Rebase):
+- cu-wave1, cu-wave2: Last updated 2026-12-18, 3-4 commits ahead
+- Check if still aligned with current master (master = 1c0a2db4 era or later per memory)
+
+FILE OPERATIONS BRANCHES (Low Risk):
+- file-scan-8680: 2 commits, recent
+- contracts-ironclad: 1 commit, recent
+
+STRIPE/PAYMENT BRANCHES (Merged):
+- sub-autopay, sub-gaps, sub-gaps2, sub-gaps3 all merged
+- wallet-checkout: Active (1 commit)
+
+================================================================================
+ACTIONABLE NEXT STEPS
+================================================================================
+
+IMMEDIATE (TODAY):
+1. Check status of kb-parity parallel agent
+2. If complete, merge kb-parity to master
+3. Verify contracts-ironclad, wallet-checkout, pos-square-gaps are ready
+4. Decide on cu-wave1 and cu-wave2 (keep or delete)
+
+WITHIN 24 HOURS:
+1. Merge active branches (contracts-ironclad, wallet-checkout)
+2. Review and merge file-scan-8680 and pos-square-gaps
+3. Delete merged branches to reduce clutter
+4. Rebase or delete stale KB branches after kb-parity merge
+
+WITHIN 1 WEEK:
+1. Establish branch hygiene policy (delete merged branches automatically)
+2. Set 3-commit-behind threshold for automatic staleness alerts
+3. Require PR review before merge for all feature branches
+
+================================================================================
