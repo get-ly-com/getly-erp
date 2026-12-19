@@ -4,7 +4,7 @@ import { rpc } from './db';
 export type Card = { id: string; name: string; last4: string; network: string; card_limit: number | null; is_active: boolean;
   employee_id: string; holder: string; to_review: number; posted: number; paid: number };
 export type Txn = { id: string; card_id: string; txn_date: string; merchant: string; amount: number; status: string;
-  category_id: string | null; note: string | null; claim_id: string | null };
+  category_id: string | null; tax_rate_id?: string | null; note: string | null; claim_id: string | null };
 export type Advance = { id: string; employee_id: string; person: string; amount: number; issued_on: string; status: string;
   note: string | null; outstanding: number };
 export type Option = { id: string; name: string };
