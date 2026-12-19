@@ -6,11 +6,18 @@ import { brreg } from './sources/brreg';
 import { prh } from './sources/prh';
 import { secFormD } from './sources/secFormD';
 import { companiesHouse } from './sources/companiesHouse';
+import { croIreland } from './sources/croIreland';
+import { urLatvia } from './sources/urLatvia';
+import { ruesColombia } from './sources/ruesColombia';
+import { bodaccFrance } from './sources/bodaccFrance';
+import { shabSwitzerland } from './sources/shabSwitzerland';
 
 export type { Candidate, RegistrySource } from './types';
 export { toIso } from './util';
 
-export const SOURCES: RegistrySource[] = [gleif, brreg, prh, secFormD, companiesHouse];
+export const SOURCES: RegistrySource[] = [
+  gleif, brreg, prh, secFormD, companiesHouse, croIreland, urLatvia, ruesColombia, bodaccFrance, shabSwitzerland
+];
 
 const covers = (s: RegistrySource, countries: string[]) => (s.countries === 'all' ? countries : countries.filter((c) => (s.countries as string[]).includes(c)));
 
