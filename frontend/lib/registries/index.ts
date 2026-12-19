@@ -51,9 +51,13 @@ export async function newlyRegistered(countries: string[], since: string, max: n
     if (r.status === 'fulfilled') { found.push(...r.value); notes.unshift(`${jobs[i][0]}: ${r.value.length}`); }
     else notes.unshift(`${jobs[i][0]}: unavailable`);
   });
-  // Companies with a known website first: they need no web search, so they cost about a tenth as much
   const seen = new Set<string>();
   const unique = found.filter((c) => { const k = c.company.toLowerCase().replace(/[^a-z0-9]/g, ''); if (seen.has(k)) return false; seen.add(k); return true; });
-  unique.sort((a, b) => Number(!!b.website) - Number(!!a.website) || b.registered_on.localeCompare(a.registered_on));
-  return { candidates: unique, notes };
+  // Take turns across registers so every country is checked each run; within a register, known websites and newest first
+  const bySource = new Map<string, Candidate[]>();
+  for (const c of unique) bySource.set(c.source, [...(bySource.get(c.source) || []), c]);
+  const queues = Array.from(bySource.values()).map((q) => [...q].sort((a, b) => Number(!!b.website) - Number(!!a.website) || b.registered_on.localeCompare(a.registered_on)));
+  const candidates: Candidate[] = [];
+  for (let i = 0; queues.some((q) => i < q.length); i++) for (const q of queues) if (i < q.length) candidates.push(q[i]);
+  return { candidates, notes };
 }
