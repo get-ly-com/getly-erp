@@ -291,6 +291,7 @@ function SequencesApp() {
                 ]} />
                 <h3>Steps</h3>
                 <ol>{seq.steps.map((step: Step, i: number) => <li key={i}>{stepLine(step, templates, waTemplates)}</li>)}</ol>
+                <EmailVersions sequenceId={seq.id} />
                 <h3>People in it</h3>
                 {people.length === 0 ? <EmptyState compact icon="user" title="Nobody in this sequence" line="Use Add people to start someone on it." /> : (
                   <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
@@ -524,5 +525,85 @@ function EnrollForm({ sequence, onClose, onSaved }: { sequence: any; onClose: ()
         </div>
       </form>
     </Modal>
+  );
+}
+
+type Version = { id: string | null; label: string; active: boolean; sent: number; replied: number; clicked: number; subject?: string | null; body?: string | null };
+type LearningStep = { position: number; subject: string | null; versions: Version[] };
+
+const rate = (v: Version) => (v.sent ? `${Math.round((v.replied / v.sent) * 100)}%` : '—');
+
+// Each email step can have up to 6 versions. New emails go more often to the
+// version with the best real reply rate (clicks count a little), so the
+// sequence keeps improving as emails are sent.
+function EmailVersions({ sequenceId }: { sequenceId: string }) {
+  const [steps, setSteps] = useState<LearningStep[] | null>(null);
+  const [adding, setAdding] = useState<number | null>(null);
+  const [subject, setSubject] = useState('');
+  const [body, setBody] = useState('');
+  const { busy, run } = useSubmit();
+
+  const load = () => rpc('crm', 'sequence_learning', { p_sequence: sequenceId })
+    .then((rows: any) => setSteps(rows || []))
+    .catch((err) => { setSteps([]); toast.error(err.message); });
+  useEffect(() => { load(); }, [sequenceId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const add = (position: number) => run(async () => {
+    await rpc('crm', 'add_step_variant', { p_sequence: sequenceId, p_position: position, p_subject: subject, p_body: body });
+    toast.success('Version added. New emails will start testing it.');
+    setAdding(null); setSubject(''); setBody('');
+    await load();
+  });
+  const toggle = (v: Version) => run(async () => {
+    await rpc('crm', 'set_step_variant_active', { p_variant: v.id, p_active: !v.active });
+    await load();
+  });
+
+  if (!steps || steps.length === 0) return null;
+  return (
+    <div className="stack">
+      <h3>Email versions</h3>
+      <p className="muted">Give an email more than one version. Each new email goes more often to the version getting the most replies, so the sequence keeps getting better. Opens are ignored because some mail apps open every email.</p>
+      {steps.map((step) => {
+        const best = step.versions.filter((v) => v.active && v.sent > 0).sort((a, b) => b.replied / b.sent - a.replied / a.sent)[0];
+        return (
+          <div key={step.position} className="stack">
+            <strong>Email {step.position + 1}: {step.subject || 'template'}</strong>
+            <table>
+              <thead><tr><th>Version</th><th className="num">Sent</th><th className="num">Replied</th><th className="num">Clicked</th><th className="num">Reply rate</th><th><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                {step.versions.map((v) => (
+                  <tr key={v.id || 'a'}>
+                    <td className="wrap">
+                      {v.label}{best && best === v && step.versions.length > 1 ? <> <span className="badge won">Leading</span></> : null}
+                      {!v.active && <> <span className="badge">Paused</span></>}
+                      {v.subject && <div className="muted">{v.subject}</div>}
+                    </td>
+                    <td className="num">{v.sent}</td>
+                    <td className="num">{v.replied}</td>
+                    <td className="num">{v.clicked}</td>
+                    <td className="num">{rate(v)}</td>
+                    <td>{v.id && <button disabled={busy} onClick={() => toggle(v)}>{v.active ? 'Pause' : 'Resume'}</button>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {adding === step.position ? (
+              <form className="stack" onSubmit={(e: FormEvent) => { e.preventDefault(); add(step.position); }}>
+                <label>Subject<input value={subject} onChange={(e) => setSubject(e.target.value)} required maxLength={200} /></label>
+                <label>Email<textarea rows={8} value={body} onChange={(e) => setBody(e.target.value)} required /></label>
+                <p className="muted">You can use {'{{company}}'}, {'{{first_name}}'}, {'{{opener}}'} (the line Discovery wrote for them) and {'{{signal}}'}.</p>
+                <div className="row-actions">
+                  <button type="button" onClick={() => setAdding(null)}>Cancel</button>
+                  <button className="primary" disabled={busy}>Add version</button>
+                </div>
+              </form>
+            ) : step.versions.length < 6 && (
+              <div><button onClick={() => { setAdding(step.position); setSubject(''); setBody(''); }}>Add a version</button></div>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
