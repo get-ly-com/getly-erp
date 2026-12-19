@@ -3,6 +3,7 @@
 // industry packs, picks the modules to start with, invites the team and then
 // hands over to the Brain on Today.
 import BusinessFinder, { type IndustryHit } from '@/components/BusinessFinder';
+import TradeUpsellModal from '@/components/TradeUpsellModal';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
@@ -131,6 +132,9 @@ export default function Onboarding() {
   const [fast, setFast] = useState(false);
   const [cash, setCash] = useState('');
   const [offered, setOffered] = useState<string[]>([]);
+  const [showTradeUpsell, setShowTradeUpsell] = useState(false);
+  const [planForUpsell, setPlanForUpsell] = useState<'free' | 'starter' | 'pro'>('free');
+  const [tradeUpsellShown, setTradeUpsellShown] = useState(false);
   const painInfo = PAINS.find((p) => p.key === pain);
   // Blueprint: what we know about the business (research, the one-line description) is matched to
   // the 1,339 business types; only the 5 closest are shown, with the best one already picked
@@ -309,9 +313,40 @@ export default function Onboarding() {
     const extra = SUGGEST.find(([re]) => re.test(`${code} ${label}`))?.[1] || [];
     const known = new Set(PICKABLE.map((p) => p.key));
     setModules(Array.from(new Set([...ALWAYS, ...extra.filter((k) => known.has(k))])));
+
+    // Show trade upsell modal on first trade pick if on free/starter plan and not shown yet
+    if (!industry && !tradeUpsellShown && tenantId) {
+      setTradeUpsellShown(true);
+      // Check current plan
+      rpc('sysadmin', 'tenant_plan', { p_tenant: tenantId })
+        .then((plan: string) => {
+          setPlanForUpsell(plan as 'free' | 'starter' | 'pro');
+          // Only show for free and starter plans
+          if (plan === 'free' || plan === 'starter') {
+            setShowTradeUpsell(true);
+          }
+        })
+        .catch(() => {
+          setPlanForUpsell('free');
+          setShowTradeUpsell(true);
+        });
+    }
   };
 
   const toggle = async (key: string) => { const next = await switchModule(key, modules); if (next === modules) return false; setTouched(true); setModules(next); return true; };
+
+  const handleAddTrade = async (tradeCode: string) => {
+    if (!tenantId) throw new Error('No company selected');
+    // Add trade to tenant_classification
+    await rpc('accounting', 'add_secondary_trade', { p_tenant: tenantId, p_trade: tradeCode });
+    track('trade_upsell_added', { trade: tradeCode });
+  };
+
+  const handleUpgradePlan = (plan: 'starter' | 'pro') => {
+    setShowTradeUpsell(false);
+    // Redirect to plan-select page with the target plan
+    router.push(`/onboarding/plan-select?upgrade=${plan}&company=${tenantId}`);
+  };
 
   // Rules turn the Business DNA into a tier and a reason per module; the owner accepts or rejects each
   const recs = useMemo(() => {
@@ -434,6 +469,18 @@ export default function Onboarding() {
 
   return (
     <div className={s.desk}>
+      {showTradeUpsell && industry && (
+        <TradeUpsellModal
+          firstTrade={industry}
+          firstTradeName={overview?.industries.find((i) => i.code === industry)?.name || industry}
+          onClose={() => setShowTradeUpsell(false)}
+          onUpgrade={handleUpgradePlan}
+          onAddTrade={handleAddTrade}
+          plan={planForUpsell}
+          tradesUsed={1}
+          tradesLimit={planForUpsell === 'free' ? 1 : planForUpsell === 'starter' ? 5 : null}
+        />
+      )}
       <main className={s.window} aria-labelledby="setup-title">
         <div className={s.titlebar}>
           <span className={`${s.light} ${s.red}`} /><span className={`${s.light} ${s.yellow}`} /><span className={`${s.light} ${s.green}`} />
