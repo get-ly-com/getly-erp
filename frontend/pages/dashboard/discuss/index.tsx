@@ -17,6 +17,7 @@ import { FileList, FileRef } from '@/components/DiscussFiles';
 import Thread from '@/components/DiscussThread';
 import { RemindButton, reminderTime } from '@/components/DiscussRemind';
 import StatusButton, { StatusBadge } from '@/components/DiscussStatus';
+import { GuestsDialog } from '@/components/DiscussGuests';
 import { BotsDialog, CanvasDialog, PhoneAlertsLink, SlashHelp, runSlash } from '@/components/DiscussTools';
 import { ApprovalsStrip, CatchUpButton, MessageLinks, TaskDialog } from '@/components/DiscussWork';
 import { ForwardDialog, ForwardedCard, HistoryDialog, LinkPreview, PollCard, PollDialog } from '@/components/DiscussExtras';
@@ -611,6 +612,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
   const [canvasOpen, setCanvasOpen] = useState(false);
   const [botsOpen, setBotsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [guestsOpen, setGuestsOpen] = useState(false);
   const createPoll = async (question: string, options: string[], multi: boolean) => {
     try {
       const m = await rpc<Message>('discuss', 'create_poll', { p_channel: channel.id, p_question: question, p_options: options, p_multi: multi });
@@ -753,6 +755,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
           <CatchUpButton channelId={channel.id} />
           <button type="button" className="ghost small" onClick={() => setCanvasOpen(true)}>Canvas</button>
           {channel.kind === 'channel' && <button type="button" className="ghost small" onClick={() => setBotsOpen(true)}>Bots</button>}
+          {channel.kind === 'channel' && <button type="button" className="ghost small" onClick={() => setGuestsOpen(true)}>Guests</button>}
           <button type="button" className="ghost small" onClick={onDetails} aria-label={`${channel.member_count} members. Open details`}>
             <Glyph name="people" size={15} /> {channel.member_count}
           </button>
@@ -881,6 +884,7 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
       {history && <HistoryDialog message={history} people={people} me={me} onClose={() => setHistory(null)} />}
       {canvasOpen && <CanvasDialog channelId={channel.id} onClose={() => setCanvasOpen(false)} />}
       {botsOpen && <BotsDialog channelId={channel.id} onClose={() => setBotsOpen(false)} />}
+      {guestsOpen && <GuestsDialog channelId={channel.id} onClose={() => setGuestsOpen(false)} />}
       {helpOpen && <SlashHelp onClose={() => setHelpOpen(false)} />}
       {tasking && <TaskDialog message={tasking} onClose={() => setTasking(null)} onDone={onReplace} />}
       {pollOpen && <PollDialog onClose={() => setPollOpen(false)} onCreate={createPoll} />}
