@@ -11,10 +11,13 @@ const RULE_KINDS = [
   { id: 'company', name: 'Has a company' },
   { id: 'title_contains', name: 'Job title contains' },
   { id: 'source_is', name: 'Source is' },
-  { id: 'activity', name: 'Each timeline entry, up to 5' }
+  { id: 'activity', name: 'Each timeline entry, up to 5' },
+  { id: 'page_visit', name: 'Visited a website page containing, up to 5' },
+  { id: 'form_submit', name: 'Each website form sent, up to 5' },
+  { id: 'chat', name: 'Each website or WhatsApp chat, up to 5' }
 ];
 
-const usesWords = (kind: string) => ['title_contains', 'source_is'].includes(kind);
+const usesWords = (kind: string) => ['title_contains', 'source_is', 'page_visit'].includes(kind);
 
 export default function LeadSettings() {
   const members = useTeam().filter(({ role }) => role !== 'viewer');
@@ -102,7 +105,9 @@ export default function LeadSettings() {
 
       <div className="card stack">
         <h2>Scoring</h2>
-        <p className="muted">Points add up to a score from 0 to 100. 60 or more is Hot and 30 or more is Warm.</p>
+        <p className="muted">Points add up to a score from 0 to 100. 60 or more is Hot and 30 or more is Warm.
+          Contacts get the same score. Website visits, forms and chats count the last 90 days; for a page visit, enter
+          part of the address, such as <code>/pricing</code>.</p>
         <div className="lines">
           {settings.rules.map((rule: any, index: number) => (
             <div className="score-rule" key={rule.id || index}>

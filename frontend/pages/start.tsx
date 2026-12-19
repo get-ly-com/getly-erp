@@ -166,6 +166,15 @@ export default function Start() {
         if (e) throw e;
       }, true);
     }
+    // Claim referral if the user came through a partner link
+    const refCode = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('ref') : null;
+    if (refCode) {
+      await task('Crediting partner', async () => {
+        const { error: e } = await rpc('distribution', 'claim_referral', { p_tenant: id, p_code: refCode }, true);
+        if (e?.code === 'PGRST') return; // Silent fail for unknown/inactive codes
+        if (e) throw e;
+      });
+    }
     // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
     await task(`Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
       const { data, error: e } = await getSupabase().schema('core').rpc('start_setup', {

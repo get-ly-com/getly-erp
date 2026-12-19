@@ -20,6 +20,7 @@ import useSubmit from '@/lib/useSubmit';
 import ProductQuestions from '@/components/ProductQuestions';
 import { BagDrawer, Facet, FilterBar, Gallery, HeartIcon, Mini, RatingLine, Related, ReviewsBlock, StickyBuy, StoreFooter, StoreHeader, ReviewRow } from '@/components/StoreChrome';
 import { AddressInput, GrowthLayer, GrowthProvider, useGrowth as useGrowthCtx, InstagramGrid, PersonalFields, ShareBar, SwatchPicker, attachPersonal, expandTerm, logSearch, missingPersonal, readPersonal, searchRedirect, track, useExtras, useGrowthData, useRecommend } from '@/components/ShopGrowth';
+import { searchScore } from '@/lib/shopSearch';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
 import c from '@/styles/storeChrome.module.css';
@@ -446,12 +447,25 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
 
   // What the catalog shows: one product, one collection, or everything, narrowed by the search box
   const product = productKey ? products.find((p) => keyOf(p) === productKey || p.id === productKey) || null : null;
+  // A link to one variant (?v=<id>, used by product feeds) opens the page with that variant chosen
+  const variantParam = typeof router.query.v === 'string' ? router.query.v : '';
+  useEffect(() => {
+    if (!product || !variantParam || picked[product.id]) return;
+    const v = product.variants?.find((x) => x.id === variantParam);
+    if (v) setPicked((current) => ({ ...current, [product.id]: [v.option1, v.option2, v.option3].filter((x): x is string => x != null) }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id, variantParam]);
   const collection = collectionSlug ? collections.find((c) => c.slug === collectionSlug) || null : null;
   const terms = words(query);
+  // Forgives typos and plurals, and keeps a score so the best matches come first (lib/shopSearch)
+  const scores = useMemo(() => {
+    const groups = terms.map((t) => expandTerm(growth, t));
+    return new Map(products.map((p) => [p.id, searchScore(p, groups)]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [products, query, growth]);
   const matched = useMemo(() => products.filter((p) =>
-    (!collection || (p.collections || []).includes(collection.id))
-    && (!terms.length || terms.every((t) => { const text = `${p.name} ${p.description || ''} ${p.sku || ''} ${(p.variants || []).map((v) => v.title).join(' ')}`.toLowerCase(); return expandTerm(growth, t).some((w) => text.includes(w)); }))),
-  [products, collection, query, growth]);
+    (!collection || (p.collections || []).includes(collection.id)) && (scores.get(p.id) || 0) > 0),
+  [products, collection, scores]);
   // What shoppers search for, and what finds nothing (Shop > Search)
   useEffect(() => {
     const q = query.trim();
@@ -486,8 +500,10 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     if (sort === 'price_desc') list.sort((x, y) => Number(y.price) - Number(x.price));
     if (sort === 'name') list.sort((x, y) => x.name.localeCompare(y.name));
     if (sort === 'rating') list.sort((x, y) => rate(y) - rate(x));
+    if (sort === 'featured' && terms.length) list.sort((x, y) => (scores.get(y.id) || 0) - (scores.get(x.id) || 0));
     return list;
-  }, [matched, facets, sort, bands, reviews]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matched, facets, sort, bands, reviews, scores]);
   const toggleFacet = (key: string) => setFacets((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]));
   const liveCollections = collections.filter((c) => products.some((p) => (p.collections || []).includes(c.id)));
   const productPath = (p: Product) => `${base}/p/${keyOf(p)}`;
