@@ -10,6 +10,7 @@ export const SECTIONS = [
   { name: 'Renewals', path: '/dashboard/docs/contracts/renewals' },
   { name: 'Clauses and templates', path: '/dashboard/docs/contracts/templates' },
   { name: 'Import old contracts', path: '/dashboard/docs/contracts/import' },
+  { name: 'Clickwrap terms', path: '/dashboard/docs/contracts/clickwrap' },
   { name: 'Contract insights', path: '/dashboard/docs/contracts/insights' },
   { name: 'Compliance', path: '/dashboard/docs/contracts/compliance' },
   { name: 'E-sign', path: '/dashboard/docs/sign' },
