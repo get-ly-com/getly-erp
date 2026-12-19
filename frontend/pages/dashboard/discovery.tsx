@@ -90,6 +90,8 @@ function Discovery() {
   const [tab, setTab] = useState<'prospects' | 'research' | 'sources' | 'ideal'>('prospects');
   const [research, setResearch] = useState<Research | null>(null);
   const [researching, setResearching] = useState(false);
+  const [outreachSeq, setOutreachSeq] = useState('');
+  const [outreachMin, setOutreachMin] = useState('50');
   const [show, setShow] = useState<'hot' | 'all' | 'added'>('all');
   const busy = useSubmit();
 
@@ -160,6 +162,31 @@ function Discovery() {
     finally { setResearching(false); await load(); }
   });
 
+  // One step: research new companies, keep the ones that fit and have a work email,
+  // and put them in a sequence. Emails still wait in the CRM outbox to be sent.
+  const findAndEmail = () => busy.run(async () => {
+    if (!data?.profile?.ideal_customer) { toast.info('Describe your ideal customer first'); setTab('ideal'); return; }
+    const seqId = outreachSeq || research?.sequences[0]?.id;
+    if (!seqId) { toast.info('Pick a sequence first', { detail: 'Set one up in CRM, Sequences.' }); return; }
+    setResearching(true);
+    let found = 0;
+    try {
+      if (!research?.demo) {
+        for (const mode of ['research', 'new'] as const) {
+          try { const r = await route<any>('research', { mode }); found += r?.added || 0; }
+          catch (err: any) { toast.error('Research didn’t finish', { detail: err.message }); }
+        }
+      }
+      const r = await rpc<{ companies: number; added: number; min_score: number; skipped: { name: string; reason: string }[] }>(
+        'discovery', 'auto_outreach', { p_sequence: seqId, p_min_score: Number(outreachMin) || null });
+      const why = (r.skipped || []).slice(0, 3).map((x) => `${x.name || 'Someone'}: ${x.reason}`).join(' · ');
+      if (r.added) toast.success(`${r.companies} ${r.companies === 1 ? 'company' : 'companies'} added to the sequence`, {
+        detail: `${found} new found. Their first emails are waiting in CRM, Sequences, for you to send.${why ? ` Skipped: ${why}` : ''}` });
+      else toast.info(`No one new to email (${found} new found)`, { detail: why || `Nothing scored ${r.min_score}+ with a work email yet.` });
+    } catch (err: any) { toast.error('Didn’t finish', { detail: err.message }); }
+    finally { setResearching(false); await load(); }
+  });
+
   const toggleWatch = (p: Prospect, on: boolean) => busy.run(async () => {
     try {
       await rpc('discovery', 'set_watch', { p_prospect: p.id, p_on: on });
@@ -202,6 +229,16 @@ function Discovery() {
             <Link className="button" href="/dashboard/discovery/savings">Savings calculator</Link>
             <button disabled={busy.busy || !data} onClick={pullAll}>Read feeds</button>
             <button disabled={busy.busy || !data} onClick={() => runResearch('new')} title="Search public sources for companies that opened in the last few months">Find new companies</button>
+            {!!research?.sequences.length && (
+              <>
+                <select aria-label="Sequence for Find and email" value={outreachSeq || research.sequences[0].id} onChange={(e) => setOutreachSeq(e.target.value)}>
+                  {research.sequences.map((q) => <option key={q.id} value={q.id}>{q.name}</option>)}
+                </select>
+                <input aria-label="Lowest score to email" type="number" min={0} max={100} style={{ width: 64 }} value={outreachMin} onChange={(e) => setOutreachMin(e.target.value)} title="Only companies scoring at least this much" />
+                <button disabled={busy.busy || !data} onClick={findAndEmail}
+                  title="Research new companies, keep the ones that fit and have a work email, and add them to the sequence. Emails wait in CRM for you to send.">Find and email</button>
+              </>
+            )}
             <button className="primary" disabled={busy.busy || !data} onClick={() => runResearch('research')} title={RULES}>
               {researching ? 'Researching…' : 'Research now'}
             </button>
