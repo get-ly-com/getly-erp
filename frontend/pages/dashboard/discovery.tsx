@@ -162,6 +162,20 @@ function Discovery() {
     finally { setResearching(false); await load(); }
   });
 
+  // Newly registered companies from public registries; a small model reads each one's website
+  const runRegistry = () => busy.run(async () => {
+    if (!data?.profile?.ideal_customer) { toast.info('Describe your ideal customer first', { detail: 'It decides which new companies fit.' }); setTab('ideal'); return; }
+    if (research?.demo) { toast.info('Registry research is switched off in the demo company'); return; }
+    setResearching(true);
+    try {
+      const r = await route<any>('registry', { days: 90, max: 30 });
+      if (r.skipped) toast.info('Nothing searched', { detail: r.message });
+      else toast[r.added ? 'success' : 'info'](r.added ? `${r.added} newly registered ${r.added === 1 ? 'company' : 'companies'} found` : 'No new fits this time', {
+        detail: `${r.checked} of ${r.listed} checked, about ${money(r.cost)}. ${(r.sources || []).join(' · ')}` });
+    } catch (err: any) { toast.error('Registry research didn’t finish', { detail: err.message }); }
+    finally { setResearching(false); await load(); }
+  });
+
   // One step: research new companies, keep the ones that fit and have a work email,
   // and put them in a sequence. Emails still wait in the CRM outbox to be sent.
   const findAndEmail = () => busy.run(async () => {
@@ -176,6 +190,8 @@ function Discovery() {
           try { const r = await route<any>('research', { mode }); found += r?.added || 0; }
           catch (err: any) { toast.error('Research didn’t finish', { detail: err.message }); }
         }
+        try { const r = await route<any>('registry', { days: 90, max: 30 }); found += r?.added || 0; }
+        catch (err: any) { toast.error('Registry research didn’t finish', { detail: err.message }); }
       }
       const r = await rpc<{ companies: number; added: number; min_score: number; skipped: { name: string; reason: string }[] }>(
         'discovery', 'auto_outreach', { p_sequence: seqId, p_min_score: Number(outreachMin) || null });
@@ -229,9 +245,10 @@ function Discovery() {
             <Link className="button" href="/dashboard/discovery/savings">Savings calculator</Link>
             <button disabled={busy.busy || !data} onClick={pullAll}>Read feeds</button>
             <button disabled={busy.busy || !data} onClick={() => runResearch('new')} title="Search public sources for companies that opened in the last few months">Find new companies</button>
+            <button disabled={busy.busy || !data} onClick={runRegistry} title="Companies registered in the last 90 days in your countries, from public company registries. A small AI model reads each one's website for its email and a first line. About 1 cent a company.">New in registries</button>
             {!!research?.sequences.length && (
               <>
-                <select aria-label="Sequence for Find and email" value={outreachSeq || research.sequences[0].id} onChange={(e) => setOutreachSeq(e.target.value)}>
+                <select style={{ maxWidth: 220 }} aria-label="Sequence for Find and email" value={outreachSeq || research.sequences[0].id} onChange={(e) => setOutreachSeq(e.target.value)}>
                   {research.sequences.map((q) => <option key={q.id} value={q.id}>{q.name}</option>)}
                 </select>
                 <input aria-label="Lowest score to email" type="number" min={0} max={100} style={{ width: 64 }} value={outreachMin} onChange={(e) => setOutreachMin(e.target.value)} title="Only companies scoring at least this much" />
