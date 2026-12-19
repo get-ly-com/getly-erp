@@ -91,7 +91,7 @@ function Discovery() {
   const [research, setResearch] = useState<Research | null>(null);
   const [researching, setResearching] = useState(false);
   const [outreachSeq, setOutreachSeq] = useState('');
-  const [outreachMin, setOutreachMin] = useState('50');
+  const [outreachMin, setOutreachMin] = useState('');
   const [show, setShow] = useState<'hot' | 'all' | 'added'>('all');
   const busy = useSubmit();
 
@@ -99,6 +99,7 @@ function Discovery() {
     try {
       const [d, r] = await Promise.all([rpc<Data>('discovery', 'overview'), rpc<Research>('discovery', 'research_overview').catch(() => null)]);
       setData(d); setResearch(r); setError('');
+      setOutreachMin((m) => m || String(d?.profile?.min_score ?? 60));
     }
     catch (err: any) { setError(err.message); }
   }, []);
