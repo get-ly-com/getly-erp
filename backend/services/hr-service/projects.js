@@ -48,7 +48,7 @@ module.exports = function projectsRouter({ sendError }) {
   const PROJECT_FIELDS = ['name', 'description', 'customer_id', 'company_id', 'deal_id', 'manager_id', 'status',
     'billing_type', 'start_date', 'end_date', 'fixed_price', 'hourly_rate', 'budget_hours', 'budget_amount', 'stages'];
   const TASK_FIELDS = ['project_id', 'stage_id', 'milestone_id', 'title', 'description', 'assignees', 'start_date',
-    'due_date', 'priority', 'tags', 'estimated_hours', 'checklist', 'blocked_by', 'parent_id'];
+    'due_date', 'priority', 'tags', 'estimated_hours', 'checklist', 'blocked_by', 'parent_id', 'custom'];
   const TIME_FIELDS = ['project_id', 'task_id', 'user_id', 'entry_date', 'hours', 'note', 'billable'];
   const MILESTONE_FIELDS = ['name', 'due_date', 'amount', 'reached'];
   const GROUPS = ['task', 'person', 'day', 'none'];
@@ -106,6 +106,16 @@ module.exports = function projectsRouter({ sendError }) {
   router.delete('/comments/:id', rpc('delete_comment', (req) => ({ p_comment: id(req.params.id, 'Comment') })));
 
   // Stages and milestones on a project
+  // Custom fields on a project's tasks (project lead only; the database checks that)
+  const FIELD_KEYS = ['name', 'kind', 'options', 'show_on_card'];
+  router.post('/:id/fields', rpc('save_field', (req) => ({
+    p_project: id(req.params.id, 'Project'), p_id: null, p_data: pick(req.body, FIELD_KEYS)
+  }), 201));
+  router.put('/:id/fields/:fieldId', rpc('save_field', (req) => ({
+    p_project: id(req.params.id, 'Project'), p_id: id(req.params.fieldId, 'Field'), p_data: pick(req.body, FIELD_KEYS)
+  })));
+  router.delete('/fields/:fieldId', rpc('delete_field', (req) => ({ p_id: id(req.params.fieldId, 'Field') })));
+
   router.post('/:id/stages', rpc('save_stage', (req) => ({
     p_project: id(req.params.id, 'Project'), p_id: null,
     p_name: String(object(req.body).name || '').trim(), p_is_done: object(req.body).is_done === true

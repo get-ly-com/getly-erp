@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import ProductFeedsCard from '@/components/ProductFeedsCard';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -77,6 +78,7 @@ function ChannelsApp() {
         ...channels.filter((c) => c.pending_push > 0).map((c) => ({ label: `${c.pending_push} stock ${c.pending_push === 1 ? 'change' : 'changes'} not pushed to ${c.name} yet`, tone: 'warn' as const })),
         ...channels.filter((c) => Number(c.owed) > 0).map((c) => ({ label: `${c.name} owes you ${amount(c.owed, cur)}`, tone: 'warn' as const }))
       ]} />
+      <ProductFeedsCard />
       <section className="card">
         {channels.length === 0
           ? <EmptyState compact title="No channels yet" line={data.is_admin ? 'Add the marketplaces and delivery apps you sell on.' : 'Ask an owner or admin to add the platforms you sell on.'}
