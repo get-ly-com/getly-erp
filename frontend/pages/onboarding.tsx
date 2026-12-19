@@ -317,8 +317,8 @@ export default function Onboarding() {
     // Show trade upsell modal on first trade pick if on free/starter plan and not shown yet
     if (!industry && !tradeUpsellShown && tenantId) {
       setTradeUpsellShown(true);
-      // Check current plan
-      rpc('sysadmin', 'tenant_plan', { p_tenant: tenantId })
+      // Check current plan - rpc with default withTenant=true automatically adds p_tenant
+      rpc('sysadmin', 'tenant_plan', {})
         .then((plan: string) => {
           setPlanForUpsell(plan as 'free' | 'starter' | 'pro');
           // Only show for free and starter plans
