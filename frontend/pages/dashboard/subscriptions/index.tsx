@@ -16,6 +16,7 @@ import { BarChart } from '@/components/ui/DataViz';
 import Segmented from '@/components/ui/Segmented';
 import BillingForecast from '@/components/BillingForecast';
 import MrrHealth from '@/components/MrrHealth';
+import SubscriptionSetupCheck from '@/components/SubscriptionSetupCheck';
 
 export default function SubscriptionsOverview() {
   return <AppShell><OverviewApp /></AppShell>;
@@ -43,7 +44,8 @@ const monthName = (key: string, style: 'short' | 'long' = 'short') => {
 
 function OverviewApp() {
   const router = useRouter();
-  const canEdit = useAccount()?.canEdit;
+  const account = useAccount();
+  const canEdit = account?.canEdit;
   const words = useWords();
   const [span, setSpan] = useState<'6' | '12'>('12');
   const [month, setMonth] = useState(today().slice(0, 7));
@@ -117,6 +119,7 @@ function OverviewApp() {
       </div>
 
       <ErrorNotice title="Could not load index" message={error} onRetry={load} />
+      <SubscriptionSetupCheck canManage={!!account?.isManager} />
 
       {metrics?.milestone && (
         <div className={s.banner}>

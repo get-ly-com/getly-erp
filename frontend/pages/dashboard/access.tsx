@@ -633,40 +633,97 @@ function ControlsTab({ data, run, busy }: Ctx) {
 // ------------------------------------------------------------------ Reviews
 function ReviewsTab({ data, run, busy }: Ctx) {
   const [name, setName] = useState('');
+  const [scope, setScope] = useState('all');
+  const [due, setDue] = useState('');
+  const [reviewer, setReviewer] = useState('');
+  const [repeat, setRepeat] = useState('');
+  const [meta, setMeta] = useState<Record<string, any>>({});
+  const [mine, setMine] = useState<any[]>([]);
+  const canManage = !!data.can_manage;
+  useEffect(() => {
+    let live = true;
+    (canManage ? accessApi.reviewMeta().then((rows) => Object.fromEntries((rows || []).map((m: any) => [m.id, m]))) : Promise.resolve({}))
+      .then((m) => { if (live) setMeta(m); }).catch(() => undefined);
+    accessApi.myReviews().then((rows) => { if (live) setMine(rows || []); }).catch(() => undefined);
+    return () => { live = false; };
+  }, [data.reviews, canManage]);
+  const decide = (review: string, user: string, decision: 'keep' | 'revoke') =>
+    run(() => accessApi.reviewDecide(review, user, decision));
+  const SCOPE_LABEL: Record<string, string> = { all: 'Everyone', admins: 'Admins and owners', sensitive: 'Admins and anyone with sensitive access' };
   return (
     <div className="card">
-      <div className={a.section}>
-        <h2>Access reviews</h2>
-        <p className="muted">Take a snapshot of everyone&apos;s access, then keep or revoke each person. Revoke removes their custom roles and allow-exceptions.</p>
-        <div className={a.row}>
-          <label>Name<input placeholder={`Q${Math.floor(new Date().getMonth() / 3) + 1} access review`} value={name} onChange={(e) => setName(e.target.value)} /></label>
-          <button className="primary" disabled={busy} onClick={() => run(() => accessApi.startReview(name), 'Review started')}>Start review</button>
-        </div>
-      </div>
-      {data.reviews.map((r: any) => (
+      {mine.filter((r) => !data.reviews.some((x: any) => x.id === r.id)).map((r) => (
         <div key={r.id} className={a.section}>
-          <h2>{r.name} <span className={`badge ${r.status}`}>{r.status}</span></h2>
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Person</th><th>Base role</th><th>Roles</th><th className="num">Permissions</th><th className="num">Sensitive</th><th>Decision</th></tr></thead>
-              <tbody>
-                {r.lines.map((l: any) => (
-                  <tr key={l.user_id}>
-                    <td>{l.email}</td><td>{l.snapshot.base_role}</td><td>{l.snapshot.roles.join(', ') || '—'}</td>
-                    <td className="num">{l.snapshot.allowed}</td><td className="num">{l.snapshot.sensitive}</td>
-                    <td>{l.decision ? <span className={`badge ${l.decision === 'keep' ? 'approved' : 'rejected'}`}>{l.decision}</span> : r.status === 'open' && (
-                      <span className="row-actions">
-                        <button className="small ghost" disabled={busy} onClick={() => run(() => accessApi.reviewDecide(r.id, l.user_id, 'keep'))}>Keep</button>
-                        <button className="small ghost danger" disabled={busy} onClick={() => run(() => accessApi.reviewDecide(r.id, l.user_id, 'revoke'))}>Revoke</button>
-                      </span>
-                    )}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <h2>{r.name} <span className="badge open">assigned to you</span></h2>
+          {r.due_at && <p className="muted">Due {formatDate(r.due_at)}</p>}
+          <div className="table-wrap"><table>
+            <thead><tr><th>Person</th><th>Base role</th><th>Roles</th><th className="num">Sensitive</th><th>Decision</th></tr></thead>
+            <tbody>{r.lines.map((l: any) => (
+              <tr key={l.user_id}><td>{l.email}</td><td>{l.snapshot.base_role}</td><td>{l.snapshot.roles.join(', ') || '—'}</td>
+                <td className="num">{l.snapshot.sensitive}</td>
+                <td>{l.decision ? <span className={`badge ${l.decision === 'keep' ? 'approved' : 'rejected'}`}>{l.decision}</span> : (
+                  <span className="row-actions">
+                    <button className="small ghost" disabled={busy} onClick={() => decide(r.id, l.user_id, 'keep')}>Keep</button>
+                    <button className="small ghost danger" disabled={busy} onClick={() => decide(r.id, l.user_id, 'revoke')}>Revoke</button>
+                  </span>)}</td></tr>
+            ))}</tbody>
+          </table></div>
         </div>
       ))}
+      {canManage && (
+        <div className={a.section}>
+          <h2>Access reviews</h2>
+          <p className="muted">Take a snapshot of access, then keep or revoke each person. Revoke removes their custom roles and allow-exceptions and drops their base role to viewer. Only an owner can revoke an admin, and owners cannot be revoked here.</p>
+          <div className={a.row}>
+            <label>Name<input placeholder={`Q${Math.floor(new Date().getMonth() / 3) + 1} access review`} value={name} onChange={(e) => setName(e.target.value)} /></label>
+            <label>Who to review
+              <select value={scope} onChange={(e) => setScope(e.target.value)}>
+                {Object.entries(SCOPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select></label>
+            <label>Due date<input type="date" value={due} onChange={(e) => setDue(e.target.value)} /></label>
+            <label>Reviewer
+              <select value={reviewer} onChange={(e) => setReviewer(e.target.value)}>
+                <option value="">Any owner or admin</option>
+                {data.members.map((m: any) => <option key={m.user_id} value={m.user_id}>{m.email}</option>)}
+              </select></label>
+            <label>Repeat
+              <select value={repeat} onChange={(e) => setRepeat(e.target.value)}>
+                <option value="">Do not repeat</option><option value="90">Every 90 days</option>
+                <option value="180">Every 180 days</option><option value="365">Every year</option>
+              </select></label>
+            <button className="primary" disabled={busy}
+              onClick={() => run(() => accessApi.startReview(name, { scope, due, reviewer, repeat: repeat ? Number(repeat) : undefined }), 'Review started')}>Start review</button>
+          </div>
+        </div>
+      )}
+      {canManage && data.reviews.map((r: any) => {
+        const m = meta[r.id];
+        return (
+          <div key={r.id} className={a.section}>
+            <h2>{r.name} <span className={`badge ${r.status}`}>{r.status}</span>{m?.overdue && <span className="badge rejected">overdue</span>}</h2>
+            {m && <p className="muted">{SCOPE_LABEL[m.scope] || m.scope}{m.due_at ? ` · due ${formatDate(m.due_at)}` : ''}{m.reviewer ? ` · reviewer ${m.reviewer}` : ''}{m.repeat_days ? ` · repeats every ${m.repeat_days} days` : ''}</p>}
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>Person</th><th>Base role</th><th>Roles</th><th className="num">Permissions</th><th className="num">Sensitive</th><th>Decision</th></tr></thead>
+                <tbody>
+                  {r.lines.map((l: any) => (
+                    <tr key={l.user_id}>
+                      <td>{l.email}</td><td>{l.snapshot.base_role}</td><td>{l.snapshot.roles.join(', ') || '—'}</td>
+                      <td className="num">{l.snapshot.allowed}</td><td className="num">{l.snapshot.sensitive}</td>
+                      <td>{l.decision ? <span className={`badge ${l.decision === 'keep' ? 'approved' : 'rejected'}`}>{l.decision}</span> : r.status === 'open' && (
+                        <span className="row-actions">
+                          <button className="small ghost" disabled={busy} onClick={() => decide(r.id, l.user_id, 'keep')}>Keep</button>
+                          <button className="small ghost danger" disabled={busy} onClick={() => decide(r.id, l.user_id, 'revoke')}>Revoke</button>
+                        </span>
+                      )}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

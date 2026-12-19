@@ -20,6 +20,7 @@ import useSubmit from '@/lib/useSubmit';
 import ProductQuestions from '@/components/ProductQuestions';
 import { BagDrawer, Facet, FilterBar, Gallery, HeartIcon, Mini, RatingLine, Related, ReviewsBlock, StickyBuy, StoreFooter, StoreHeader, ReviewRow } from '@/components/StoreChrome';
 import { AddressInput, GrowthLayer, GrowthProvider, useGrowth as useGrowthCtx, InstagramGrid, PersonalFields, ShareBar, SwatchPicker, attachPersonal, expandTerm, logSearch, missingPersonal, readPersonal, searchRedirect, track, useExtras, useGrowthData, useRecommend } from '@/components/ShopGrowth';
+import { searchScore } from '@/lib/shopSearch';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
 import c from '@/styles/storeChrome.module.css';
@@ -230,8 +231,16 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   const lines: Lines = cart.map((l) => ({ line: l, product: byId.get(l.id) })).filter((x): x is { line: CartLine; product: Product } => !!x.product)
     .map(({ line, product }) => ({ product, quantity: Math.min(line.quantity, product.available) })).filter((x) => x.quantity > 0);
 
-  const subtotal = cents(lines.reduce((sum, l) => sum + cents(l.quantity * Number(l.product.price)), 0));
-  const tax = cents(lines.reduce((sum, l) => sum + cents(cents(l.quantity * Number(l.product.price)) * Number(l.product.tax_rate) / 100), 0));
+  // Same sums as the server (commerce.wholesale_line_prices): a trade price is a line discount, tax on gross minus tax on discount
+  const lineMoney = (l: { product: Product; quantity: number }) => {
+    const gross = cents(l.quantity * Number(l.product.price));
+    const tp = tradeFor(tradePrices, l.product);
+    const disc = tp != null && !l.product.every ? cents(l.quantity * (Number(l.product.price) - tp)) : 0;
+    const rate = Number(l.product.tax_rate) || 0;
+    return { net: cents(gross - disc), tax: cents(cents(gross * rate / 100) - cents(disc * rate / 100)) };
+  };
+  const subtotal = cents(lines.reduce((sum, l) => sum + lineMoney(l).net, 0));
+  const tax = cents(lines.reduce((sum, l) => sum + lineMoney(l).tax, 0));
   const pickup = form.fulfilment === 'pickup';
   // With shipping zones the price comes from the chosen option; without, the flat fee from Settings
   const zones = !!shop?.zones;
@@ -288,6 +297,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   }, [!!shop, products.length]);
   // Signed-in shoppers: fill in their details, and trade customers get their wholesale code at checkout
   const [trade, setTrade] = useState<{ code: string; name: string; percent: number } | null>(null);
+  // Signed-in trade customers: their price per product (item id -> price), only where below the shop price
+  const [tradePrices, setTradePrices] = useState<Record<string, number>>({});
   useEffect(() => {
     if (!shop) return;
     const session = typeof window === 'undefined' ? '' : localStorage.getItem(sessionKey(slug)) || '';
@@ -299,6 +310,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
         address_line1: f.address_line1 || p.address_line1 || '', address_line2: f.address_line2 || p.address_line2 || '',
         city: f.city || p.city || '', postcode: f.postcode || p.postcode || '', country: f.country || p.country || '' }));
       if (a.wholesale?.code) setTrade(a.wholesale);
+      call('shop_trade_prices', { p_slug: slug, p_session: session }).then((m) => setTradePrices(m && typeof m === 'object' ? m : {})).catch(() => undefined);
     }).catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [!!shop, slug]);
@@ -435,12 +447,25 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
 
   // What the catalog shows: one product, one collection, or everything, narrowed by the search box
   const product = productKey ? products.find((p) => keyOf(p) === productKey || p.id === productKey) || null : null;
+  // A link to one variant (?v=<id>, used by product feeds) opens the page with that variant chosen
+  const variantParam = typeof router.query.v === 'string' ? router.query.v : '';
+  useEffect(() => {
+    if (!product || !variantParam || picked[product.id]) return;
+    const v = product.variants?.find((x) => x.id === variantParam);
+    if (v) setPicked((current) => ({ ...current, [product.id]: [v.option1, v.option2, v.option3].filter((x): x is string => x != null) }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id, variantParam]);
   const collection = collectionSlug ? collections.find((c) => c.slug === collectionSlug) || null : null;
   const terms = words(query);
+  // Forgives typos and plurals, and keeps a score so the best matches come first (lib/shopSearch)
+  const scores = useMemo(() => {
+    const groups = terms.map((t) => expandTerm(growth, t));
+    return new Map(products.map((p) => [p.id, searchScore(p, groups)]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [products, query, growth]);
   const matched = useMemo(() => products.filter((p) =>
-    (!collection || (p.collections || []).includes(collection.id))
-    && (!terms.length || terms.every((t) => { const text = `${p.name} ${p.description || ''} ${p.sku || ''} ${(p.variants || []).map((v) => v.title).join(' ')}`.toLowerCase(); return expandTerm(growth, t).some((w) => text.includes(w)); }))),
-  [products, collection, query, growth]);
+    (!collection || (p.collections || []).includes(collection.id)) && (scores.get(p.id) || 0) > 0),
+  [products, collection, scores]);
   // What shoppers search for, and what finds nothing (Shop > Search)
   useEffect(() => {
     const q = query.trim();
@@ -475,8 +500,10 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     if (sort === 'price_desc') list.sort((x, y) => Number(y.price) - Number(x.price));
     if (sort === 'name') list.sort((x, y) => x.name.localeCompare(y.name));
     if (sort === 'rating') list.sort((x, y) => rate(y) - rate(x));
+    if (sort === 'featured' && terms.length) list.sort((x, y) => (scores.get(y.id) || 0) - (scores.get(x.id) || 0));
     return list;
-  }, [matched, facets, sort, bands, reviews]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matched, facets, sort, bands, reviews, scores]);
   const toggleFacet = (key: string) => setFacets((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]));
   const liveCollections = collections.filter((c) => products.some((p) => (p.collections || []).includes(c.id)));
   const productPath = (p: Product) => `${base}/p/${keyOf(p)}`;
@@ -582,6 +609,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                             {was ? <s><span className="sr-only">Was </span>{amount(was, cur)}</s> : null}
                           </span>
                         </div>
+                        <TradeNote price={tradeFor(tradePrices, p)} currency={cur} />
                         <RatingLine summary={reviews?.summary[p.id]} href={`${href}#reviews`} />
                         {p.offer?.subscribe && <span className={c.cardSub}>Subscribe and save{Number(p.offer.subscribe.discount) > 0 ? ` ${Number(p.offer.subscribe.discount)}%` : ''}</span>}
                         {low && <span className={c.cardLow}>Only {p.available} left</span>}
@@ -788,7 +816,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                   {lines.map((l) => (
                     <li key={l.product.id}>
                       <span>{l.quantity} x {l.product.name}{l.product.offer?.preorder && l.quantity > Number(l.product.offer.in_stock) ? ' (pre-order)' : ''}</span>
-                      <span className={s.num}>{amount(cents(l.quantity * Number(l.product.price)), cur)}</span>
+                      <span className={s.num}>{amount(lineMoney(l).net, cur)}</span>
                     </li>
                   ))}
                 </ul>
@@ -829,7 +857,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
           </form>
         ) : productKey ? (
           product ? (
-            <ProductDetail product={product} alts={alts} slug={slug} currency={cur} lines={lines} collections={collections} products={products} accentStyle={accentStyle}
+            <ProductDetail tradePrice={tradeFor(tradePrices, product)} product={product} alts={alts} slug={slug} currency={cur} lines={lines} collections={collections} products={products} accentStyle={accentStyle}
               wished={wish.includes(product.id)} onWish={() => toggleWish(product.id)}
               summary={reviews?.summary[product.id]} reviewsList={(reviews?.reviews || []).filter((r) => r.item_id === product.id)} onReviews={() => setReviewsFor(product)}
               picked={picked[product.id]} onPick={(values) => setPicked((current) => ({ ...current, [product.id]: values }))}
@@ -1030,7 +1058,8 @@ function VariantCard({ product, alts, href, currency, picked, lines, rating, slu
 }
 
 // One product on its own page: photos, full description, options, what is in a kit, and add to cart
-function ProductDetail({ product, alts, slug, currency, lines, collections, products, accentStyle, wished, onWish, summary, reviewsList, onReviews, picked, onPick, onAdd, onQty }: {
+function ProductDetail({ tradePrice, product, alts, slug, currency, lines, collections, products, accentStyle, wished, onWish, summary, reviewsList, onReviews, picked, onPick, onAdd, onQty }: {
+  tradePrice?: number | null;
   product: Product; alts: Alts | null; slug: string; currency?: string; lines: Lines; collections: Collection[]; products: Product[]; accentStyle?: CSSProperties;
   wished: boolean; onWish: () => void;
   summary?: { average: number; count: number; stars?: Record<string, number> }; reviewsList: ShopReview[]; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
@@ -1103,6 +1132,7 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
           </div>
           <RatingLine summary={summary} href="#reviews" />
           <div className={f.price}>{hasVariants && !match && from ? `From ${amount(product.price, currency)}` : <PriceTag price={price} offer={offer} currency={currency} />}</div>
+          <TradeNote price={tradePrice} currency={currency} />
           {product.bundle && (
             <section className={f.kit} aria-label="What is in this kit">
               <h2>What’s in this kit</h2>
@@ -1352,4 +1382,15 @@ function SavedList({ slug, alts, products, ids, shared, token, currency, lines, 
       )}
     </section>
   );
+}
+
+// A signed-in trade customer's price for a product (by its own item or its parent), if below the shop price
+function tradeFor(map: Record<string, number>, p: Product): number | null {
+  const v = map[p.item || p.id] ?? map[p.id];
+  return v != null && Number(v) < Number(p.price) ? Number(v) : null;
+}
+
+function TradeNote({ price, currency }: { price?: number | null; currency?: string }) {
+  if (price == null) return null;
+  return <span className="badge" style={{ display: 'inline-block', marginTop: 4 }}>Your trade price {amount(price, currency)}</span>;
 }

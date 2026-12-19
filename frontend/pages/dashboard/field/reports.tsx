@@ -33,6 +33,8 @@ function ReportsApp() {
   const [from, setFrom] = useState(addDays(today(), -29));
   const [to, setTo] = useState(today());
   const [data, setData] = useState<any>(null);
+  const [more, setMore] = useState<any>(null);
+  const [returnDays, setReturnDays] = useState('30');
   const [error, setError] = useState('');
 
   const pickRange = (key: string) => {
@@ -46,9 +48,13 @@ function ReportsApp() {
     if (!from || !to) return;
     setData(null);
     setError('');
-    rpc('field', 'reports', { p_from: from, p_to: to }).then((result) => { setData(result); setError(''); }).catch((err) => setError(err.message));
+    setMore(null);
+    Promise.all([
+      rpc('field', 'reports', { p_from: from, p_to: to }),
+      rpc('field', 'reports_v2', { p_from: from, p_to: to, p_days: Number(returnDays) })
+    ]).then(([result, extra]) => { setData(result); setMore(extra); setError(''); }).catch((err) => setError(err.message));
   };
-  useEffect(load, [from, to]);
+  useEffect(load, [from, to, returnDays]);
 
   const currency = data?.currency;
   const sla = data?.sla || {};
@@ -96,6 +102,11 @@ function ReportsApp() {
         </div>
         <label className={s.inlineCheck}><span className="muted">From</span><input type="date" value={from} max={to} onChange={(e) => { setRange(''); setFrom(e.target.value); }} style={{ width: 'auto' }} /></label>
         <label className={s.inlineCheck}><span className="muted">to</span><input type="date" value={to} min={from} onChange={(e) => { setRange(''); setTo(e.target.value); }} style={{ width: 'auto' }} /></label>
+        <label className={s.inlineCheck}><span className="muted">Return visit within</span>
+          <select value={returnDays} onChange={(e) => setReturnDays(e.target.value)} style={{ width: 'auto' }}>
+            {['7', '14', '30', '60', '90'].map((d) => <option key={d} value={d}>{d} days</option>)}
+          </select>
+        </label>
         <span className={`${s.toolbarEnd} ${s.num}`} role="status" aria-live="polite">{data ? `${count(Number(data.completed))} finished` : error ? '' : 'Loading the report'}</span>
       </div>
 
@@ -188,6 +199,8 @@ function ReportsApp() {
                 )}
               </section>
 
+              {more && <TeamPanel more={more} />}
+
               <section className="card" aria-labelledby="by-type">
                 <div className="page-head"><h2 id="by-type">By job type</h2></div>
                 {(data.by_type || []).length === 0 ? <p className="muted">No jobs completed.</p> : (
@@ -214,5 +227,62 @@ function ReportsApp() {
         </>
       )}
     </div>
+  );
+}
+
+const mins = (value: any) => (value === null || value === undefined ? '—' : duration(Number(value)));
+
+// Measured from the jobs themselves: return visits, time on jobs against working hours, arrival speed, missed targets
+function TeamPanel({ more }: { more: any }) {
+  const sla = more.sla || {};
+  const rows: any[] = more.by_technician || [];
+  const util = more.utilisation === null || more.utilisation === undefined ? null : Number(more.utilisation);
+  return (
+    <>
+      <div className={s.tiles}>
+        <Stat label="Fixed with no return visit" value={<span className={s.num}>{pctText(more.first_time_fix)}</span>}
+          note={`${more.repeat_visits} return ${Number(more.repeat_visits) === 1 ? 'visit' : 'visits'} within ${more.return_days} days`}
+          tone={more.first_time_fix === null ? undefined : Number(more.first_time_fix) >= 80 ? 'good' : 'warn'} />
+        <Stat label="Team time used" value={<span className={s.num}>{util === null ? '—' : `${util}%`}</span>}
+          note="Travel and on-site time out of working hours" tone={util === null ? undefined : util >= 60 ? 'good' : 'warn'} />
+        <Stat label="Average time to arrive" value={<span className={s.num}>{mins(more.avg_response_minutes)}</span>} note="From the job being made to arriving" />
+        <Stat label="Average travel" value={<span className={s.num}>{mins(more.avg_travel_minutes)}</span>} note="From setting off to arriving" />
+        <Stat label="Missed targets" value={<span className={s.num}>{sla.breached ?? 0}</span>}
+          note={`${sla.escalations ?? 0} escalations, ${sla.escalations_open ?? 0} not yet seen`} tone={Number(sla.breached) ? 'warn' : 'good'} />
+      </div>
+
+      <section className="card" aria-labelledby="team-use">
+        <div className="page-head"><h2 id="team-use">Technician time and return visits</h2></div>
+        <p className="muted" style={{ marginTop: 0 }}>
+          A return visit is a later job for the same customer or unit within {more.return_days} days. Planned service visits do not count.
+          Working hours come from each technician&apos;s days and hours.
+        </p>
+        {rows.length === 0 ? <p className="muted">No technicians with work in this period.</p> : (
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Technician</th><th className="num">Completed</th><th className="num">No return visit</th><th className="num">Return visits</th>
+                <th className="num">Time used</th><th className={`num ${s.hidePhone}`}>On site</th><th className={`num ${s.hidePhone}`}>Travel</th>
+                <th className={`num ${s.hidePhone}`}>Working hours</th><th className={`num ${s.hidePhone}`}>Avg to arrive</th><th className="num">Missed targets</th></tr></thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.technician_id}>
+                    <td><strong>{row.name}</strong></td>
+                    <td className="num">{row.completed}</td>
+                    <td className="num">{pctText(row.first_time_fix)}</td>
+                    <td className="num">{row.repeat_visits}</td>
+                    <td className="num">{pctText(row.utilisation)}</td>
+                    <td className={`num ${s.hidePhone}`}>{mins(row.on_job_minutes)}</td>
+                    <td className={`num ${s.hidePhone}`}>{mins(row.travel_minutes)}</td>
+                    <td className={`num ${s.hidePhone}`}>{mins(row.available_minutes)}</td>
+                    <td className={`num ${s.hidePhone}`}>{mins(row.avg_response_minutes)}</td>
+                    <td className={`num ${Number(row.sla_breaches) ? s.late : ''}`}>{row.sla_breaches}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
   );
 }
