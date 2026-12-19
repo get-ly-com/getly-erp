@@ -139,10 +139,34 @@ function Discovery() {
 
   const addToCrm = (p: Prospect) => busy.run(async () => {
     try {
-      await rpc('discovery', 'add_to_crm', { p_prospect: p.id });
-      toast.success(`${p.company} is now a lead`, { detail: 'Find it in CRM leads.' });
+      // Try new discovery-service API first (AI-scored prospects)
+      const discoveryServiceUrl = process.env.NEXT_PUBLIC_DISCOVERY_SERVICE_URL || 'http://localhost:3014';
+      const response = await fetch(`${discoveryServiceUrl}/api/send-to-crm/${p.id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      if (!response.ok) {
+        // Fallback to RPC for other prospects
+        const data = await response.json();
+        if (data.error?.includes('not found')) {
+          // Not in discovery service, try RPC
+          await rpc('discovery', 'add_to_crm', { p_prospect: p.id });
+        } else {
+          throw new Error(data.error || 'Failed to add to CRM');
+        }
+      } else {
+        const result = await response.json();
+        const message = result.duplicate
+          ? `${result.company_name} linked to existing contact`
+          : `${result.company_name} is now a lead`;
+        toast.success(message, { detail: 'Find it in CRM leads.' });
+      }
+
       await load();
-    } catch (err: any) { toast.error('Not added', { detail: err.message }); }
+    } catch (err: any) {
+      toast.error('Not added', { detail: err.message });
+    }
   });
 
   const runResearch = (mode: 'research' | 'watch' | 'new' = 'research') => busy.run(async () => {
@@ -180,6 +204,39 @@ function Discovery() {
   const dismiss = (p: Prospect) => busy.run(async () => {
     try { await rpc('discovery', 'dismiss', { p_prospect: p.id }); await load(); }
     catch (err: any) { toast.error('Not dismissed', { detail: err.message }); }
+  });
+
+  const sendBulkToCrm = () => busy.run(async () => {
+    // Get hot prospects (score >= min) that aren't already in CRM
+    const toSend = (data?.prospects || [])
+      .filter((p) => p.status === 'scored' && (p.score ?? 0) >= min && !research?.prospects[p.id]?.in_crm)
+      .map((p) => p.id);
+
+    if (!toSend.length) {
+      toast.info('No prospects to send', { detail: 'All hot prospects are already in CRM.' });
+      return;
+    }
+
+    try {
+      const discoveryServiceUrl = process.env.NEXT_PUBLIC_DISCOVERY_SERVICE_URL || 'http://localhost:3014';
+      const response = await fetch(`${discoveryServiceUrl}/api/send-to-crm-bulk`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prospectIds: toSend })
+      });
+
+      if (!response.ok) throw new Error('Failed to send prospects');
+
+      const result = await response.json();
+      const message = result.success > 0
+        ? `✅ ${result.success} prospects sent to CRM${result.duplicates > 0 ? `, ${result.duplicates} linked to existing contacts` : ''}`
+        : 'No prospects sent';
+
+      toast.success(message);
+      await load();
+    } catch (err: any) {
+      toast.error('Bulk send failed', { detail: err.message });
+    }
   });
 
   const list = (data?.prospects || []).filter((p) =>
@@ -232,6 +289,7 @@ function Discovery() {
               <option value="added">Sent to CRM</option>
             </select>
             {canEdit && data.counts.new > 0 && <button className="small" disabled={busy.busy} onClick={score}>Score {data.counts.new} new</button>}
+            {canEdit && data.counts.hot > 0 && show === 'hot' && <button className="small primary" disabled={busy.busy} onClick={sendBulkToCrm}>Send {data.counts.hot} hot to CRM</button>}
           </span>
         }>
           {researching && <p className="notice" style={{ marginTop: 0 }}>Research is searching the public web. This usually takes one to three minutes.</p>}
