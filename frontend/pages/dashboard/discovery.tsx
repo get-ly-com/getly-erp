@@ -87,7 +87,7 @@ function Discovery() {
   const canEdit = account?.canEdit !== false;
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState<'prospects' | 'research' | 'sources' | 'ideal'>('prospects');
+  const [tab, setTab] = useState<'prospects' | 'trades' | 'research' | 'sources' | 'ideal'>('prospects');
   const [research, setResearch] = useState<Research | null>(null);
   const [researching, setResearching] = useState(false);
   const [outreachSeq, setOutreachSeq] = useState('');
@@ -273,6 +273,7 @@ function Discovery() {
 
       <div className="tabs" role="tablist">
         <button className={tab === 'prospects' ? 'active' : ''} onClick={() => setTab('prospects')}>Prospects</button>
+        <button className={tab === 'trades' ? 'active' : ''} onClick={() => setTab('trades')}>Trades</button>
         <button className={tab === 'research' ? 'active' : ''} onClick={() => setTab('research')}>Research</button>
         <button className={tab === 'sources' ? 'active' : ''} onClick={() => setTab('sources')}>Sources</button>
         <button className={tab === 'ideal' ? 'active' : ''} onClick={() => setTab('ideal')}>Ideal customer</button>
@@ -370,6 +371,7 @@ function Discovery() {
       {data && tab === 'research' && (research
         ? <ResearchTab research={research} manager={manager} canEdit={canEdit} busy={busy.busy} onRun={runResearch} onSaved={load} />
         : <Card title="Research"><EmptyState compact icon="error" title="Research didn’t load" line="Try again in a moment." action={{ label: 'Try again', onClick: load }} /></Card>)}
+      {data && tab === 'trades' && <Trades sequences={research?.sequences || []} canEdit={canEdit} />}
       {data && tab === 'sources' && <Sources data={data} manager={manager} onChanged={load} />}
       {data && tab === 'ideal' && <Ideal data={data} canEdit={canEdit} onSaved={() => { load(); setTab(data.sources.length ? 'prospects' : 'sources'); }} />}
     </div>
@@ -580,5 +582,46 @@ function ResearchTab({ research, manager, canEdit, busy, onRun, onSaved }: {
         )}
       </Card>
     </>
+  );
+}
+
+// Each trade group can send its prospects to its own sequence; groups without one use the sequence picked for Find and email
+type TradeGroup = { code: string; name: string; prospects: number; with_email: number; sequence_id: string | null; sequence: string | null };
+function Trades({ sequences, canEdit }: { sequences: { id: string; name: string }[]; canEdit: boolean }) {
+  const [groups, setGroups] = useState<TradeGroup[] | null>(null);
+  const [all, setAll] = useState(false);
+  const load = useCallback(async () => {
+    try { setGroups(await rpc<TradeGroup[]>('discovery', 'trade_groups')); }
+    catch (err: any) { toast.error('Couldn’t load trades', { detail: err.message }); setGroups([]); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  const pick = async (g: TradeGroup, id: string) => {
+    try { await rpc('discovery', 'set_trade_sequence', { p_group: g.code, p_sequence: id || null }); await load(); }
+    catch (err: any) { toast.error('Couldn’t save', { detail: err.message }); }
+  };
+  if (!groups) return <p className="muted">Loading…</p>;
+  const shown = all ? groups : groups.filter((g) => g.prospects > 0 || g.sequence_id);
+  return (
+    <section className="card">
+      <p className="muted">New companies are matched to one of ErpJoy’s trades from their registry industry code or their website. Give a trade group its own sequence so its emails speak to that trade.</p>
+      <table>
+        <thead><tr><th>Trade group</th><th>Prospects</th><th>With email</th><th>Sequence</th></tr></thead>
+        <tbody>
+          {shown.map((g) => (
+            <tr key={g.code}>
+              <td>{g.name}</td><td>{g.prospects}</td><td>{g.with_email}</td>
+              <td>
+                <select aria-label={`Sequence for ${g.name}`} disabled={!canEdit} value={g.sequence_id || ''} onChange={(e) => pick(g, e.target.value)}>
+                  <option value="">Same as Find and email</option>
+                  {sequences.map((q) => <option key={q.id} value={q.id}>{q.name}</option>)}
+                </select>
+              </td>
+            </tr>
+          ))}
+          {!shown.length && <tr><td colSpan={4} className="muted">No companies tagged with a trade yet. Run New in registries.</td></tr>}
+        </tbody>
+      </table>
+      <button className="small ghost" onClick={() => setAll(!all)}>{all ? 'Only groups with prospects' : `Show all ${groups.length} groups`}</button>
+    </section>
   );
 }

@@ -21,8 +21,13 @@ export const NEED_RULE = [
   'distributor, bookings and a till for a salon or restaurant, job scheduling for a field-service firm, projects and timesheets for a consultancy or',
   'agency, an online shop for a retailer, HR and payroll for a firm hiring fast, invoicing and VAT for a new company setting up its books.',
   'The opener is two plain sentences with no greeting: first, something specific you read on their website or in their registration;',
-  'second, how that one part would help them with it. No hype, no exclamation marks, never mention AI.'
+  'second, how that one part would help a business in their trade with it. No hype, no exclamation marks, never mention AI.',
+  'Never put a link, web address or URL in the opener, not even ours: the email only asks for a reply.',
+  'Also name their trade as precisely as you can in a few words, for example "dental clinic", "bakery", "electrical contractor", "building materials wholesaler".'
 ].join('\n');
+
+// Openers never carry links, even if the model slips one in
+export const noLinks = (s: string) => s.replace(/https?:\/\/\S+|www\.\S+|\b[a-z0-9-]+\.(com|net|org|io|co|ae|uk|sa|pk)\b\S*/gi, '').replace(/\s{2,}/g, ' ').trim();
 
 export const host = (u: string) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };
 export const normUrl = (u: string) => { try { const x = new URL(u); x.hash = ''; return x.toString().replace(/\/$/, ''); } catch { return ''; } };

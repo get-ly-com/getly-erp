@@ -13,6 +13,7 @@ export type Candidate = {
   registered_on: string;    // YYYY-MM-DD
   website: string;          // '' when the registry has none
   registry_url: string;
+  industry_code: string;    // 'NACE 56.101', 'SIC 47110', or '' when the registry gives none
   facts: string;            // one line of registry facts for the model and the evidence
 };
 
@@ -60,7 +61,7 @@ export async function gleif(countries: string[], since: string, perCountry: numb
       if (!name || NOT_A_BUSINESS.test(name)) continue;
       const city = e?.legalAddress?.city || '';
       out.push({
-        source: 'gleif', external_id: `lei:${r.id}`, company: name, country: cc, registered_on: day(e.creationDate), website: '',
+        source: 'gleif', external_id: `lei:${r.id}`, company: name, country: cc, registered_on: day(e.creationDate), website: '', industry_code: '',
         registry_url: `https://search.gleif.org/#/record/${r.id}`,
         facts: `Registered ${day(e.creationDate)} in ${city ? `${city}, ` : ''}${cc} (GLEIF, LEI ${r.id}, legal form ${e?.legalForm?.id || 'not given'})`
       });
@@ -80,6 +81,7 @@ export async function brreg(since: string, max: number): Promise<Candidate[]> {
       out.push({
         source: 'brreg', external_id: `no:${e.organisasjonsnummer}`, company: String(e.navn), country: 'NO',
         registered_on: day(e.registreringsdatoEnhetsregisteret), website: site(e.hjemmeside),
+        industry_code: e?.naeringskode1?.kode ? `NACE ${e.naeringskode1.kode}` : '',
         registry_url: `https://data.brreg.no/enhetsregisteret/oppslag/enheter/${e.organisasjonsnummer}`,
         facts: `Registered ${day(e.registreringsdatoEnhetsregisteret)} in Norway (Brønnøysund ${e.organisasjonsnummer}), `
           + `${e?.naeringskode1?.beskrivelse || 'activity not given'}${e?.antallAnsatte ? `, ${e.antallAnsatte} staff` : ''}`
@@ -115,7 +117,7 @@ export async function secFormD(since: string, max: number): Promise<Candidate[]>
     if (!young) continue;
     const sold = xmlTag(xml, 'totalAmountSold');
     out.push({
-      source: 'sec', external_id: `sec:${adsh}`, company: name, country: 'US', registered_on: day(s.file_date), website: '',
+      source: 'sec', external_id: `sec:${adsh}`, company: name, country: 'US', registered_on: day(s.file_date), website: '', industry_code: '',
       registry_url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}&type=D`,
       facts: `Filed SEC Form D on ${day(s.file_date)} (${industry || 'industry not given'}${sold && sold !== '0' ? `, raised $${Number(sold).toLocaleString('en-US')}` : ''}), `
         + `${xmlTag(xml, 'stateOrCountryDescription') || xmlTag(xml, 'stateOrCountry') || 'US'}`
@@ -134,7 +136,7 @@ export async function companiesHouse(since: string, max: number): Promise<Candid
     const sic: string[] = c?.sic_codes || [];
     if (!c?.company_name || NOT_A_BUSINESS.test(c.company_name) || sic.includes('99999') || sic.some((x) => /^64(20|30)/.test(x))) continue;
     out.push({
-      source: 'ukch', external_id: `gb:${c.company_number}`, company: c.company_name, country: 'GB', registered_on: day(c.date_of_creation), website: '',
+      source: 'ukch', external_id: `gb:${c.company_number}`, company: c.company_name, country: 'GB', registered_on: day(c.date_of_creation), website: '', industry_code: sic[0] ? `SIC ${sic[0]}` : '',
       registry_url: `https://find-and-update.company-information.service.gov.uk/company/${c.company_number}`,
       facts: `Incorporated ${day(c.date_of_creation)} in the UK (Companies House ${c.company_number}, SIC ${sic.join(', ') || 'not given'}, ${c?.registered_office_address?.locality || ''})`
     });
