@@ -122,7 +122,7 @@ function MarginsApp() {
             </div>
           )}
 
-          <p className="muted">Sales are invoices sent, part-paid or paid, before tax. Credit notes are not taken off yet.</p>
+          <p className="muted">Sales are invoices sent, part-paid or paid, before tax. Credit notes issued in the period are taken off, spread over their invoice's lines.</p>
         </>
       )}
     </div>

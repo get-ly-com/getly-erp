@@ -9,7 +9,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { money, today } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 export default function InternalOrders() {
@@ -17,7 +17,10 @@ export default function InternalOrders() {
 }
 
 type Order = { id: string; code: string; name: string; budget: number; status: 'open' | 'closed'; cost_center_id: string | null;
-  start_date: string | null; end_date: string | null; notes: string | null; spent: number; left: number; used_pct: number | null; docs: number };
+  start_date: string | null; end_date: string | null; notes: string | null; spent: number; left: number; used_pct: number | null; docs: number;
+  settled_at: string | null; settled_to: { kind: 'cost_centre' | 'asset_account'; id: string; label: string; amount: number; date: string } | null };
+type AssetAccount = { id: string; code: string | null; name: string };
+type Settle = { kind: 'cost_centre' | 'asset_account'; target: string; date: string };
 type Doc = { kind: 'expense' | 'bill'; id: string; date: string; ref: string | null; description: string | null; amount: number };
 type Detail = { docs: Doc[]; available: Doc[] };
 type CostCenter = { id: string; code: string; name: string };
@@ -70,6 +73,8 @@ function InternalOrdersApp() {
   const [detail, setDetail] = useState<Detail | null>(null);
   const [error, setError] = useState('');
   const [drawerError, setDrawerError] = useState('');
+  const [assets, setAssets] = useState<AssetAccount[]>([]);
+  const [settle, setSettle] = useState<Settle | null>(null);
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -88,6 +93,13 @@ function InternalOrdersApp() {
       setCenters([]); // cost centre is optional; the form still works without the list
     }
   };
+  const loadAssets = async () => {
+    try {
+      setAssets(await rows<AssetAccount>('accounting', 'accounts', (q) => q.eq('type', 'asset').eq('is_active', true).order('code')));
+    } catch {
+      setAssets([]); // only needed to capitalise an order
+    }
+  };
   const loadDetail = async (id: string) => {
     try {
       setDetail(await rpc<Detail>('accounting', 'io_detail', { p_id: id }));
@@ -97,8 +109,8 @@ function InternalOrdersApp() {
     }
   };
 
-  useEffect(() => { load(); loadCenters(); }, []);
-  useEffect(() => { setDetail(null); if (openId) loadDetail(openId); }, [openId]);
+  useEffect(() => { load(); loadCenters(); loadAssets(); }, []);
+  useEffect(() => { setDetail(null); setSettle(null); if (openId) loadDetail(openId); }, [openId]);
 
   const open = orders?.find((o) => o.id === openId) || null;
   const centerName = (id: string | null) => { const c = centers.find((x) => x.id === id); return c ? `${c.code} ${c.name}` : null; };
@@ -129,6 +141,24 @@ function InternalOrdersApp() {
     try {
       await rpc('accounting', 'io_set_status', { p_id: o.id, p_open: !closing });
       toast.success(closing ? 'Order closed' : 'Order reopened');
+      await load();
+    } catch (err: any) {
+      setDrawerError(err.message);
+    }
+  });
+
+  const doSettle = () => run(async () => {
+    if (!open || !settle) return;
+    if (!settle.target) { setDrawerError(settle.kind === 'cost_centre' ? 'Choose a cost centre' : 'Choose an asset account'); return; }
+    const where = settle.kind === 'cost_centre' ? `cost centre ${centerName(settle.target) || ''}`
+      : `asset account ${assets.find((a) => a.id === settle.target)?.name || ''}`;
+    if (!(await confirmDialog(`Settle ${money(open.spent)} from ${open.code} to ${where} on ${settle.date} and close the order? This posts a journal entry and can't be undone.`))) return;
+    try {
+      const r = await rpc<{ amount: number; settled_to: string }>('accounting', 'io_settle', {
+        p_id: open.id, p_target_kind: settle.kind, p_target: settle.target, p_date: settle.date });
+      toast.success(`${money(r?.amount ?? 0)} settled to ${r?.settled_to ?? where}`);
+      setSettle(null);
+      setDrawerError('');
       await load();
     } catch (err: any) {
       setDrawerError(err.message);
@@ -205,7 +235,7 @@ function InternalOrdersApp() {
                   <td className="num">{money(o.spent)}</td>
                   <td className="num" style={Number(o.left) < 0 ? { color: 'var(--danger, #c0392b)' } : undefined}>{money(o.left)}</td>
                   <td><UsedBar pct={o.used_pct} /></td>
-                  <td><StatusPill status={o.status} /></td>
+                  <td><StatusPill status={o.status} />{o.settled_to && <span className="muted"> settled to {o.settled_to.label}</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -226,14 +256,55 @@ function InternalOrdersApp() {
               ['Status', <StatusPill key="s" status={open.status} />],
               ['Cost centre', centerName(open.cost_center_id)],
               ['Dates', open.start_date || open.end_date ? `${open.start_date || '…'} to ${open.end_date || '…'}` : null],
+              ['Settled', open.settled_to ? `${money(open.settled_to.amount)} to ${open.settled_to.label} on ${open.settled_to.date}` : null],
               ['Notes', open.notes],
             ]} />
             <DrawerActions>
               <button type="button" className="ghost" onClick={() => { setForm(toForm(open)); setOpenId(null); }}>Edit</button>
-              <button type="button" className={open.status === 'open' ? 'ghost danger' : 'primary'} disabled={busy} onClick={() => setStatus(open)}>
-                {open.status === 'open' ? 'Close' : 'Reopen'}
-              </button>
+              {!open.settled_at && (
+                <button type="button" className={open.status === 'open' ? 'ghost danger' : 'primary'} disabled={busy} onClick={() => setStatus(open)}>
+                  {open.status === 'open' ? 'Close' : 'Reopen'}
+                </button>
+              )}
+              {!open.settled_at && Number(open.spent) > 0 && !settle && (
+                <button type="button" className="primary" disabled={busy}
+                  onClick={() => setSettle({ kind: 'cost_centre', target: open.cost_center_id || '', date: today() })}>Settle and close</button>
+              )}
             </DrawerActions>
+
+            {settle && (
+              <DrawerSection title="Settle and close">
+                <p className="muted">Moves the order's net spend of {money(open.spent)} off the order in one journal entry, then closes it.</p>
+                <div className="form-grid">
+                  <label>Settle to
+                    <select value={settle.kind} onChange={(e) => setSettle({ ...settle, kind: e.target.value as Settle['kind'], target: '' })}>
+                      <option value="cost_centre">A cost centre (same expense accounts)</option>
+                      <option value="asset_account">An asset account (capitalise)</option>
+                    </select>
+                  </label>
+                  {settle.kind === 'cost_centre' ? (
+                    <label>Cost centre
+                      <select value={settle.target} onChange={(e) => setSettle({ ...settle, target: e.target.value })}>
+                        <option value="">Choose…</option>
+                        {centers.map((c) => <option key={c.id} value={c.id}>{c.code} {c.name}</option>)}
+                      </select>
+                    </label>
+                  ) : (
+                    <label>Asset account
+                      <select value={settle.target} onChange={(e) => setSettle({ ...settle, target: e.target.value })}>
+                        <option value="">Choose…</option>
+                        {assets.map((a) => <option key={a.id} value={a.id}>{a.code ? `${a.code} ` : ''}{a.name}</option>)}
+                      </select>
+                    </label>
+                  )}
+                  <label>Date<input type="date" required value={settle.date} onChange={(e) => setSettle({ ...settle, date: e.target.value })} /></label>
+                </div>
+                <div className="form-actions">
+                  <button type="button" className="ghost" onClick={() => setSettle(null)}>Cancel</button>
+                  <button type="button" className="primary" disabled={busy} onClick={doSettle}>Settle and close</button>
+                </div>
+              </DrawerSection>
+            )}
 
             <DrawerSection title="Costs on this order">
               {!detail ? <SkeletonTable rows={2} columns={5} /> : detail.docs.length === 0
@@ -242,7 +313,8 @@ function InternalOrdersApp() {
             </DrawerSection>
 
             <DrawerSection title="Add costs">
-              {open.status === 'closed' ? <p className="muted">This order is closed. Reopen it to add costs.</p>
+              {open.settled_at ? <p className="muted">This order is settled and closed.</p>
+                : open.status === 'closed' ? <p className="muted">This order is closed. Reopen it to add costs.</p>
                 : !detail ? <SkeletonTable rows={2} columns={6} />
                 : detail.available.length === 0 ? <p className="muted">No recent expenses or bills are free to add.</p>
                 : <DocTable docs={detail.available} onAdd={assign} busy={busy} />}

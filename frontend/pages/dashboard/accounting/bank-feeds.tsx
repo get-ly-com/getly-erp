@@ -291,6 +291,7 @@ function Feeds() {
         </div>
       )}
 
+      <NightlyMatch manager={manager} onDone={refresh} />
       <SureMatches account={account} onDone={refresh} />
 
       <div className="card">
@@ -510,6 +511,70 @@ function SureMatches({ account, onDone }: { account: string; onDone: () => Promi
         <ul style={{ margin: 0 }}>
           {sure.slice(0, 8).map((x) => <li key={x.txn_id}>{formatDate(x.date)} · {x.description} · {money(Math.abs(x.amount))} → {x.label}</li>)}
           {sure.length > 8 && <li className="muted">and {sure.length - 8} more</li>}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+// Nightly auto-match (migration 8690): every night ErpJoy looks for sure matches. Suggestions are on by default;
+// auto-confirm (match them for you, through the same posting as "Match all") stays off until a manager turns it on.
+type AutoMatch = {
+  suggest_on: boolean; auto_confirm: boolean; matched_7d: number;
+  last_run: null | { ran_at: string; trigger: string; matched: number; suggestions: number; skipped: number; failed: number; error: string | null;
+    lines: { txn_id: string; description: string; amount: number; label: string }[] };
+};
+
+function NightlyMatch({ manager, onDone }: { manager: boolean; onDone: () => Promise<void> }) {
+  const [st, setSt] = useState<AutoMatch | null>(null);
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(async () => {
+    try { setSt(await rpc<AutoMatch>('accounting', 'bank_auto_match_get')); } catch { setSt(null); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const save = async (suggest: boolean, auto: boolean) => {
+    if (auto && !st?.auto_confirm && !(await confirmDialog('Match sure lines automatically every night? Only lines with the exact amount and the invoice or bill number in the bank text, and no close second match, are matched. Your bank rules also run.'))) return;
+    setBusy(true);
+    try { setSt(await rpc<AutoMatch>('accounting', 'bank_auto_match_set', { p_suggest_on: suggest, p_auto_confirm: auto })); toast.success('Saved'); }
+    catch (err: any) { toast.error('Not saved', { detail: err.message }); }
+    finally { setBusy(false); }
+  };
+  const runNow = async () => {
+    setBusy(true);
+    try {
+      const r = await rpc<{ matched?: number; suggestions?: number; skipped?: string }>('accounting', 'bank_auto_match_run_now');
+      toast.success(r.skipped === 'off' ? 'Auto-match is off' : `${r.matched ?? 0} matched, ${r.suggestions ?? 0} suggestions waiting`);
+      await onDone(); await load();
+    } catch (err: any) { toast.error('Run failed', { detail: err.message }); }
+    finally { setBusy(false); }
+  };
+
+  if (!st) return null;
+  const last = st.last_run;
+  return (
+    <section className="card stack" aria-label="Nightly matching">
+      <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <strong>Nightly matching</strong>
+          <p className="muted" style={{ margin: 0 }}>
+            {last ? `Last run ${formatDate(last.ran_at)}: ${last.matched} matched, ${last.suggestions} suggestion${last.suggestions === 1 ? '' : 's'} waiting${last.failed ? `, ${last.failed} failed` : ''}${last.error ? ` (error: ${last.error})` : ''}. ${st.matched_7d} matched in the last 7 days.` : 'Has not run yet. It runs every night.'}
+          </p>
+        </div>
+        <div className="row" style={{ gap: 12, flexWrap: 'wrap' }}>
+          <label className="row" style={{ gap: 6 }}>
+            <input type="checkbox" checked={st.suggest_on} disabled={!manager || busy} onChange={(e) => save(e.target.checked, st.auto_confirm)} /> Suggest matches
+          </label>
+          <label className="row" style={{ gap: 6 }}>
+            <input type="checkbox" checked={st.auto_confirm} disabled={!manager || busy} onChange={(e) => save(st.suggest_on, e.target.checked)} /> Match sure lines for me
+          </label>
+          {manager && <button type="button" className="small" disabled={busy} onClick={runNow}>{busy ? 'Running…' : 'Run now'}</button>}
+        </div>
+      </div>
+      {last && last.matched > 0 && last.lines.length > 0 && (
+        <ul style={{ margin: 0 }}>
+          {last.lines.slice(0, 5).map((x) => <li key={x.txn_id}>{x.description} · {money(Math.abs(x.amount))} → {x.label}</li>)}
+          {last.lines.length > 5 && <li className="muted">and {last.lines.length - 5} more</li>}
         </ul>
       )}
     </section>

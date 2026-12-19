@@ -119,6 +119,7 @@ function MonthEndClose() {
 
       {error && <ErrorNotice message={error} onRetry={load} />}
 
+      <CloseExceptions month={month} />
       <SelfClose />
       <AssetLedgerCard />
       <StockLedgerCard />
@@ -305,5 +306,48 @@ function MonthEndClose() {
         </div>
       )}
     </div>
+  );
+}
+
+type Exception = { key: string; title: string; detail: string; count: number; amount: number | null; link: string | null; severity: 'high' | 'medium' };
+type Exceptions = { period_end: string; count: number; items: Exception[]; autopilot_on: boolean };
+
+// Close exceptions (migration 8684): only what still needs a person before this month can close.
+function CloseExceptions({ month }: { month: string }) {
+  const [v, setV] = useState<Exceptions | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    const end = new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0);
+    const p = `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, '0')}-${String(end.getDate()).padStart(2, '0')}`;
+    rpc<Exceptions>('accounting', 'close_exceptions', { p_period_end: p })
+      .then((d) => { if (live) { setV(d); setFailed(false); } })
+      .catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [month]);
+
+  if (failed || !v) return null;
+  return (
+    <section className="card stack" aria-label="What still needs you">
+      <span className="muted">What still needs you</span>
+      {v.count === 0 ? (
+        <p style={{ margin: 0 }}>Nothing needs you for this month. You can close it.</p>
+      ) : (
+        <>
+          <strong style={{ fontSize: 28 }}>{v.count} {v.count === 1 ? 'thing' : 'things'} to fix</strong>
+          <ul style={{ margin: 0, paddingLeft: 18 }}>
+            {v.items.map((i) => (
+              <li key={i.key} style={{ marginBottom: 6 }}>
+                <strong style={{ color: i.severity === 'high' ? 'var(--danger, #b42318)' : undefined }}>{i.title}</strong>
+                {' '}({i.count}{i.amount ? `, ${money(Number(i.amount))}` : ''}). {i.detail}
+                {i.link && <> <a href={i.link}>Open</a></>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {!v.autopilot_on && <p className="muted" style={{ margin: 0 }}>Tip: turn on "Close my books each month" below. The rest then runs by itself.</p>}
+    </section>
   );
 }

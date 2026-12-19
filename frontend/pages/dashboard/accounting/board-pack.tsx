@@ -90,6 +90,7 @@ function BoardPacks() {
               </select>
             </label>
           )}
+          <a className="button" href="/dashboard/accounting/report-builder">Email it each month</a>
           {open && <>
             <button onClick={() => window.print()}>Download PDF</button>
             <button onClick={() => share(30)}>{open.share_token ? 'New share link' : 'Share link'}</button>

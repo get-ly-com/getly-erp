@@ -174,6 +174,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
     name: 'Reports and controls',
     sections: [
       { name: 'Reports', path: '/dashboard/accounting/reports' },
+      { name: 'Report builder', path: '/dashboard/accounting/report-builder' },
       { name: 'Month-end close', path: '/dashboard/accounting/close' },
       { name: 'Period end', path: '/dashboard/accounting/period-end' },
       { name: 'Company group', path: '/dashboard/accounting/group' },
