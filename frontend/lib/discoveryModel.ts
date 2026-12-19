@@ -15,6 +15,15 @@ export const PRICES: [RegExp, number, number][] = [
 ];
 export const FALLBACK = /^claude-(sonnet-5-5|opus-5-5|opus-5|fable-5-1)$/;
 
+// The email pitches what THIS business needs most, judged from its own website, not a fixed product line
+export const NEED_RULE = [
+  'Pick the one part of what we sell that this business needs most, from what it actually does: for example stock and purchasing for a trader or',
+  'distributor, bookings and a till for a salon or restaurant, job scheduling for a field-service firm, projects and timesheets for a consultancy or',
+  'agency, an online shop for a retailer, HR and payroll for a firm hiring fast, invoicing and VAT for a new company setting up its books.',
+  'The opener is two plain sentences with no greeting: first, something specific you read on their website or in their registration;',
+  'second, how that one part would help them with it. No hype, no exclamation marks, never mention AI.'
+].join('\n');
+
 export const host = (u: string) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };
 export const normUrl = (u: string) => { try { const x = new URL(u); x.hash = ''; return x.toString().replace(/\/$/, ''); } catch { return ''; } };
 export const clean = (v: unknown, n: number) => String(v ?? '').replace(EMAIL_RE, '').replace(/\s+/g, ' ').trim().slice(0, n);

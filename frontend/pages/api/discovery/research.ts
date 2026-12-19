@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { researchAiConnected as aiConnected } from '@/lib/claude';
-import { BLOCKED, BLOCKED_RE, PRICES, SEARCH_PRICE, ask, clean, host, normUrl } from '@/lib/discoveryModel';
+import { BLOCKED, BLOCKED_RE, NEED_RULE, PRICES, SEARCH_PRICE, ask, clean, host, normUrl } from '@/lib/discoveryModel';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
 import { sameSecret } from '@/lib/waServer';
@@ -59,9 +59,10 @@ function prompt(ctx: Ctx) {
   const out = [
     'When you are done, reply with ONLY a JSON object, no other text:',
     '{"queries":["..."],"prospects":[{"name":"","domain":"example.com","country":"","city":"","industry":"","size_hint":"e.g. 10-50 staff",',
-    '"score":0,"reason":"one sentence","opener":"one friendly line to open a conversation, grounded in the evidence",',
+    '"score":0,"reason":"one sentence","need":"the one part of what we sell this business needs most","opener":"two sentences, see above",',
     '"email":"info@example.com","phone":"+971 4 000 0000","contact_source":"https://example.com/contact","opened_on":"YYYY-MM-DD or YYYY-MM if the company says when it opened, else empty",',
     '"evidence":[{"claim":"short factual statement","url":"https://...","title":"page title"}]}]}',
+    NEED_RULE,
     'score is 0-100 for fit with the ideal customer times buying intent right now. Be strict: weak or unsourced signals score low.'
   ];
   if (ctx.mode === 'watch') {
@@ -182,7 +183,7 @@ async function research(ctx: Ctx): Promise<Outcome> {
       domain: clean(p?.domain, 253).toLowerCase(),
       country: clean(p?.country, 80), city: clean(p?.city, 120), industry: clean(p?.industry, 120), size_hint: clean(p?.size_hint, 80),
       score: Number.isInteger(p?.score) ? Math.max(0, Math.min(100, p.score)) : null,
-      reason: clean(p?.reason, 500), opener: clean(p?.opener, 400),
+      reason: clean(`${p?.need ? `Most needs: ${p.need}. ` : ''}${p?.reason || ''}`, 500), opener: clean(p?.opener, 500),
       // Company-level contact only; the database checks it belongs to the company's own domain
       email: String(p?.email ?? '').trim().toLowerCase().slice(0, 254),
       phone: String(p?.phone ?? '').trim().slice(0, 40),
