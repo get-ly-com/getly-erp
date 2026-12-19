@@ -11,7 +11,9 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 
-// Public tenders with sealed bids. Bids cannot be seen by anyone until the opening time.
+// Public tenders: sealed bids (default) or a live reverse auction. Sealed bids cannot be seen by
+// anyone until the opening time. A reverse auction is live: bidders see their own rank and the
+// leading price, can resubmit a lower price any time, and a late bid pushes the deadline back.
 export default function Tenders() {
   return <AppShell><TendersApp /></AppShell>;
 }
@@ -79,7 +81,7 @@ function TendersApp() {
           </ul>
         </div>
       )}
-      <p className="muted small">Bids are sealed: until the opening time nobody here can see who bid or how much, only how many bids have come in.</p>
+      <p className="muted small">Sealed bids: until the opening time nobody here can see who bid or how much, only how many bids have come in. A live auction is different — bids and the leaderboard are visible here as they come in, the way it looks to a bidder deciding whether to go lower.</p>
 
       {form && (
         <form className="card" onSubmit={(e) => { e.preventDefault(); save(); }}>
@@ -88,9 +90,17 @@ function TendersApp() {
             <label>Charged to account<select required value={form.account_id || ''} onChange={(e) => setForm({ ...form, account_id: e.target.value })}><option value="">Choose…</option>{data.accounts.map((a: any) => <option key={a.id} value={a.id}>{a.code} {a.name}</option>)}</select></label>
             <label>Fund<select value={form.fund_id || ''} onChange={(e) => setForm({ ...form, fund_id: e.target.value })}><option value="">None</option>{data.funds.map((f: any) => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
             <label>Our estimate (not shown publicly)<input type="number" min="0" value={form.estimate ?? ''} onChange={(e) => setForm({ ...form, estimate: e.target.value })} /></label>
-            <label>Bids close<input required type="datetime-local" value={form.closes_at} onChange={(e) => setForm({ ...form, closes_at: e.target.value })} /></label>
-            <label>Bids opened (at or after closing)<input required type="datetime-local" value={form.opens_at} onChange={(e) => setForm({ ...form, opens_at: e.target.value })} /></label>
+            <label>{form.is_auction ? 'Auction closes' : 'Bids close'}<input required type="datetime-local" value={form.closes_at} onChange={(e) => setForm(form.is_auction ? { ...form, closes_at: e.target.value, opens_at: e.target.value } : { ...form, closes_at: e.target.value })} /></label>
+            {!form.is_auction && <label>Bids opened (at or after closing)<input required type="datetime-local" value={form.opens_at} onChange={(e) => setForm({ ...form, opens_at: e.target.value })} /></label>}
           </div>
+          <label className="row" style={{ gap: 8 }}><input type="checkbox" checked={!!form.is_auction} onChange={(e) => setForm({ ...form, is_auction: e.target.checked, opens_at: e.target.checked ? form.closes_at : form.opens_at })} /> Run as a live reverse auction instead of sealed bids</label>
+          {form.is_auction && (
+            <div className="row" style={{ gap: 16 }}>
+              <label>If a bid lands within<input type="number" min={1} max={60} style={{ width: 60 }} value={form.extend_window_minutes ?? 5} onChange={(e) => setForm({ ...form, extend_window_minutes: e.target.value })} />minutes of closing, push it back</label>
+              <label>by<input type="number" min={1} max={60} style={{ width: 60 }} value={form.extend_minutes ?? 5} onChange={(e) => setForm({ ...form, extend_minutes: e.target.value })} />minutes</label>
+              <label>up to<input type="number" min={0} max={50} style={{ width: 60 }} value={form.max_extensions ?? 12} onChange={(e) => setForm({ ...form, max_extensions: e.target.value })} />times</label>
+            </div>
+          )}
           <label>What you are buying (specification, conditions, how bids are judged)<textarea required rows={6} value={form.description || ''} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
           <div className="form-actions"><button type="button" onClick={() => setForm(null)}>Cancel</button><button className="primary" disabled={busy}>Save draft</button></div>
         </form>
@@ -99,13 +109,15 @@ function TendersApp() {
       {data.tenders.map((t: any) => (
         <div key={t.id} className="card">
           <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-            <strong>{t.number} · {t.title}</strong><span>{STATUS[t.status]}</span>
+            <strong>{t.number} · {t.title}</strong><span>{t.is_auction ? 'Live auction' : ''} {STATUS[t.status]}</span>
           </div>
-          <p className="small muted">Closes {when(t.closes_at)} · opens {when(t.opens_at)}{t.fund ? ` · ${t.fund}` : ''}{t.estimate ? ` · estimate ${money(t.estimate)}` : ''}</p>
+          <p className="small muted">{t.is_auction ? 'Closes' : 'Closes'} {when(t.closes_at)}{!t.is_auction && ` · opens ${when(t.opens_at)}`}{t.fund ? ` · ${t.fund}` : ''}{t.estimate ? ` · estimate ${money(t.estimate)}` : ''}
+            {t.is_auction && t.extension_count > 0 && ` · pushed back ${t.extension_count} time${t.extension_count === 1 ? '' : 's'} by late bids`}</p>
           <p className="small">{t.description}</p>
           <p className="small muted">Judged on: price {t.price_weight_pct}%{t.criteria.map((c: any) => `, ${c.label} ${c.weight_pct}%`).join('')}</p>
           {data.can_edit && ['draft', 'open'].includes(t.status) && <ScoringEditor tender={t} act={act} busy={busy} onDone={reload} />}
-          {['open'].includes(t.status) && <p><strong>{t.bid_count}</strong> sealed bid{t.bid_count === 1 ? '' : 's'} received</p>}
+          {t.status === 'open' && !t.is_auction && <p><strong>{t.bid_count}</strong> sealed bid{t.bid_count === 1 ? '' : 's'} received</p>}
+          {t.status === 'open' && t.is_auction && <p><strong>{t.bid_count}</strong> live bid{t.bid_count === 1 ? '' : 's'} so far — watch the table below</p>}
           {t.bids && (
             <div className="table-wrap"><table className={k.collapse}><thead><tr><th>Bidder</th><th className="num">Price</th>{t.criteria.length > 0 && <th className="num">Score</th>}<th className={k.lo}>Submitted</th><th /></tr></thead>
               <tbody>{t.bids.map((b: any) => (
@@ -141,7 +153,7 @@ function TendersApp() {
           {data.can_edit && <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
             {t.status === 'draft' && <button className="small" onClick={() => setForm({ ...t, closes_at: local(new Date(t.closes_at)), opens_at: local(new Date(t.opens_at)) })}>Edit</button>}
             {t.status === 'draft' && <button className="small" onClick={() => act(() => rpc('accounting', 'ps_tender_status', { p_id: t.id, p_action: 'publish', p_note: null }), 'Published on the tender page')}>Publish</button>}
-            {t.status === 'open' && new Date(t.opens_at) <= new Date() && <button className="small" onClick={() => act(() => rpc('accounting', 'ps_tender_status', { p_id: t.id, p_action: 'open_bids', p_note: null }), 'Bids opened')}>Open the bids</button>}
+            {t.status === 'open' && new Date(t.opens_at) <= new Date() && <button className="small" onClick={() => act(() => rpc('accounting', 'ps_tender_status', { p_id: t.id, p_action: 'open_bids', p_note: null }), t.is_auction ? 'Auction ended' : 'Bids opened')}>{t.is_auction ? 'End the auction' : 'Open the bids'}</button>}
             {!['awarded', 'cancelled'].includes(t.status) && <button className="small" onClick={() => { const n = window.prompt('Why cancel this tender?'); if (n) act(() => rpc('accounting', 'ps_tender_status', { p_id: t.id, p_action: 'cancel', p_note: n }), 'Tender cancelled'); }}>Cancel</button>}
           </div>}
           {t.opened_at && <p className="muted small">Opened {formatDate(t.opened_at)}</p>}
