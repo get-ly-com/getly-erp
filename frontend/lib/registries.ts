@@ -73,7 +73,9 @@ export async function gleif(countries: string[], since: string, perCountry: numb
 
 export async function brreg(since: string, max: number): Promise<Candidate[]> {
   const out: Candidate[] = [];
-  for (let page = 0; page < 5 && out.length < max; page++) {
+  // A random first page spreads repeated runs over different new companies
+  const first = Math.floor(Math.random() * 4);
+  for (let page = first; page < first + 5 && out.length < max; page++) {
     const json: any = await getJson(`https://data.brreg.no/enhetsregisteret/api/enheter?fraRegistreringsdatoEnhetsregisteret=${since}&size=200&page=${page}`);
     for (const e of json?._embedded?.enheter || []) {
       if (!e?.hjemmeside || NOT_A_BUSINESS.test(e?.navn || '')) continue;
@@ -96,7 +98,8 @@ export async function brreg(since: string, max: number): Promise<Candidate[]> {
 const FI_SKIP = /^(asunto|kiinteist|as oy|koy )/i;
 export async function prh(since: string, max: number): Promise<Candidate[]> {
   const out: Candidate[] = [];
-  for (let page = 1; page <= 12 && out.length < max; page++) {
+  const first = 1 + Math.floor(Math.random() * 15);
+  for (let page = first; page < first + 12 && out.length < max; page++) {
     const json: any = await getJson(`https://avoindata.prh.fi/opendata-ytj-api/v3/companies?registrationDateStart=${since}&page=${page}`);
     const rows: any[] = json?.companies || [];
     if (!rows.length) break;
@@ -178,8 +181,10 @@ export async function companiesHouse(since: string, max: number): Promise<Candid
 export async function newlyRegistered(countries: string[], since: string, max: number) {
   const per = Math.max(3, Math.ceil(max / Math.max(1, countries.length)));
   const jobs: [string, Promise<Candidate[]>][] = [['GLEIF', gleif(countries, since, per)]];
-  if (countries.includes('NO')) jobs.push(['Norway register', brreg(since, per)]);
-  if (countries.includes('FI')) jobs.push(['Finland register', prh(since, per)]);
+  // Registries that list websites cost a tenth as much per company, so they get the larger share
+  const rich = Math.max(per, Math.ceil(max / 2));
+  if (countries.includes('NO')) jobs.push(['Norway register', brreg(since, rich)]);
+  if (countries.includes('FI')) jobs.push(['Finland register', prh(since, rich)]);
   if (countries.includes('US')) jobs.push(['SEC Form D', secFormD(since, per)]);
   if (countries.includes('GB')) jobs.push(['Companies House', companiesHouse(since, per)]);
   const settled = await Promise.allSettled(jobs.map(([, p]) => p));
