@@ -2,7 +2,7 @@
 export const UA = 'ErpJoy Discovery support@erpjoy.com';
 export const TIMEOUT = 20000;
 // Investment vehicles and shells: never buyers of business software
-export const NOT_A_BUSINESS = /\b(fund|funds|trust|spv|nominee|nominees|pension|foundation|feeder|master fund|co-?invest|carry|gp\b|l\.?p\.?$|lp\b|limited partnership|holdings? (ltd|limited|llc|inc|gmbh|ag|sa|sas|as|oy|ab|bv)\b|investments? (ltd|limited|llc|inc|lp)\b|capital (partners|fund|lp)|reit|securiti[sz]ation|dormant)\b/i;
+export const NOT_A_BUSINESS = /\b(fund|funds|trust|spv|nominee|nominees|pension|foundation|feeder|master fund|co-?invest|carry|gp\b|l\.?p\.?$|lp\b|limited partnership|holdings? (ltd|limited|llc|inc|gmbh|ag|sa|sas|as|oy|ab|bv)\b|investments? (ltd|limited|llc|inc|lp)\b|capital (partners|fund|lp)|reit|securiti[sz]ation|dormant|designated activity company|ministry|church|asociaci[oó]n|association|cooperativa|fundaci[oó]n|warehouse \d)\b/i;
 
 const NAME_TO_ISO: Record<string, string> = {
   'united arab emirates': 'AE', uae: 'AE', emirates: 'AE', dubai: 'AE', 'saudi arabia': 'SA', ksa: 'SA', saudi: 'SA',
