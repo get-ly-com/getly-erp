@@ -2,7 +2,7 @@
 // Calls go out with the public (anon) key plus this service's own key, through public.svc_call, which runs a
 // function only if it is on this service's allow-list (sysadmin.server_key_functions).
 // Shaped like a supabase-js client for .schema(s).rpc(name, args) and .rpc(name, args).
-// Keep the copies in brain-service/lib, discovery-service, integration-service and accounting-service the same.
+// Keep the copies in brain-service/lib, discovery-service, integration-service, accounting-service and registration-detector the same.
 const { createClient } = require('@supabase/supabase-js');
 
 const MIN_KEY = 32;

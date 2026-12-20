@@ -10,7 +10,8 @@
  */
 
 const express = require('express');
-const { createClient } = require('@supabase/supabase-js');
+const crypto = require('crypto');
+const { svcClient } = require('./svc-client');
 const Anthropic = require('@anthropic-ai/sdk');
 const axios = require('axios');
 const cron = require('node-cron');
@@ -23,10 +24,21 @@ app.use(express.json());
 // CONFIGURATION
 // ============================================================================
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+// This service's own key (SERVER_KEY_REGISTRATIONS) through public.svc_call; no service-role key (migration 3214).
+// It can only run the cold_email functions allow-listed for 'registrations' in migration 8709.
+const db = svcClient('SERVER_KEY_REGISTRATIONS', 'cold_email');
+
+// Shared secrets, 16+ chars each. Without them the matching endpoints answer 404.
+const JOB_SECRET = process.env.REGISTRATION_JOB_SECRET || '';
+const WEBHOOK_SECRET = process.env.REGISTRATION_WEBHOOK_SECRET || '';
+const MIN_SECRET = 16;
+
+const rpc = async (name, args) => {
+  if (!db) throw new Error('Database key not set up (SERVER_KEY_REGISTRATIONS)');
+  const { data, error } = await db.rpc(name, args);
+  if (error) throw new Error(`${name}: ${error.message}`);
+  return data;
+};
 
 const claude = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -37,6 +49,7 @@ const coldEmailServiceUrl = process.env.COLD_EMAIL_SERVICE_URL || 'http://localh
 // Cache for deduplication (30 minute TTL)
 const cache = new NodeCache({ stdTTL: 1800 });
 
+
 // Global stats
 const stats = {
   startTime: Date.now(),
@@ -46,7 +59,7 @@ const stats = {
 };
 
 // ============================================================================
-// REGISTRATION DETECTOR CLASS
+// REGISTRATION DETECTOR CLASS (God Mode version)
 // ============================================================================
 
 class RegistrationDetector {
@@ -56,17 +69,15 @@ class RegistrationDetector {
   }
 
   async loadSources() {
-    const { data, error } = await supabase
-      .from('cold_email.registration_sources')
-      .select('*')
-      .eq('status', 'active');
-
-    if (error) {
-      console.error('Failed to load sources:', error);
+    let data;
+    try {
+      data = await rpc('registration_sources_active', {});
+    } catch (error) {
+      console.error('Failed to load sources:', error.message);
       return;
     }
 
-    this.sources = data;
+    this.sources = Array.isArray(data) ? data : [];
     console.log(`Loaded ${this.sources.length} registration sources`);
   }
 
@@ -81,36 +92,8 @@ class RegistrationDetector {
     const sosSource = this.sources.find(s => s.source_name === 'secretary_of_state');
     if (!sosSource) return detections;
 
-    // Simulate API polling (in production, hit real SOS APIs)
-    // For now, use test data
-    const testRegistrations = [
-      {
-        company_name: 'TechFlow Manufacturing Ltd',
-        founder_name: 'Rajesh Kumar',
-        founder_email: 'rajesh@techflow.in',
-        country: 'India',
-        country_code: 'IN',
-        city: 'Mumbai',
-        industry: 'manufacturing',
-        registration_date: new Date().toISOString().split('T')[0],
-        registration_source: 'secretary_of_state',
-        website: 'techflow.in',
-        data_confidence: 0.95
-      },
-      {
-        company_name: 'Cargo Nigeria Limited',
-        founder_name: 'Chioma Okonkwo',
-        founder_email: 'chioma@cargong.com',
-        country: 'Nigeria',
-        country_code: 'NG',
-        city: 'Lagos',
-        industry: 'trading',
-        registration_date: new Date().toISOString().split('T')[0],
-        registration_source: 'secretary_of_state',
-        website: 'cargong.com',
-        data_confidence: 0.92
-      }
-    ];
+    // No registry feed is wired yet. Never put sample people here: every entry gets a real email.
+    const testRegistrations = [];
 
     for (const reg of testRegistrations) {
       // Check if already processed (deduplication)
@@ -132,24 +115,8 @@ class RegistrationDetector {
     console.log('[DOMAIN] Polling domain registrations...');
 
     const detections = [];
-    // In production: use Domaintools API, Whois monitoring
-    // For MVP: simulated data
-
-    const testDomains = [
-      {
-        company_name: 'Artisan Coffee Co',
-        founder_name: 'Miguel Santos',
-        founder_email: 'miguel@artisancoffee.br',
-        country: 'Brazil',
-        country_code: 'BR',
-        city: 'Sao Paulo',
-        industry: 'retail',
-        registration_date: new Date().toISOString().split('T')[0],
-        registration_source: 'domain',
-        website: 'artisancoffee.br',
-        data_confidence: 0.88
-      }
-    ];
+    // No domain feed is wired yet. Never put sample people here: every entry gets a real email.
+    const testDomains = [];
 
     for (const reg of testDomains) {
       const cacheKey = `${reg.company_name}_${reg.founder_email}`;
@@ -192,28 +159,21 @@ class RegistrationDetector {
    */
   async storeRegistration(registration) {
     try {
-      const { data, error } = await supabase
-        .from('cold_email.new_registrations')
-        .insert({
-          company_name: registration.company_name,
-          founder_name: registration.founder_name,
-          founder_email: registration.founder_email,
-          company_email: registration.founder_email, // Use founder email as company email initially
-          website: registration.website,
-          country: registration.country,
-          country_code: registration.country_code,
-          city: registration.city,
-          industry: registration.industry,
-          registration_date: registration.registration_date,
-          registration_source: registration.registration_source,
-          data_confidence: registration.data_confidence,
-          verified: await this.verifyEmail(registration.founder_email),
-          status: 'new'
-        })
-        .select('id')
-        .single();
-
-      if (error) throw error;
+      if (!(await this.verifyEmail(registration.founder_email))) throw new Error('Invalid email address');
+      const id = await rpc('store_new_registration', {
+        p_company_name: registration.company_name,
+        p_founder_name: registration.founder_name,
+        p_founder_email: registration.founder_email,
+        p_country: registration.country,
+        p_country_code: registration.country_code,
+        p_city: registration.city,
+        p_industry: registration.industry,
+        p_registration_date: registration.registration_date,
+        p_registration_source: registration.registration_source,
+        p_website: registration.website || null,
+        p_data_confidence: registration.data_confidence ?? 0.85
+      });
+      const data = { id };
 
       console.log(`✓ Stored registration: ${registration.company_name} (${data.id})`);
       stats.registrationsDetected++;
@@ -387,16 +347,11 @@ class EmailSender {
 
       if (response.data && response.data.email_id) {
         // Update registration with email ID
-        await supabase
-          .from('cold_email.new_registrations')
-          .update({
-            email_id: response.data.email_id,
-            email_sent_at: new Date().toISOString(),
-            email_status: 'sent',
-            email_subject: emailData.subject,
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', registration.id);
+        await rpc('mark_registration_email_sent', {
+          p_registration_id: registration.id,
+          p_email_id: String(response.data.email_id),
+          p_subject: emailData.subject
+        });
 
         console.log(`✓ Email sent to ${registration.founder_email} (${response.data.email_id})`);
         stats.emailsSent++;
@@ -490,62 +445,64 @@ class RegistrationEngine {
 
 const engine = new RegistrationEngine();
 
-/**
- * Health check
- */
+const digest = (value) => crypto.createHash('sha256').update(String(value)).digest();
+const secretGate = (secret, header) => (req, res, next) => {
+  const given = req.headers[header] || '';
+  if (secret.length < MIN_SECRET || !crypto.timingSafeEqual(digest(secret), digest(given))) {
+    return res.status(404).json({ error: 'Not found' });
+  }
+  next();
+};
+const fromWorker = secretGate(JOB_SECRET, 'x-registration-secret');
+const fromEmailService = secretGate(WEBHOOK_SECRET, 'x-webhook-secret');
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MAX_REPLY = 10000;
+
+const recordEvent = (eventType) => async (req, res) => {
+  const { registration_id: registrationId, reply_text: replyText } = req.body || {};
+  if (typeof registrationId !== 'string' || !UUID.test(registrationId)) {
+    return res.status(400).json({ error: 'registration_id must be a UUID' });
+  }
+  try {
+    await rpc('on_registration_email_event', {
+      p_registration_id: registrationId,
+      p_event_type: eventType,
+      p_reply_text: eventType === 'replied' && typeof replyText === 'string' ? replyText.slice(0, MAX_REPLY) : null
+    });
+    res.json({ status: 'recorded' });
+  } catch (error) {
+    console.error(`Webhook ${eventType} failed:`, error.message);
+    res.status(500).json({ error: 'Not recorded' });
+  }
+};
+
+// Health: no counts or error text (they can carry company names and addresses)
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', uptime: Date.now() - stats.startTime, ...stats });
+  res.json({ status: 'ok', configured: Boolean(db), uptime: Date.now() - stats.startTime });
 });
 
-/**
- * Webhook: Email opened
- */
-app.post('/webhook/email-opened', express.json(), async (req, res) => {
-  const { registration_id, email_id } = req.body;
+// Webhooks from the cold-email service, signed with the shared webhook secret
+app.post('/webhook/email-opened', fromEmailService, recordEvent('opened'));
+app.post('/webhook/email-replied', fromEmailService, recordEvent('replied'));
 
-  if (registration_id) {
-    await supabase.rpc('cold_email.on_registration_email_event', {
-      p_registration_id: registration_id,
-      p_event_type: 'opened'
-    });
-  }
+// Manual trigger: needs the job secret
+let cycleRunning = false;
+const runCycle = async () => {
+  if (cycleRunning || !db) return false;
+  cycleRunning = true;
+  try { await engine.processNewRegistrations(); } finally { cycleRunning = false; }
+  return true;
+};
 
-  res.json({ status: 'recorded' });
+app.post('/trigger-detection', fromWorker, (req, res) => {
+  if (cycleRunning) return res.status(409).json({ status: 'already_running' });
+  res.status(202).json({ status: 'processing' });
+  runCycle().catch((err) => console.error('Detection failed:', err.message));
 });
 
-/**
- * Webhook: Email replied
- */
-app.post('/webhook/email-replied', express.json(), async (req, res) => {
-  const { registration_id, email_id, reply_text } = req.body;
-
-  if (registration_id) {
-    await supabase.rpc('cold_email.on_registration_email_event', {
-      p_registration_id: registration_id,
-      p_event_type: 'replied',
-      p_reply_text: reply_text
-    });
-  }
-
-  res.json({ status: 'recorded' });
-});
-
-/**
- * Manual trigger: Run detection cycle now
- */
-app.post('/trigger-detection', async (req, res) => {
-  res.json({ status: 'processing' });
-
-  // Run asynchronously
-  engine.processNewRegistrations().catch(err => {
-    console.error('Detection failed:', err);
-  });
-});
-
-/**
- * Get stats
- */
-app.get('/stats', (req, res) => {
+// Stats: needs the job secret
+app.get('/stats', fromWorker, (req, res) => {
   res.json(stats);
 });
 
@@ -556,9 +513,7 @@ app.get('/stats', (req, res) => {
 // Run detection every 15 minutes
 cron.schedule('*/15 * * * *', () => {
   console.log('\n⏰ Scheduled detection cycle triggered');
-  engine.processNewRegistrations().catch(err => {
-    console.error('Scheduled detection failed:', err);
-  });
+  runCycle().catch((err) => console.error('Scheduled detection failed:', err.message));
 });
 
 // ============================================================================
@@ -570,14 +525,16 @@ const PORT = process.env.PORT || 3005;
 app.listen(PORT, async () => {
   console.log(`\n🎯 Registration Detector Service running on port ${PORT}\n`);
 
+  if (!db) console.warn('SERVER_KEY_REGISTRATIONS not set: detection and webhooks are off');
+  if (JOB_SECRET.length < MIN_SECRET) console.warn('REGISTRATION_JOB_SECRET not set: /trigger-detection and /stats answer 404');
+  if (WEBHOOK_SECRET.length < MIN_SECRET) console.warn('REGISTRATION_WEBHOOK_SECRET not set: webhooks answer 404');
+
   // Load sources from DB
   await engine.detector.loadSources();
 
   // Run first detection cycle after 2 seconds
   setTimeout(() => {
-    engine.processNewRegistrations().catch(err => {
-      console.error('Initial detection failed:', err);
-    });
+    runCycle().catch((err) => console.error('Initial detection failed:', err.message));
   }, 2000);
 });
 

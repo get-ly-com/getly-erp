@@ -124,7 +124,7 @@ CREATE TABLE IF NOT EXISTS cold_email.registration_email_templates (
   closing text,
 
   -- Personalization tokens available
-  personalization_tokens text[] DEFAULT '{{company_name}}, {{founder_name}}, {{industry}}, {{country}}, {{city}}'::text[],
+  personalization_tokens text[] DEFAULT ARRAY['{{company_name}}', '{{founder_name}}', '{{industry}}', '{{country}}', '{{city}}']::text[],
 
   -- Language & variants
   language text DEFAULT 'en',

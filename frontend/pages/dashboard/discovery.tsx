@@ -139,30 +139,8 @@ function Discovery() {
 
   const addToCrm = (p: Prospect) => busy.run(async () => {
     try {
-      // Try new discovery-service API first (AI-scored prospects)
-      const discoveryServiceUrl = process.env.NEXT_PUBLIC_DISCOVERY_SERVICE_URL || 'http://localhost:3014';
-      const response = await fetch(`${discoveryServiceUrl}/api/send-to-crm/${p.id}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
-      });
-
-      if (!response.ok) {
-        // Fallback to RPC for other prospects
-        const data = await response.json();
-        if (data.error?.includes('not found')) {
-          // Not in discovery service, try RPC
-          await rpc('discovery', 'add_to_crm', { p_prospect: p.id });
-        } else {
-          throw new Error(data.error || 'Failed to add to CRM');
-        }
-      } else {
-        const result = await response.json();
-        const message = result.duplicate
-          ? `${result.company_name} linked to existing contact`
-          : `${result.company_name} is now a lead`;
-        toast.success(message, { detail: 'Find it in CRM leads.' });
-      }
-
+      await rpc('discovery', 'add_to_crm', { p_prospect: p.id });
+      toast.success(`${p.company} is now a lead`, { detail: 'Find it in CRM leads.' });
       await load();
     } catch (err: any) {
       toast.error('Not added', { detail: err.message });
@@ -217,26 +195,16 @@ function Discovery() {
       return;
     }
 
-    try {
-      const discoveryServiceUrl = process.env.NEXT_PUBLIC_DISCOVERY_SERVICE_URL || 'http://localhost:3014';
-      const response = await fetch(`${discoveryServiceUrl}/api/send-to-crm-bulk`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prospectIds: toSend })
-      });
-
-      if (!response.ok) throw new Error('Failed to send prospects');
-
-      const result = await response.json();
-      const message = result.success > 0
-        ? `✅ ${result.success} prospects sent to CRM${result.duplicates > 0 ? `, ${result.duplicates} linked to existing contacts` : ''}`
-        : 'No prospects sent';
-
-      toast.success(message);
-      await load();
-    } catch (err: any) {
-      toast.error('Bulk send failed', { detail: err.message });
+    // The same tenant-checked function as the single add, one prospect at a time
+    let sent = 0;
+    const failed: string[] = [];
+    for (const id of toSend) {
+      try { await rpc('discovery', 'add_to_crm', { p_prospect: id }); sent += 1; }
+      catch (err: any) { failed.push(err.message); }
     }
+    if (sent) toast.success(`${sent} ${sent === 1 ? 'prospect' : 'prospects'} sent to CRM`, { detail: 'Find them in CRM leads.' });
+    if (failed.length) toast.error(`${failed.length} not sent`, { detail: failed[0] });
+    await load();
   });
 
   const list = (data?.prospects || []).filter((p) =>
