@@ -54047,10 +54047,10 @@ DECLARE
   v_tenant_id UUID;
 BEGIN
   -- Get GETLY AI tenant ID
-  SELECT id INTO v_tenant_id FROM public.tenants WHERE name = 'GETLY AI' LIMIT 1;
+  v_tenant_id := '865f0186-bde5-40c4-9ca3-e53aa8f2e9f4'; -- ErpJoy (was GETLY AI)
 
   IF v_tenant_id IS NULL THEN
-    RAISE EXCEPTION 'GETLY AI tenant not found';
+    RAISE EXCEPTION 'ErpJoy tenant not found';
   END IF;
 
   -- Process each row
@@ -54085,5 +54085,5 @@ SELECT
   COUNT(DISTINCT name) as total_sequences,
   COUNT(*) as total_steps
 FROM crm.sequence_steps
-WHERE tenant_id = (SELECT id FROM public.tenants WHERE name = 'GETLY AI' LIMIT 1)
+WHERE tenant_id = '865f0186-bde5-40c4-9ca3-e53aa8f2e9f4'::uuid
   AND sequence_id IN (SELECT id FROM crm.sequences WHERE name LIKE '%Follow-up%');
