@@ -1717,7 +1717,7 @@ dialog, .modal, .drawer, [role="dialog"] { border-radius: var(--r-xl); }
 .side-link.is-active::before { background: var(--signal); }
 
 /* Brand row at the top of the sidebar */
-.sidebar-brand { display: flex; align-items: center; gap: 9px; padding: 4px 8px 10px; text-decoration: none; color: var(--text); }
+.sidebar-brand { display: flex; align-items: center; gap: 9px; padding: 8px 8px 12px; text-decoration: none; color: var(--text); }
 .sidebar-brand svg { width: 26px; height: 26px; flex: none; }
 .sidebar-brand span { font-weight: 800; font-size: 19px; letter-spacing: -0.045em; line-height: 1; }
 @media (min-width: 901px) {
