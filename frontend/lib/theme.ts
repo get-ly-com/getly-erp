@@ -6,7 +6,7 @@ export type ThemePref = 'light' | 'dark' | 'system';
 const KEY = 'getly:theme';
 
 // Browser bar colours, matching --bg in globals.css
-export const THEME_COLOURS = { light: '#f7f7f9', dark: '#0f0f13' };
+export const THEME_COLOURS = { light: '#f2f2f7', dark: '#000000' };
 
 export const getThemePref = (): ThemePref => {
   try {
