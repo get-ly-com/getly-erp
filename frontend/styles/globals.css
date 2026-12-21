@@ -1675,3 +1675,55 @@ dialog, .modal, .drawer, [role="dialog"] { border-radius: var(--r-xl); }
 .trial-bar > span { flex: 1; min-width: 200px; }
 .trial-bar.ended { background: var(--sunken); }
 @media (max-width: 640px) { .locked-panel { flex-direction: column; } }
+
+/* 11. ErpJoy brand: Ocean to Leaf (2026-12-21) ------------------------------ */
+/* The logo's seven stripes, top to bottom, one per core module:
+   Money, Sales, Buying, Stock, People, Projects, Service.
+   Blue is the one accent for actions and "you are here"; green, amber and red keep their meaning.
+   This layer sits last so it wins over the earlier layers in every theme. */
+:root, .theme-light {
+  --brand-1: #2457F5; --brand-2: #1F74F0; --brand-3: #1A90E0; --brand-4: #14A9C9;
+  --brand-5: #10BCA6; --brand-6: #19C27F; --brand-7: #2BC45E; --brand-ink: #0B0D12; --brand-paper: #F7F4EE;
+  --accent: #2457F5; --accent-hover: #1C47D6; --accent-press: #173BB3; --accent-text: #ffffff;
+  --accent-soft: #EAF0FE; --accent-soft-strong: #D3E0FD;
+  --link: #1F5FE0; --link-hover: #173BB3;
+  --signal: #14A9C9;
+  --series-1: #2457F5; --series-2: #10BCA6; --series-3: #1A90E0; --series-4: #2BC45E;
+  --series-5: #14A9C9; --series-6: #1F74F0; --series-7: #19C27F;
+  --stage-1: #9AA3B2; --stage-2: #2457F5; --stage-3: #1A90E0; --stage-4: #10BCA6; --stage-5: #19C27F;
+  --ring: 0 0 0 3px rgba(36, 87, 245, 0.32);
+  --font-ui: var(--font-sans, 'Plus Jakarta Sans'), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+:root[data-theme="dark"], .theme-dark {
+  --accent: #5B8BFF; --accent-hover: #7AA2FF; --accent-press: #4A7BF5; --accent-text: #07090D;
+  --accent-soft: #12203F; --accent-soft-strong: #1A2D57;
+  --link: #7AA2FF; --link-hover: #A3BFFF;
+  --signal: #3FD3A6;
+  --series-1: #5B8BFF; --series-2: #3FD3A6; --series-3: #4FB3EE; --series-4: #5BE07A;
+  --series-5: #33C3DD; --series-6: #6FA0FF; --series-7: #3CD98E;
+  --stage-1: #6B7280; --stage-2: #5B8BFF; --stage-3: #4FB3EE; --stage-4: #3FD3A6; --stage-5: #45C992;
+  --ring: 0 0 0 3px rgba(91, 139, 255, 0.45);
+  --font-ui: var(--font-sans, 'Plus Jakarta Sans'), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --accent: #5B8BFF; --accent-hover: #7AA2FF; --accent-press: #4A7BF5; --accent-text: #07090D;
+    --accent-soft: #12203F; --accent-soft-strong: #1A2D57; --link: #7AA2FF; --link-hover: #A3BFFF; --signal: #3FD3A6;
+    --series-1: #5B8BFF; --series-2: #3FD3A6; --stage-2: #5B8BFF; --stage-3: #4FB3EE; --stage-4: #3FD3A6;
+    --ring: 0 0 0 3px rgba(91, 139, 255, 0.45);
+  }
+}
+/* "You are here" marker in the dock used ink on yellow; now ink on the brand teal */
+.side-link.is-active::before { background: var(--signal); }
+
+/* Brand row at the top of the sidebar */
+.sidebar-brand { display: flex; align-items: center; gap: 9px; padding: 8px 8px 12px; text-decoration: none; color: var(--text); }
+.sidebar-brand svg { width: 26px; height: 26px; flex: none; }
+.sidebar-brand span { font-weight: 800; font-size: 19px; letter-spacing: -0.045em; line-height: 1; }
+@media (min-width: 901px) {
+  .shell.is-collapsed .sidebar-brand span { display: none; }
+  .shell.is-collapsed .sidebar-brand { justify-content: center; padding-inline: 0; }
+}
+.login-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; text-decoration: none; color: var(--text); }
+.login-brand svg { width: 34px; height: 34px; }
+.login-brand span { font-weight: 800; font-size: 24px; letter-spacing: -0.045em; }

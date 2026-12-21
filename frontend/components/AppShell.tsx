@@ -3,6 +3,7 @@ import ModuleTemplates from '@/components/ModuleTemplates';
 import { useRouter } from 'next/router';
 import { ReactNode, createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
+import { BrandLockup } from '@/components/BrandMark';
 import CommandPalette, { openPalette, rememberRecent } from '@/components/CommandPalette';
 import ExplainButton from '@/components/ExplainPanel';
 import HelpDrawer from '@/components/HelpDrawer';
@@ -367,6 +368,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   return (
     <aside className="sidebar" id="sidebar" aria-label="Main menu">
       <div className="sidebar-top">
+        <BrandLockup />
         <div className="company-switch" title="Switch company">
           <span className="company-avatar" aria-hidden="true">{initials(me.tenant.name)}</span>
           <span className="company-text">

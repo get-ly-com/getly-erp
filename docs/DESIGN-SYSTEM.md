@@ -55,7 +55,7 @@ Gaps inside a control group: `--s-2`. Between cards: `--s-3` to `--s-4`. Between
 
 ### Type scale
 
-Body is 14px Instrument Sans (`--font-ui`), `--font-mono` for code and IDs.
+Body is 14px Plus Jakarta Sans (`--font-ui`), `--font-mono` for code and IDs.
 
 | Token | Size | Use |
 | --- | --- | --- |

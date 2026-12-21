@@ -6,7 +6,7 @@ guilt copy or hidden costs).
 
 ## Principles
 
-- **Calm by default.** Near-white surfaces, quiet borders, one accent (`--accent`: ink in light, signal yellow in dark). Full reference: docs/DESIGN-SYSTEM.md and the live page /dashboard/design. Colour means something: green good, amber needs attention, red wrong.
+- **Calm by default.** Near-white surfaces, quiet borders, one accent (`--accent`: ErpJoy blue #2457F5, lighter in dark mode). The seven logo stripes are `--brand-1` to `--brand-7` (Money, Sales, Buying, Stock, People, Projects, Service) and feed the chart series; see globals.css section 11. Full reference: docs/DESIGN-SYSTEM.md and the live page /dashboard/design. Colour means something: green good, amber needs attention, red wrong.
 - **Numbers line up.** Every number uses tabular figures (`td`, `.num`, `.stat-value` already do). Right-align money columns with `.num`.
 - **Fast feels instant.** No spinners for things under a second. Use skeletons shaped like the real content. Animations are 90 to 240ms, and everything respects reduced motion.
 - **Celebrate real wins only.** An invoice paid, inbox zero, setup finished. Never a routine save.
@@ -26,7 +26,7 @@ guilt copy or hidden costs).
 | Focus | `--ring`, `--ring-danger` |
 | Radius | `--r-xs` 4, `--r-sm` 6, `--r-md` 8 (controls), `--r-lg` 12 (cards), `--r-xl` 16 (dialogs), `--r-full` |
 | Spacing | `--s-1` 4px to `--s-10` 64px on a 4px grid |
-| Type | `--text-xs` 12 to `--text-4xl` 36; body is 14px Instrument Sans, `--font-mono` for code |
+| Type | `--text-xs` 12 to `--text-4xl` 36; body is 14px Plus Jakarta Sans, `--font-mono` for code |
 | Motion | `--dur-1` 90ms, `--dur-2` 160ms, `--dur-3` 240ms, `--dur-4` 380ms; `--ease-out`, `--ease-in-out`, `--ease-spring` |
 
 Never hard-code a colour in a page. Dark mode comes free if you use tokens. Themes are light, dark or

@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import { BrandLockup } from '@/components/BrandMark';
 import { afterSignIn } from '@/lib/landing';
 import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
@@ -108,6 +109,7 @@ export default function Login() {
 
   return (
     <div className="auth">
+      <BrandLockup href="https://erpjoy.com" className="login-brand" size={34} />
       <h1>{TITLES[mode]}</h1>
       <form onSubmit={submit}>
         <label>

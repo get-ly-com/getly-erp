@@ -1,5 +1,5 @@
 import type { AppProps } from 'next/app';
-import { Instrument_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import Head from 'next/head';
 import Router, { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
@@ -12,7 +12,7 @@ import '@/styles/globals.css';
 import '@/styles/rtl.css';
 
 // Self-hosted by Next at build time, so no request goes to Google from the browser
-const sans = Instrument_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
+const sans = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-sans' });
 
 // A thin line at the top while a page takes more than a moment to arrive.
 // Fast pages never show it, so moving around feels instant.
