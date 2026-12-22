@@ -8,6 +8,7 @@ const rateLimit = require('express-rate-limit');
 const { createClient } = require('@supabase/supabase-js');
 const crypto = require('crypto');
 const http = require('http');
+const { guestOf, guestRefusal } = require('./temp-access');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -99,7 +100,7 @@ const verifyLocally = async (token) => {
   if (claims.iss !== ISSUER || claims.aud !== 'authenticated' || claims.role !== 'authenticated' || !claims.sub) {
     return undefined;
   }
-  return { id: claims.sub, email: claims.email };
+  return { id: claims.sub, email: claims.email, app_metadata: claims.app_metadata };
 };
 
 const requireUser = async (req, res, next) => {
@@ -118,6 +119,9 @@ const requireUser = async (req, res, next) => {
     if (!user) {
       return res.status(401).json({ error: 'Sign in required' });
     }
+    // Guests on a temporary access link only reach the areas they were given
+    const refused = guestRefusal(user, req.method, req.originalUrl);
+    if (refused) return res.status(403).json({ error: refused });
     req.user = user;
     req.db = db;
     next();
@@ -135,8 +139,14 @@ const forgetMemberships = () => membershipCache.clear();
 
 const findMemberships = async (req) => {
   const cached = membershipCache.get(req.user.id);
+  // Temporary guests are never kept here, so an ended link stops at once
   if (cached && Date.now() - cached.at < MEMBERSHIP_TTL) return cached.rows;
 
+  if (guestOf(req.user)) {
+    const { data: guest, error: refused } = await req.db.rpc('temp_access_boot');
+    if (refused) return [];
+    return [{ role: guest.tenant.role, tenant: { id: guest.tenant.id, name: guest.tenant.name } }];
+  }
   const { data, error } = await req.db
     .from('tenant_members')
     .select('role, tenant:tenants(id, name)')

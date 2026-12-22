@@ -12,6 +12,7 @@ import { confirmDialog } from '@/components/ConfirmDialog';
 import { toast } from '@/components/Toast';
 import { currentTenantId, rpc } from './db';
 import { getSupabase } from './supabase';
+import { guestSession } from './tempAccess';
 import { HIDDEN, maskColumns, sensitiveColumns, watermarkLine, type Cell } from './exportGuard';
 
 export type ExportFormat = 'csv' | 'xlsx' | 'pdf' | 'json' | 'other';
@@ -25,6 +26,7 @@ const label = (source: string) => source.replace(/\.(csv|xlsx)$/i, '');
 export async function guardExport<T>(source: string, format: ExportFormat, sheets: T[][][], hide: (cell: T) => T): Promise<Guarded<T> | null> {
   const passThrough: Guarded<T> = { sheets, watermark: null, done: () => {} };
   if (typeof window === 'undefined') return passThrough;
+  if (await guestSession()) { toast.error('Downloads aren’t part of temporary access', { detail: 'Ask the company if you need a copy.' }); return null; }
   const tenant = await currentTenantId().catch(() => '');
   if (!tenant) return passThrough;
 
