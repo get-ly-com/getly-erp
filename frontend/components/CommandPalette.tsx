@@ -10,7 +10,7 @@ import { logCommand, logOutcome, planWithModel, prepare } from '@/lib/commandRun
 import { intelligence } from '@/lib/intelligence';
 import { PAGE_INDEX, QUICK_ACTIONS, productFor } from '@/lib/nav';
 import { isAppPage, latestCompanyLinks } from '@/lib/companyLinks';
-import { isOn, latestModules } from '@/lib/installedModules';
+import { fitsIndustry, isProductOn, latestModules } from '@/lib/installedModules';
 import { ThemePref, setThemePref } from '@/lib/theme';
 import { isMac, store, trapTab, useReturnFocus, useScrollLock } from '@/lib/ui';
 
@@ -353,10 +353,11 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
     ];
     // pages of switched-off modules stay out of search
     const mods = latestModules();
-    const pages: Item[] = PAGE_INDEX.filter((page) => isOn(productFor(page.path.split('?')[0])?.key, mods)).map((page) => ({ id: page.id, group: 'Go to', title: page.title, hint: page.hint === 'App' ? undefined : page.hint, icon: page.icon, path: page.path, words: page.words } as Item & { words: string }));
+    const reachable = (path: string) => { const owner = productFor(path.split('?')[0]); return !owner || (isProductOn(owner, mods) && fitsIndustry(owner, mods)); };
+    const pages: Item[] = PAGE_INDEX.filter((page) => reachable(page.path)).map((page) => ({ id: page.id, group: 'Go to', title: page.title, hint: page.hint === 'App' ? undefined : page.hint, icon: page.icon, path: page.path, words: page.words } as Item & { words: string }));
 
     const links: Item[] = latestCompanyLinks()
-      .filter(({ url }) => !isAppPage(url) || isOn(productFor(url.split('?')[0])?.key, mods))
+      .filter(({ url }) => !isAppPage(url) || reachable(url))
       .map(({ id, name, url, icon, new_tab }) => ({
         id: `link:${id}`, group: 'Company links', title: name, icon,
         run: () => {

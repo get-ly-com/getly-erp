@@ -22,7 +22,7 @@ import { industryPack } from '@/lib/packs';
 import { explainModuleFor } from '@/lib/explain';
 import { isAppPage, useCompanyLinks } from '@/lib/companyLinks';
 import { canSee, useAllowedModules } from '@/lib/navAccess';
-import { isProductOn, isProductPlanLocked, useModuleState } from '@/lib/installedModules';
+import { fitsIndustry, isProductOn, isProductPlanLocked, useModuleState } from '@/lib/installedModules';
 import ModuleGate from '@/components/ModuleOff';
 import GuestShell from '@/components/GuestShell';
 import { guestSession } from '@/lib/tempAccess';
@@ -34,7 +34,7 @@ import { ThemePref, getThemePref, onThemeChange, resolveTheme, setThemePref } fr
 import { isMac, store, useDismiss } from '@/lib/ui';
 
 type Company = { id: string; name: string; role: string };
-type Me = { user: { email: string; guest?: boolean }; tenant: Company; tenants: Company[] };
+type Me = { user: { id?: string; email: string; guest?: boolean }; tenant: Company; tenants: Company[] };
 
 // What a page inside the shell knows about who is signed in. useAccount() returns null
 // on pages outside the shell.
@@ -345,7 +345,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   const modState = useModuleState(me.tenant.id);
   // On the free plan, modules it doesn't cover stay in the menu with a lock (they open as a preview)
   const planLocked = (p: NavProduct) => isProductPlanLocked(p, modState);
-  const shows = (p: NavProduct) => canSee(p.key, allowed) && (isProductOn(p, modState) || planLocked(p));
+  const shows = (p: NavProduct) => canSee(p.key, allowed) && fitsIndustry(p, modState) && (isProductOn(p, modState) || planLocked(p));
   const [topGroupAll, ...restAll] = NAV_GROUPS;
   const topGroup = { ...topGroupAll, items: topGroupAll.items.filter(shows) };
   const restGroups = restAll.map((g) => ({ ...g, items: g.items.filter(shows) }));
@@ -393,7 +393,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
           <span className="side-label">{product.name}</span>
           {planLocked(product) && <Icon name="lock" size={13} className="side-lock" label="Locked on the free plan" />}
         </Link>
-        {active && !collapsed && <Sections product={product} section={section?.path} onNavigate={onNavigate} />}
+        {active && !collapsed && <Sections product={product.sections ? { ...product, sections: product.sections.filter(({ needs }) => !needs || canSee(needs, allowed)) } : product} section={section?.path} onNavigate={onNavigate} />}
       </li>
     );
   };
