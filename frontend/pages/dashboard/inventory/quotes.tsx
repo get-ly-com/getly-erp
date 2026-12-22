@@ -11,6 +11,7 @@ import Stat from '@/components/ui/Stat';
 import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { call, ops, qty, useProcure } from '@/components/OpsKit';
+import SupplierEmail from '@/components/purchasing/SupplierEmail';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
@@ -32,6 +33,7 @@ function QuotesApp() {
   const [awarding, setAwarding] = useState<{ rfq: any; vendor: any } | null>(null);
   const [adding, setAdding] = useState<any>(null);
   const [search, setSearch] = useState('');
+  const [emailing, setEmailing] = useState<any>(null);
 
   useEffect(() => {
     api.get('/api/accounting/vendors').then((rows) => setVendors(rows.filter((v: any) => v.is_active !== false))).catch(() => setVendors([]));
@@ -98,7 +100,7 @@ function QuotesApp() {
       ) : rows.map((rfq) => (
         <RfqCard key={rfq.id} rfq={rfq} highlight={router.query.open === rfq.id}
           onEnter={(vendor) => setEntering({ rfq, vendor })} onAward={(vendor) => setAwarding({ rfq, vendor })}
-          onAdd={() => setAdding(rfq)} onCancel={() => cancel(rfq)} />
+          onEmail={() => setEmailing(rfq)} onAdd={() => setAdding(rfq)} onCancel={() => cancel(rfq)} />
       ))}
 
       {entering && <QuoteForm rfq={entering.rfq} vendor={entering.vendor} onClose={() => setEntering(null)}
@@ -114,6 +116,7 @@ function QuotesApp() {
           <div className="form-actions"><button type="button" onClick={() => setAdding(null)}>Close</button></div>
         </Modal>
       )}
+      {emailing && <SupplierEmail kind="rfq" refId={emailing.id} title={`Email suppliers about ${emailing.number}`} onClose={() => setEmailing(null)} />}
       {awarding && <AwardForm rfq={awarding.rfq} vendor={awarding.vendor} onClose={() => setAwarding(null)}
         onDone={async (result) => {
           setAwarding(null);
@@ -137,8 +140,8 @@ async function copySupplierLink(rfq: any, vendor: any) {
   } catch (err: any) { toast.error('Couldn’t make the link', { detail: err.message }); }
 }
 
-function RfqCard({ rfq, highlight, onEnter, onAward, onAdd, onCancel }: {
-  rfq: any; highlight: boolean; onEnter: (vendor: any) => void; onAward: (vendor: any) => void; onAdd: () => void; onCancel: () => void;
+function RfqCard({ rfq, highlight, onEnter, onAward, onEmail, onAdd, onCancel }: {
+  rfq: any; highlight: boolean; onEnter: (vendor: any) => void; onAward: (vendor: any) => void; onEmail: () => void; onAdd: () => void; onCancel: () => void;
 }) {
   const quoted = rfq.vendors.filter((v: any) => v.quote);
   const cheapestFor = (lineId: string) => {
@@ -165,6 +168,7 @@ function RfqCard({ rfq, highlight, onEnter, onAward, onAdd, onCancel }: {
           {rfq.status === 'open' ? <span className="badge pending">{quoted.length} of {rfq.vendors.length} quotes in</span>
             : rfq.status === 'awarded' ? <span className="badge approved">Awarded to {awarded?.vendor}</span> : <span className="badge cancelled">Cancelled</span>}
           {rfq.po_number && <Link className="button small" href="/dashboard/accounting/purchase-orders">{rfq.po_number}</Link>}
+          {rfq.status === 'open' && rfq.vendors.length > 0 && <button type="button" className="small" onClick={onEmail}>Email suppliers</button>}
           {rfq.status === 'open' && <button type="button" className="small" onClick={onAdd}>Add a supplier</button>}
           {rfq.status === 'open' && <button type="button" className="small ghost" aria-label={`Cancel ${rfq.number}`} onClick={onCancel}>Cancel</button>}
         </div>

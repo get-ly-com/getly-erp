@@ -15,6 +15,7 @@ import { BudgetCheck, RequestPill, buyAccounts, call, ops, qty, useProcure } fro
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
+import OrderLimitFields, { loadOrderLimits, saveOrderLimits, type OrderLimit } from '@/components/purchasing/OrderLimits';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { PriceHistorySection, PriceNotes } from '@/components/PriceHistory';
@@ -412,7 +413,7 @@ function QuoteAskForm({ row, vendors, supplier, onClose, onDone }: { row: any; v
   return (
     <Modal title="Ask suppliers for quotes" onClose={onClose}>
       <form onSubmit={submit}>
-        <p className="muted">Choose who to ask. ErpJoy doesn't email them for you: send the request your usual way, then enter each price when it comes back.</p>
+        <p className="muted">Choose who to ask. Next, open Quotes and choose Email suppliers: each one gets a private link to send their prices. You can also enter prices yourself.</p>
         <div className="stack" style={{ gap: 6 }}>
           {vendors.map((v) => (
             <label key={v.id} className={ops.row} style={{ fontWeight: 400 }}>
@@ -563,12 +564,15 @@ function RulesForm({ rules, settings, vendors, accounts, items, onClose, onSaved
   useEffect(() => { loadBuyingPolicy().then(setPolicy); }, []);
   const [rows, setRows] = useState<any[]>(rules.length ? rules.map((rule) => ({ ...rule, min_amount: String(Number(rule.min_amount)) })) : [{ min_amount: '0', approver: 'manager' }]);
   const [tol, setTol] = useState({ price: String(Number(settings.price_tolerance_pct)), qty: String(Number(settings.qty_tolerance_pct)), hold: settings.hold_bills });
+  const [limits, setLimits] = useState<OrderLimit[] | null>(null);
   const [error, setError] = useState('');
+  useEffect(() => { loadOrderLimits().then(setLimits).catch((err: any) => setError(err.message)); }, []);
   const { busy, run } = useSubmit();
   const submit = (event: FormEvent) => {
     event.preventDefault();
     run(async () => {
       try {
+        if (limits) await saveOrderLimits(limits);
         await call('save_approval_rules', { p_rules: rows.filter((row) => row.min_amount !== '') });
         await call('save_settings', { p_data: { price_tolerance_pct: tol.price, qty_tolerance_pct: tol.qty, hold_bills: tol.hold } });
         if (policy) await saveBuyingPolicy(policy);
@@ -601,6 +605,7 @@ function RulesForm({ rules, settings, vendors, accounts, items, onClose, onSaved
           <div><button type="button" className="link" onClick={() => setRows([...rows, { min_amount: '', approver: 'manager' }])}>+ Add a limit</button></div>
         </div>
         <p className="muted small">Requests below the lowest amount are approved on their own. With no rules, an owner or admin approves everything. Nobody approves their own request if someone else can.</p>
+        {limits && <OrderLimitFields value={limits} onChange={setLimits} />}
         {policy && <BuyingPolicyFields value={policy} onChange={setPolicy} vendors={vendors} accounts={accounts} items={items} />}
         <h3 className="small" style={{ margin: 'var(--s-4) 0 8px' }}>Three-way match</h3>
         <div className="form-grid">
