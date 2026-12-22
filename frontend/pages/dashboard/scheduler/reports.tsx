@@ -9,7 +9,9 @@ import ErrorNotice from '@/components/ErrorNotice';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import { BarChart, ShareBar } from '@/components/ui/DataViz';
+import { BookingTrend, BookingReviews, exportBookings } from '@/components/BookingReportExtras';
 import { api } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import s from '@/styles/scheduler.module.css';
 
 export default function Reports() {
@@ -33,7 +35,9 @@ function BookingReports() {
   const [range, setRange] = useState<{ from: string; to: string } | null>(null);
   const [form, setForm] = useState({ from: '', to: '' });
   const [stats, setStats] = useState<any>(null);
+  const [more, setMore] = useState<any>(null);
   const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [tries, setTries] = useState(0);
 
@@ -59,6 +63,7 @@ function BookingReports() {
       .then((result) => { setStats(result); setError(''); })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
+    rpc('scheduler', 'stats_more', { p_from: range.from, p_to: range.to }).then(setMore).catch(() => setMore(null));
   }, [range, tries]);
 
   const choose = (choice: Preset) => {
@@ -68,6 +73,12 @@ function BookingReports() {
       setForm(next);
       setRange(next);
     }
+  };
+
+  const download = async () => {
+    if (!range || saving) return;
+    setSaving(true);
+    try { await exportBookings(range.from, range.to); setError(''); } catch (err: any) { setError(err.message); } finally { setSaving(false); }
   };
 
   const submit = (event: FormEvent) => {
@@ -81,7 +92,8 @@ function BookingReports() {
   return (
     <div className="stack">
       <SchedulerNav />
-      <div className="page-head"><div><h1>Booking reports</h1><p className="muted">How bookings turn out, by service and by person.</p></div></div>
+      <div className="page-head"><div><h1>Booking reports</h1><p className="muted">How bookings turn out, by service and by person.</p></div>
+        <button type="button" disabled={!range || saving} onClick={download}>{saving ? 'Preparing…' : 'Download CSV'}</button></div>
 
       <div className={`card ${s.phoneTargets}`}>
         <Segmented label="Date range" value={preset} onChange={choose} options={PRESETS} />
@@ -137,6 +149,9 @@ function BookingReports() {
               ]} />
             </div>
           )}
+
+          <BookingTrend months={more?.months} />
+          <BookingReviews data={more} />
 
           <div className="card table-wrap">
             <h2>By service</h2>
