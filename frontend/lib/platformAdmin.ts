@@ -3,6 +3,7 @@
 // The pages in the platform admin menu. Every path must be a real file under pages/ (tests/platform-admin checks).
 export const PLATFORM_SECTIONS = [
   { name: 'Overview', path: '/dashboard/platform' },
+  { name: 'Customer health', path: '/dashboard/platform/health' },
   { name: 'Distribution', path: '/dashboard/platform/distribution' },
   { name: 'Screen audit', path: '/dashboard/platform/screen-audit' },
   { name: 'Books check', path: '/dashboard/platform/books-check' },
