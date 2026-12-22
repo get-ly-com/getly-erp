@@ -2,7 +2,7 @@
   "name": "getly-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "Get-ly phone app: Android and iOS shell around https://api.get-ly.com",
+  "description": "Get-ly phone app: Android and iOS shell around https://app.erpjoy.com",
   "scripts": {
     "assets": "node scripts/make-assets.mjs",
     "sync": "cap sync",

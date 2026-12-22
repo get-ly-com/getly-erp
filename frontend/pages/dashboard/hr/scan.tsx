@@ -11,7 +11,7 @@ import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import { isNativeApp } from '@/lib/native';
-import { minutesText, tokenFrom } from '@/lib/qrAttendance';
+import { minutesText, placeProblem, tokenFrom } from '@/lib/qrAttendance';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/qrAttendance.module.css';
 
@@ -28,6 +28,7 @@ type Fix = { lat: number; lng: number; accuracy: number; at: number };
 
 const FIX_FRESH_MS = 30000;
 const FIX_WAIT_MS = 8000;
+const FIRST_FIX_MS = 25000;
 const GOOD_ACCURACY_M = 100;
 
 function Scan() {
@@ -37,7 +38,8 @@ function Scan() {
   const [camera, setCamera] = useState(false);
   const [done, setDone] = useState<Done | null>(null);
   const [refused, setRefused] = useState('');
-  const [place, setPlace] = useState<'off' | 'finding' | 'ready' | 'blocked'>('off');
+  const [place, setPlace] = useState<'off' | 'finding' | 'ready' | 'blocked' | 'lost'>('off');
+  const [placeTry, setPlaceTry] = useState(0);
   const fix = useRef<Fix | null>(null);
   const { busy, run } = useSubmit();
 
@@ -56,8 +58,10 @@ function Scan() {
       (p) => { fix.current = { lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy, at: Date.now() }; setPlace('ready'); },
       (e) => { if (e.code === e.PERMISSION_DENIED) setPlace('blocked'); },
       { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
-    return () => navigator.geolocation.clearWatch(watch);
-  }, [needsPlace]);
+    // Some phones never answer at all: location switched off, or an app version that can't ask for it
+    const slow = setTimeout(() => setPlace((now) => (now === 'finding' ? 'lost' : now)), FIRST_FIX_MS);
+    return () => { clearTimeout(slow); navigator.geolocation.clearWatch(watch); };
+  }, [needsPlace, placeTry]);
 
   const currentFix = useCallback(async (): Promise<Fix | null> => {
     const until = Date.now() + FIX_WAIT_MS;
@@ -111,7 +115,13 @@ function Scan() {
             <p>{me.since ? <>You’ve been in since <strong>{timeOf(me.since)}</strong>. Scan to check out.</> : <>You’re not checked in. {hoursText(me.hours_today)} so far today.</>}</p>
             {me.screens === 0 && <p className="muted">Your company hasn’t set up an attendance screen yet.</p>}
             {place === 'finding' && <p className="muted small" role="status">Finding where you are…</p>}
-            {place === 'blocked' && <p className="error" role="alert">{isNativeApp() ? 'The ErpJoy app can’t share your location yet, and some screens need it. Open ErpJoy in your phone’s browser to scan at those.' : 'Your phone isn’t sharing its location with ErpJoy. Some screens need it: allow location for this site in your browser settings, then reload.'}</p>}
+            {/* After a no, iPhones answer no again until the page is reloaded */}
+            {(place === 'blocked' || place === 'lost') && (
+              <div className="stack" role="alert">
+                <p className="error">{placeProblem(isNativeApp(), place)}</p>
+                <button type="button" className="always" onClick={() => (place === 'blocked' ? window.location.reload() : setPlaceTry((n) => n + 1))}>Check my location again</button>
+              </div>
+            )}
             {refused && <p className="error" role="alert">{refused}</p>}
             {busy ? <p role="status">Checking…</p> : camera ? <CountCamera what="QR code" onCode={send} onClose={() => setCamera(false)} />
               : <button type="button" className="primary always" style={{ minHeight: 52 }} onClick={() => { setRefused(''); setCamera(true); }}><Icon name="clock" size={18} /> {me.since ? 'Scan to check out' : 'Scan to check in'}</button>}

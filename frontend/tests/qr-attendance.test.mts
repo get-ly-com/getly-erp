@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { atWork, hoursSoFar, minutesText, reportCsv, scanLink, screenKeyFrom, screenLink, tokenFrom, varianceText } from '@/lib/qrAttendance';
+import { atWork, hoursSoFar, minutesText, placeProblem, reportCsv, scanLink, screenKeyFrom, screenLink, tokenFrom, varianceText } from '@/lib/qrAttendance';
 import { fromWallTime, wallTime } from '@/lib/zoneTime';
 import { qrSvgPath } from '@/lib/qr';
 
@@ -70,4 +70,14 @@ test('company time to a moment and back, also next to a clock change', () => {
       assert.equal(wallTime(fromWallTime(local, zone), zone), local);
     }
   }
+});
+
+test('no location: the app says how to allow it, and older app versions are still sent to the browser', () => {
+  for (const problem of ['blocked', 'lost'] as const) {
+    const text = placeProblem(true, problem);
+    assert.match(text, /settings/);
+    assert.match(text, /older version: update it, or open ErpJoy in your phone’s browser/);
+    assert.doesNotMatch(placeProblem(false, problem), /app/);
+  }
+  assert.notEqual(placeProblem(false, 'blocked'), placeProblem(false, 'lost'));
 });
