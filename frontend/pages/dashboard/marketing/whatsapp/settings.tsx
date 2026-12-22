@@ -75,7 +75,7 @@ function SettingsApp() {
     data.mode !== 'live' ? 'Switch Sending to Live when the above is done' : ''
   ].filter(Boolean);
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://api.get-ly.com';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://app.erpjoy.com';
   const callback = `${origin}/api/whatsapp/webhook/${tenant}`;
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
 

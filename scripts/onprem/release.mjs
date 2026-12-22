@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Build one customer's protected on-premises package.
 //   node scripts/onprem/release.mjs --customer "Acme Holdings" --app <built app folder> --entry server.js
-//        [--port 3000] [--keys D:\getly-guard-keys] [--url https://app.get-ly.com] [--out dist/onprem]
+//        [--port 3000] [--keys D:\getly-guard-keys] [--url https://app.erpjoy.com] [--out dist/onprem]
 //        [--cvm [--measurement <96 hex>]...]   only run inside an AMD SEV-SNP confidential VM; optionally only these images
 // The app folder is the built, self-contained server (for Next.js: .next/standalone with static files copied in).
 // Output: dist/onprem/<install-id>/ with the encrypted app, the guard, a signed manifest and a firewall script.
@@ -21,7 +21,7 @@ const appDir = path.resolve(arg('app') || die('Pass --app <built app folder>'));
 const entry = arg('entry', 'server.js');
 const port = Number(arg('port', '3000'));
 const keysDir = path.resolve(arg('keys', 'D:/getly-guard-keys'));
-const guardUrl = arg('url', 'https://app.get-ly.com').replace(/\/+$/, '');
+const guardUrl = arg('url', 'https://app.erpjoy.com').replace(/\/+$/, '');
 const cvm = process.argv.includes('--cvm');
 const measurements = process.argv.flatMap((a, i) => (a === '--measurement' ? [String(process.argv[i + 1] || '').toLowerCase()] : []));
 if (measurements.some((x) => !/^[0-9a-f]{96}$/.test(x))) die('--measurement must be 96 hex characters (the SEV-SNP launch digest)');

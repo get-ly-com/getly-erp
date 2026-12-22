@@ -4,6 +4,7 @@ import PreparedNote from '@/components/PreparedNote';
 import { toast } from '@/components/Toast';
 import { api, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { documentLines } from '@/lib/documentLines';
 import { pct } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 
@@ -22,8 +23,8 @@ const lineNet = (line: any) => round(Number(line.quantity || 0) * Number(line.un
 export default function QuoteForm({ initial, onClose, onSaved }: { initial?: any; onClose: () => void; onSaved: (id: string) => void }) {
   const [form, setForm] = useState<any>({
     deal_id: '', contact_id: '', company_id: '', issue_date: today(), valid_until: later(30), due_days: '30', notes: '',
-    line_items: [blankLine],
-    ...initial
+    ...initial,
+    line_items: documentLines(initial?.line_items).length ? initial.line_items : [blankLine]
   });
   const [items, setItems] = useState<any[]>([]);
   const [taxRates, setTaxRates] = useState<any[]>([]);

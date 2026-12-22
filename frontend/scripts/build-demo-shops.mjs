@@ -1,7 +1,7 @@
-// Builds SQL for 100 live demo shops, one per industry kit (get-ly.com/store/demo-<industry>).
+// Builds SQL for 100 live demo shops, one per industry kit (erpjoy.com/store/demo-<industry>).
 // Inputs (scripts/demo-shops): products-1..4.json (sample products), picks-1..4.json (photos checked by eye),
 // plus lib/shopKits.ts and lib/shopThemes.ts. Output: demo-shops/sql/shops-1..4.sql, and gallery.json for the
-// get-ly.com gallery page.
+// erpjoy.com gallery page.
 // Each demo company: name contains "demo" and has NO members, so it never counts as a real company
 // (intelligence.is_real_company, platform_traction) and nobody can sign in to it. Also listed in
 // intelligence.peer_excluded. Safe to re-run: an existing demo-<key> shop is skipped.

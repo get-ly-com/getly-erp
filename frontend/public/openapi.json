@@ -5,12 +5,12 @@
     "version": "1.0.0",
     "description": "Read and add CRM contacts and leads; read invoices, deals and stock items. Errors are always JSON { \"error\": \"...\" }. Rate-limit headers (RateLimit-*) come back on every response.",
     "contact": {
-      "email": "developers@get-ly.com"
+      "email": "support@erpjoy.com"
     }
   },
   "servers": [
     {
-      "url": "https://api.get-ly.com/api/v1"
+      "url": "https://app.erpjoy.com/api/v1"
     }
   ],
   "security": [
@@ -1104,7 +1104,7 @@
         "description": "No API key: the secret token in the address is the key. Make an address in the app under Integrations. JSON or form posts, up to 16 KB. 30 a minute per address.",
         "servers": [
           {
-            "url": "https://api.get-ly.com/api"
+            "url": "https://app.erpjoy.com/api"
           }
         ],
         "security": [],

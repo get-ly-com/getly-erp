@@ -239,7 +239,7 @@ function InboxSettings({ data, onClose, onSaved }: { data: any; onClose: () => v
   });
   const [token, setToken] = useState<string>(data.inbox?.token || '');
   const { busy, run } = useSubmit();
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://api.get-ly.com';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://app.erpjoy.com';
   const hook = token ? `${origin}/api/inbound/email?token=${token}` : '';
 
   const save = () => run(async () => {

@@ -45,4 +45,4 @@ Web side: `node --import ./tests/_alias.mjs --test tests/mcp.test.mts` in `front
 
 ## Going live
 
-Apply 9070, 9071 and 9072 in order, then deploy the app. Undo: `supabase/rollback/9070_mcp_server_down.sql`.
+Apply 9070, 9071, 9072, 9081 and 9082 in order, then deploy the app. Undo: `supabase/rollback/9070_mcp_server_down.sql`.

@@ -2,9 +2,9 @@ import Head from 'next/head';
 import { useEffect, useState } from 'react';
 import s from '@/styles/developers.module.css';
 
-// Public developer portal. Served at api.get-ly.com (see middleware.ts) and at /developers.
-const APP = 'https://app.get-ly.com';
-const BASE = 'https://api.get-ly.com/api/v1';
+// Public developer portal. Served at app.erpjoy.com/developers.
+const APP = 'https://app.erpjoy.com';
+const BASE = 'https://app.erpjoy.com/api/v1';
 const PRICES = { freeReads: 10000, freeWrites: 1000, read: 0.5, write: 2 };
 
 const SAMPLES: Record<string, string> = {
@@ -91,7 +91,7 @@ export default function Developers() {
         <h2>Live in three steps</h2>
         <p className={s.lead}>From sign-up to first response in under five minutes.</p>
         <div className={s.grid3}>
-          <div className={s.tile}><h3>1. Create a key</h3><p>Sign in at app.get-ly.com → Developer API → API keys. Pick read-only or read and write.</p></div>
+          <div className={s.tile}><h3>1. Create a key</h3><p>Sign in at app.erpjoy.com → Developer API → API keys. Pick read-only or read and write.</p></div>
           <div className={s.tile}><h3>2. Call the API</h3><p>Send <code>Authorization: Bearer gk_…</code> to <code>{BASE}</code>. Responses are JSON with paging.</p></div>
           <div className={s.tile}><h3>3. Watch usage</h3><p>See calls, charges and per-key usage live. See how much of your free monthly limit is left.</p></div>
         </div>
@@ -104,7 +104,7 @@ export default function Developers() {
           <div className={s.priceRow}><span>Call type</span><span>Free every month</span><span>Pay as you go (soon)</span></div>
           <div className={s.priceRow}><span>Read (GET)</span><strong>{PRICES.freeReads.toLocaleString()}</strong><strong>${PRICES.read.toFixed(2)} <small>/ 1,000</small></strong></div>
           <div className={s.priceRow}><span>Write (POST)</span><strong>{PRICES.freeWrites.toLocaleString()}</strong><strong>${PRICES.write.toFixed(2)} <small>/ 1,000</small></strong></div>
-          <div className={s.priceRow}><span>Enterprise volume</span><span>Custom</span><span><a href="mailto:sales@get-ly.com">Talk to sales</a></span></div>
+          <div className={s.priceRow}><span>Enterprise volume</span><span>Custom</span><span><a href="mailto:support@erpjoy.com">Talk to sales</a></span></div>
         </div>
         <div className={s.calc}>
           <label>Reads a month<input type="number" min={0} value={reads} onChange={(e) => setReads(Math.max(0, Number(e.target.value)))} /></label>
@@ -157,7 +157,7 @@ export default function Developers() {
       <TryIt />
 
       <footer className={s.foot}>
-        © {new Date().getFullYear()} ErpJoy · <a href={`${APP}/dashboard/api`}>Dashboard</a> · <a href="mailto:developers@get-ly.com">developers@get-ly.com</a>
+        © {new Date().getFullYear()} ErpJoy · <a href={`${APP}/dashboard/api`}>Dashboard</a> · <a href="mailto:support@erpjoy.com">support@erpjoy.com</a>
       </footer>
     </div>
   );
@@ -222,8 +222,8 @@ function TryIt() {
   const [sameHost, setSameHost] = useState(false);
 
   useEffect(() => {
-    // On api.get-ly.com the API lives at the same address, so calls work straight from this page
-    setSameHost(window.location.host.startsWith('api.'));
+    // On app.erpjoy.com the API lives at the same address, so calls work straight from this page
+    setSameHost(window.location.origin === APP);
     fetch('/openapi.json').then((r) => r.json()).then((spec) => {
       const list: Op[] = [];
       for (const [path, item] of Object.entries<any>(spec.paths)) {
@@ -267,7 +267,7 @@ function TryIt() {
       try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch { /* not JSON */ }
       setResult({ status: res.status, text: pretty });
     } catch (err: any) {
-      setResult({ status: 0, text: err.message === 'Failed to fetch' ? 'This page could not reach the API. Try it from api.get-ly.com, or copy the request into cURL.' : err.message });
+      setResult({ status: 0, text: err.message === 'Failed to fetch' ? 'This page could not reach the API. Try it from app.erpjoy.com/developers, or copy the request into cURL.' : err.message });
     } finally {
       setBusy(false);
     }

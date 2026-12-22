@@ -1,18 +1,20 @@
-/* Get-ly service worker, written by hand.
+/* ErpJoy service worker, written by hand.
    - Next's build files (/_next/static/*) and the app shell are served from the cache first.
-   - Pages go to the network first and fall back to the last copy, then to the offline page.
+   - The app's own pages (/dashboard, /login) go to the network first and fall back to the last copy, then to the
+     offline page. Public pages are left alone: payment, signing and portal links carry private codes.
    - API calls, Next data requests and anything on another site are never touched or cached.
    - Push notifications (approvals and alerts) are shown here, and a tap opens the right page.
    - When the connection comes back, open pages are told to send their offline updates: on the
      browser's background sync, and also the first time a request gets through after one failed.
    - Pages can ask for other pages to be kept ahead of time ("getly-warm"), so a field technician's
      screens open with no signal even if they were never visited on this phone. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL_CACHE = `getly-shell-${VERSION}`;
 const STATIC_CACHE = `getly-static-${VERSION}`;
 const PAGE_CACHE = `getly-pages-${VERSION}`;
 const KEEP = [SHELL_CACHE, STATIC_CACHE, PAGE_CACHE];
 const MAX_PAGES = 40;
+const MAX_STATIC = 600; // each release brings new build files, so the oldest are dropped
 
 const SHELL = [
   '/offline.html',
@@ -40,7 +42,11 @@ self.addEventListener('activate', (event) => {
 });
 
 // Only plain, complete, same-site answers are worth keeping
-const cacheable = (response) => response && response.ok && response.type === 'basic' && response.status === 200;
+const cacheable = (response) => response && response.ok && response.type === 'basic' && response.status === 200
+  && !/no-store/i.test(response.headers.get('Cache-Control') || '');
+
+// /saas is where the app used to live
+const isAppPage = (url) => /^\/(dashboard|saas|login)(\/|$)/.test(url.pathname);
 
 const neverCache = (url) =>
   url.pathname.startsWith('/api/') ||
@@ -54,13 +60,16 @@ async function cacheFirst(request, cacheName) {
   const hit = await cache.match(request);
   if (hit) return hit;
   const response = await fetch(request);
-  if (cacheable(response)) cache.put(request, response.clone());
+  if (cacheable(response)) {
+    const copy = response.clone();
+    cache.put(request, copy).then(() => trim(cache, MAX_STATIC)).catch(() => {});
+  }
   return response;
 }
 
-async function trimPages(cache) {
+async function trim(cache, max) {
   const keys = await cache.keys();
-  for (let i = 0; i < keys.length - MAX_PAGES; i++) await cache.delete(keys[i]);
+  for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
 }
 
 // Remembers a failed request, so the next one that gets through can tell pages the signal is back
@@ -91,7 +100,7 @@ async function networkFirstPage(request) {
       // Query strings are dropped so each page is kept once
       const url = new URL(request.url);
       await cache.put(url.origin + url.pathname, response.clone());
-      trimPages(cache);
+      trim(cache, MAX_PAGES);
     }
     return response;
   } catch (err) {
@@ -120,6 +129,7 @@ self.addEventListener('fetch', (event) => {
   if (neverCache(url)) return;
 
   if (request.mode === 'navigate') {
+    if (!isAppPage(url)) return;
     event.respondWith(networkFirstPage(request));
     return;
   }
@@ -140,7 +150,7 @@ self.addEventListener('push', (event) => {
   } catch (err) {
     data = { body: event.data ? event.data.text() : '' };
   }
-  const title = data.title || 'Get-ly';
+  const title = data.title || 'ErpJoy';
   event.waitUntil(self.registration.showNotification(title, {
     body: data.body || '',
     icon: '/icons/icon-192.png',
@@ -181,7 +191,7 @@ self.addEventListener('message', (event) => {
     for (const raw of data.urls.slice(0, 20)) {
       try {
         const url = new URL(raw, self.location.origin);
-        if (url.origin !== self.location.origin || neverCache(url)) continue;
+        if (url.origin !== self.location.origin || neverCache(url) || !isAppPage(url)) continue;
         const response = await fetch(url.origin + url.pathname, { credentials: 'same-origin' });
         if (!cacheable(response)) continue;
         await cache.put(url.origin + url.pathname, response.clone());
@@ -198,7 +208,7 @@ self.addEventListener('message', (event) => {
         // Offline right now: it will be kept on the next visit
       }
     }
-    trimPages(cache);
+    trim(cache, MAX_PAGES);
   })());
 });
 

@@ -2,7 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { serverRpc } from '@/lib/serverRpc';
 
 // Resend's webhook for bounces, spam complaints and deliveries. Point a Resend webhook at
-// https://api.get-ly.com/api/m/events and save its signing secret in Supabase Vault as
+// https://app.erpjoy.com/api/m/events and save its signing secret in Supabase Vault as
 // 'resend_webhook_secret'. The database checks the signature, so this route keeps no secret.
 
 export const config = { api: { bodyParser: false } };

@@ -69,7 +69,7 @@ function OverviewApp() {
     data.low_stock.length - outCount > 0 && { label: `${data.low_stock.length - outCount} running low`, href: '/dashboard/inventory/reorder', cta: 'Reorder', tone: 'warn' },
     !data.shift && account?.canEdit && { label: 'Register is closed', href: '/dashboard/shop/shifts', cta: 'Open', tone: 'warn' }
   ].filter(Boolean) as { label: string; href: string; cta: string; tone: string }[];
-  const shopUrl = data.shop.slug ? `https://get-ly.com/store/${data.shop.slug}` : '';
+  const shopUrl = data.shop.slug ? `https://app.erpjoy.com/shop/${data.shop.slug}` : '';
 
   return (
     <div className="stack">
