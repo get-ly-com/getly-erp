@@ -39,12 +39,10 @@ export default function HealthScreen() {
   const decide = async (v: Record<string, string>) => {
     if (!deciding) return;
     const { draft, decision } = deciding;
+    await healthApi.decide(draft.id, decision, v.note);
     setDeciding(null);
-    try {
-      await healthApi.decide(draft.id, decision, v.note);
-      toast.success(decision === 'approved' ? 'Approved: nothing was sent' : 'Rejected');
-      await load();
-    } catch (err) { toast.error(errorText(err)); }
+    toast.success(decision === 'approved' ? 'Approved: nothing was sent' : 'Rejected');
+    await load();
   };
 
   return (

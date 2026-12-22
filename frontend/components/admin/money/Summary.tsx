@@ -28,12 +28,10 @@ export default function Summary({ env, onOpenContracts }: { env: Env; onOpenCont
   useEffect(() => { setD(null); load(); }, [load]);
 
   const saveCash = async (v: Record<string, string>) => {
+    await revenueApi.saveCash(`${v.month}-01`, Number(v.spend), Number(v.cash), v.note);
     setAskCash(false);
-    try {
-      await revenueApi.saveCash(`${v.month}-01`, Number(v.spend), Number(v.cash), v.note);
-      toast.success('Cash saved');
-      await load();
-    } catch (err: any) { toast.error(err.message); }
+    toast.success('Cash saved');
+    await load();
   };
 
   return (

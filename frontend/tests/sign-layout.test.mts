@@ -47,6 +47,10 @@ test('a request is ready only when every signer can sign and every field has a s
   assert.deepEqual(problems(people, one, 'Deal'), ['Place a signature or initials field for B.']);
   assert.deepEqual(problems(people, [...one, newField('initials', 1, 0.5, 0.5, 'b', 'f2')], 'Deal'), []);
   assert.ok(problems([person('a', 'signer', { email: 'nope' })], one, '').length >= 2);
+  const field = [newField('signature', 1, 0.5, 0.5, 'a', 'f9')];
+  assert.deepEqual(problems([person('a', 'signer', { email: '' })], field, 'Deal'), []);
+  assert.equal(problems([person('a', 'signer', { email: '', verify: true })], field, 'Deal').length, 1);
+  assert.equal(problems([person('a', 'signer'), person('c', 'copy', { email: '' })], field, 'Deal').length, 1);
   const left = removePerson(people, one, 'a');
   assert.ok(problems(left.people, left.fields, 'Deal').some((p) => p.includes('nobody')));
 });

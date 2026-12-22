@@ -94,7 +94,8 @@ $$;
 create function docs.sign_words(p_tenant uuid, p_part text, p_vars jsonb) returns text
 language plpgsql stable security definer set search_path to '' as $$
 declare
-  v_text text := coalesce(nullif(btrim((docs.sign_settings_of(p_tenant)).wording->>p_part), ''), docs.sign_default_wording()->>p_part);
+  -- Free companies use the standard wording, so a new sign-up cannot write its own mail from ErpJoy's address
+  v_text text := coalesce(case when sysadmin.tenant_plan(p_tenant) <> 'free' then nullif(btrim((docs.sign_settings_of(p_tenant)).wording->>p_part), '') end, docs.sign_default_wording()->>p_part);
   v_out text := ''; v_bit text; v_first boolean := true; v_name text;
 begin
   -- The link can never be left out
@@ -281,6 +282,10 @@ begin
     v_doc := docs.editable_document(p_tenant, (p_data->>'document_id')::uuid);
     if v_doc.deleted_at is not null or v_doc.mime_type <> 'application/pdf' then raise exception 'Choose a PDF that is not in Trash'; end if;
     update docs.sign_requests set document_id = v_doc.id, source_path = v_doc.storage_path, source_sha256 = v_doc.sha256 where id = p_request;
+    -- A new page set for a priced record is as private as the first one
+    if r.record_print is not null then
+      update docs.documents set roles = '{admin,accountant}' where id = v_doc.id and tenant_id = p_tenant and created_by = auth.uid() and roles = '{}';
+    end if;
   end if;
   if docs.uuid_or_null(p_data->>'base_document_id') is not null then
     v_doc := docs.editable_document(p_tenant, (p_data->>'base_document_id')::uuid);
@@ -383,15 +388,48 @@ begin
   return jsonb_build_object('path', v_doc.storage_path);
 end $$;
 
+-- ---------------------------------------------------------------- emailed codes also guard a signed document
+-- A code used to be asked only until someone signed; after that a forwarded link opened everything. Now the code is needed
+-- for as long as the link shows the document or the signed copy.
+create function docs.sign_code_usable(s docs.sign_signers, r docs.sign_requests) returns boolean
+language sql stable set search_path to '' as $$
+  select s.status in ('ready', 'waiting', 'signed') and (r.status = 'completed' or (r.status = 'sent' and (r.expires_at is null or r.expires_at >= now())));
+$$;
+create function docs.sign_swap(p_name text, p_old text, p_new text) returns void language plpgsql set search_path to '' as $$
+declare v_def text := pg_get_functiondef((select oid from pg_proc where pronamespace = 'docs'::regnamespace and proname = p_name));
+begin
+  if position(p_old in v_def) = 0 then raise exception 'docs.% is not the text this migration expects; look at it before going on', p_name; end if;
+  execute replace(v_def, p_old, p_new);
+end $$;
+select docs.sign_swap('sign_verify_state', $q$r.status = 'sent' AND s.status IN ('ready', 'waiting') AND (r.expires_at IS NULL OR r.expires_at >= now())$q$, $q$docs.sign_code_usable(s, r)$q$);
+select docs.sign_swap('sign_verify_state', $q$'signer_name', s.name,$q$, $q$'signer_name', s.name, 'signed', s.status = 'signed',$q$);
+select docs.sign_swap('sign_verify_send', $q$IF r.status <> 'sent' OR s.status NOT IN ('ready', 'waiting') OR r.expires_at < now() THEN$q$, $q$IF NOT docs.sign_code_usable(s, r) THEN$q$);
+select docs.sign_swap('sign_verify_check', $q$IF r.status <> 'sent' OR s.status NOT IN ('ready', 'waiting') OR r.expires_at < now() THEN$q$, $q$IF NOT docs.sign_code_usable(s, r) THEN$q$);
+select docs.sign_swap('sign_open', $q$WHEN v_request.status = 'cancelled' THEN 'cancelled'$q$, $q$WHEN v_request.status = 'cancelled' AND v_request.closed_reason LIKE 'The link ran out%' THEN 'expired'
+    WHEN v_request.status = 'cancelled' THEN 'cancelled'$q$);
+select docs.sign_swap('sign_record_signature', $q$  if length(btrim(coalesce(p_reference, ''))) = 0 then$q$, $q$  if docs.sign_verify_method_of(v_signer) <> 'none' then
+    raise exception '% must confirm an emailed code, so only they can sign', v_signer.name;
+  end if;
+  if length(btrim(coalesce(p_reference, ''))) = 0 then$q$);
+drop function docs.sign_swap(text, text, text);
+
 -- ---------------------------------------------------------------- emails
--- Sends one signing email and writes it to the request's history. At most 500 a day for each company.
+-- How many signing emails a company may send in a day. Free companies get few: anyone can open one, and the mail carries ErpJoy's name.
+create function docs.sign_mail_limit(p_tenant uuid) returns int language sql stable security definer set search_path to '' as $$
+  select case when sysadmin.tenant_plan(p_tenant) = 'free' then 20 else 500 end;
+$$;
+create index sign_events_emailed on docs.sign_events (created_at, tenant_id) where event = 'emailed';
+
+-- Sends one signing email and writes it to the request's history. Emails sent at the same moment may pass the limit by a few.
 create function docs.sign_mail(p_request docs.sign_requests, p_signer uuid, p_to text, p_subject text, p_text text) returns boolean
 language plpgsql security definer set search_path to '' as $$
-declare v_ok boolean := false; v_why text := 'Email is not set up for this company, so copy the link and send it yourself';
+declare v_ok boolean := false; v_limit int := docs.sign_mail_limit(p_request.tenant_id); v_why text := 'Email is not set up for this company, so copy the link and send it yourself';
 begin
   if coalesce(p_to, '') = '' then return false; end if;
-  if (select count(*) from docs.sign_events e where e.tenant_id = p_request.tenant_id and e.event = 'emailed' and e.created_at > now() - interval '1 day') >= 500 then
-    v_why := 'The daily limit of 500 signing emails was reached';
+  if (select count(*) from docs.sign_events e where e.tenant_id = p_request.tenant_id and e.event = 'emailed' and e.created_at > now() - interval '1 day') >= v_limit then
+    v_why := 'The daily limit of ' || v_limit || ' signing emails was reached';
+  elsif (select count(*) from docs.sign_events e where e.event = 'emailed' and e.created_at > now() - interval '1 day') >= 5000 then
+    v_why := 'Too many signing emails are going out today, so copy the link and send it yourself';
   else
     begin
       v_ok := docs.share_mail(p_request.tenant_id, p_to, p_subject, p_text);
@@ -549,7 +587,11 @@ begin
     perform docs.sign_event(p_request, null, 'accepted', 'The quote was already accepted');
     return;
   end if;
-  select * into g from docs.sign_signers where request_id = p_request.id and signature_kind is not null order by position limit 1;
+  -- Only a customer's own signature accepts a quote; one that staff recorded is for a person to check
+  if exists (select 1 from docs.sign_signers where request_id = p_request.id and signature_kind is distinct from 'drawn' and signature_kind is distinct from 'typed') then
+    raise exception 'A signature was recorded by your team, so the quote was not marked accepted. Check it and accept the quote yourself.';
+  end if;
+  select * into g from docs.sign_signers where request_id = p_request.id order by position limit 1;
   select value into v_value from docs.sign_fields where signer_id = g.id and value is not null and kind in ('signature', 'initials') order by (kind = 'signature') desc limit 1;
   v_doc := crm.quote_canonical(q);
   insert into crm.quote_signatures (tenant_id, quote_id, signer_name, signer_email, typed_name, signature_png, ip, user_agent, document, document_hash, optional_lines)
@@ -651,7 +693,7 @@ do $$
 declare f record;
 begin
   for f in select p.oid::regprocedure::text sig, p.proname from pg_proc p where p.pronamespace = 'docs'::regnamespace and p.proname in
-    ('sign_settings_of', 'sign_default_wording', 'sign_words', 'sign_settings_get', 'sign_settings_save', 'sign_record_perm', 'sign_record_print', 'sign_record_get', 'sign_sources',
+    ('sign_code_usable', 'sign_mail_limit', 'sign_settings_of', 'sign_default_wording', 'sign_words', 'sign_settings_get', 'sign_settings_save', 'sign_record_perm', 'sign_record_print', 'sign_record_get', 'sign_sources',
      'sign_request_guard', 'sign_apply_options', 'sign_start', 'sign_save', 'sign_more', 'sign_base_file', 'sign_mail', 'sign_invite', 'sign_turn_mail', 'sign_send',
      'sign_remind', 'sign_tick', 'sign_tell_owner', 'sign_apply_record', 'sign_closed', 'sign_copy_mail', 'sign_final_json', 'sign_download_info',
      'sign_download_log', 'sign_final_file', 'sign_final_note', 'sign_record_signature')

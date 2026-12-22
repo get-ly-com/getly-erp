@@ -44,6 +44,7 @@ declare s docs.sign_signers; begin
   perform docs.sign_submit(s.token, (select jsonb_object_agg(id, s.name) from docs.sign_fields where signer_id = s.id), 'typed', '1.2.3.4', 'test');
 end $$;
 
+insert into sysadmin.tenant_plans (tenant_id, plan, reason) values (:A, 'paid', 'Test') on conflict (tenant_id) do update set plan = 'paid';
 select pg_temp.act(:owner);
 -- Settings
 select pg_temp.ok((docs.sign_settings_get(:A)->>'remind_days')::int = 3, 'settings start with sensible defaults');
@@ -58,6 +59,10 @@ select docs.sign_settings_save(:A, '{"wording":{"reminder_subject":"Nudge for {n
 select pg_temp.ok(docs.sign_words(:A, 'reminder_subject', '{"name":"{link}","link":"L"}') = 'Nudge for {link}', 'a name cannot smuggle in a placeholder');
 select pg_temp.ok(docs.sign_words(:A, 'reminder_body', '{"name":"Ann","title":"100%","link":"L"}') = E'Hi Ann, about 100%\n\nL', 'the link is added when the wording leaves it out');
 select pg_temp.ok(not (docs.sign_settings_get(:A)->'wording' ? 'junk'), 'unknown wording is dropped');
+update sysadmin.tenant_plans set plan = 'free' where tenant_id = :A;
+select pg_temp.ok(docs.sign_words(:A, 'reminder_subject', '{"name":"Ann","title":"Deal","company":"Co"}') not like 'Nudge%' and docs.sign_mail_limit(:A) = 20, 'a free company sends few emails, in the standard wording');
+update sysadmin.tenant_plans set plan = 'paid' where tenant_id = :A;
+select pg_temp.ok(docs.sign_mail_limit(:A) = 500, 'a paying company sends more');
 -- A quote, start to finish
 insert into t select 'print', docs.sign_record_get(:A, 'quote', '00000000-0000-0000-0000-0000000000e1')->>'print';
 select pg_temp.ok(jsonb_array_length(docs.sign_sources(:A, 'quote', '')) = 1, 'only sent quotes can be chosen');
@@ -134,6 +139,32 @@ insert into t select 'r4', docs.sign_start(:A, pg_temp.req('{"signers":[{"name":
 select pg_temp.ok(docs.sign_more(:A, (select v::uuid from t where k = 'r4'))->'verify' = '[1]', 'the emailed code is remembered for that signer');
 select docs.sign_send(:A, (select v::uuid from t where k = 'r4'));
 select pg_temp.fails($$select pg_temp.sign((select v::uuid from t where k='r4'), 1)$$, 'emailed code', 'signing without the code is refused');
+select pg_temp.fails($$select docs.sign_record_signature('00000000-0000-0000-0000-00000000000a', (select v::uuid from t where k='r4'), (select id from docs.sign_signers where request_id=(select v::uuid from t where k='r4') and position=1), 'said yes on the phone', null)$$, 'emailed code', 'staff cannot sign for someone who must confirm a code');
+update docs.sign_signers set status = 'signed' where request_id = (select v::uuid from t where k = 'r4') and position = 1;
+create temp view r4 as select token from docs.sign_signers where request_id = (select v::uuid from t where k = 'r4') and position = 1;
+select pg_temp.ok((docs.sign_verify_state((select token from r4), null)->>'gate')::boolean and (docs.sign_verify_state((select token from r4), null)->>'signed')::boolean, 'the code still guards the link after signing');
+update docs.sign_requests set status = 'completed' where id = (select v::uuid from t where k = 'r4');
+insert into docs.sign_verifications (signer_id, tenant_id, request_id, method, destination, code_hash, code_salt, code_expires_at)
+  select id, tenant_id, request_id, 'email', 'a', docs.sign_sha(repeat('5', 32) || ':123456'), repeat('5', 32), now() + interval '5 minutes' from docs.sign_signers where request_id = (select v::uuid from t where k = 'r4') and position = 1;
+insert into t select 'proof', docs.sign_verify_check((select token from r4), '123456', null, null)->>'proof';
+select pg_temp.ok((docs.sign_verify_state((select token from r4), null)->>'gate')::boolean and not (docs.sign_verify_state((select token from r4), (select v from t where k = 'proof'))->>'gate')::boolean, 'the signed copy opens with a code, and only with one');
+select pg_temp.ok(docs.sign_open((select token from docs.sign_signers where request_id = (select v::uuid from t where k = 'r3') and position = 1), null, null)->>'state' = 'expired', 'a link that ran out says so, and does not blame the company');
+-- A signature that staff recorded never accepts a quote
+select docs.sign_settings_save(:A, '{"allow_quote":true}');
+insert into t select 'r5', docs.sign_start(:A, pg_temp.req(jsonb_build_object('record_type', 'quote', 'record_id', '00000000-0000-0000-0000-0000000000e1', 'sequential', false, 'record_print', docs.sign_record_print(:A, 'quote', '00000000-0000-0000-0000-0000000000e1'))));
+select docs.sign_send(:A, (select v::uuid from t where k = 'r5'));
+select pg_temp.sign((select v::uuid from t where k = 'r5'), 1);
+select docs.sign_record_signature(:A, (select v::uuid from t where k = 'r5'), (select id from docs.sign_signers where request_id = (select v::uuid from t where k = 'r5') and position = 2), 'signed on paper', null);
+select pg_temp.ok((select status from docs.sign_requests where id = (select v::uuid from t where k = 'r5')) = 'completed' and (select status from crm.quotes where quote_number = 'Q-1') = 'sent'
+  and exists (select 1 from docs.sign_events where request_id = (select v::uuid from t where k = 'r5') and event = 'record_failed'), 'a recorded signature leaves the quote for a person to accept');
+-- A new page set for a priced record is private too
+set local session_replication_role = replica;
+insert into docs.documents (id, tenant_id, workspace_id, name, mime_type, size_bytes, storage_path, sha256, source, created_by) values
+  ('00000000-0000-0000-0000-0000000000d2', :A, '00000000-0000-0000-0000-0000000000c1', 'Deal 2.pdf', 'application/pdf', 10, '00000000-0000-0000-0000-00000000000a/y.pdf', repeat('c', 64), 'upload', :owner);
+set local session_replication_role = origin;
+insert into t select 'r6', docs.sign_start(:A, pg_temp.req(jsonb_build_object('record_type', 'quote', 'record_id', '00000000-0000-0000-0000-0000000000e1', 'record_print', docs.sign_record_print(:A, 'quote', '00000000-0000-0000-0000-0000000000e1'))));
+select docs.sign_save(:A, (select v::uuid from t where k = 'r6'), pg_temp.req('{"document_id":"00000000-0000-0000-0000-0000000000d2"}'));
+select pg_temp.ok((select roles = '{admin,accountant}' from docs.documents where id = '00000000-0000-0000-0000-0000000000d2'), 'editing a draft does not show its prices to everyone');
 select pg_temp.act('00000000-0000-0000-0000-0000000000b1');
 select pg_temp.fails($$select docs.sign_final_file('00000000-0000-0000-0000-00000000000a', (select v::uuid from t where k='r1'))$$, 'Not found|not include|Only', 'another company cannot fetch the signed file');
 select pg_temp.fails($$select docs.sign_more('00000000-0000-0000-0000-00000000000b', (select v::uuid from t where k='r1'))$$, 'not found', 'nor by naming its own company');

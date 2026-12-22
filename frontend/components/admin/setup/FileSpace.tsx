@@ -55,12 +55,12 @@ export default function FileSpace() {
       {plan && (
         <PlatformAskModal title={`File space on the ${plan.plan} plan`} line="Files already stored stay, even when the new limit is lower. New uploads stop until there is room." confirm="Save"
           fields={[{ key: 'gb', label: 'Size in GB', type: 'number', min: 0, initial: String(plan.gb), required: true }]} validate={checkSize}
-          onSubmit={(v) => { const { plan: name } = plan; setPlan(null); act(() => companiesApi.savePlanSpace(name, Number(v.gb)), 'Plan changed'); }} onClose={() => setPlan(null)} />
+          onSubmit={async (v) => { await companiesApi.savePlanSpace(plan.plan, Number(v.gb)); setPlan(null); toast.success('Plan changed'); await load(); }} onClose={() => setPlan(null)} />
       )}
       {company && (
         <PlatformAskModal title={`File space for ${company.name}`} confirm="Save"
           fields={[{ key: 'gb', label: 'Size in GB', type: 'number', min: 0, initial: company.gb, required: true }, { key: 'reason', label: 'Reason', initial: company.reason, required: true }]} validate={checkSize}
-          onSubmit={(v) => { const { id, name } = company; setCompany(null); setPicked(null); act(() => companiesApi.saveCompanySpace(id, Number(v.gb), v.reason), `Limit set for ${name}`); }} onClose={() => setCompany(null)} />
+          onSubmit={async (v) => { await companiesApi.saveCompanySpace(company.id, Number(v.gb), v.reason); setCompany(null); setPicked(null); toast.success(`Limit set for ${company.name}`); await load(); }} onClose={() => setCompany(null)} />
       )}
     </div>
   );

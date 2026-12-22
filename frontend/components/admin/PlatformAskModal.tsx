@@ -1,5 +1,7 @@
 import { FormEvent, useState } from 'react';
 import Modal from '@/components/Modal';
+import { errorText } from '@/components/admin/AdminKit';
+import useSubmit from '@/lib/useSubmit';
 
 // A small labelled form in a dialog, used instead of window.prompt on the platform admin screens:
 // the field has a visible label, problems show next to it, and Cancel never runs the action.
@@ -13,11 +15,14 @@ export default function PlatformAskModal({ title, line, fields, confirm, danger,
   danger?: boolean;
   // Return an error per field key, or nothing when the values are fine
   validate?: (values: Record<string, string>) => Record<string, string> | null;
-  onSubmit: (values: Record<string, string>) => void;
+  // The dialog stays open until this finishes; an error it throws is shown inside, so nothing typed is lost
+  onSubmit: (values: Record<string, string>) => unknown;
   onClose: () => void;
 }) {
   const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(fields.map((f) => [f.key, f.initial ?? ''])));
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [failed, setFailed] = useState('');
+  const { busy, run } = useSubmit();
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -28,7 +33,10 @@ export default function PlatformAskModal({ title, line, fields, confirm, danger,
       document.getElementById(`ask-${Object.keys(found)[0]}`)?.focus();
       return;
     }
-    onSubmit(values);
+    run(async () => {
+      setFailed('');
+      try { await onSubmit(values); } catch (err) { setFailed(errorText(err)); }
+    });
   };
 
   return (
@@ -46,9 +54,10 @@ export default function PlatformAskModal({ title, line, fields, confirm, danger,
             </label>
           ))}
         </div>
+        {failed && <p className="error" role="alert">{failed}</p>}
         <div className="form-actions">
           <button type="button" onClick={onClose}>Cancel</button>
-          <button className={danger ? 'danger' : 'primary'}>{confirm}</button>
+          <button className={danger ? 'danger' : 'primary'} disabled={busy}>{busy ? 'Saving' : confirm}</button>
         </div>
       </form>
     </Modal>

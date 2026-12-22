@@ -22,7 +22,8 @@ async function lookUp(name: string, schema: string, host: string): Promise<unkno
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
     method: 'POST',
     headers: { apikey: SUPABASE_KEY || '', Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Content-Profile': schema },
-    body: JSON.stringify({ p_host: host })
+    body: JSON.stringify({ p_host: host }),
+    signal: AbortSignal.timeout(3000)
   });
   return res.ok ? res.json() : null;
 }

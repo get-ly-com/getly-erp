@@ -43,7 +43,7 @@ begin
   select coalesce(jsonb_object_agg(kind, usd), '{}'::jsonb) into v_rates from platform.unit_costs;
   -- Common costs come from the latest month someone entered
   select max(month) into v_month from platform.cost_months where line = 'hosting';
-  select sum(amount_usd) filter (where line in ('hosting', 'support')), coalesce(sum(amount_usd) filter (where line = 'payment_fees'), 0)
+  select sum(amount_usd) filter (where line in ('hosting', 'support')), sum(amount_usd) filter (where line = 'payment_fees')
     into v_shared, v_fees from platform.cost_months where month = v_month;
 
   return (with c as (
@@ -80,7 +80,7 @@ begin
         case when b.bytes = 0 then 0 else b.bytes / 1073741824.0 * (v_rates->>'storage_gb')::numeric end as storage_cost,
         -- Shared by how much each company used the app; card fees by what each one pays
         v_shared * coalesce(b.actions / nullif((select sum(actions) from used), 0), 0)
-          + v_fees * coalesce(b.revenue / nullif((select sum(usd) from pay), 0), 0) as shared_cost
+          + case when b.revenue = 0 then 0 else v_fees * b.revenue / (select sum(revenue) from base) end as shared_cost
       from base b
     )
     select jsonb_build_object('days', 30, 'environment', p_env, 'rates', v_rates, 'shared_month', to_char(v_month, 'YYYY-MM'),
@@ -204,9 +204,12 @@ create function core.setup_counts(p_tenant uuid) returns jsonb language sql stab
     'price_book', (select count(*) from field.pb_services where tenant_id = p_tenant));
 $$;
 
--- One customer's prices and wording must never reach another: the source is a test company, or belongs to the same customer
+-- One customer's prices and wording must never reach another. The source belongs to the same customer, or is one of our own test
+-- companies: nobody outside ErpJoy is a member, and it is not a practice copy of a customer.
 create function core.setup_source_ok(p_source uuid, p_target uuid) returns boolean language sql stable security definer set search_path to '' as $$
-  select platform.env_of(p_source) = 'test'
+  select (platform.env_of(p_source) = 'test'
+      and not exists (select 1 from public.tenant_members m where m.tenant_id = p_source and not exists (select 1 from sysadmin.admins a where a.user_id = m.user_id))
+      and not exists (select 1 from sandbox.test_companies c where c.test_tenant_id = p_source))
     or exists (select 1 from platform.account_tenants a join platform.account_tenants b on b.account_id = a.account_id where a.tenant_id = p_source and b.tenant_id = p_target);
 $$;
 
@@ -314,7 +317,7 @@ declare r sysadmin.setup_copies; n jsonb;
 begin
   select * into r from sysadmin.setup_copies where id = p_id and status = 'waiting' for update;
   if not found then raise exception 'That copy has already been decided'; end if;
-  if not core.setup_source_ok(r.source_id, r.target_id) then raise exception 'The company to copy from is no longer a test company or part of the same customer'; end if;
+  if not core.setup_source_ok(r.source_id, r.target_id) then raise exception 'The company to copy from is no longer one of ErpJoy''s own test companies or part of the same customer'; end if;
   n := core.setup_copy_books(r.source_id, r.target_id, r.parts) || core.setup_copy_sales(r.source_id, r.target_id, r.parts, p_actor);
   if 'roles' = any (r.parts) then n := n || core.setup_copy_roles(r.source_id, r.target_id, p_actor); end if;
   update sysadmin.setup_copies set status = 'done', copied = n, decided_by = p_actor, decided_at = now() where id = p_id;
@@ -337,7 +340,7 @@ begin
   if (select count(*) from public.tenants where id in (p_source, p_target)) <> 2 then raise exception 'Choose two different companies'; end if;
   select array_agg(distinct x) into v_parts from unnest(p_parts) x where x = any (core.setup_parts());
   if v_parts is null then raise exception 'Choose at least one thing to copy'; end if;
-  if not core.setup_source_ok(p_source, p_target) then raise exception 'You can copy from a test company, or between companies of the same customer. One customer''s setup is never given to another.'; end if;
+  if not core.setup_source_ok(p_source, p_target) then raise exception 'You can copy from one of ErpJoy''s own test companies, or between companies of the same customer. One customer''s setup is never given to another.'; end if;
   if exists (select 1 from sysadmin.setup_copies where target_id = p_target and status = 'waiting') then raise exception 'A copy is already waiting for this company''s answer'; end if;
   v_live := platform.env_of(p_target) = 'live';
   insert into sysadmin.setup_copies (source_id, target_id, parts, note, created_by) values (p_source, p_target, v_parts, left(btrim(coalesce(p_note, '')), 500), me) returning id into v_id;
@@ -369,7 +372,7 @@ end $$;
 -- The company's side: its owner sees the offer and decides
 create function core.setup_offers(p_tenant uuid) returns jsonb language plpgsql stable security definer set search_path to '' as $$
 begin
-  if not exists (select 1 from public.tenant_members where tenant_id = p_tenant and user_id = auth.uid() and role = 'owner') then return '[]'::jsonb; end if;
+  if not exists (select 1 from public.tenant_members where tenant_id = p_tenant and user_id = auth.uid() and role = 'owner') or not access.signin_ok(p_tenant) then return '[]'::jsonb; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'note', c.note, 'created_at', c.created_at,
       'parts', (select jsonb_object_agg(k, core.setup_counts(c.source_id)->k) from unnest(c.parts) k)))
     from sysadmin.setup_copies c where c.target_id = p_tenant and c.status = 'waiting'), '[]'::jsonb);
@@ -378,7 +381,7 @@ end $$;
 create function core.setup_offer_decide(p_tenant uuid, p_id uuid, p_accept boolean) returns jsonb language plpgsql security definer set search_path to '' as $$
 declare n jsonb;
 begin
-  if not exists (select 1 from public.tenant_members where tenant_id = p_tenant and user_id = auth.uid() and role = 'owner') then raise exception 'Only an owner can decide this'; end if;
+  if not exists (select 1 from public.tenant_members where tenant_id = p_tenant and user_id = auth.uid() and role = 'owner') or not access.signin_ok(p_tenant) then raise exception 'Only an owner can decide this'; end if;
   if p_accept is null then raise exception 'Choose yes or no'; end if;
   perform 1 from sysadmin.setup_copies where id = p_id and target_id = p_tenant and status = 'waiting' for update;
   if not found then raise exception 'That offer is no longer open'; end if;

@@ -16,14 +16,11 @@ export default function CostEntry() {
 
   const save = async (v: Record<string, string>) => {
     if (!editing) return;
-    const target = editing;
+    const amount = v.amount.trim() === '' ? null : Number(v.amount);
+    await moneyApi.saveCost(`${editing.month}-01`, editing.line, amount, v.note);
     setEditing(null);
-    try {
-      const amount = v.amount.trim() === '' ? null : Number(v.amount);
-      await moneyApi.saveCost(`${target.month}-01`, target.line, amount, v.note);
-      toast.success(amount == null ? 'Line cleared' : 'Cost saved');
-      await load();
-    } catch (err: any) { toast.error(err.message); }
+    toast.success(amount == null ? 'Line cleared' : 'Cost saved');
+    await load();
   };
 
   if (error) return <ErrorNotice message={error} onRetry={load} />;

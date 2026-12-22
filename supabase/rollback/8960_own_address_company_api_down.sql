@@ -6,6 +6,8 @@ drop function if exists core.shop_domain_not_app(), core.app_domain_save(uuid, t
 drop table if exists core.app_domains;
 drop function if exists public.companies_api(text, text, uuid, jsonb), platform.api_company_create(platform.api_clients, jsonb), platform.api_company_update(platform.api_clients, uuid, jsonb),
   platform.api_company_json(uuid), platform.api_owner_invite(uuid, text, uuid), public.platform_api_clients(), public.platform_api_client_create(text, text[], text, integer), public.platform_api_client_revoke(uuid), platform.api_key_hash(text);
+drop trigger if exists api_status_changed on public.tenants;
+drop function if exists platform.api_status_changed(), public.own_address_ok(text);
 drop table if exists platform.api_calls, platform.api_companies, platform.api_clients;
 do $patch$
 declare v_def text := pg_get_functiondef('public.accept_invite(uuid)'::regprocedure); v_new text;

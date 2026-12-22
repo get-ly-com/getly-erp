@@ -41,6 +41,7 @@ insert into marketing.sms_messages (tenant_id, segments, sent_at) values (:L, 3,
 insert into storage.objects (bucket_id, name, metadata) values ('docs-files', '00000000-0000-0000-0000-00000000000a/f', '{"size":2147483648}'), ('docs-files', 'notacompany/f', '{"size":1}');
 insert into platform.usage_daily (tenant_id, feature_key, day, actions) values (:L, 'x', current_date, 30), (:M, 'x', current_date, 10);
 select pg_temp.ok((pg_temp.co('Live A')->>'revenue')::numeric = 110, 'income is the active contract in dollars plus AI charged in 30 days');
+select pg_temp.ok(pg_temp.co('Live A')->'shared_cost' = 'null', 'fees nobody entered are unknown, not free');
 select pg_temp.ok(pg_temp.co('Live A')->'profit' = 'null' and pg_temp.co('Live A')->'messages_cost' = 'null', 'a cost nobody entered leaves the profit unknown');
 select pg_temp.ok((pg_temp.co('Live A')->>'texts')::int = 4 and (pg_temp.co('Live A')->>'emails')::int = 1, 'only messages really sent are counted, long texts by their parts');
 select public.platform_unit_cost_save('email', 0.001), public.platform_unit_cost_save('sms', 0.05), public.platform_unit_cost_save('storage_gb', 0.02);
@@ -48,6 +49,8 @@ insert into platform.cost_months values (date_trunc('month', current_date)::date
 select pg_temp.ok((pg_temp.co('Live A')->>'shared_cost')::numeric between 30 and 32.5, 'common costs are shared by use of the app');
 select pg_temp.ok((pg_temp.co('Live A')->>'profit')::numeric = round(110 - 4 - 0.201 - 0.04 - (pg_temp.co('Live A')->>'shared_cost')::numeric, 2), 'profit is income less every cost');
 select pg_temp.ok((pg_temp.co('Live B')->>'profit')::numeric = -10, 'a free company shows what it costs us');
+insert into core.ai_usage (tenant_id, provider_cost_usd, charge_usd, created_at) values (:M, 0, 330, now());
+select pg_temp.ok((pg_temp.co('Live A')->>'shared_cost')::numeric = 30.5 and (pg_temp.co('Live B')->>'shared_cost')::numeric = 11.5, 'card fees are split by what each company pays, and add up to the real fee');
 select pg_temp.fails($$select public.platform_unit_cost_save('email', -1)$$, 'amount', 'a negative cost is refused');
 select pg_temp.ok((select count(*) from sysadmin.audit where action = 'unit_cost') = 3, 'changes to costs are recorded');
 
@@ -81,6 +84,10 @@ select pg_temp.ok((select i.quantity = 0 and i.barcode is null and c.tenant_id =
 select pg_temp.ok((select p.name from access.roles r join access.roles p on p.id = r.inherits_from where r.tenant_id = :T and r.name = 'Helper' and p.tenant_id = :T) = 'Lead', 'copied roles follow each other, not the source company');
 select pg_temp.ok(public.platform_setup_copy(:S, :T, '{accounts,items,roles,price_book}')->'copied' = '{"accounts":0,"items":0,"roles":0,"price_book":0}', 'copying twice adds nothing');
 select pg_temp.fails($$select public.platform_setup_copy('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000a', '{items}')$$, 'never given to another', 'one customer''s setup cannot go to another');
+insert into platform.company_env values (:M, 'test'); insert into public.tenant_members (tenant_id, user_id, role) values (:M, :owner, 'owner');
+select pg_temp.fails($$select public.platform_setup_copy('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000d', '{items}')$$, 'never given to another', 'marking a customer''s company as test does not open its setup');
+insert into sandbox.test_companies (test_tenant_id, source_tenant_id) values (:T, :L);
+select pg_temp.ok(not core.setup_source_ok(:T, :M) and core.setup_source_ok(:S, :M), 'nor does a practice copy of a customer');
 select pg_temp.fails($$select public.platform_setup_copy('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-00000000000c', '{items}')$$, 'two different', 'a company is not copied into itself');
 select pg_temp.ok(public.platform_setup_copy(:S, :L, '{accounts,items}', 'For your start')->>'status' = 'waiting', 'a live company is asked first');
 select pg_temp.ok(not exists (select 1 from inventory.items where tenant_id = :L) and (select count(*) from sysadmin.told where tenant_id = :L) = 1, 'nothing is added until its owner agrees, and they are told');

@@ -6,7 +6,7 @@ import { Banner, errorText } from '@/components/admin/AdminKit';
 import { FlagHealth, featuresApi, healthLine, stopProblems, stopRuleLine } from '@/lib/platformFeatures';
 
 // How a feature is doing right now, and when a gradual release switches itself off
-export default function FlagStopRule({ flagKey }: { flagKey: string }) {
+export default function FlagStopRule({ flagKey, off }: { flagKey: string; off: boolean }) {
   const [health, setHealth] = useState<FlagHealth | null>(null);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(false);
@@ -14,12 +14,10 @@ export default function FlagStopRule({ flagKey }: { flagKey: string }) {
   useEffect(() => { load(); }, [load]);
 
   const save = async (v: Record<string, string>) => {
+    await featuresApi.saveStop(flagKey, v.percent.trim() ? Number(v.percent) : null, Number(v.people));
     setEditing(false);
-    try {
-      await featuresApi.saveStop(flagKey, v.percent.trim() ? Number(v.percent) : null, Number(v.people));
-      toast.success('Automatic stop saved');
-      await load();
-    } catch (err) { toast.error(errorText(err)); }
+    toast.success('Automatic stop saved');
+    await load();
   };
 
   if (error) return <ErrorNotice message={error} onRetry={load} />;
@@ -29,8 +27,8 @@ export default function FlagStopRule({ flagKey }: { flagKey: string }) {
     <>
       <strong>Errors and automatic stop</strong>
       {last && (
-        <Banner tone="warn">
-          Switched off by itself on {new Date(last.at).toLocaleString()}: {last.failed} of {last.people} people had an error, in {last.companies} companies.{last.message ? ` The last one: ${last.message}` : ''}
+        <Banner tone={off ? 'warn' : 'note'}>
+          {off ? 'Switched off' : 'Last switched off'} by itself on {new Date(last.at).toLocaleString()}: {last.failed} of {last.people} people had an error, in {last.companies} companies.{last.message ? ` The last one: ${last.message}` : ''}
         </Banner>
       )}
       <span>{healthLine(health)} {stopRuleLine(health)} <button type="button" className="link" onClick={() => setEditing(true)}>Change</button></span>

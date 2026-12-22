@@ -41,18 +41,16 @@ export default function ContractHistory() {
   const submit = async (v: Record<string, string>) => {
     if (!contract || !asking) return;
     const kind = asking;
-    setAsking(null);
     const p: Record<string, unknown> = { id: contract.id, kind, reason: v.reason.trim() };
     if (kind === 'change') p.effective_on = v.effective_on;
     if (v.monthly.trim()) p.monthly = Number(v.monthly);
     if (v.list_monthly.trim()) p.list_monthly = Number(v.list_monthly);
     if (v.seats.trim()) p.seats = Number(v.seats);
-    try {
-      await moneyApi.changeTerms(p);
-      toast.success('Terms saved. Past months are recalculated within 15 minutes.');
-      await load();
-      loadHistory(contract.id);
-    } catch (err: any) { toast.error(err.message); }
+    await moneyApi.changeTerms(p);
+    setAsking(null);
+    toast.success('Terms saved. Past months are recalculated within 15 minutes.');
+    await load();
+    loadHistory(contract.id);
   };
 
   if (error) return <ErrorNotice message={error} onRetry={load} />;

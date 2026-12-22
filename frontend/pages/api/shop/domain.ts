@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { TARGET_A, TARGET_CNAME, addToVercel, dns, pointsHere } from '@/lib/domainConnect';
+import { LOOKUP_FAILED, TARGET_A, TARGET_CNAME, addToVercel, dns, pointsHere } from '@/lib/domainConnect';
 
 // Checks a shop's own domain and connects it to this app.
 //   POST /api/shop/domain   { tenant }   with the signed-in person's Supabase token as Bearer
@@ -34,6 +34,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const { connected, note: connectNote } = await addToVercel(domain);
   const [cname, a] = await Promise.all([dns(domain, 'CNAME'), dns(domain, 'A')]);
+  if (!cname || !a) return res.status(503).json({ error: LOOKUP_FAILED });
   const points = pointsHere(cname, a);
   const apex = domain.split('.').length === 2;
   const status = points && connected !== false ? (connected ? 'live' : 'pending') : points ? 'problem' : 'pending';

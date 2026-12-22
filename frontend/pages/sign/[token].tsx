@@ -20,11 +20,11 @@ async function esign<T = any>(body: Record<string, unknown>): Promise<T> {
 }
 
 // The signed copy comes through the same service, which refuses to hand it over if a single byte has changed
-async function downloadCopy(token: string, title: string) {
+async function downloadCopy(token: string, title: string, proof: string) {
   const res = await fetch(FN, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: String(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '') },
-    body: JSON.stringify({ action: 'download', token })
+    body: JSON.stringify({ action: 'download', token, proof })
   });
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'The signed copy could not be downloaded.');
   const url = URL.createObjectURL(await res.blob());
@@ -51,7 +51,7 @@ const proofKey = (token: string) => `sign-proof-${token.slice(0, 16)}`;
 type Field = { id: string; kind: string; page: number; label: string; required: boolean; value: string | null };
 type Info = {
   state: 'verify' | 'copy' | 'ready' | 'waiting' | 'signed' | 'expired' | 'cancelled' | 'declined';
-  title: string; message: string | null; company: string; expires_at: string | null; document_url: string | null; can_download?: boolean; destination?: string; code_active?: boolean;
+  title: string; message: string | null; company: string; expires_at: string | null; document_url: string | null; can_download?: boolean; destination?: string; code_active?: boolean; signed?: boolean;
   signer: { name: string; email: string; signed_at: string | null }; waiting_for: string | null;
   signers: { name: string; status: string; me: boolean }[]; fields: Field[];
 };
@@ -128,7 +128,7 @@ export default function SignPage() {
     try { sessionStorage.setItem(proofKey(token), out.proof); } catch { /* works for this visit anyway */ }
     await open(out.proof);
   });
-  const download = () => act(() => downloadCopy(token, info?.title || 'Document'));
+  const download = () => act(() => downloadCopy(token, info?.title || 'Document', proof));
 
   const set = (id: string, v: string | null) => setValues((cur) => { const next = { ...cur }; if (v) next[id] = v; else delete next[id]; return next; });
   const sigFields = (info?.fields || []).filter((f) => f.kind === 'signature' || f.kind === 'initials');
@@ -166,7 +166,7 @@ export default function SignPage() {
     return shell(
       <div className={`${p.panel} ${p.pad}`}>
         <h1>Confirm it is you</h1>
-        <p>{info.company} asks you to sign “{info.title}”. Before it opens, we send a 6-digit code to {info.destination}.</p>
+        <p>{info.signed ? `You signed “${info.title}” for ${info.company}.` : `${info.company} asks you to sign “${info.title}”.`} Before it opens, we send a 6-digit code to {info.destination}.</p>
         {sent && (
           <form onSubmit={(e) => { e.preventDefault(); checkCode(); }}>
             <label>Code from the email<input value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} inputMode="numeric" autoComplete="one-time-code" maxLength={6} style={{ width: '100%', fontSize: 22, letterSpacing: 4 }} /></label>
@@ -183,7 +183,7 @@ export default function SignPage() {
     expired: ['This signing link has run out', `Ask ${info.company} to send a new one.`],
     cancelled: ['This request was cancelled', `${info.company} cancelled it, so it can’t be signed.`],
     declined: ['This request was declined', 'Someone declined to sign, so it is closed.'],
-    waiting: ['It isn’t your turn yet', `${info.waiting_for || 'Someone else'} signs first. We will email you when it’s your turn.`]
+    waiting: ['It isn’t your turn yet', `${info.waiting_for || 'Someone else'} signs first. Open this link again when it’s your turn.`]
   };
   if (info.state !== 'ready') return shell(<div className={`${p.panel} ${p.pad}`}><h1>{closed[info.state][0]}</h1><p>{closed[info.state][1]}</p>{info.can_download && copyButton}</div>);
 

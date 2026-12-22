@@ -137,7 +137,7 @@ function FlagDetailPanel({ flag, onChanged }: { flag: Flag; onChanged: () => voi
       <ErrorNotice message={error} />
       <p className="muted" style={{ margin: 0 }}>{ROLLOUT_HELP[flag.rollout]} If the check cannot run, the feature is {flag.fallback ? 'on' : 'off'}.</p>
       {flag.rollout === 'off' && detail.overrides.some((o) => o.enabled) && <Banner tone="warn">This feature is off for everyone, so companies switched on below do not have it until you change who gets it.</Banner>}
-      <FlagStopRule flagKey={flag.key} />
+      <FlagStopRule flagKey={flag.key} off={flag.rollout === 'off'} />
       <strong>Companies switched one by one</strong>
       {detail.overrides.length === 0 ? <span className="muted">None. The general rule decides for every company.</span> : (
         <ul style={{ margin: 0, paddingLeft: 18 }}>

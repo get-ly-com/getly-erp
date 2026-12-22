@@ -28,9 +28,9 @@ const FILLER = /\b(all|every|each|the|a|an|of|our|my|live|test|testing|demo|on|i
 const PLACES = /\b(united arab emirates|uae|emirates|dubai|abu dhabi|sharjah|saudi arabia|saudi|ksa|riyadh|jeddah|qatar|doha|kuwait|bahrain|oman|muscat|egypt|cairo|jordan|pakistan|karachi|lahore|india|mumbai|delhi|united kingdom|uk|britain|great britain|england|london|ireland|united states|us|usa|america|canada|germany|france|spain|italy|nigeria|kenya|singapore|malaysia|australia|new zealand|south africa)\b/g;
 
 function actionIn(t: string, features: FeatureName[]): Partial<OpForm> | null {
-  const size = t.match(/(\d+(?:\.\d+)?)\s?gb\b/);
+  const size = t.match(/(?<![\d.])(\d+(?:\.\d+)?)\s?gb\b/);
   if (size) return { action: 'space_set', gb: size[1] };
-  const time = t.match(/(\d{1,2})[\s-]?(?:more |extra |additional )?(day|week)s?\b/);
+  const time = t.match(/(?<![\d.])(\d+)[\s-]?(?:more |extra |additional )?(day|week)s?\b/);
   if (time && /\btrials?\b/.test(t) && !/\b(shorten|cut|reduce|end|stop|cancel)\b/.test(t)) return { action: 'trial_extend', days: String(Number(time[1]) * (time[2] === 'week' ? 7 : 1)) };
   const turn = t.match(/\b(?:switch|turn)\b.*?\b(on|off)\b/) || t.match(/\b(enable|disable)\b/);
   const found = turn && [...features].sort((a, b) => b.title.length - a.title.length).find((f) => t.includes(f.key.toLowerCase()) || t.includes(f.title.toLowerCase()));
@@ -40,7 +40,7 @@ function actionIn(t: string, features: FeatureName[]): Partial<OpForm> | null {
 
 // Null when the words do not say what to do. Who it is for may still be missing; the form shows that.
 export function readInstruction(words: string, features: FeatureName[]): OpForm | null {
-  const text = words.replace(/\s+/g, ' ').trim();
+  const text = words.replace(/\s+/g, ' ').replace(/(?<=\d),(?=\d{3}(?!\d))/g, '').trim();
   const t = text.toLowerCase();
   const act = actionIn(t, features);
   if (!act) return null;

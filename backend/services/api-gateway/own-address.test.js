@@ -43,3 +43,16 @@ test('asks again after a minute, and keeps the last answer through an error', as
   s.answers['app.alpha.com'] = null;
   assert.equal(await s.check('https://app.alpha.com'), false);
 });
+
+test('a flood of made-up addresses causes at most 20 lookups at once', async () => {
+  let calls = 0; const waiting = [];
+  const check = originChecker([], { url: 'https://db.test', key: 'k', fetchFn: () => { calls += 1; return new Promise((done) => waiting.push(done)); } });
+  const answers = Array.from({ length: 200 }, (_, n) => check(`https://a${n}.made.up.com`));
+  assert.equal(calls, 20);
+  waiting.forEach((done) => done({ ok: true, json: async () => null }));
+  assert.ok((await Promise.all(answers)).every((ok) => ok === false));
+  const next = check('https://app.real.com');
+  assert.equal(calls, 21);
+  waiting.at(-1)({ ok: true, json: async () => ({ company: 'Real' }) });
+  assert.equal(await next, true);
+});

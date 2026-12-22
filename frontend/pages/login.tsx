@@ -54,6 +54,9 @@ export default function Login() {
   useEffect(() => {
     if (router.query.elsewhere === '1') setNotice('You were signed out here because you signed in on another device. Your company allows one sign-in at a time.');
   }, [router.query.elsewhere]);
+  useEffect(() => {
+    if (router.query.here === '1') setNotice('Sign in here. Your account also reaches other companies, so it can’t be used at one company’s own address.');
+  }, [router.query.here]);
   const [busy, setBusy] = useState(false);
   // On a company's own address (migration 8960), say whose ErpJoy this is
   const [company, setCompany] = useState('');

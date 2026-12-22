@@ -184,7 +184,7 @@ function UsersTab() {
       {suspending && (
         <PlatformAskModal danger title={`Suspend ${suspending.email}?`} line="They are signed out and cannot sign in."
           fields={[{ key: 'reason', label: 'Reason' }]} confirm="Suspend user"
-          onSubmit={(v) => { const { id } = suspending; setSuspending(null); act(() => platformApi.suspendUser(id, true, v.reason), 'User suspended'); }}
+          onSubmit={async (v) => { await platformApi.suspendUser(suspending.id, true, v.reason); setSuspending(null); toast.success('User suspended'); await load(); }}
           onClose={() => setSuspending(null)} />
       )}
 
@@ -260,9 +260,11 @@ function CompaniesTab() {
   const [asking, setAsking] = useState<any>(null);
   const [suspending, setSuspending] = useState<any>(null);
   const [asked, setAsked] = useState(0);   // reloads the request list after a new one
-  const sendRequest = (c: any, reason: string, minutes: number) => {
+  const sendRequest = async (c: any, reason: string, minutes: number) => {
+    await platformApi.supportRequest(c.id, reason, minutes);
     setAsking(null);
-    act(async () => { await platformApi.supportRequest(c.id, reason, minutes); setAsked((n) => n + 1); }, `Request sent to ${c.name}`);
+    setAsked((n) => n + 1);
+    toast.success(`Request sent to ${c.name}`);
   };
 
   return (
@@ -283,7 +285,7 @@ function CompaniesTab() {
       {suspending && (
         <PlatformAskModal danger title={`Suspend ${suspending.name}?`} line="Its API keys and automations stop."
           fields={[{ key: 'reason', label: 'Reason' }]} confirm="Suspend company"
-          onSubmit={(v) => { const { id } = suspending; setSuspending(null); act(() => platformApi.setCompanyActive(id, false, v.reason), 'Company suspended'); }}
+          onSubmit={async (v) => { await platformApi.setCompanyActive(suspending.id, false, v.reason); setSuspending(null); toast.success('Company suspended'); await load(); }}
           onClose={() => setSuspending(null)} />
       )}
       <div className={a.row}><label>Search by company name<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} /></label></div>

@@ -42,7 +42,7 @@ language sql stable security definer set search_path to '' as $$
         union all select 'trial', ends_at from sysadmin.tenant_trials where tenant_id = p_tenant and ends_at > now()
         union all select 'company', next_step_at from platform.company_lifecycle where tenant_id = p_tenant and state = 'trial' and next_step_at > now()) x), '{}'::jsonb)
     when 'space_set' then coalesce((select jsonb_build_object('gb', gb, 'reason', reason) from sysadmin.storage_limits where tenant_id = p_tenant), '{"gb": null, "reason": null}'::jsonb)
-    when 'feature_set' then jsonb_build_object('on', (select enabled from platform.feature_flag_overrides where tenant_id = p_tenant and flag_key = p_params->>'key'))
+    when 'feature_set' then coalesce((select jsonb_build_object('on', enabled, 'reason', reason) from platform.feature_flag_overrides where tenant_id = p_tenant and flag_key = p_params->>'key'), '{"on": null, "reason": null}'::jsonb)
   end;
 $$;
 
@@ -50,7 +50,7 @@ create function platform.op_next(p_state jsonb, p_action text, p_params jsonb) r
   select case p_action
     when 'trial_extend' then (select jsonb_object_agg(key, platform.utc(value::timestamptz + make_interval(days => (p_params->>'days')::int))) from jsonb_each_text(p_state))
     when 'space_set' then jsonb_build_object('gb', (p_params->>'gb')::numeric, 'reason', 'Set by an admin instruction')
-    when 'feature_set' then jsonb_build_object('on', (p_params->>'on')::boolean)
+    when 'feature_set' then jsonb_build_object('on', (p_params->>'on')::boolean, 'reason', 'Set by an admin instruction')
   end;
 $$;
 
@@ -71,7 +71,7 @@ begin
   elsif p_action = 'feature_set' then
     if p_state->>'on' is null then delete from platform.feature_flag_overrides where tenant_id = p_tenant and flag_key = p_params->>'key';
     else
-      insert into platform.feature_flag_overrides (flag_key, tenant_id, enabled, reason, set_by) values (p_params->>'key', p_tenant, (p_state->>'on')::boolean, 'Set by an admin instruction', auth.uid())
+      insert into platform.feature_flag_overrides (flag_key, tenant_id, enabled, reason, set_by) values (p_params->>'key', p_tenant, (p_state->>'on')::boolean, p_state->>'reason', auth.uid())
       on conflict (flag_key, tenant_id) do update set enabled = excluded.enabled, reason = excluded.reason, set_by = excluded.set_by, set_at = now();
     end if;
   end if;
@@ -217,11 +217,15 @@ alter table platform.feature_signals enable row level security;
 alter table platform.feature_stops enable row level security;
 revoke all on platform.feature_signals, platform.feature_stops from public, anon, authenticated;
 
+create function platform.feature_trusted(p_tenant uuid) returns boolean language sql stable security definer set search_path to '' as $$
+  select exists (select 1 from public.tenants t where t.id = p_tenant and (t.created_at < now() - interval '14 days' or sysadmin.tenant_plan(t.id) <> 'free'));
+$$;
+
 create function platform.feature_count(p_key text) returns table (people integer, failed integer, companies integer, message text)
 language sql stable security definer set search_path to '' as $$
   select count(distinct user_id)::int, (count(distinct user_id) filter (where s.failed))::int, (count(distinct tenant_id) filter (where s.failed))::int,
     (array_agg(s.message order by s.hour desc) filter (where s.failed and s.message is not null))[1]
-  from platform.feature_signals s where s.flag_key = p_key and s.hour > now() - interval '24 hours';
+  from platform.feature_signals s where s.flag_key = p_key and s.hour > now() - interval '24 hours' and platform.feature_trusted(s.tenant_id);
 $$;
 
 -- Counting starts again whenever the release is changed
@@ -232,14 +236,15 @@ begin
 end $$;
 create trigger feature_signals_reset after update on platform.feature_flags for each row execute function platform.feature_signals_reset();
 
--- Only errors from two or more companies can stop a release, so one company alone cannot switch a feature off for the rest
+-- Reports come from people's browsers, so a stop needs errors from three or more companies that pay or have been here 14 days.
+-- A handful of new free sign-ups cannot switch a feature off for everyone.
 create function platform.feature_stop_check(p_key text) returns boolean language plpgsql security definer set search_path to '' as $$
 declare f platform.feature_flags; n record;
 begin
   select * into f from platform.feature_flags where key = p_key for update;
   if f.key is null or f.rollout not in ('cohort', 'percent') or f.stop_percent is null then return false; end if;
   select * into n from platform.feature_count(p_key);
-  if n.people < f.stop_people or n.companies < 2 or n.failed * 100 < f.stop_percent * n.people then return false; end if;
+  if n.people < f.stop_people or n.companies < 3 or n.failed * 100 < f.stop_percent * n.people then return false; end if;
   insert into platform.feature_stops (flag_key, rollout, percent, people, failed, companies, message) values (p_key, f.rollout, f.percent, n.people, n.failed, n.companies, n.message);
   update platform.feature_flags set rollout = 'off', percent = 0, updated_at = now(), updated_by = null where key = p_key;
   insert into crm.notifications (tenant_id, user_id, title, body, link, dedupe_key, category)
@@ -252,7 +257,7 @@ end $$;
 -- Called by the app when someone opens a released feature, and when it breaks for them
 create function public.feature_report(p_tenant uuid, p_key text, p_failed boolean, p_message text default null) returns void language plpgsql security definer set search_path to '' as $$
 begin
-  if not exists (select 1 from public.tenant_members where tenant_id = p_tenant and user_id = auth.uid()) or not platform.feature_enabled(p_tenant, p_key) then return; end if;
+  if not exists (select 1 from public.tenant_members where tenant_id = p_tenant and user_id = auth.uid()) or not access.signin_ok(p_tenant) or not platform.feature_enabled(p_tenant, p_key) then return; end if;
   insert into platform.feature_signals as s (flag_key, tenant_id, user_id, hour, failed, message)
     values (p_key, p_tenant, auth.uid(), date_trunc('hour', now()), coalesce(p_failed, false), case when p_failed then left(p_message, 200) end)
   on conflict (flag_key, tenant_id, user_id, hour) do update set failed = true, message = excluded.message where excluded.failed and not s.failed;
@@ -286,7 +291,7 @@ declare f record;
 begin
   for f in select p.oid::regprocedure as sig, n.nspname as s from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where (n.nspname = 'public' and p.proname in ('platform_op_preview', 'platform_op_approve', 'platform_op_undo', 'platform_op_drop', 'platform_ops', 'feature_report', 'platform_flag_health', 'platform_flag_stop_save'))
-      or (n.nspname = 'platform' and p.proname in ('utc', 'op_state', 'op_next', 'op_write', 'op_check', 'op_companies', 'op_json', 'feature_count', 'feature_signals_reset', 'feature_stop_check')) loop
+      or (n.nspname = 'platform' and p.proname in ('utc', 'op_state', 'op_next', 'op_write', 'op_check', 'op_companies', 'op_json', 'feature_count', 'feature_trusted', 'feature_signals_reset', 'feature_stop_check')) loop
     execute format('revoke all on function %s from public, anon, authenticated', f.sig);
     if f.s = 'public' then execute format('grant execute on function %s to authenticated', f.sig); end if;
   end loop;

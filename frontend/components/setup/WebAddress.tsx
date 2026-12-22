@@ -59,8 +59,8 @@ export default function WebAddress() {
               </tr>
             ))}</tbody>
           </table></div>
-          <div><button type="button" className="primary" disabled={busy} onClick={() => act(appDomainApi.check)}>{busy ? 'Checking' : 'Check the records'}</button> {data.checked_at && <span className="muted small">Last checked {new Date(data.checked_at).toLocaleString()}</span>}</div>
-          <p className="muted small" style={{ margin: 0 }}>Keep the TXT record. Links in emails about passwords and new accounts still open app.erpjoy.com.</p>
+          <div><button type="button" className="primary" disabled={busy || value.trim() !== data.domain} onClick={() => act(appDomainApi.check)}>{busy ? 'Checking' : 'Check the records'}</button> {data.checked_at && <span className="muted small">Last checked {new Date(data.checked_at).toLocaleString()}</span>}</div>
+          <p className="muted small" style={{ margin: 0 }}>Keep the TXT record. Anyone who also works in another company signs in at app.erpjoy.com. Links in emails about passwords and new accounts still open app.erpjoy.com.</p>
         </>
       )}
     </div>

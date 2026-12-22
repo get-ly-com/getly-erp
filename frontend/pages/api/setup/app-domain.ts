@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import type { AppDomain } from '@/lib/appDomain';
-import { TARGET_CNAME, addToVercel, dns, opensErpJoy, pointsHere } from '@/lib/domainConnect';
+import { LOOKUP_FAILED, TARGET_CNAME, addToVercel, dns, opensErpJoy, pointsHere } from '@/lib/domainConnect';
 import { verdict } from '@/lib/domainVerdict';
 import { RouteError, limitShared, noGuests, sendError, signedIn } from '@/lib/serverDb';
 import { anyServiceKey } from '@/lib/serverKeys';
@@ -14,13 +14,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     const { token, tenant, db } = signedIn(req);
     noGuests(token);
-    await limitShared(`app-domain:${tenant}`, 10, 60);
     const { data, error } = await db.schema('core').rpc('app_domain', { p_tenant: tenant });
     if (error) throw new RouteError(error.message, 403);
+    await limitShared(`app-domain:${tenant}`, 10, 60);   // after the database has confirmed who is asking
     const saved = data as AppDomain;
     if (!saved.domain || !saved.proof_name || !saved.proof) throw new RouteError('Save an address first');
 
     const [cname, a, texts] = await Promise.all([dns(saved.domain, 'CNAME'), dns(saved.domain, 'A'), dns(saved.proof_name, 'TXT')]);
+    if (!cname || !a || !texts) throw new RouteError(LOOKUP_FAILED, 503);
     const points = pointsHere(cname, a);
     const vercel = points && texts.includes(saved.proof) ? await addToVercel(saved.domain) : { connected: null, note: '' };
     const connected = vercel.connected ?? (points && await opensErpJoy(saved.domain) ? true : null);

@@ -115,6 +115,7 @@ async function finalize(requestId: string) {
   line(`${latin1(audit.company)} · electronic signatures by ErpJoy`, { color: [0.4, 0.42, 0.46], gap: 8 });
   line(`Document: ${latin1(audit.title)}${audit.document_name ? ` (${latin1(audit.document_name)})` : ''}`, { font: bold });
   line(`Request ID: ${audit.id}`);
+  line(`The document was supplied by ${latin1(audit.company)}. ErpJoy does not check what it says.`);
   line(`Original file SHA-256: ${originalSha}`);
   line(`Created ${when(audit.created_at)} · sent ${when(audit.sent_at)} · completed ${when(audit.completed_at)}`, { gap: 6 });
   line('This page records who signed, when, from where and how. The SHA-256 of this signed file is recorded in ErpJoy when it is saved, so any later change to the file can be detected.', { color: [0.4, 0.42, 0.46], gap: 6 });
@@ -155,12 +156,12 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json(req, { error: 'Send JSON' }, 400); }
   const token = String(body?.token || '');
   try {
-    if (['open', 'submit', 'decline'].includes(body.action)) {
-      // A signer who must pass an emailed code sees and does nothing until they have
+    if (['open', 'submit', 'decline', 'download'].includes(body.action)) {
+      // A signer who must pass an emailed code sees and does nothing until they have, also after signing
       const check = await rpc<any>('sign_verify_state', { p_token: token, p_proof: String(body.proof || '') });
       if (check?.gate) {
         if (body.action !== 'open') return json(req, { error: 'Confirm it is you with the emailed code first' }, 403);
-        return json(req, { state: 'verify', title: check.title, company: check.company, destination: check.destination, code_active: check.code_active, signer: { name: check.signer_name } });
+        return json(req, { state: 'verify', title: check.title, company: check.company, destination: check.destination, code_active: check.code_active, signed: !!check.signed, signer: { name: check.signer_name } });
       }
     }
     if (body.action === 'code') return json(req, await rpc('sign_verify_send', { p_token: token, p_ip: clientIp(req), p_agent: clientAgent(req) }));

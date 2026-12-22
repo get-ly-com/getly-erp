@@ -70,11 +70,13 @@ export default function Approvals({ env }: { env: Env }) {
     if (a.kind === 'lifecycle_draft') return act(() => approvalsApi.draftDecide(a.id, true), 'Draft approved');
   };
 
-  const submitReject = (a: Approval, note: string) => {
+  const submitReject = async (a: Approval, note: string) => {
+    if (a.kind === 'eng_change') await approvalsApi.engCancel(a.id);
+    else if (a.kind === 'agent_approval') await approvalsApi.agentDecide(a.id, false, note);
+    else if (a.kind === 'lifecycle_draft') await approvalsApi.draftDecide(a.id, false, note);
     setReject(null);
-    if (a.kind === 'eng_change') return act(() => approvalsApi.engCancel(a.id), 'Change cancelled');
-    if (a.kind === 'agent_approval') return act(() => approvalsApi.agentDecide(a.id, false, note), 'Rejected');
-    if (a.kind === 'lifecycle_draft') return act(() => approvalsApi.draftDecide(a.id, false, note), 'Draft rejected');
+    toast.success(a.kind === 'eng_change' ? 'Change cancelled' : a.kind === 'agent_approval' ? 'Rejected' : 'Draft rejected');
+    await load();
   };
 
   const mine = d?.items.filter((i) => i.waiting_on === 'admin') || [];

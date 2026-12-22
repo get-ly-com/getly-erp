@@ -26,13 +26,11 @@ export default function Contracts() {
   useEffect(() => { load(); }, [load]);
 
   const flipEnv = async (c: Contract, reason: string) => {
-    setEnvFor(null);
     const to = c.environment === 'live' ? 'test' : 'live';
-    try {
-      await revenueApi.setEnv(c.tenant_id, to, reason);
-      toast.success(`${c.company} is now ${to}`);
-      await load();
-    } catch (err: any) { toast.error(err.message); }
+    await revenueApi.setEnv(c.tenant_id, to, reason);
+    setEnvFor(null);
+    toast.success(`${c.company} is now ${to}`);
+    await load();
   };
 
   return (

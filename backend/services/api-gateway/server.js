@@ -25,6 +25,8 @@ app.set('trust proxy', 1);
 app.use(helmet());
 // Our own sites, and companies' own proven addresses (migration 8960)
 const originAllowed = originChecker(allowedOrigins, { url: process.env.SUPABASE_URL, key: process.env.SUPABASE_ANON_KEY });
+// Unknown origins are counted before they can cause a lookup; the limit below never sees browser pre-checks
+app.use(rateLimit({ windowMs: 60 * 1000, limit: 2400, legacyHeaders: false, skip: (req) => !req.headers.origin || allowedOrigins.includes(req.headers.origin) }));
 app.use(cors({ origin: (origin, done) => originAllowed(origin).then((ok) => done(null, ok), () => done(null, false)), allowedHeaders: ['Authorization', 'Content-Type', 'X-Company', 'Idempotency-Key'], exposedHeaders: ['Idempotent-Replayed'] }));
 // Secret links (incoming webhooks, calendar feeds, visitors' booking links) must never reach the logs
 const SECRET_PATHS = /^(\/api\/hooks\/in\/|\/api\/book\/feed\/|\/api\/book\/cancel\/|\/api\/pay\/)[^/?]+/;

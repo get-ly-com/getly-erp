@@ -81,6 +81,16 @@ create function public.app_by_domain(p_host text) returns jsonb language sql sta
     and platform.feature_enabled(d.tenant_id, 'app.own_domain');
 $$;
 
+-- May this person stay signed in at this address? A sign-in there is kept by a domain the company controls and reaches every
+-- company the person belongs to, so it is only for people whose companies all belong to that customer, and never for our admins.
+create function public.own_address_ok(p_host text) returns boolean language sql stable security definer set search_path to '' as $$
+  select auth.uid() is not null
+    and not exists (select 1 from sysadmin.admins where user_id = auth.uid())
+    and exists (select 1 from core.app_domains d where d.domain = lower(btrim(p_host)) and d.status = 'live'
+      and not exists (select 1 from public.tenant_members m where m.user_id = auth.uid() and m.tenant_id <> d.tenant_id
+        and not exists (select 1 from platform.account_tenants a join platform.account_tenants b on b.account_id = a.account_id where a.tenant_id = d.tenant_id and b.tenant_id = m.tenant_id)));
+$$;
+
 -- A shop cannot take an address that already opens a company's app
 create function core.shop_domain_not_app() returns trigger language plpgsql security definer set search_path to '' as $$
 begin
@@ -106,6 +116,7 @@ create table platform.api_companies (
   client_id uuid not null references platform.api_clients(id),
   external_id text check (length(external_id) between 1 and 100),
   owner_email text not null, created_at timestamptz not null default now(),
+  suspended_by_key boolean not null default false,
   unique (client_id, external_id)
 );
 create table platform.api_calls (
@@ -207,9 +218,18 @@ begin
     v_gb := (b->>'space_gb')::numeric;
     if v_gb < 0.1 or v_gb > 10000 then return jsonb_build_object('status', 400, 'error', 'space_gb must be from 0.1 to 10000'); end if;
   end if;
+  -- What ErpJoy decided, or the customer pays for, is not the partner's to change
+  if b ? 'plan' and exists (select 1 from sysadmin.tenant_plans where tenant_id = t and reason is distinct from 'Created by API' and reason is distinct from 'Set by API') then
+    return jsonb_build_object('status', 409, 'error', 'The plan was set by ErpJoy or by a payment, so this key cannot change it'); end if;
+  if b->>'status' = 'active' and exists (select 1 from public.tenants x join platform.api_companies a on a.tenant_id = x.id where x.id = t and x.is_active is false and not a.suspended_by_key) then
+    return jsonb_build_object('status', 409, 'error', 'ErpJoy suspended this company, so this key cannot reopen it'); end if;
+  if b ? 'space_gb' and exists (select 1 from sysadmin.storage_limits where tenant_id = t and reason is distinct from 'Set by API') then
+    return jsonb_build_object('status', 409, 'error', 'The file space was set by ErpJoy, so this key cannot change it'); end if;
   if b ? 'owner_email' then
     if v_email is null or length(v_email) > 254 or v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then return jsonb_build_object('status', 400, 'error', 'owner_email must be a valid email address'); end if;
-    if exists (select 1 from public.tenant_members where tenant_id = t and role = 'owner') then return jsonb_build_object('status', 409, 'error', 'The owner has already joined'); end if;
+    -- Once an owner has joined, a key can never name another one, even if that owner is later gone
+    if exists (select 1 from public.tenant_members where tenant_id = t and role = 'owner')
+        or exists (select 1 from public.tenant_invites where tenant_id = t and role = 'owner' and accepted_at is not null) then return jsonb_build_object('status', 409, 'error', 'The owner has already joined'); end if;
     update platform.api_companies set owner_email = v_email where tenant_id = t;
     perform platform.api_owner_invite(t, v_email, c.created_by);
   end if;
@@ -217,13 +237,24 @@ begin
     insert into sysadmin.tenant_plans (tenant_id, plan, reason) values (t, b->>'plan', 'Set by API')
       on conflict (tenant_id) do update set plan = excluded.plan, reason = excluded.reason, set_by = null, set_at = now();
   end if;
-  if b ? 'status' then update public.tenants set is_active = (b->>'status' = 'active') where id = t; end if;
+  if b ? 'status' then
+    update public.tenants set is_active = (b->>'status' = 'active') where id = t and is_active is distinct from (b->>'status' = 'active');
+    if found then update platform.api_companies set suspended_by_key = (b->>'status' = 'suspended') where tenant_id = t; end if;
+  end if;
   if b ? 'space_gb' then
     if v_gb is null then delete from sysadmin.storage_limits where tenant_id = t;
     else insert into sysadmin.storage_limits (tenant_id, gb, reason) values (t, v_gb, 'Set by API') on conflict (tenant_id) do update set gb = excluded.gb, reason = excluded.reason, set_by = null, set_at = now(); end if;
   end if;
   return jsonb_build_object('status', 200, 'tenant', t, 'body', platform.api_company_json(t));
 end $$;
+
+-- Any other change to a company's status takes the decision away from the key
+create function platform.api_status_changed() returns trigger language plpgsql security definer set search_path to '' as $$
+begin
+  update platform.api_companies set suspended_by_key = false where tenant_id = new.id and suspended_by_key;
+  return null;
+end $$;
+create trigger api_status_changed after update of is_active on public.tenants for each row when (new.is_active is distinct from old.is_active) execute function platform.api_status_changed();
 
 -- The one door. Answers {status, body} or {status, error}; it does not raise, so refused calls are counted and recorded too.
 create function public.companies_api(p_key text, p_action text, p_id uuid default null, p_body jsonb default '{}') returns jsonb language plpgsql security definer set search_path to '' as $$
@@ -288,6 +319,8 @@ insert into platform.feature_flags (key, title, description) values
   ('app.own_domain', 'Own web address', 'A company can open ErpJoy at its own address, like app.theirbrand.com.'),
   ('app.add_ons', 'Add-ons', 'A company can browse, install and publish packages and agents.')
   on conflict (key) do nothing;
+-- Switching this one off closes addresses people already use, so only a person does that, never the automatic stop
+update platform.feature_flags set stop_percent = null where key = 'app.own_domain';
 
 revoke execute on function public.platform_set_tenant_plan(uuid, text, text) from public, anon;
 grant execute on function public.platform_set_tenant_plan(uuid, text, text) to authenticated;
@@ -296,9 +329,9 @@ do $grants$
 declare f record;
 begin
   for f in select p.oid::regprocedure as sig, n.nspname as s, p.proname as name from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where (n.nspname = 'public' and p.proname in ('srv_app_domain_checked', 'app_by_domain', 'platform_api_clients', 'platform_api_client_create', 'platform_api_client_revoke', 'companies_api'))
+    where (n.nspname = 'public' and p.proname in ('srv_app_domain_checked', 'app_by_domain', 'platform_api_clients', 'platform_api_client_create', 'platform_api_client_revoke', 'companies_api', 'own_address_ok'))
       or (n.nspname = 'core' and p.proname in ('app_domain', 'app_domain_save', 'shop_domain_not_app'))
-      or (n.nspname = 'platform' and p.proname in ('api_key_hash', 'api_company_json', 'api_owner_invite', 'api_company_create', 'api_company_update')) loop
+      or (n.nspname = 'platform' and p.proname in ('api_key_hash', 'api_company_json', 'api_owner_invite', 'api_company_create', 'api_company_update', 'api_status_changed')) loop
     execute format('revoke all on function %s from public, anon, authenticated', f.sig);
     if f.name in ('app_by_domain', 'companies_api') then execute format('grant execute on function %s to anon, authenticated', f.sig);
     elsif f.s = 'public' or f.name in ('app_domain', 'app_domain_save') then execute format('grant execute on function %s to authenticated', f.sig); end if;

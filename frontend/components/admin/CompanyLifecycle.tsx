@@ -110,7 +110,7 @@ export default function CompanyLifecycle() {
       <div className="card stack">
         <h2>Getting a company's data out</h2>
         <p className="muted small" style={{ margin: 0 }}>You cannot export a company's data from here. Only that company's own owner or admins may export it, and they can still do so while the company is read-only or in the export window.</p>
-        <Banner tone="warn">The company's own full export screen is not in this version of the app yet. Help the company get its data out before you close it.</Banner>
+        <p className="small" style={{ margin: 0 }}>They do it under Setup, Download all data. Ask them to before you close the company.</p>
       </div>
 
       <div className="card stack">

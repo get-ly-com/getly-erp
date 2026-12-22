@@ -6,17 +6,22 @@ const VERCEL_TEAM = process.env.VERCEL_TEAM_ID || 'team_fiKzv2EvZbTQAyE9y8Ay6oI6
 export const TARGET_CNAME = 'cname.vercel-dns.com';
 export const TARGET_A = '76.76.21.21';
 
-export async function dns(name: string, type: 'CNAME' | 'A' | 'TXT'): Promise<string[]> {
+// Null: the lookup itself failed, which is not the same as "there is no such record"
+export async function dns(name: string, type: 'CNAME' | 'A' | 'TXT'): Promise<string[] | null> {
   try {
     const res = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`, { headers: { accept: 'application/dns-json' }, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
     const body: any = await res.json();
+    if (body.Status !== 0 && body.Status !== 3) return null;   // 0 is an answer, 3 is "no such name"
     const all = (body.Answer || []).map((a: any) => String(a.data || ''));
     // A long text record comes in quoted pieces that belong together
     return type === 'TXT' ? all.map((v: string) => v.replace(/^"|"$/g, '').replace(/"\s*"/g, '')) : all.map((v: string) => v.replace(/\.$/, '').toLowerCase());
   } catch {
-    return [];
+    return null;
   }
 }
+
+export const LOOKUP_FAILED = 'The records could not be looked up just now. Nothing was changed. Try again in a few minutes.';
 
 export const pointsHere = (cname: string[], a: string[]) => cname.some((c) => c === TARGET_CNAME || c.endsWith('.vercel-dns.com')) || a.includes(TARGET_A);
 

@@ -2,6 +2,26 @@
 -- because rows may already use them. People who get a copy, reminder settings and page text are removed.
 -- The esign Edge Function and the app must go back to their earlier versions first.
 begin;
+create function docs.sign_swap(p_name text, p_old text, p_new text) returns void language plpgsql set search_path to '' as $$
+declare v_def text := pg_get_functiondef((select oid from pg_proc where pronamespace = 'docs'::regnamespace and proname = p_name));
+begin
+  if position(p_old in v_def) = 0 then raise exception 'docs.% is not the text this undo expects; look at it before going on', p_name; end if;
+  execute replace(v_def, p_old, p_new);
+end $$;
+select docs.sign_swap('sign_verify_state', $q$docs.sign_code_usable(s, r)$q$, $q$r.status = 'sent' AND s.status IN ('ready', 'waiting') AND (r.expires_at IS NULL OR r.expires_at >= now())$q$);
+select docs.sign_swap('sign_verify_state', $q$'signer_name', s.name, 'signed', s.status = 'signed',$q$, $q$'signer_name', s.name,$q$);
+select docs.sign_swap('sign_verify_send', $q$IF NOT docs.sign_code_usable(s, r) THEN$q$, $q$IF r.status <> 'sent' OR s.status NOT IN ('ready', 'waiting') OR r.expires_at < now() THEN$q$);
+select docs.sign_swap('sign_verify_check', $q$IF NOT docs.sign_code_usable(s, r) THEN$q$, $q$IF r.status <> 'sent' OR s.status NOT IN ('ready', 'waiting') OR r.expires_at < now() THEN$q$);
+select docs.sign_swap('sign_open', $q$WHEN v_request.status = 'cancelled' AND v_request.closed_reason LIKE 'The link ran out%' THEN 'expired'
+    WHEN v_request.status = 'cancelled' THEN 'cancelled'$q$, $q$WHEN v_request.status = 'cancelled' THEN 'cancelled'$q$);
+select docs.sign_swap('sign_record_signature', $q$  if docs.sign_verify_method_of(v_signer) <> 'none' then
+    raise exception '% must confirm an emailed code, so only they can sign', v_signer.name;
+  end if;
+  if length(btrim(coalesce(p_reference, ''))) = 0 then$q$, $q$  if length(btrim(coalesce(p_reference, ''))) = 0 then$q$);
+drop function docs.sign_swap(text, text, text);
+drop function docs.sign_code_usable(docs.sign_signers, docs.sign_requests);
+drop index if exists docs.sign_events_emailed;
+drop function if exists docs.sign_mail_limit(uuid);
 select cron.unschedule('docs-sign-tick') where exists (select 1 from cron.job where jobname = 'docs-sign-tick');
 drop trigger if exists sign_turn_mail on docs.sign_signers;
 drop trigger if exists sign_closed on docs.sign_requests;

@@ -29,12 +29,10 @@ export default function Profit({ env, onEnterCosts }: { env: Env; onEnterCosts: 
   useEffect(() => { setReport(null); load(); }, [load]);
 
   const save = async (kind: UnitCost, text: string) => {
+    await companiesApi.saveUnitCost(kind, text.trim() ? Number(text) : null);
     setEditing(null);
-    try {
-      await companiesApi.saveUnitCost(kind, text.trim() ? Number(text) : null);
-      toast.success('Cost saved');
-      await load();
-    } catch (err: any) { toast.error(err.message); }
+    toast.success('Cost saved');
+    await load();
   };
 
   if (error) return <ErrorNotice message={error} onRetry={load} />;

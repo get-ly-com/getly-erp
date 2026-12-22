@@ -68,6 +68,16 @@ insert into platform.feature_flags (key, title, rollout, percent) values ('new.b
 select public.platform_op_preview('feature_set', '{"key":"new.box","on":true}', '{"name":"bright"}') as o \gset
 select pg_temp.states(public.platform_op_approve((:'o'::jsonb->>'id')::uuid, 1)) as st \gset
 select pg_temp.ok(:'st' = 'Bright Clean=done' and (select enabled from platform.feature_flag_overrides where tenant_id = :B), 'a feature can be switched on by instruction');
+select public.platform_op_preview('feature_set', '{"key":"new.box","on":false}', '{"name":"bright"}') as o \gset
+update platform.feature_flag_overrides set reason = 'Contract says so' where tenant_id = :B;
+select public.platform_op_preview('feature_set', '{"key":"new.box","on":false}', '{"name":"bright"}') as o \gset
+select public.platform_op_approve((:'o'::jsonb->>'id')::uuid, 1); select public.platform_op_undo((:'o'::jsonb->>'id')::uuid);
+select pg_temp.ok((select enabled and reason = 'Contract says so' from platform.feature_flag_overrides where tenant_id = :B), 'undo brings back the switch and why it was set');
+update public.tenants set created_at = now() where id in (:A, :B, :C);
+insert into public.tenant_members (tenant_id, user_id, role) values (:C, '00000000-0000-0000-0000-000000000008', 'owner');
+insert into platform.feature_signals (flag_key, tenant_id, user_id, hour, failed) select 'new.box', c, gen_random_uuid(), date_trunc('hour', now()), true from unnest(array[:A, :B, :C]::uuid[]) c, generate_series(1, 3);
+select pg_temp.ok(not platform.feature_stop_check('new.box'), 'new free sign-ups cannot switch a feature off for everyone');
+delete from platform.feature_signals; update public.tenants set created_at = now() - interval '30 days' where id in (:A, :B, :C);
 select pg_temp.act(n), public.feature_report(:A, 'new.box', false) from generate_series(1, 4) n;
 select pg_temp.act(1), public.feature_report(:A, 'new.box', true, 'boom'), public.feature_report(:A, 'new.box', true, 'boom');
 select pg_temp.act(2), public.feature_report(:A, 'new.box', true), pg_temp.act(3), public.feature_report(:A, 'new.box', true), pg_temp.act(4), public.feature_report(:A, 'new.box', true);
@@ -78,8 +88,11 @@ select pg_temp.ok((select count(*) from platform.feature_signals where user_id =
 select pg_temp.act(1);
 select pg_temp.ok((public.platform_flag_health()->'new.box'->>'people')::int = 6 and (public.platform_flag_health()->'new.box'->>'failed')::int = 4, 'people are counted once each');
 select pg_temp.act(5), public.feature_report(:B, 'new.box', true, 'broken');
-select pg_temp.ok((select rollout = 'off' and percent = 0 from platform.feature_flags where key = 'new.box'), 'errors in two companies switch it off for everyone');
-select pg_temp.ok((select failed = 5 and people = 6 and rollout = 'percent' and percent = 50 from platform.feature_stops), 'what happened is kept');
+select pg_temp.ok((select rollout from platform.feature_flags where key = 'new.box') = 'percent', 'two companies are not enough');
+insert into platform.feature_flag_overrides (flag_key, tenant_id, enabled, reason) values ('new.box', :C, true, 'Test');
+select pg_temp.act(8), public.feature_report(:C, 'new.box', true, 'broken');
+select pg_temp.ok((select rollout = 'off' and percent = 0 from platform.feature_flags where key = 'new.box'), 'errors in three companies switch it off for everyone');
+select pg_temp.ok((select failed = 6 and people = 7 and rollout = 'percent' and percent = 50 from platform.feature_stops), 'what happened is kept');
 select pg_temp.ok((select count(*) from crm.notifications where title like 'A feature was%') = 1 and not exists (select 1 from platform.feature_signals where flag_key = 'new.box'), 'the admin is told, and counting starts again');
 select pg_temp.act(1), public.feature_report(:A, 'full.box', true), pg_temp.act(2), public.feature_report(:A, 'full.box', true), pg_temp.act(3), public.feature_report(:A, 'full.box', true), pg_temp.act(5), public.feature_report(:B, 'full.box', true), pg_temp.act(6), public.feature_report(:B, 'full.box', true);
 select pg_temp.ok((select rollout from platform.feature_flags where key = 'full.box') = 'all', 'a feature already given to everyone is not switched off');

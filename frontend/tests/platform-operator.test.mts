@@ -22,6 +22,15 @@ test('reads weeks, plans, sizes, names and test companies', () => {
   assert.equal(read('extend trial 3 days for all test companies')?.env, 'test');
 });
 
+test('large numbers are read whole, never cut short', () => {
+  assert.equal(read('Set file space to 1,500 GB for all paid companies')?.gb, '1500');
+  for (const days of ['110', '365']) {
+    const f = read(`extend trials by ${days} days for all companies`)!;
+    assert.equal(f.days, days);
+    assert.ok(opProblems(f)?.days);
+  }
+});
+
 test('"all" must be said, and is never assumed', () => {
   assert.equal(read('extend trial 7 days for all companies')?.all, true);
   const vague = read('extend trial 7 days')!;

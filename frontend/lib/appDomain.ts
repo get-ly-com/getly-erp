@@ -38,6 +38,17 @@ export const appDomainApi = {
   }
 };
 
+// A sign-in on a company's own address is kept by a domain that company controls. The database says who may stay signed in
+// there: only people whose companies all belong to that customer, and never an ErpJoy admin. Everyone else is sent to our address.
+export const SIGN_IN_AT_ERPJOY = 'https://app.erpjoy.com/login?here=1';
+export async function leaveOwnAddress(host: string): Promise<boolean> {
+  const auth = getSupabase().auth;
+  const { data: ok, error } = await getSupabase().rpc('own_address_ok', { p_host: host.replace(/:\d+$/, '') });
+  if (error || ok !== false) return false;   // cannot tell just now: asked again on the next page load
+  await auth.signOut({ scope: 'local' });
+  return true;
+}
+
 // The company whose address this is, or '' on ErpJoy's own addresses. Never stops the sign-in page from working.
 export async function companyHere(host: string): Promise<string> {
   if (APP_HOSTS.test(host)) return '';

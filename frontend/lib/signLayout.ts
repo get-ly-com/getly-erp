@@ -93,8 +93,9 @@ export function problems(people: Person[], fields: SignField[], title: string): 
   people.forEach((p, n) => {
     const who = p.name.trim() || `person ${n + 1}`;
     if (!p.name.trim()) out.push(`Add a name for person ${n + 1}.`);
-    if (!p.email.trim()) out.push(`Add an email address for ${who}.`);
-    else if (!EMAIL.test(p.email.trim())) out.push(`Check the email address for ${who}.`);
+    // A signer without an email gets the link from you; a copy or an emailed code has nowhere else to go
+    if (!p.email.trim() && (p.role === 'copy' || p.verify)) out.push(`Add an email address for ${who}.`);
+    else if (p.email.trim() && !EMAIL.test(p.email.trim())) out.push(`Check the email address for ${who}.`);
   });
   const loose = fields.filter((f) => !signers.some((s) => s.key === f.signer)).length;
   if (loose) out.push(`${loose} ${loose === 1 ? 'field has' : 'fields have'} nobody to fill ${loose === 1 ? 'it' : 'them'} in. Choose a signer.`);

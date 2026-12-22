@@ -38,6 +38,15 @@ select pg_temp.ok(:'s' = 'pending', 'pointing here without proof is not enough')
 select public.srv_app_domain_checked(:K, :A, 'app.alpha.com', true, true, 'ok')->>'status' as s \gset
 select pg_temp.ok(:'s' = 'live', 'proven and pointing here goes live');
 select pg_temp.ok(public.app_by_domain('APP.alpha.com') = '{"company": "Alpha"}', 'a live address gives the company name and nothing else');
+select pg_temp.ok(public.own_address_ok('app.alpha.com') and not public.own_address_ok('app.other.com'), 'the company''s own people may stay signed in at its address');
+insert into public.tenant_members (tenant_id, user_id, role) values (:B, '00000000-0000-0000-0000-000000000002', 'viewer');
+select pg_temp.act(2);
+select pg_temp.ok(not public.own_address_ok('app.alpha.com'), 'someone who also works in another company may not');
+insert into platform.account_tenants (account_id, tenant_id) values ('00000000-0000-0000-0000-0000000000f1', :A), ('00000000-0000-0000-0000-0000000000f1', :B);
+select pg_temp.ok(public.own_address_ok('app.alpha.com'), 'unless both companies belong to the same customer');
+delete from platform.account_tenants where account_id = '00000000-0000-0000-0000-0000000000f1'; delete from public.tenant_members where tenant_id = :B and user_id = '00000000-0000-0000-0000-000000000002';
+select pg_temp.act(9);
+select pg_temp.ok(not public.own_address_ok('app.alpha.com') and not has_function_privilege('anon', 'public.own_address_ok(text)', 'execute'), 'and never an ErpJoy admin');
 select pg_temp.act(2);
 select pg_temp.fails(format('select core.app_domain(%L)', :A), 'owners and admins', 'a viewer cannot see it');
 select pg_temp.act(3);
@@ -76,10 +85,17 @@ select pg_temp.ok(:'u'::jsonb#>>'{body,plan}' = 'paid' and :'u'::jsonb#>>'{body,
 select public.companies_api(:KEY, 'update', :'cid', '{"status":"active","space_gb":20}') as u \gset
 select pg_temp.ok((:'u'::jsonb->>'status')::int = 403 and (select is_active from public.tenants where id = :'cid') = false, 'one refused change stops the whole request');
 select pg_temp.ok((public.companies_api(:KEY, 'update', :'cid', '{"name":"Hacked"}')->>'status')::int = 400 and (public.companies_api(:KEY, 'update', :'cid', '{"status":null}')->>'status')::int = 400 and (public.companies_api(:KEY, 'update', :'cid', '{"plan":"gold"}')->>'status')::int = 400, 'unknown changes are refused');
+select public.companies_api(:KEY, 'update', :'cid', '{"status":"active"}') as u \gset
+select pg_temp.ok(:'u'::jsonb#>>'{body,status}' = 'active', 'a key can reopen a company it suspended');
+update public.tenants set is_active = false where id = :'cid';
+select pg_temp.ok((public.companies_api(:KEY, 'update', :'cid', '{"status":"active"}')->>'status')::int = 409, 'but not one ErpJoy suspended');
+update public.tenants set is_active = true where id = :'cid';
+update sysadmin.tenant_plans set reason = 'Paid by card' where tenant_id = :'cid';
+select pg_temp.ok((public.companies_api(:KEY, 'update', :'cid', '{"plan":"free"}')->>'status')::int = 409, 'nor change a plan the customer pays for');
 select public.companies_api(:KEY, 'create', null, '{"name":"Second","owner_email":"u5@e.test"}')->>'status' as s \gset
 select pg_temp.ok(:'s' = '201' and (public.companies_api(:KEY, 'create', null, '{"name":"Third","owner_email":"u5@e.test"}')->>'status')::int = 403, 'stops at the company limit');
 select pg_temp.ok(jsonb_array_length(public.companies_api(:KEY, 'list')#>'{body,companies}') = 2 and jsonb_array_length(public.companies_api(:OTHER, 'list')#>'{body,companies}') = 0, 'lists only its own companies');
-select pg_temp.ok((select count(*) from sysadmin.audit where detail->>'by_api_key' = 'Reseller') = 4 and not exists (select 1 from sysadmin.audit where detail::text like '%u4@e.test%'), 'every change is in the admin record, without the owner’s email');
+select pg_temp.ok((select count(*) from sysadmin.audit where detail->>'by_api_key' = 'Reseller') = 5 and not exists (select 1 from sysadmin.audit where detail::text like '%u4@e.test%'), 'every change is in the admin record, without the owner’s email');
 
 -- The owner joins
 select pg_temp.act(5);
@@ -91,6 +107,8 @@ insert into public.tenant_invites (tenant_id, email, role) values (:'cid', 'u6@e
 select pg_temp.act(6);
 select pg_temp.fails(format('select public.accept_invite(%L)', (select id from public.tenant_invites where email = 'u6@e.test')), 'already has an owner', 'there is no second owner by invitation');
 select pg_temp.ok((public.companies_api(:KEY, 'update', :'cid', '{"owner_email":"new@e.test"}')->>'status')::int = 409, 'the owner cannot be swapped after joining');
+delete from public.tenant_members where tenant_id = :'cid';
+select pg_temp.ok((public.companies_api(:KEY, 'update', :'cid', '{"owner_email":"new@e.test"}')->>'status')::int = 409, 'nor after that owner is gone');
 update public.srv_rate_buckets set hits = 60 where bucket like 'companies_api:%';
 select pg_temp.ok((public.companies_api(:KEY, 'list')->>'status')::int = 429, 'stops at 60 calls a minute');
 delete from public.srv_rate_buckets;
