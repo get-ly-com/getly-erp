@@ -9,11 +9,14 @@ import ChatNav, { PRIORITY, TICKET_STATUS, TICKET_STATUS_STYLES, dueText, timeTe
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
+import { SecureModal, SecureResult } from '@/components/SecureCompose';
+import { Settings as SecureSettings } from '@/components/SecureSettings';
 import Skeleton from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import { toast } from '@/components/Toast';
 import { api, isUuid } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import c from '@/styles/chat.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
@@ -283,6 +286,7 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
   const [ticket, setTicket] = useState<any>(null);
   const [note, setNote] = useState('');
   const [editing, setEditing] = useState(false);
+  const [secure, setSecure] = useState<SecureSettings | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const canEdit = Boolean(overview?.can_reply);
@@ -332,6 +336,12 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
     }, `Ticket #${ticket.number} deleted`);
   };
 
+  const openSecure = async () => {
+    if (!ticket.customer_email && !ticket.contact?.email) { setError('Add the customer’s email address to the ticket first.'); return; }
+    setBusy(true);
+    try { setSecure(await rpc<SecureSettings>('chat', 'get_secure_settings')); setError(''); } catch (err: any) { setError(err.message); } finally { setBusy(false); }
+  };
+
   const setStatus = (status: string) => {
     if (status === 'solved') onSolved();
     act(() => api.post(`/api/chatbot/tickets/${id}/status`, { status }), status === 'solved' ? `Ticket #${ticket.number} solved` : 'Status changed');
@@ -377,6 +387,7 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
               {Object.entries(TICKET_STATUS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
             </select>
             {ticket.status !== 'solved' && <button className="small" disabled={busy} onClick={() => setStatus('solved')}><Icon name="check" size={14} />Solve</button>}
+            {ticket.status !== 'closed' && <button className="small" disabled={busy} onClick={openSecure}><Icon name="lock" size={14} />Secure message</button>}
             <button className="small" disabled={busy} onClick={() => setEditing(true)}>Edit</button>
             {overview?.is_manager && <button className="small ghost danger" disabled={busy} onClick={remove}>Delete</button>}
           </div>
@@ -393,7 +404,7 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
         {ticket.notes.length === 0 && <p className={c.system}>No notes yet</p>}
         {ticket.notes.map((row: any) => (
           row.kind === 'change'
-            ? <p key={row.id} className={c.system}>{row.body} · {personName(row.author_id)} · {timeText(row.created_at)}</p>
+            ? <p key={row.id} className={c.system}>{row.body}{row.author_id ? ` · ${personName(row.author_id)}` : ''} · {timeText(row.created_at)}</p>
             : (
               <div key={row.id} className={c.row}>
                 <span className={`${c.avatar} ${c.small}`} aria-hidden="true">{(personName(row.author_id) || '?').charAt(0).toUpperCase()}</span>
@@ -412,6 +423,14 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
           <div className={c.composerFoot}><span>Notes are only seen by your team.</span><button className="always" disabled={busy || !note.trim()} aria-busy={busy || undefined}>{busy ? 'Adding…' : 'Add note'}</button></div>
         </form>
       ) : <p className="muted small" style={{ padding: '10px 16px', margin: 0, borderTop: '1px solid var(--border)' }}>Your role can read tickets but not change them.</p>}
+
+      {secure && (
+        <SecureModal title={`Secure message for ${ticket.customer_name || ticket.customer_email || ticket.contact?.name}`} onClose={() => { setSecure(null); load(); }}
+          rules={{ password: secure.require_password ? 'required' : 'choose', expiry: 'choose', burn: 'choose' }}
+          defaultDays={secure.default_days} defaultBurn={secure.default_burn} emailFullLink={secure.email_full_link}
+          send={(payload) => rpc<SecureResult>('chat', 'create_secure_message', { p_data: { ...payload, ticket: id } })}
+          before={<p style={{ margin: 0 }}>The ticket will show that you sent it, never the link or what it says.</p>} />
+      )}
 
       {editing && (
         <TicketForm team={team} title={`Edit ticket #${ticket.number}`} start={ticket} onClose={() => setEditing(false)}

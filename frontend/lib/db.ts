@@ -74,7 +74,7 @@ const friendly = (error: any) => {
   const code = error?.code || '';
   if (code === '42501') reportDenied(error);
   if (code === 'P0001') return new ApiError(error.message, 400);
-  if (code === '42501') return new ApiError(/does not include/.test(String(error?.message || '')) ? error.message : 'You don’t have access to that', 403);
+  if (code === '42501') return new ApiError(/does not include|is blocked|blocked list/.test(String(error?.message || '')) ? error.message : 'You don’t have access to that', 403);
   if (code === '25006') return new ApiError('You can look but not change things here', 403);
   if (code === '22P02') return new ApiError('Not found', 404);
   if (code === '23505') return new ApiError('That is already used', 409);

@@ -107,6 +107,17 @@ const needsTwoFactor = async (tenantId: string) => {
   }
 };
 
+// One sign-in at a time (migration 8766): true when this person has since signed in on another device. The database
+// refuses this sign-in anyway; this explains it. For the newest sign-in, the same call ends the older ones.
+const signedInElsewhere = async (tenantId: string) => {
+  try {
+    const { data } = await getSupabase().rpc('my_signin_state', { p_tenant: tenantId });
+    return data === 'replaced';
+  } catch {
+    return false;
+  }
+};
+
 const ROLE_NAMES: Record<string, string> = { owner: 'Owner', admin: 'Admin', member: 'Member', viewer: 'Viewer' };
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -168,6 +179,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
         if (!(await guestSession()) && await needsTwoFactor(account.tenant.id)) {
           clearCached();
           return router.replace(`/mfa?next=${encodeURIComponent(router.asPath)}${twoFactorReason}`);
+        }
+        // After the two-step check, so a sign-in that still owes its code never ends another one
+        if (await signedInElsewhere(account.tenant.id)) {
+          clearCached();
+          // This device only: the default would also end the newer sign-in
+          await getSupabase().auth.signOut({ scope: 'local' });
+          return router.replace('/login?elsewhere=1');
         }
         cached = { userId: data.session.user.id, me: account, at: Date.now() };
         saveCached();
