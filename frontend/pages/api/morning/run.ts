@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient } from '@supabase/supabase-js';
-import { MorningData, MorningExtra, linksFor, renderMorning, whatsappText, writeNote } from '@/lib/morning';
+import { type MorningData, type MorningExtra, linksFor, nothingToSay, renderMorning, whatsappText, writeNote } from '@/lib/morning';
 import { aiForServer, aiIfOn } from '@/lib/aiGate';
 import { RouteError, appOrigin, call as pcall, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { noStore } from '@/lib/serverRpc';
@@ -12,10 +12,18 @@ import { wakeKey } from '@/lib/serverKeys';
 //   * pg_cron, every 15 minutes, through planning.morning_kick(): header X-Einvoice-Key. Claims who
 //     is due (their send time has passed today in their time zone), builds and sends each summary.
 //   * Vercel cron with Authorization: Bearer CRON_SECRET: same as above.
-//   * A signed-in owner/manager: { tenant, mode: 'preview' } returns the email (with live signed
+//   * Anyone signed in to the company: { tenant, mode: 'preview' } returns the email (with live signed
 //     approve/reject links) without sending; { tenant, mode: 'send' } sends it to them now.
 
 export const config = { maxDuration: 60 };
+
+// A person who is claimed but not reached in time would get no email that day, so each worker claims one
+// person at a time and stops early enough to finish the last one, AI wording included
+const WORKERS = 4;
+const STOP_CLAIMING_MS = 25000;
+// An empty claim can mean "that person has left the company", so try a few more times before stopping
+const EMPTY_CLAIMS = 3;
+type Due = { run: string; tenant: string; user: string; whatsapp: boolean; phone: string | null };
 
 const origin = (req: NextApiRequest) => (process.env.APP_ORIGIN || '').replace(/\/+$/, '') || appOrigin(req);
 
@@ -50,8 +58,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const { token, tenant, db } = signedIn(req);
       limit(`morning:${subOf(token)}`, 10);
       const data = await pcall<MorningData>(db, 'morning_preview_data', { p_tenant: tenant });
+      if (data.blocked) throw new RouteError(data.blocked, 403);
       // Yesterday and the week ahead (migration 1608); left out if it isn't there or fails
-      const extra = await pcall<MorningExtra>(db, 'morning_yesterday', { p_tenant: tenant }).catch(() => null);
+      const extra = data.scope === 'personal' ? null : await pcall<MorningExtra>(db, 'morning_yesterday', { p_tenant: tenant }).catch(() => null);
       // AI wording only when the company opted in (Settings → AI); otherwise the rule-based paragraph
       const note = await writeNote(data, extra, await aiIfOn(db, tenant, 'morning_note'));
       const email = renderMorning(data, note.text, linksFor(data, site), site, extra);
@@ -59,7 +68,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (!key) throw new RouteError('Email sending isn’t switched on for this server yet', 503);
       const srv = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } }).schema('planning');
       const { data: due, error } = await srv.rpc('morning_srv_due', { p_key: key, p_limit: 1, p_tenant: tenant, p_user: data.user });
-      if (error || !due?.[0]) throw new RouteError('Switch the morning summary on first', 400);
+      if (error || !due?.[0]) throw new RouteError('Save your morning email settings first', 400);
       const sent = await srv.rpc('morning_srv_send', { p_key: key, p_run: due[0].run, p_subject: email.subject, p_html: email.html, p_text: email.text, p_channel: 'email' });
       if (sent.error) throw new RouteError(sent.error.message, 400);
       return res.status(200).json({ status: sent.data?.status || 'sending' });
@@ -75,24 +84,39 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return data as T;
     };
     const started = Date.now();
-    const due = await rpc<{ run: string; tenant: string; user: string; whatsapp: boolean; phone: string | null }[]>('morning_srv_due', { p_limit: 20 });
     const done: { run: string; status: string }[] = [];
-    for (const item of due || []) {
-      if (Date.now() - started > 45000) break;
-      try {
-        const data = await rpc<MorningData>('morning_srv_data', { p_tenant: item.tenant, p_user: item.user });
-        const extra = await rpc<MorningExtra>('morning_srv_yesterday', { p_tenant: item.tenant, p_user: item.user }).catch(() => null);
-        const note = await writeNote(data, extra, await aiForServer(item.tenant, 'morning_note'));
-        const email = renderMorning(data, note.text, linksFor(data, site), site, extra);
-        const wa = item.whatsapp && item.phone ? await sendWhatsapp(item.phone, whatsappText(data, note.text, site)) : false;
-        const sent = await rpc<{ status: string }>('morning_srv_send', { p_run: item.run, p_subject: email.subject, p_html: email.html, p_text: email.text, p_channel: wa ? 'email+whatsapp' : 'email' });
-        done.push({ run: item.run, status: sent?.status || 'sending' });
-      } catch (err: any) {
-        await rpc('morning_srv_fail', { p_run: item.run, p_error: err?.message || 'The summary couldn’t be made' }).catch(() => undefined);
-        done.push({ run: item.run, status: 'failed' });
+    const makeAndSend = async (item: Due) => {
+      const data = await rpc<MorningData>('morning_srv_data', { p_tenant: item.tenant, p_user: item.user });
+      if (data.blocked || nothingToSay(data)) {
+        await rpc('morning_srv_skip', { p_run: item.run, p_reason: data.blocked || null });
+        return 'skipped';
       }
-    }
-    return res.status(200).json({ due: (due || []).length, done });
+      const personal = data.scope === 'personal';
+      const extra = personal ? null : await rpc<MorningExtra>('morning_srv_yesterday', { p_tenant: item.tenant, p_user: item.user }).catch(() => null);
+      const note = await writeNote(data, extra, personal ? null : await aiForServer(item.tenant, 'morning_note'));
+      const email = renderMorning(data, note.text, linksFor(data, site), site, extra);
+      const wa = item.whatsapp && item.phone ? await sendWhatsapp(item.phone, whatsappText(data, note.text, site)) : false;
+      const sent = await rpc<{ status: string }>('morning_srv_send', { p_run: item.run, p_subject: email.subject, p_html: email.html, p_text: email.text, p_channel: wa ? 'email+whatsapp' : 'email' });
+      return sent?.status || 'sending';
+    };
+    const worker = async () => {
+      let empty = 0;
+      while (empty < EMPTY_CLAIMS && Date.now() - started < STOP_CLAIMING_MS) {
+        const [item] = (await rpc<Due[]>('morning_srv_due', { p_limit: 1 })) || [];
+        if (!item) { empty += 1; continue; }
+        try {
+          done.push({ run: item.run, status: await makeAndSend(item) });
+        } catch (err: any) {
+          await rpc('morning_srv_fail', { p_run: item.run, p_error: err?.message || 'The email couldn’t be made' }).catch(() => undefined);
+          done.push({ run: item.run, status: 'failed' });
+        }
+      }
+    };
+    // Every worker finishes before the answer goes back: the server may stop as soon as it is sent
+    const ended = await Promise.allSettled(Array.from({ length: WORKERS }, worker));
+    const broken = ended.find((w): w is PromiseRejectedResult => w.status === 'rejected');
+    if (broken && !done.length) throw broken.reason;
+    return res.status(200).json({ due: done.length, done });
   } catch (err) {
     return sendError(res, err);
   }

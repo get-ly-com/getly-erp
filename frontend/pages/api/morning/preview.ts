@@ -25,6 +25,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   });
   const data = (await r.json().catch(() => null)) as MorningData | null;
   if (!r.ok || !data) return res.status(400).json({ error: (data as any)?.message || 'Couldn’t build the summary' });
+  if (data.blocked) return res.status(403).json({ error: data.blocked });
   const site = (process.env.APP_ORIGIN || '').replace(/\/+$/, '') || appOrigin(req);
   const note = await writeNote(data); // support preview: rule-based opening only, no AI
   const email = renderMorning(data, note.text, linksFor(data, site), site);
