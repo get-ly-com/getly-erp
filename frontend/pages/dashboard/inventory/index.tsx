@@ -1,4 +1,5 @@
 import { FormEvent, KeyboardEvent, MouseEvent, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import AppShell, { useAccount, useWords } from '@/components/AppShell';
 import SavedViews, { Filters } from '@/components/SavedViews';
@@ -7,6 +8,7 @@ import { rpc } from '@/lib/db';
 import ErrorNotice from '@/components/ErrorNotice';
 import AdjustStock, { levelAt } from '@/components/AdjustStock';
 import ItemCategories, { Category, inCategory } from '@/components/ItemCategories';
+import ItemPhotos, { ItemThumb, useItemPhotos } from '@/components/ItemPhotos';
 import { TagInput, TagList, useItemTags } from '@/components/ItemTags';
 import PriceItems, { PriceSuggestion } from '@/components/PriceFromCost';
 import { StockControls, useStockControls } from '@/lib/stockControls';
@@ -76,6 +78,8 @@ function InventoryApp() {
   const [level, setLevel] = useState('');
   const [tag, setTag] = useState('');
   const tags = useItemTags();
+  const { photos, reload: reloadPhotos } = useItemPhotos();
+  const hasPhotos = Object.keys(photos).length > 0;
   const { controls } = useStockControls();
   const [pricing, setPricing] = useState(false);
   const [scan, setScan] = useState('');
@@ -226,6 +230,7 @@ function InventoryApp() {
           <p className="muted">{loading ? '\u00a0' : `${count(items.length)} ${itemsWord}, ${money(costValue)} at cost`}</p>
         </div>
         <div className="row-actions">
+          {canEdit && <Link className="button" href="/dashboard/import?list=items">Import</Link>}
           <button type="button" onClick={() => setManagingCategories(true)}>Categories</button>
           <button type="button" className="primary" onClick={() => setItemForm({ ...blankItem })}>New {itemWord}</button>
         </div>
@@ -319,7 +324,8 @@ function InventoryApp() {
       {loading ? <SkeletonTable rows={8} columns={6} /> : items.length === 0 ? (
         <div className="card">
           <EmptyState icon="inventory" title={`No ${itemsWord} yet`} line="Add what you sell or keep on the shelf, and we track stock and its value as it moves."
-            action={{ label: `New ${itemWord}`, onClick: () => setItemForm({ ...blankItem }) }} />
+            action={{ label: `New ${itemWord}`, onClick: () => setItemForm({ ...blankItem }) }}
+            secondary={{ label: 'Import a file', href: '/dashboard/import?list=items' }} />
         </div>
       ) : visible.length === 0 ? (
         <div className="card">
@@ -348,8 +354,13 @@ function InventoryApp() {
                     </td>
                   )}
                   <td className="wrap">
-                    <div className={styles.itemName}>{item.name}<OriginBadge origin={origins[item.id]} /></div>
-                    {item.category && <span className="muted small">{item.category.name}</span>}<TagList tags={tags.items[item.id]} />
+                    <div className={hasPhotos ? styles.withThumb : undefined}>
+                      {hasPhotos && <ItemThumb url={photos[item.id]} />}
+                      <div>
+                        <div className={styles.itemName}>{item.name}<OriginBadge origin={origins[item.id]} /></div>
+                        {item.category && <span className="muted small">{item.category.name}</span>}<TagList tags={tags.items[item.id]} />
+                      </div>
+                    </div>
                   </td>
                   <td className={styles.hideSm}><span className={styles.sku}>{item.sku}</span></td>
                   <td>
@@ -383,7 +394,7 @@ function InventoryApp() {
             <button className="primary" onClick={() => fromDrawer(() => setAdjusting(open))}>Adjust stock</button>
           </>
         )}>
-        {open && <><ItemDetails item={open} places={places} suppliers={suppliers} tags={tags.items[open.id]} /><Attachments recordType="item" recordId={open.id} /></>}
+        {open && <><ItemPhotos key={open.id} item={open} tenantId={tenant || ''} canEdit={canEdit} onChanged={reloadPhotos} /><ItemDetails item={open} places={places} suppliers={suppliers} tags={tags.items[open.id]} /><Attachments recordType="item" recordId={open.id} /></>}
       </Drawer>
 
       {itemForm && (
