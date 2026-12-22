@@ -18,6 +18,6 @@ delete from public.tenant_invites where role = 'owner' and accepted_at is null;
 update public.tenant_invites set role = 'admin' where role = 'owner';
 alter table public.tenant_invites drop constraint tenant_invites_role_check;
 alter table public.tenant_invites add constraint tenant_invites_role_check check (role in ('admin', 'accountant', 'viewer'));
-delete from platform.feature_flags where key in ('app.own_domain', 'app.marketplace');
+delete from platform.feature_flags where key in ('app.own_domain', 'app.add_ons');
 notify pgrst, 'reload schema';
 commit;

@@ -7,7 +7,7 @@ import { formatDate } from '@/lib/api';
 import { Assessment, Catalog, CatalogItem, marketCompany } from '@/lib/marketplace';
 import useSubmit from '@/lib/useSubmit';
 
-// Setup → Marketplace (migrations 3140, 3141). Packages and agents from the platform team or from approved outside
+// Setup → Add-ons (migrations 3140, 3141). Packages and agents from the platform team or from approved outside
 // publishers, all reviewed by the platform team. Before installing or updating, the company sees a check for its own
 // company (plan, record-type codes already taken, field changes that would hit its records, the agent checks), what the
 // item may do, its licence, and exactly what will be added or changed. Outside items need the company to accept what they

@@ -97,7 +97,7 @@ function FlagRow({ flag: f, open, onToggle, onEdit, onOff, onChanged }: {
           </div>
         </td>
       </tr>
-      {open && <tr><td colSpan={5}><FlagDetailPanel flag={f} onChanged={onChanged} /></td></tr>}
+      {open && <tr><td colSpan={5} style={{ whiteSpace: 'normal' }}><FlagDetailPanel flag={f} onChanged={onChanged} /></td></tr>}
     </>
   );
 }

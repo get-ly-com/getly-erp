@@ -2,7 +2,7 @@
 --   Own address   app.brand.com opens ErpJoy. Two DNS records: one points it here, one (a secret text) proves the company
 --                 controls the domain. Only the server can say a domain is proven, never the browser.
 --   Company API   keys made by platform admins. A key can only see and change companies it created itself.
---   Two features start switched off: app.own_domain and app.marketplace.
+--   Two features start switched off: app.own_domain and app.add_ons.
 begin;
 
 -- ---------------------------------------------------------------- own web address
@@ -286,7 +286,7 @@ end $patch$;
 -- ---------------------------------------------------------------- features that start switched off, and tidier rights
 insert into platform.feature_flags (key, title, description) values
   ('app.own_domain', 'Own web address', 'A company can open ErpJoy at its own address, like app.theirbrand.com.'),
-  ('app.marketplace', 'Marketplace', 'A company can browse, install and publish packages and agents.')
+  ('app.add_ons', 'Add-ons', 'A company can browse, install and publish packages and agents.')
   on conflict (key) do nothing;
 
 revoke execute on function public.platform_set_tenant_plan(uuid, text, text) from public, anon;

@@ -14,7 +14,7 @@ import WithdrawButton from './WithdrawButton';
 // draft version (contents copied from a test company or pasted), send it for review, go through the checklist (four
 // checks the database makes, four the reviewer confirms), publish. Outside publishers send their own versions from their
 // company; the platform team reviews and publishes them but cannot change them. Publishers, terms and statements are in
-// the Publishers section. Companies install from Setup → Marketplace.
+// the Publishers section. Companies install from Setup → Add-ons.
 const BADGE: Record<MarketVersion['status'], string> = { draft: 'draft', in_review: 'pending', published: 'active', withdrawn: 'archived' };
 
 export default function PlatformMarketplace() {

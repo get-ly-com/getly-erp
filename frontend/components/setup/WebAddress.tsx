@@ -40,7 +40,7 @@ export default function WebAddress() {
     <div className="card stack">
       <form className="stack" onSubmit={save} noValidate style={{ maxWidth: 520 }}>
         <TextField id="web-address" label="Address" value={value} error={problem} placeholder="app.yourbrand.com" help="An address on a domain you own. It must be different from your online shop’s." onChange={setValue} />
-        <div className="row-actions">
+        <div className="actions">
           <button type="submit" className={data.domain ? 'ghost' : 'primary'} disabled={busy || value.trim() === (data.domain || '')}>Save</button>
           {data.domain && <button type="button" className="ghost danger" disabled={busy} onClick={remove}>Stop using it</button>}
         </div>
@@ -51,12 +51,11 @@ export default function WebAddress() {
           {data.detail && <p className="small" style={{ margin: 0 }}>{data.detail}</p>}
           <p className="small" style={{ margin: 0 }}>Add both records where you manage your domain, then check them here. Changes can take a few hours to show.</p>
           <div className="table-wrap"><table className="table">
-            <thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead>
+            <thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
             <tbody>{dnsLines(data, TARGET).map((r) => (
               <tr key={r.type}>
-                <th scope="row">{r.type}</th><td><code>{r.name}</code></td>
+                <th scope="row">{r.type}</th><td><code>{r.name}</code><div className="muted small">{r.why}</div></td>
                 <td><code style={{ overflowWrap: 'anywhere' }}>{r.value}</code> <button type="button" className="link" onClick={() => copy(r.value)}>Copy<span className="sr-only"> the {r.type} value</span></button></td>
-                <td className="muted small">{r.why}</td>
               </tr>
             ))}</tbody>
           </table></div>

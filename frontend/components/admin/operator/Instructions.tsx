@@ -133,7 +133,7 @@ function OpTable({ op }: { op: Op }) {
         <tbody>
           {op.items.map((i, n) => (
             <tr key={`${i.company}-${n}`}>
-              <th scope="row">{i.company}</th><td>{stateText(op.action, i.before)}</td>
+              <td><strong>{i.company}</strong></td><td>{stateText(op.action, i.before)}</td>
               <td>{i.state === 'skipped' || i.state === 'changed' ? <span className="muted">no change</span> : stateText(op.action, i.after)}</td>
               <td className="muted small">{i.note || (i.state === 'undone' ? 'Undone' : '')}</td>
             </tr>

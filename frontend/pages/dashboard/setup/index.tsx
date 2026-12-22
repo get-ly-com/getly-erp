@@ -37,7 +37,7 @@ function Wizard() {
   const { busy, run } = useSubmit();
   const [hasSample, setHasSample] = useState(false);
   const ownAddress = useFeature('app.own_domain');
-  const marketplace = useFeature('app.marketplace');
+  const addOns = useFeature('app.add_ons');
   useEffect(() => { rpc<boolean>('accounting', 'has_sample_data').then((v) => setHasSample(v === true)).catch(() => undefined); }, []);
   const removeSample = async () => (await confirmDialog('Remove all sample data? Your own records stay. This can’t be undone.')) && run(async () => {
     try {
@@ -125,7 +125,7 @@ function Wizard() {
           <Link href="/dashboard/setup/documents" className="button ghost">Documents and branding</Link>
           <Link href="/dashboard/setup/email-sending" className="button ghost">Email sending</Link>
           {ownAddress && <Link href="/dashboard/setup/web-address" className="button ghost">Your web address</Link>}
-          {marketplace && <Link href="/dashboard/setup/marketplace" className="button ghost">Marketplace</Link>}
+          {addOns && <Link href="/dashboard/setup/add-ons" className="button ghost">Add-ons</Link>}
           <Link href="/dashboard/setup/notifications" className="button ghost">Notifications</Link>
           <Link href="/dashboard/setup/phone-alerts" className="button ghost">Phone alerts</Link>
           <Link href="/dashboard/setup/messages" className="button ghost">Messages (SMS, WhatsApp, email)</Link>
