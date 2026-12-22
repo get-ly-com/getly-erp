@@ -27,6 +27,9 @@ test('a company sees a notice only when its email waits', () => {
   assert.equal(sendingMessage({ state: 'ok', limit: 30 }), null);
   assert.match(sendingMessage({ state: 'full', limit: 2000 })!.text, /2,000 emails a day/);
   assert.match(sendingMessage({ state: 'paused', name: true })!.text, /company names/);
+  // Contract and signing emails have no queue, so nobody may be told that they wait
+  for (const m of [sendingMessage({ state: 'full', limit: 30 }), sendingMessage({ state: 'paused' }), sendingMessage({ state: 'paused', name: true })]) assert.match(m!.text, /signing requests and messages are not sent/);
+  assert.match(sendingMessage({ state: 'full', limit: 0 })!.text, /Practice companies/);
   assert.doesNotMatch(sendingMessage({ state: 'paused' })!.text, /score|risk/i);
 });
 

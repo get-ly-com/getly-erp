@@ -7,7 +7,7 @@ do $$ declare f text; begin
   end loop;
 end $$;
 update sysadmin.server_keys set scopes = array_remove(scopes, 'public.srv_human_');
-drop function public.srv_human_checked(text), public.signup_needs_human(), platform.form_guard(text);
+drop function public.srv_human_checked(text), public.signup_needs_human(), platform.form_guard(text, text);
 drop table sysadmin.human_checks;
 commit;
 notify pgrst, 'reload schema';

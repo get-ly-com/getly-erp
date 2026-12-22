@@ -6,8 +6,8 @@ import { humanCheckReady } from '@/lib/humanCheck';
 import useSubmit from '@/lib/useSubmit';
 
 const SWITCHES = [
-  ['auto_pause', 'Pause a company’s email by itself when the risk score is reached', 'When off, you still see the score and decide yourself.'],
-  ['name_check', 'Hold email from companies named like a bank, a big brand or ErpJoy', 'They can use everything else while they wait for you.'],
+  ['auto_pause', 'Pause a company’s email by itself when the risk score is reached', 'Only for free and new companies. For others you get a message and decide yourself.'],
+  ['name_check', 'Hold email from companies named like a bank, a big brand or ErpJoy', 'Also refuses such a name as the sender of a campaign or chat reply. They can use everything else while they wait for you.'],
   ['throwaway_check', 'Refuse throwaway email addresses at sign-up', 'Inboxes that vanish after minutes.'],
   ['human_check', 'Robot check before a company is created', '']
 ] as const;
@@ -38,7 +38,7 @@ export default function ShieldRules({ settings, onSaved }: { settings: ShieldSet
 
   return (
     <form className="stack" onSubmit={save} noValidate>
-      <Section title="Emails a company can send in a day" line="Counts everything sent in the company’s name: invoices, reminders, campaigns, contracts and more. You can give one company its own limit.">
+      <Section title="Emails a company can send in a day" line="Counts invoices, reminders, campaigns, contracts and messages. Order confirmations and sign-in links get the same number again of their own, so a flood of fake orders can’t stop its invoices. Practice companies send nothing. You can give one company its own limit.">
         <div className="form-grid">
           {NUMBERS.map((f) => (
             <label key={f.key}>{f.label}

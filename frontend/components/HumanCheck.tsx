@@ -26,6 +26,7 @@ export default function HumanCheck({ onAnswer }: { onAnswer: (answer: string) =>
   const answer = useRef(onAnswer);
   answer.current = onAnswer;
   const [failed, setFailed] = useState(false);
+  const [tries, setTries] = useState(0);
 
   useEffect(() => {
     let id = '';
@@ -40,12 +41,17 @@ export default function HumanCheck({ onAnswer }: { onAnswer: (answer: string) =>
       }) || '';
     }).catch(() => { if (!gone) setFailed(true); });
     return () => { gone = true; if (id) tool()?.remove(id); };
-  }, []);
+  }, [tries]);
 
   return (
     <div>
       <div ref={box} />
-      {failed && <p className="error" role="alert">The robot check didn’t load. Switch off any ad blocker for this page and load it again.</p>}
+      {failed && (
+        <div role="alert">
+          <p className="error">The robot check didn’t load. Switch off any ad blocker for this page, then try again.</p>
+          <button type="button" onClick={() => { setFailed(false); setTries((n) => n + 1); }}>Try again</button>
+        </div>
+      )}
     </div>
   );
 }
@@ -57,10 +63,12 @@ export function askHuman(): Promise<string> {
   const root = createRoot(host);
   return new Promise<string>((resolve, reject) => {
     const end = () => setTimeout(() => { root.unmount(); host.remove(); }, 0);   // after this render, not during it
+    const cancel = () => { end(); reject(new Error('Finish the robot check to create your company.')); };
     root.render(
-      <Modal title="One quick check" onClose={() => { end(); reject(new Error('Finish the robot check to create your company.')); }}>
+      <Modal title="One quick check" onClose={cancel}>
         <p className="muted">This keeps robots from opening companies. It takes a few seconds.</p>
         <HumanCheck onAnswer={(answer) => { if (answer) { end(); resolve(answer); } }} />
+        <div className="form-actions"><button type="button" onClick={cancel}>Cancel</button></div>
       </Modal>
     );
   });

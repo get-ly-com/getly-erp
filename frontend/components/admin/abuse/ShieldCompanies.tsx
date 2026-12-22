@@ -31,7 +31,7 @@ export default function ShieldCompanies({ rows, onChanged }: { rows: ShieldCompa
             <span className="muted small">{c.plan === 'free' ? 'Free' : 'Paid'}, joined {formatDate(c.created_at)}</span>
           </div>
           <p style={{ margin: 0 }}>
-            {num(c.sent)} of {num(c.limit)} emails sent today{c.own_limit !== null ? ' (own limit)' : ''}{c.held > 0 ? `, ${num(c.held)} refused` : ''}. Risk score {c.score}.
+            {num(c.sent)} of {num(c.limit)} emails sent today{c.own_limit !== null ? ' (own limit)' : ''}{c.auto > 0 ? `, plus ${num(c.auto)} order and sign-in emails` : ''}{c.held > 0 ? `, ${num(c.held)} refused` : ''}. Risk score {c.score}.
             {c.allowed_until && ` Allowed until ${formatDate(c.allowed_until)}.`}
           </p>
           {c.paused && c.why === 'admin' && c.note && <p className="muted small" style={{ margin: 0 }}>Your note: {c.note}</p>}
@@ -61,12 +61,12 @@ function AskDialog({ ask, onDone, onClose }: { ask: Ask; onDone: (text: string) 
       onSubmit={async (v) => { await shieldApi.limit(c.id, v.limit.trim() ? Number(v.limit) : null); onDone('Limit saved'); }} />
   );
   if (ask.kind === 'pause') return (
-    <PlatformAskModal title={`Pause email from ${c.name}`} line="Invoices, reminders and campaigns wait until you allow it again. Its people see a note that their email is being checked." confirm="Pause email"
+    <PlatformAskModal title={`Pause email from ${c.name}`} line="Invoices, reminders and campaigns wait until you allow it again. Contracts, signing requests and messages are not sent. Its people see a note that their email is being checked." confirm="Pause email"
       fields={[why]} validate={few} onClose={onClose}
       onSubmit={async (v) => { await shieldApi.pause(c.id, v.why); onDone(`Email from ${c.name} is paused`); }} />
   );
   return (
-    <PlatformAskModal title={`Close ${c.name}`} line="Its people can still see and download their data, but can’t change or send anything. Nothing is deleted. You can open it again under Company lifecycle." confirm="Close company" danger
+    <PlatformAskModal title={`Close ${c.name}`} line="Its people can still see and download their data, but can’t change or send anything. Nothing is deleted. To undo this, open it again under Company lifecycle and press Allow here." confirm="Close company" danger
       fields={[why]} validate={few} onClose={onClose}
       onSubmit={async (v) => { await shieldApi.pause(c.id, v.why); await lifecycleApi.setState(c.id, 'suspended', v.why); onDone(`${c.name} is closed`); }} />
   );

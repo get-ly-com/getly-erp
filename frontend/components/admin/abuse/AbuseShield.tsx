@@ -30,7 +30,7 @@ export default function AbuseShield() {
   }, [env]);
   useEffect(() => { setData(null); load(); }, [load]);
 
-  const waiting = data?.companies.filter((c) => c.paused).length || 0;
+  const waiting = data?.totals.paused || 0;
   return (
     <div className="stack">
       <Tabs label="Abuse Shield sections" tabs={TABS} value={tab} onChange={setTab} />
@@ -42,7 +42,7 @@ export default function AbuseShield() {
           <div className={a.kpis}>
             <Kpi value={num(waiting)} label="Companies paused" bad={waiting > 0} />
             <Kpi value={num(data.totals.sent)} label="Emails sent today" />
-            <Kpi value={num(data.totals.held)} label="Emails refused today" hint="Queued emails wait and are not in this number" />
+            <Kpi value={num(data.totals.held)} label="Emails refused today" hint="Contracts, signing requests and messages. Queued emails wait and are not in this number" />
           </div>
           <ShieldCompanies rows={data.companies} onChanged={load} />
         </>

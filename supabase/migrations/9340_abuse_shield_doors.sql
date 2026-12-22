@@ -21,14 +21,15 @@ update sysadmin.server_keys set scopes = scopes || array['public.srv_human_', 'p
 create function public.signup_needs_human() returns boolean language sql stable security definer set search_path to '' as $$
   select s.human_check from platform.shield_settings s $$;
 
--- At most 10 in ten minutes from one visitor. Calls that don't come from the web (jobs, tests) have no headers and pass.
-create function platform.form_guard(p_form text) returns void language plpgsql volatile security definer set search_path to '' as $$
+-- At most 20 in ten minutes from one visitor to one company's form. Separate per form link, so a crowd on one wifi at a school or
+-- a funeral home is not stopped by someone else's form. Calls that don't come from the web (jobs, tests) have no headers and pass.
+create function platform.form_guard(p_form text, p_link text) returns void language plpgsql volatile security definer set search_path to '' as $$
 begin
   if nullif(current_setting('request.headers', true), '') is null then return; end if;
-  perform platform.public_throttle('form:' || p_form, 10, 1000000, interval '10 minutes');
+  perform platform.public_throttle('form:' || p_form || ':' || md5(coalesce(p_link, '')), 20, 1000000, interval '10 minutes');
 end $$;
 
-revoke all on function public.srv_human_checked(text), public.signup_needs_human(), platform.form_guard(text) from public, anon, authenticated;
+revoke all on function public.srv_human_checked(text), public.signup_needs_human(), platform.form_guard(text, text) from public, anon, authenticated;
 grant execute on function public.srv_human_checked(text) to anon, authenticated;
 grant execute on function public.signup_needs_human() to authenticated;
 
@@ -37,18 +38,18 @@ do $$ declare f record; begin
   for f in select * from (values ('public.help_submit', 'help'), ('marketing.page_submit', 'page'), ('workforce.careers_apply', 'careers'), ('commerce.shop_ask_question', 'question'),
     ('commerce.shop_notify_stock', 'stock'), ('public.school_apply', 'school'), ('accounting.supplier_signup_submit', 'supplier'), ('public.funeral_condolence', 'condolence'),
     ('public.getly_join_waitlist', 'waitlist')) v(fn, form) loop
-    perform platform.shield_patch(f.fn, '^(.*?\n\s*)([Bb][Ee][Gg][Ii][Nn])(\s)', '\1\2 /*shield*/ PERFORM platform.form_guard(''' || f.form || '''); /*shield-end*/\3');
+    perform platform.shield_patch(f.fn, '^(.*?\n\s*)([Bb][Ee][Gg][Ii][Nn])(\s)', '\1\2 /*shield*/ PERFORM platform.form_guard(''' || f.form || ''', $1::text); /*shield-end*/\3');
   end loop;
   perform platform.shield_patch('public.getly_join_waitlist', '(select \* into r from public\.getly_waitlist where email = p_email;)',
     '/*shield*/ if p_email is null or length(p_email) > 254 or p_email !~ ''^[^@\\s]+@[^@\\s]+[.][^@\\s]+$'' then raise exception ''Enter a valid email address''; end if; /*shield-end*/ \1');
 
   perform platform.shield_patch('marketing.newsletter_signup', '(INSERT INTO marketing\.newsletter_signups)',
-    '/*shield*/ IF NOT platform.public_throttle(''newsletter:'' || p_tenant_id, 1000000, 200, interval ''1 hour'') THEN RETURN jsonb_build_object(''error'', ''Lots of people are signing up right now. Please try again later.''); END IF; /*shield-end*/ \1');
+    '/*shield*/ IF NOT platform.public_throttle(''newsletter:'' || p_tenant_id, 100, 1000, interval ''1 hour'') THEN RETURN jsonb_build_object(''error'', ''Lots of people are signing up right now. Please try again later.''); END IF; /*shield-end*/ \1');
   perform platform.shield_patch('marketing.newsletter_signup', '(unsubscribed_at =\s+)(NULL)', '\1/*shield*/ CASE WHEN true THEN marketing.newsletter_signups.unsubscribed_at ELSE /*shield-end*/ \2 /*shield*/ END /*shield-end*/');
   perform platform.shield_patch('marketing.page_submit', '(DO UPDATE SET status =\s+)(''subscribed'')',
     '\1/*shield*/ CASE WHEN marketing.consents.status IN (''unsubscribed'', ''bounced'') THEN marketing.consents.status ELSE /*shield-end*/ \2 /*shield*/ END /*shield-end*/');
   perform platform.shield_patch('marketing.set_cookie_consent', '(INSERT INTO marketing\.cookie_consents)',
-    '/*shield*/ IF NOT platform.public_throttle(''cookies'', 1000000, 5000, interval ''1 hour'') THEN RETURN QUERY SELECT false, NULL::uuid; RETURN; END IF; /*shield-end*/ \1');
+    '/*shield*/ IF NOT platform.public_throttle(''cookies'', 5000, 100000, interval ''1 hour'') THEN RETURN QUERY SELECT false, NULL::uuid; RETURN; END IF; /*shield-end*/ \1');
 
   perform platform.shield_patch('sysadmin.signup_block', '(v_domain := sysadmin\.company_mail_domain\(v_email\);)',
     '/*shield*/ if (select s.throwaway_check from platform.shield_settings s) and exists (select 1 from sysadmin.throwaway_domains d where split_part(v_email, ''@'', 2) = d.domain or right(split_part(v_email, ''@'', 2), length(d.domain) + 1) = ''.'' || d.domain) then return ''Please use a lasting email address. Throwaway inboxes can''''t open a company.''; end if; /*shield-end*/ \1');

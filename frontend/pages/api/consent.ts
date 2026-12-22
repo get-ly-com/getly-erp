@@ -31,7 +31,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       p_session_id: sessionId, p_ga: !!body.ga, p_gtm: !!body.gtm, p_meta: !!body.meta, p_tiktok: !!body.tiktok,
       p_ip_address: (clientIp(req) || 'unknown').slice(0, 45), p_user_agent: ua
     });
-    if (error) return res.status(200).json({ success: true, message: 'Consent stored locally' });
+    if (error || !(data as { success?: boolean }[] | null)?.[0]?.success) return res.status(200).json({ success: true, message: 'Consent stored locally' });
     return res.status(200).json({ success: true, message: 'Consent recorded', consent_id: (data as any)?.[0]?.consent_id });
   } catch {
     return res.status(200).json({ success: true, message: 'Consent stored locally' });

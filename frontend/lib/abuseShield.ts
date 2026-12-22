@@ -6,14 +6,14 @@ import { rpc } from './db';
 export type Signal = { points: number; text: string };
 export type ShieldCompany = {
   id: string; name: string; plan: string; created_at: string; paused: boolean; why: 'name' | 'score' | 'admin' | null; note: string | null;
-  score: number; signals: Signal[]; own_limit: number | null; limit: number; sent: number; held: number;
+  score: number; signals: Signal[]; own_limit: number | null; limit: number; sent: number; auto: number; held: number;
   allowed_until: string | null; changed_at: string | null; lifecycle: string;
 };
 export type ShieldSettings = {
   free_new: number; free_daily: number; paid_new: number; paid_daily: number; new_days: number; pause_score: number;
   auto_pause: boolean; name_check: boolean; throwaway_check: boolean; human_check: boolean;
 };
-export type Shield = { settings: ShieldSettings; totals: { sent: number; held: number }; companies: ShieldCompany[] };
+export type Shield = { settings: ShieldSettings; totals: { sent: number; held: number; paused: number }; companies: ShieldCompany[] };
 
 export const shieldApi = {
   load: (env: 'live' | 'test') => rpc<Shield>('public', 'platform_shield', { p_env: env }, false),
@@ -61,14 +61,18 @@ export type SendingStatus = { state: 'ok' | 'full' | 'paused'; name?: boolean; l
 
 export function sendingMessage(s: SendingStatus | null): { title: string; text: string } | null {
   if (!s || s.state === 'ok') return null;
+  if (s.state === 'full' && !s.limit) return {
+    title: 'Email is switched off for this company',
+    text: 'Practice companies don’t send email. If this is your real company, write to support@erpjoy.com.'
+  };
   if (s.state === 'full') return {
     title: 'Today’s email limit is reached',
-    text: `Your company can send ${Number(s.limit || 0).toLocaleString('en')} emails a day. Waiting invoices, reminders and campaigns go out tomorrow. Send anything urgent yourself, or ask support@erpjoy.com for a higher limit.`
+    text: `Your company can send ${Number(s.limit || 0).toLocaleString('en')} emails a day. Waiting invoices, reminders and campaigns go out tomorrow. Contracts, signing requests and messages are not sent today, so copy their link and send it yourself, or ask support@erpjoy.com for a higher limit.`
   };
   return {
     title: 'Your emails are waiting',
     text: s.name
-      ? 'We check company names that look like a bank, a big brand or ErpJoy before their emails go out. Everything else works as usual. To speed it up, write to support@erpjoy.com.'
-      : 'We are checking your company’s email before more goes out. Your data is safe and everything else works as usual. Questions? Write to support@erpjoy.com.'
+      ? 'We check company names that look like a bank, a big brand or ErpJoy before their emails go out. Waiting invoices, reminders and campaigns go out once we are done. Contracts, signing requests and messages are not sent, so send those again later. To speed it up, write to support@erpjoy.com.'
+      : 'We are checking your company’s email before more goes out. Waiting invoices, reminders and campaigns go out once we are done. Contracts, signing requests and messages are not sent, so send those again later. Your data is safe. Questions? Write to support@erpjoy.com.'
   };
 }

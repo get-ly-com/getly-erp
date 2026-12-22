@@ -38,6 +38,8 @@ select pg_temp.ok((select count(*) from net.sent) = 3, 'exactly three left the b
 select pg_temp.ok((select sent = 3 and held = 1 from platform.mail_days where tenant_id = :A), 'the day is counted, held ones too');
 select docs.share_mail(:D, 'x@y.test', 's', 't') as r \gset
 select pg_temp.ok(:'r', 'our own alerts always go out');
+select docs.share_mail(:B, 'x@y.test', 's', 't') as r \gset
+update platform.mail_days set sent = 0 where tenant_id = :B;
 select pg_temp.fails(format('select crm.start_email(%L, %L)', :A, 'q@y.test'), 'more email right now', 'a CRM email over the limit says so');
 
 -- Queues: over the limit they wait, others go on
@@ -55,6 +57,17 @@ select pg_temp.ok((select sent from platform.mail_days where tenant_id = :B) = 1
 select marketing.send_queue()->>'sent' as n \gset
 select pg_temp.ok(:'n' = '0', 'nothing more goes out that day');
 
+select pg_temp.ok((select held = 0 from platform.mail_days where tenant_id = :B), 'queued emails that wait are not called refused');
+insert into marketing.sends (tenant_id, kind) select :B, 'transactional' from generate_series(1, 14);
+select marketing.send_queue()->>'sent' as n \gset
+select pg_temp.ok(:'n' = '10', 'order confirmations still go when campaigns used the day up, with an equal limit of their own');
+select pg_temp.ok((select sent = 10 and auto = 10 from platform.mail_days where tenant_id = :B), 'and are counted apart');
+insert into public.tenants (id, name) values ('00000000-0000-0000-0000-0000000000c5', 'Alpha Cleaning (Sandbox)');
+insert into integrations.sandboxes (parent_tenant_id, sandbox_tenant_id) values (:A, '00000000-0000-0000-0000-0000000000c5');
+select docs.share_mail('00000000-0000-0000-0000-0000000000c5', 'x@y.test', 's', 't') as r \gset
+select pg_temp.ok(not :'r', 'a practice company sends nothing');
+delete from marketing.sends;
+
 -- A long queue stays quick
 insert into marketing.sends (tenant_id, kind, address) select :A, 'campaign', 'q' from generate_series(1, 50000);
 select count(platform.mail_take(:A)) from generate_series(1, 5);
@@ -64,14 +77,26 @@ select pg_temp.ok(:'n' = '0' and clock_timestamp() - :'t0'::timestamptz < interv
 delete from marketing.sends where address = 'q';
 
 -- Names
-select pg_temp.ok(platform.name_like(n) is not null, 'held: ' || n) from unnest(array['ErpJoy Support', 'ERP-JOY', 'ErpJ0y Ltd', 'ЕrpJоy', 'HSBC', 'HSBC UK', 'PayPal Billing', 'Paypa1', 'Apple', 'Apple Support', 'Chase Bank', 'HMRC refunds']) n;
-select pg_temp.ok(platform.name_like(n) is null, 'fine: ' || n) from unnest(array['Alpha Cleaning', 'Apple Tree Nursery', 'Pineapple Foods', 'Wise Owl Tutors', 'Chase Farm Shop', 'Visage Hair', 'Upside Ltd', 'شركة النور', '']) n;
+select pg_temp.ok(platform.name_like(n) is not null, 'held: ' || n) from unnest(array['ErpJoy Support', 'ERP-JOY', 'ErpJ0y Ltd', 'ЕrpJоy', 'HSBC', 'HSBC UK', 'PayPal Billing', 'Paypa1', 'Apple', 'Apple Support', 'Chase Bank', 'HMRC refunds', 'HSBCBank', 'PayPalSupport', 'Pay Pal Billing', 'H.S.B.C. Bank', 'HSBC1', 'PáyPal', 'ErpJóy', 'Microsoft365', 'Pay​Pal']) n;
+select pg_temp.ok(platform.name_like(n) is null, 'fine: ' || n) from unnest(array['Alpha Cleaning', 'Apple Tree Nursery', 'Pineapple Foods', 'Wise Owl Tutors', 'Chase Farm Shop', 'Visage Hair', 'Upside Ltd', 'Santa Fe Tiles', 'Café Zoë', 'Studio 54', 'Interpolation Labs', 'شركة النور', '']) n;
 insert into public.tenants (id, name) values ('00000000-0000-0000-0000-0000000000c1', 'PayPal Refunds');
 select pg_temp.ok((select paused and why = 'name' from platform.shield_companies where tenant_id = '00000000-0000-0000-0000-0000000000c1'), 'a lookalike company is made, but its email waits');
 select docs.share_mail('00000000-0000-0000-0000-0000000000c1', 'x@y.test', 's', 't') as r \gset
 select pg_temp.ok(not :'r', 'and sends nothing');
 update public.tenants set name = 'ErpJoy Billing' where id = :A;
 select pg_temp.ok(platform.mail_paused(:A), 'renaming to a lookalike is caught too');
+update public.tenants set name = 'Alpha Cleaning' where id = :A;
+select pg_temp.ok(not platform.mail_paused(:A), 'going back to a clean name opens email again');
+update public.tenants set name = 'ErpJoy Billing' where id = :A;
+insert into platform.shield_companies (tenant_id, paused, why, note) values (:B, true, 'admin', 'my reason');
+update public.tenants set name = 'PayPal Help' where id = :B;
+update public.tenants set name = 'Beta Foods' where id = :B;
+select pg_temp.ok((select paused and why = 'admin' and note = 'my reason' from platform.shield_companies where tenant_id = :B), 'a rename never touches a pause an admin made');
+delete from platform.shield_companies where tenant_id = :B;
+select pg_temp.fails(format('insert into marketing.campaigns (tenant_id, from_name) values (%L, ''HSBC Security'')', :B), 'sender name looks like', 'a campaign cannot call itself a bank');
+select pg_temp.fails(format('insert into chat.email_inboxes (tenant_id, display_name) values (%L, ''PayPal Support'')', :B), 'sender name looks like', 'nor can a chat inbox');
+insert into marketing.campaigns (tenant_id, from_name) values (:B, 'Beta Foods News');
+select pg_temp.ok(true, 'a normal sender name is fine');
 
 -- Admin
 select pg_temp.act(1);
@@ -100,20 +125,32 @@ select pg_temp.reset();
 delete from platform.shield_companies; delete from marketing.sends;
 update public.tenants set name = 'Alpha Cleaning' where id = :A;
 update auth.users set email = 'u1@mail.yopmail.com' where id = '00000000-0000-0000-0000-000000000001';
-insert into marketing.sends (tenant_id, status, sent_at, bounced_at) select :A, 'sent', now(), case when g <= 8 then now() end from generate_series(1, 20) g;
+insert into marketing.sends (tenant_id, kind, status, sent_at, bounced_at, complained_at) select :A, 'transactional', 'sent', now(), now(), now() from generate_series(1, 40) g;
+select platform.shield_scan() as n \gset
+select pg_temp.ok(not platform.mail_paused(:A), 'fake orders with dead addresses cannot get a company paused');
+insert into marketing.sends (tenant_id, kind, status, sent_at, bounced_at) select :B, 'campaign', 'sent', now(), case when g <= 9 then now() end from generate_series(1, 20) g;
+insert into marketing.sends (tenant_id, kind, status, sent_at, complained_at) select :B, 'campaign', 'sent', now(), now() from generate_series(1, 6) g;
+insert into marketing.sends (tenant_id, kind, status, sent_at, bounced_at) select :A, 'campaign', 'sent', now(), case when g <= 8 then now() end from generate_series(1, 20) g;
 select platform.shield_scan() as n \gset
 select signals::text as s, score as sc from platform.shield_companies where tenant_id = :A \gset
-select pg_temp.ok(:'s' like '%8 of 20 emails came back%', 'bounces count');
+select pg_temp.ok(:'s' like '%8 of 20 campaign emails came back%', 'bounces count');
 select pg_temp.ok(:sc >= 60 and (select paused and why = 'score' from platform.shield_companies where tenant_id = :A), 'at the limit its email is paused');
-select pg_temp.ok(not exists (select 1 from platform.shield_companies where tenant_id = :B and paused), 'a normal company is left alone');
+select pg_temp.ok((select score >= 60 and not paused from platform.shield_companies where tenant_id = :B), 'an older paying company is never paused by a score');
+select pg_temp.ok((select count(*) from crm.notifications where title = 'Please look at Beta Foods') = 1, 'the admin is asked to look instead');
+insert into public.tenants (id, name) values ('00000000-0000-0000-0000-0000000000c6', 'Quiet New Co');
+insert into sysadmin.tenant_plans (tenant_id, plan) values ('00000000-0000-0000-0000-0000000000c6', 'free') on conflict do nothing;
 select pg_temp.ok((select count(*) from crm.notifications where link = '/dashboard/platform/abuse-shield' and title like '%Alpha%') = 1, 'the admin is told once');
 select platform.shield_scan() as n \gset
 select pg_temp.ok((select count(*) from crm.notifications where link = '/dashboard/platform/abuse-shield' and title like '%Alpha%') = 1, 'and not again');
+select pg_temp.ok(not exists (select 1 from platform.shield_companies where tenant_id = '00000000-0000-0000-0000-0000000000c6'), 'being new alone puts nobody on the list');
+select platform.shield_tick();
+select pg_temp.ok((select command from sysadmin.minute_batch where jobname = 'abuse-shield') ~ '^select [a-z_]+\.[a-z_]+\(\)$', 'the job fits the shared every-minute batch');
 select pg_temp.aal2();
 select public.platform_shield_set(:A, 'allow');
 select pg_temp.reset();
 select platform.shield_scan() as n \gset
 select pg_temp.ok(not platform.mail_paused(:A), 'an allowed company is not paused again for 30 days');
+select pg_temp.ok((select count(*) from crm.notifications where title = 'Please look at Alpha Cleaning') = 1, 'but the admin still hears about it');
 
 -- Sign-up
 insert into auth.users (id, email, email_confirmed_at) values ('00000000-0000-0000-0000-000000000011', 'x@yopmail.com', now()), ('00000000-0000-0000-0000-000000000012', 'y@notyopmail.com', now());
@@ -134,11 +171,12 @@ select pg_temp.reset();
 select public.help_submit('x', '{}') from generate_series(1, 12);
 select pg_temp.ok(true, 'calls from our own jobs are not limited');
 select set_config('request.headers', '{"cf-connecting-ip":"1.1.1.1","x-forwarded-for":"9.9.9.9"}', true);
-do $$ begin for i in 1..10 loop perform public.help_submit('x', '{}'); end loop; end $$;
+do $$ begin for i in 1..20 loop perform public.help_submit('x', '{}'); end loop; end $$;
 select set_config('request.headers', '{"cf-connecting-ip":"1.1.1.1","x-forwarded-for":"8.8.8.8"}', true);
-select pg_temp.fails('select public.help_submit(''x'', ''{}'')', 'Too many', 'the eleventh in ten minutes is refused, whatever address it claims');
+select pg_temp.fails('select public.help_submit(''x'', ''{}'')', 'Too many', 'the twenty-first in ten minutes is refused, whatever address it claims');
 select workforce.careers_apply('x', '{}');
 select set_config('request.headers', '{"cf-connecting-ip":"2.2.2.2"}', true);
+select public.help_submit('another company', '{}');
 select public.help_submit('x', '{}');
 select pg_temp.ok(true, 'other forms and other visitors go on');
 select pg_temp.fails('select public.getly_join_waitlist(''nonsense'', null, null)', 'valid email', 'the waiting list wants a real address');
@@ -148,7 +186,7 @@ select pg_temp.ok((select unsubscribed_at is not null from marketing.newsletter_
 insert into marketing.consents values (:B, 'email', 'gone@x.test', 'unsubscribed'), (:B, 'email', 'in@x.test', 'pending');
 select marketing.page_submit(:B, e) from unnest(array['gone@x.test', 'in@x.test']) e;
 select pg_temp.ok((select string_agg(status, ',' order by address) from marketing.consents where tenant_id = :B) = 'unsubscribed,subscribed', 'also through a landing page');
-insert into platform.public_hits (bucket, caller) select 'newsletter:' || :B, 'z' from generate_series(1, 200);
+insert into platform.public_hits (bucket, caller) select 'newsletter:' || :B, 'z' from generate_series(1, 1000);
 select pg_temp.ok(marketing.newsletter_signup(:B, 'new@x.test', null)->>'error' ~ 'Lots of people', 'a flood of newsletter sign-ups stops');
 
 -- Nobody outside can touch the inside
