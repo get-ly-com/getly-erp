@@ -142,7 +142,7 @@ function Results() {
 const DAY_NAMES = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const hourBlock = (hour: number) => `${String(hour).padStart(2, '0')}:00–${String(hour + 3).padStart(2, '0')}:00`;
 
-// When the company's own posts got the most interactions (likes, comments, shares and clicks typed
+// When the company's own posts got the most interactions (read from connected accounts, or typed
 // in on each posted account), in the planner's time zone
 function BestTimes() {
   const [platform, setPlatform] = useState('');
@@ -158,7 +158,7 @@ function BestTimes() {
       .catch((err: any) => setError(err.message));
   }, [platform, attempt]);
 
-  const options = [{ value: '', label: 'All' }, ...Object.entries(PLATFORMS).map(([key, value]) => ({ value: key, label: value.name }))];
+  const options = [{ value: '', label: 'All' }, ...Object.entries(PLATFORMS).filter(([key]) => !['telegram', 'discord', 'slack'].includes(key)).map(([key, value]) => ({ value: key, label: value.name }))];
   const top = data?.best?.[0];
 
   return (
@@ -178,7 +178,7 @@ function BestTimes() {
           )}
           <p className="muted" style={{ margin: 0 }}>
             From your posts in the last year ({data.posted} posted, {data.with_stats} with results), in {data.timezone} time.
-            Open a posted post and type in its likes, comments, shares and clicks from the platform to fill this in.
+            Most connected accounts fill this in by themselves. For the rest, open a posted post and type in its results.
           </p>
           {!data.enough && <p className="notice">Add results to at least 5 posted accounts for a reliable picture. Until then, treat this as a hint.</p>}
           {data.best.length > 1 && (
