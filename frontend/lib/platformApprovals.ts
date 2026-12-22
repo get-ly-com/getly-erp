@@ -55,7 +55,7 @@ export function whatHappens(a: Pick<Approval, 'kind' | 'detail'>): string {
     case 'eng_change': return d.ready ? 'Approving lets this change be released to customers.' : `Not ready to approve yet. Still needed: ${(Array.isArray(d.missing) ? d.missing : []).join('; ') || 'evidence'}.`;
     case 'contract_quote': return 'Opens the contract: mark it signed (trial or active) or lost when the customer answers.';
     case 'support_ready': return `The company approved ${d.minutes ? `a ${d.minutes}-minute` : 'a'} read-only view. Look inside opens it now.`;
-    case 'support_pending': return 'Waiting for the company’s owner to approve on their Access page. You can cancel the request.';
+    case 'support_pending': return 'Waiting for the company’s owner or an admin to approve on their Access page. You can cancel the request.';
     case 'agent_ideas': return 'Only the company’s own owners and admins can decide these ideas. Shown as a count, never the text.';
     case 'agent_levels': return 'Only the company’s own owners and admins can raise an AI agent’s level.';
     case 'agent_approval': return typeof d.summary === 'string' && d.summary ? d.summary : 'Approving lets the AI agent do this. Its safety stops still apply.';
