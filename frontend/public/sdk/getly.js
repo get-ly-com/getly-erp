@@ -1,5 +1,5 @@
 // Get-ly API client. One file, no dependencies, works anywhere fetch does (Node 18+, Deno, Bun, browsers).
-// Types: https://api.get-ly.com/sdk/getly.d.ts   Spec: https://api.get-ly.com/openapi.json
+// Types: https://app.erpjoy.com/sdk/getly.d.ts   Spec: https://app.erpjoy.com/openapi.json
 //
 //   import { Getly } from './getly.js';
 //   const getly = new Getly(process.env.GETLY_API_KEY);
@@ -7,7 +7,7 @@
 //   const { created, data } = await getly.leads.create({ name: 'Ada', email: 'ada@example.com' }, { idempotencyKey: 'form-123' });
 
 export const VERSION = '1.0.0';
-const DEFAULT_BASE = 'https://api.get-ly.com/api/v1';
+const DEFAULT_BASE = 'https://app.erpjoy.com/api/v1';
 
 export class GetlyError extends Error {
   constructor(message, status, body, headers) {

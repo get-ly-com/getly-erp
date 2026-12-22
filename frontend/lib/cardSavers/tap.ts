@@ -102,7 +102,7 @@ export const tapSaver: CardSaver = {
         // reference.idempotent: same fee + same card is one charge at Tap even if a run is retried
         reference: { transaction: input.fee_id.slice(0, 50), order: input.fee_id.slice(0, 50), idempotent: `getly-fee-${input.fee_id}-${input.method_ref}`.slice(0, 64) },
         metadata: { getly_fee: input.fee_id },
-        redirect: { url: `${input.origin || 'https://api.get-ly.com'}/pay/done` }
+        redirect: { url: `${input.origin || 'https://app.erpjoy.com'}/pay/done` }
       })
     });
     if (r.status === 401 || r.status === 403) return { status: 'failed', ref: null, detail: refused(NAME).message };

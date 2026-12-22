@@ -112,7 +112,7 @@ export default function EditLandingPage() {
   if (error) return <div className="error">{error}</div>;
   if (!landing_page) return <div className="error">Landing page not found</div>;
 
-  const pageUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://app.get-ly.com'}/${landing_page.tenant_id}/landing/${landing_page.slug}`;
+  const pageUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://app.erpjoy.com'}/${landing_page.tenant_id}/landing/${landing_page.slug}`;
 
   return (
     <>

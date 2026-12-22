@@ -54,7 +54,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const key = serverKey();
     limit(`connect:${subOf(token) || token.slice(-16)}`, 20);
     const body = req.body || {};
-    const origin = `https://${String(req.headers['x-forwarded-host'] || req.headers.host || 'api.get-ly.com').split(',')[0].trim()}`;
+    const origin = `https://${String(req.headers['x-forwarded-host'] || req.headers.host || 'app.erpjoy.com').split(',')[0].trim()}`;
 
     if (body.action === 'onboard' || body.action === 'refresh') {
       const seller = String(body.seller || '');

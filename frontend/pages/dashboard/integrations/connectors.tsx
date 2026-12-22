@@ -45,7 +45,7 @@ function Connectors() {
   const [setup, setSetup] = useState<Provider | null>(null);
   const [openImport, setOpenImport] = useState<Data['imports'][number] | null>(null);
   const busy = useSubmit();
-  const origin = typeof window === 'undefined' ? 'https://api.get-ly.com' : window.location.origin;
+  const origin = typeof window === 'undefined' ? 'https://app.erpjoy.com' : window.location.origin;
 
   const load = useCallback(async () => {
     try { setData(await rpc<Data>('planning', 'connectors')); setError(''); }

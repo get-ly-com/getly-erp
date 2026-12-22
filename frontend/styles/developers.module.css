@@ -1,4 +1,4 @@
-/* Public developer portal (api.get-ly.com). Tokens only. */
+/* Public developer portal (app.erpjoy.com/developers). Tokens only. */
 .page { min-height: 100vh; background: var(--bg); color: var(--text); }
 .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 20px; padding: 14px 24px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
 .brand { font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; }
