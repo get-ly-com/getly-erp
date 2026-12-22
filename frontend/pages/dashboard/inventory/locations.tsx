@@ -7,6 +7,7 @@ import Stat from '@/components/ui/Stat';
 import { ShareBar } from '@/components/ui/DataViz';
 import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
+import PlaceForm from '@/components/PlaceForm';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -148,7 +149,7 @@ function LocationsApp() {
                   <td className="num">{money(place.value)}</td>
                   <td onClick={(e) => e.stopPropagation()}>
                     <div className="row-actions">
-                      <button type="button" className="small" aria-label={`Rename ${place.name}`} onClick={() => setEditing(place)}>Rename</button>
+                      <button type="button" className="small" aria-label={`Edit ${place.name}`} onClick={() => setEditing(place)}>Edit</button>
                       {place.active && !place.is_main && <button className="small" disabled={busy} onClick={() => save(place, { is_main: true })}>Make main</button>}
                       {!place.is_main && (place.active
                         ? <button type="button" className="small" disabled={busy} aria-label={`Archive ${place.name}`} onClick={() => archive(place)}>Archive</button>
@@ -200,42 +201,6 @@ function LocationsApp() {
           onMove={active.length > 1 ?() => { setMoving({ from: viewing.id }); setViewing(null); } : undefined} />
       )}
     </div>
-  );
-}
-
-function PlaceForm({ place, onClose, onSaved }: { place: any; onClose: () => void; onSaved: () => void }) {
-  const [name, setName] = useState(place.name);
-  const [error, setError] = useState('');
-
-  const { busy, run } = useSubmit();
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    return run(async () => {
-      try {
-        if (place.id) await api.put(`/api/inventory/locations/${place.id}`, { name, active: place.active, is_main: false });
-        else await api.post('/api/inventory/locations', { name });
-        await onSaved();
-        onClose();
-      } catch (err: any) {
-        setError(err.message);
-      }
-    });
-  };
-
-  return (
-    <Modal title={place.id ? `Rename ${place.name}` : 'New place'} onClose={onClose}>
-      <form onSubmit={submit}>
-        <div className="form-grid">
-          <label>Name<input required maxLength={80} placeholder="e.g. High Street shop" value={name} onChange={(e) => setName(e.target.value)} /></label>
-        </div>
-        <p className="muted">Only owners and admins can add or change places.</p>
-        <ErrorNotice message={error} />
-        <div className="form-actions">
-          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
-          <button type="button" onClick={onClose}>Cancel</button>
-        </div>
-      </form>
-    </Modal>
   );
 }
 

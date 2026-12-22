@@ -376,7 +376,7 @@ begin
   if exists (select 1 from inventory.location_staff where location_id = p_location and user_id = auth.uid()) then return; end if;
   select name into v_name from inventory.locations where id = p_location and tenant_id = p_tenant and kind <> 'transit';
   if v_name is null then return; end if;
-  raise exception 'You''re not assigned to %. Ask an owner or admin to add you.', v_name using errcode = '42501';
+  raise exception 'You''re not assigned to %. Ask an owner or admin to add you.', v_name;
 end $$;
 
 create or replace function inventory.staff_place_check() returns trigger

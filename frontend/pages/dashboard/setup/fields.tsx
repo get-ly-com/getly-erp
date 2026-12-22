@@ -22,8 +22,12 @@ const ENTITIES: [string, string, string][] = [
   ['vendor', 'Suppliers', '/dashboard/accounting/vendors'],
   ['item', 'Items and products', '/dashboard/inventory'],
   ['employee', 'Employees', '/dashboard/hr'],
-  ['crm', 'CRM contacts, leads, companies and deals', '/dashboard/crm']
+  ['location', 'Warehouses', '/dashboard/inventory/locations'],
+  ['receipt', 'Goods in', '/dashboard/inventory/receiving'],
+  ['crm', 'CRM', '/dashboard/crm']
 ];
+// These print on documents and show on forms; their lists have no custom columns
+const NO_LIST = ['location', 'receipt'];
 const KINDS: Record<string, string> = { text: 'Text', number: 'Number', date: 'Date', yes_no: 'Yes or no', choice: 'Choice list' };
 const blank = (entity: string) => ({ entity, label: '', kind: 'text', choices: '', required: false, help: '', show_in_list: false });
 
@@ -41,6 +45,7 @@ function FieldsApp() {
 
   const fields: any[] = (data?.fields || []).filter((f: any) => f.entity === tab && (showArchived || !f.archived));
   const manage = Boolean(data?.can_manage);
+  const listed = !NO_LIST.includes(tab);
   const current = ENTITIES.find(([k]) => k === tab)!;
 
   const save = () => run(async () => {
@@ -122,18 +127,18 @@ function FieldsApp() {
               ) : (
                 <div className="card table-wrap">
                   <table>
-                    <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Show in list</th><th className="num">Records with a value</th><th><span className="sr-only">Actions</span></th></tr></thead>
+                    <thead><tr><th>Name</th><th>Type</th><th>Required</th>{listed && <th>Show in list</th>}<th className="num">Records with a value</th><th><span className="sr-only">Actions</span></th></tr></thead>
                     <tbody>
                       {fields.map((f, i) => (
                         <tr key={f.id}>
                           <td>{f.label}{f.archived && <span className="badge"> Hidden</span>}{f.help && <div className="muted">{f.help}</div>}</td>
                           <td>{KINDS[f.kind]}{f.kind === 'choice' && <div className="muted">{(f.choices || []).join(', ')}</div>}</td>
                           <td>{f.required ? 'Yes' : 'No'}</td>
-                          <td>
+                          {listed && <td>
                             {manage && !f.archived
                               ? <label className="check"><input type="checkbox" disabled={busy} checked={Boolean(f.show_in_list)} onChange={() => toggleList(f)} aria-label={`Show ${f.label} as a column in the ${current[1].toLowerCase()} list`} />{f.show_in_list ? 'Yes' : 'No'}</label>
                               : (f.show_in_list ? 'Yes' : 'No')}
-                          </td>
+                          </td>}
                           <td className="num">{f.used}</td>
                           <td>
                             {manage && (
@@ -175,7 +180,7 @@ function FieldsApp() {
             {editing.kind !== 'yes_no' && (
               <label className="check"><input type="checkbox" checked={Boolean(editing.required)} onChange={(e) => setEditing({ ...editing, required: e.target.checked })} />Required: the form can’t be saved without it</label>
             )}
-            <label className="check"><input type="checkbox" checked={Boolean(editing.show_in_list)} onChange={(e) => setEditing({ ...editing, show_in_list: e.target.checked })} />Show in list: add it as a column in the {current[1].toLowerCase()} list</label>
+            {listed && <label className="check"><input type="checkbox" checked={Boolean(editing.show_in_list)} onChange={(e) => setEditing({ ...editing, show_in_list: e.target.checked })} />Show in list: add it as a column in the {current[1].toLowerCase()} list</label>}
             <div className="form-actions">
               <button className="primary" disabled={busy}>Save</button>
               <button type="button" onClick={() => setEditing(null)}>Cancel</button>

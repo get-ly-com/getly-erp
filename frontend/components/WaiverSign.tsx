@@ -22,7 +22,7 @@ export const FREQUENCY_LABEL: Record<string, string> = { once: 'Once', yearly: '
 export const METHOD_LABEL: Record<string, string> = { online: 'When booking online', link: 'From the booking link', tablet: 'On the tablet at check-in' };
 
 // A small drawing pad. It hands back a PNG data URL, or null when it is empty.
-export function SignaturePad({ onChange, disabled }: { onChange: (png: string | null) => void; disabled?: boolean }) {
+export function SignaturePad({ onChange, disabled, required }: { onChange: (png: string | null) => void; disabled?: boolean; required?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const [empty, setEmpty] = useState(true);
@@ -76,11 +76,11 @@ export function SignaturePad({ onChange, disabled }: { onChange: (png: string | 
 
   return (
     <div className="stack" style={{ gap: 6 }}>
-      <canvas ref={canvas} aria-label="Draw your signature (optional)" role="img"
+      <canvas ref={canvas} aria-label={required ? 'Draw your signature' : 'Draw your signature (optional)'} role="img"
         style={{ width: '100%', height: 140, border: '1px dashed var(--border, #c8c8c8)', borderRadius: 8, background: '#fff', touchAction: 'none', cursor: 'crosshair' }}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} />
       <div className="row-actions">
-        <span className="muted small">{empty ? 'Draw with your finger or mouse (optional).' : 'Signature drawn.'}</span>
+        <span className="muted small">{empty ? `Draw with your finger or mouse${required ? '' : ' (optional)'}.` : 'Signature drawn.'}</span>
         {!empty && <button type="button" className="small" onClick={clear}>Clear</button>}
       </div>
     </div>

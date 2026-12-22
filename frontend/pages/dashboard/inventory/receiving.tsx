@@ -19,6 +19,8 @@ import { TraceButton } from '@/components/TraceChain';
 import { api, formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { RecordFieldInputs, useRecordFields } from '@/components/RecordCustomFields';
+import { useStockControls } from '@/lib/stockControls';
 import ScanBar, { ScannedItem } from '@/components/ScanBar';
 
 export default function Receiving() {
@@ -209,7 +211,7 @@ function ReceivingApp() {
                   ))}
                   {row.notes && <span className={ops.sub}>{row.notes}</span>}
                 </td>
-                <td><TraceButton kind="receipt" id={row.id} label={row.number} /></td>
+                <td><div className="row-actions"><Link className="button small" href={`/dashboard/inventory/print/receipt/${row.id}`} aria-label={`Print ${row.number}`}>Print</Link><TraceButton kind="receipt" id={row.id} label={row.number} /></div></td>
               </tr>
             ))}
           </tbody>
@@ -238,6 +240,8 @@ function ReceiveForm({ order, notice, places, bins, lotItems, onClose, onDone }:
   const [date, setDate] = useState(today());
   const [ref, setRef] = useState(notice ? [notice.number, notice.tracking].filter(Boolean).join(' ').slice(0, 60) : '');
   const [notes, setNotes] = useState('');
+  const custom = useRecordFields('receipt');
+  const { controls } = useStockControls();
   // From a supplier's notice: what they said they sent, in base units, with their lot and expiry
   const said = (line: any) => (notice?.lines || []).find((l: any) => l.po_line === line.po_line);
   const [lines, setLines] = useState<any[]>(order.lines.map((line: any) => {
@@ -291,7 +295,10 @@ function ReceiveForm({ order, notice, places, bins, lotItems, onClose, onDone }:
             ...(line.item_id && line.entry_unit ? { unit: line.entry_unit } : {}) }))
         };
         // Items that track lots go through the lot-aware receive; everything else is received exactly as before
-        onDone(anyLots ? await rpc('inventory', 'receive_with_lots', { p_po: order.id, p_data }) : await call('receive', { p_po: order.id, p_data }));
+        const result: any = anyLots ? await rpc('inventory', 'receive_with_lots', { p_po: order.id, p_data }) : await call('receive', { p_po: order.id, p_data });
+        // The goods are in now, so a problem with the custom fields must not look like a failed delivery
+        await custom.save(result.id).catch((err: any) => toast.error(`${result.number} is saved, but not its custom fields`, { detail: err.message }));
+        onDone(result);
       } catch (err: any) {
         setError(err.message);
       }
@@ -354,8 +361,8 @@ function ReceiveForm({ order, notice, places, bins, lotItems, onClose, onDone }:
                     <td>
                       {tracks(line) ? (
                         <div style={{ display: 'grid', gap: 4 }}>
-                          <input aria-label={`Lot number for ${line.description}`} placeholder="Lot number" maxLength={60} style={{ width: 130 }}
-                            required={Number(line.arriving || 0) - Number(line.rejected || 0) > 0} value={line.lot_number} onChange={(e) => set(index, { lot_number: e.target.value })} />
+                          <input aria-label={`Lot number for ${line.description}`} placeholder={controls?.auto_lots ? 'Made for you' : 'Lot number'} maxLength={60} style={{ width: 130 }}
+                            required={!controls?.auto_lots && Number(line.arriving || 0) - Number(line.rejected || 0) > 0} value={line.lot_number} onChange={(e) => set(index, { lot_number: e.target.value })} />
                           <input aria-label={`Expiry date for ${line.description}`} type="date" title="Expiry date (optional)" style={{ width: 130 }}
                             value={line.expiry_date} onChange={(e) => set(index, { expiry_date: e.target.value })} />
                         </div>
@@ -368,6 +375,7 @@ function ReceiveForm({ order, notice, places, bins, lotItems, onClose, onDone }:
           </table>
         </div>
         <label>Notes<input maxLength={500} placeholder="Damage, late driver, anything worth keeping" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
+        <RecordFieldInputs custom={custom} />
         <ErrorNotice message={error} />
         <div className="form-actions">
           <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Recording…' : 'Record delivery'}</button>

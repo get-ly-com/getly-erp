@@ -213,6 +213,16 @@ function Receive({ item, onClose, onDone }: { item: any; onClose: () => void; on
       }
     });
   };
+  const room = level ? Math.min(Math.max(level.quantity - level.tagged, 0), 1000) : 0;
+  const generate = () => run(async () => {
+    try {
+      const made = await inv('generate_serials', { p_item: item.id, p_location: place, p_count: room, p_receipt: null });
+      toast.success(`${made.added} serials made`, { detail: made.added === 1 ? made.first : `${made.first} to ${made.last}` });
+      onDone();
+    } catch (err: any) {
+      setError(err.message);
+    }
+  });
   return (
     <Modal title={`Add serials: ${item.name}`} onClose={onClose}>
       <form onSubmit={submit}>
@@ -226,6 +236,7 @@ function Receive({ item, onClose, onDone }: { item: any; onClose: () => void; on
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy || !count}>Record serials</button>
+          {room > 0 && !count && <button type="button" disabled={busy} onClick={generate}>Make {room} {room === 1 ? 'number' : 'numbers'} for me</button>}
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

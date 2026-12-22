@@ -8,7 +8,7 @@ import s from '@/styles/document.module.css';
 // "Print or save as PDF" uses the browser's own PDF printer: the page CSS sets A4 (or Letter), hides the app around
 // the document and keeps colours, so the saved PDF has real, selectable text and needs no extra library.
 
-export type DocKind = 'invoice' | 'quote' | 'purchase_order' | 'receipt' | 'payslip';
+export type DocKind = 'invoice' | 'quote' | 'purchase_order' | 'receipt' | 'payslip' | 'stock';
 export type DocOptions = { title: string; show_logo: boolean; show_tax_number: boolean; show_bank: boolean; show_terms: boolean; note: string };
 export type Branding = {
   saved: boolean;
@@ -44,7 +44,9 @@ export const DEFAULT_OPTIONS: Record<DocKind, DocOptions> = {
   quote: { title: 'Quote', show_logo: true, show_tax_number: true, show_bank: false, show_terms: true, note: '' },
   purchase_order: { title: 'Purchase order', show_logo: true, show_tax_number: true, show_bank: false, show_terms: true, note: '' },
   receipt: { title: 'Payment receipt', show_logo: true, show_tax_number: true, show_bank: false, show_terms: false, note: '' },
-  payslip: { title: 'Payslip', show_logo: true, show_tax_number: false, show_bank: false, show_terms: false, note: '' }
+  payslip: { title: 'Payslip', show_logo: true, show_tax_number: false, show_bank: false, show_terms: false, note: '' },
+  // Delivery notes, goods received notes, transfers and stock changes. Not in DOC_KINDS: they have no options of their own in Setup
+  stock: { title: 'Stock document', show_logo: true, show_tax_number: true, show_bank: false, show_terms: false, note: '' }
 };
 
 export const logoUrl = (path: string | null | undefined) =>

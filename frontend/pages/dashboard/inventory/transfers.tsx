@@ -12,6 +12,8 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
+import SignatureModal from '@/components/SignatureModal';
+import { docRef, useStockControls } from '@/lib/stockControls';
 import TransferGaps from '@/components/TransferGaps';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -305,6 +307,8 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
   const [receive, setReceive] = useState<Record<string, string>>({});
   const [note, setNote] = useState('');
   const [ask, setAsk] = useState<null | 'return' | 'lost' | 'cancel' | 'delete'>(null);
+  const [signing, setSigning] = useState(false);
+  const { controls } = useStockControls();
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
@@ -330,6 +334,12 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
     }
   });
 
+  const approve = () => {
+    if (!d) return;
+    if (controls?.sign_approvals) { setSigning(true); return; }
+    act(() => rpc('inventory', 'transfer_approve', { p_id: d.id, p_note: note || null }), `Transfer ${d.number} approved`, `The stock at ${d.from_name} is held for it.`);
+  };
+
   const outstanding = d?.lines.reduce((n, l) => n + l.outstanding, 0) || 0;
   const missingValue = d?.lines.reduce((n, l) => n + l.outstanding * Number(l.unit_cost || 0), 0) || 0;
   const receiving = d ? d.lines.map((l) => ({ item_id: l.item_id, quantity: Math.max(0, Math.round(Number(receive[l.item_id] || 0))) })).filter((l) => l.quantity > 0) : [];
@@ -343,7 +353,7 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
           onClick={() => act(() => rpc('inventory', 'transfer_dispatch', { p_id: d.id, p_data: {} }), `Transfer ${d.number} sent`, 'The stock is now in transit.')}>Send now</button>
         <button type="button" disabled={busy} onClick={() => onEdit(d)}>Change</button>
         {manager
-          ? <button type="button" disabled={busy} onClick={() => act(() => rpc('inventory', 'transfer_approve', { p_id: d.id, p_note: null }), `Transfer ${d.number} approved`, `The stock at ${d.from_name} is held for it.`)}>Approve and hold stock</button>
+          ? <button type="button" disabled={busy} onClick={approve}>Approve and hold stock</button>
           : <button type="button" disabled={busy} onClick={() => act(() => rpc('inventory', 'transfer_request', { p_id: d.id, p_note: null }), `Transfer ${d.number} requested`, 'A manager can now approve it.')}>Ask for approval</button>}
         <button type="button" disabled={busy} onClick={() => setAsk('cancel')}>Cancel transfer</button>
         <button type="button" className="danger" disabled={busy} onClick={() => setAsk('delete')}>Delete</button>
@@ -352,7 +362,7 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
         {manager
           ? <>
             <button type="button" className="primary" disabled={busy}
-              onClick={() => act(() => rpc('inventory', 'transfer_approve', { p_id: d.id, p_note: note || null }), `Transfer ${d.number} approved`, `The stock at ${d.from_name} is held for it.`)}>Approve and hold stock</button>
+              onClick={approve}>Approve and hold stock</button>
             <button type="button" disabled={busy} onClick={() => act(() => rpc('inventory', 'transfer_reject', { p_id: d.id, p_note: note || null }), `Transfer ${d.number} sent back to draft`)}>Send back</button>
           </>
           : <span className="muted small">Waiting for a manager to approve.</span>}
@@ -377,7 +387,7 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
   );
 
   return (
-    <Drawer open title={d ? `Transfer ${d.number}` : 'Transfer'} subtitle={d ? <>{d.from_name} → {d.to_name} · <StatusPill row={d} /></> : undefined} onClose={onClose} footer={footer || undefined} width={600}>
+    <Drawer open title={d ? `Transfer ${docRef(controls?.prefix_transfer, d.number)}` : 'Transfer'} subtitle={d ? <>{d.from_name} → {d.to_name} · <StatusPill row={d} /></> : undefined} onClose={onClose} footer={footer || undefined} width={600}>
       <ErrorNotice message={error} />
       {!d ? <SkeletonTable rows={4} columns={3} /> : (
         <div className="stack">
@@ -419,7 +429,7 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
           {d.status === 'in_transit' && canEdit && (
             <label>Note on this delivery<input maxLength={500} placeholder="Optional, e.g. one box dented" value={note} onChange={(e) => setNote(e.target.value)} /></label>
           )}
-          {d.lines.length > 0 && <p className="small"><Link href={labelHref}>Print barcode labels for these items</Link></p>}
+          {d.lines.length > 0 && <p className="small"><Link href={labelHref}>Print barcode labels for these items</Link> · <Link href={`/dashboard/inventory/print/transfer/${d.id}`}>Print this transfer</Link></p>}
 
           {d.events.length > 0 && (
             <section>
@@ -436,6 +446,17 @@ function TransferDrawer({ id, canEdit, manager, onClose, onEdit, onChanged }: {
             </section>
           )}
         </div>
+      )}
+
+      {signing && d && (
+        <SignatureModal title={`Approve transfer ${docRef(controls?.prefix_transfer, d.number)}`} action="Sign and approve" onClose={() => setSigning(false)}
+          line={`${d.from_name} to ${d.to_name}. The stock is held for this transfer, and your signature prints on it.`}
+          onSign={async (name, signature) => {
+            await rpc('inventory', 'transfer_approve_signed', { p_id: d.id, p_note: note || null, p_name: name, p_signature: signature });
+            setSigning(false);
+            toast.success(`Transfer ${d.number} approved`, { detail: `The stock at ${d.from_name} is held for it.` });
+            await Promise.all([load(), onChanged()]);
+          }} />
       )}
 
       {ask && d && (

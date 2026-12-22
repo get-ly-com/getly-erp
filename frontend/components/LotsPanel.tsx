@@ -168,7 +168,8 @@ function TakeOut({ lot, item, onClose, onSaved }: { lot: Lot; item: any; onClose
     event.preventDefault();
     run(async () => {
       try {
-        await rpc('inventory', 'consume_lot', { p_lot: lot.id, p_quantity: Number(quantity || 0), p_reason: reason });
+        const done = await rpc<{ status: string }>('inventory', 'request_stock_change', { p_item: item.id, p_change: -Number(quantity || 0), p_reason: reason || null, p_location: lot.location_id, p_lot: lot.id });
+        if (done.status === 'pending') toast.success('Sent for approval', { detail: `${item.name}: the lot stays as it is until an owner or admin approves.` });
         onSaved();
       } catch (err: any) {
         setError(err.message);

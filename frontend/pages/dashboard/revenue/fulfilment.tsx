@@ -15,6 +15,7 @@ import { cur, day, errorText } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import SignatureModal from '@/components/SignatureModal';
 
 export default function Fulfilment() {
   return <AppShell><FulfilmentApp /></AppShell>;
@@ -29,6 +30,9 @@ type Delivery = { id: string; number: string; status: 'picking' | 'delivered' | 
 type Order = { id: string; number: number; status: string; order_date: string; currency: string; total: number; customer: string;
   whole_invoice: boolean; lines: Line[]; deliveries: Delivery[] };
 type Place = { id: string; name: string; is_main: boolean };
+// Signatures and customer emails for each delivery note (migration 8963)
+type Extras = { signed: string[]; emails: Record<string, { status: 'queued' | 'skipped' | 'failed'; detail: string | null; address: string | null }> };
+const EMAIL_LABEL = { queued: 'Customer email queued', skipped: 'No email sent', failed: 'Email failed' };
 
 const so = (n: number) => `SO-${String(n).padStart(4, '0')}`;
 const n = (v: number | string | null | undefined) => Number(v || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -43,10 +47,13 @@ function FulfilmentApp() {
   const [show, setShow] = useState<'owed' | 'all'>('owed');
   const [picking, setPicking] = useState<Order | null>(null);
   const [delivering, setDelivering] = useState<{ order: Order; dn: Delivery } | null>(null);
+  const [extras, setExtras] = useState<Extras>({ signed: [], emails: {} });
+  const [signing, setSigning] = useState<Delivery | null>(null);
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
     try { setData(await rpc('revenue', 'fulfilment_list')); setError(''); } catch (err) { setError(errorText(err)); }
+    rpc<Extras>('inventory', 'delivery_extras').then(setExtras).catch(() => undefined);
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -136,12 +143,14 @@ function FulfilmentApp() {
                             <td><strong>{d.number}</strong>{d.notes && <span className="muted small" style={{ display: 'block' }}>{d.notes}</span>}</td>
                             <td className="wrap">{d.lines.map((x) => `${n(x.quantity)} × ${x.description}${x.bin ? ` (bin ${x.bin})` : ''}`).join(', ')}</td>
                             <td className={r.lo}>{d.location || '-'}</td>
-                            <td className="wrap">{d.delivered_on ? <>{day(d.delivered_on)}{d.carrier && <span className="muted small" style={{ display: 'block' }}>{d.carrier}{d.tracking_number ? ` · ${d.tracking_number}` : ''}</span>}{d.received_by && <span className="muted small" style={{ display: 'block' }}>Signed: {d.received_by}</span>}</> : <span className="muted">Not yet</span>}</td>
+                            <td className="wrap">{d.delivered_on ? <>{day(d.delivered_on)}{d.carrier && <span className="muted small" style={{ display: 'block' }}>{d.carrier}{d.tracking_number ? ` · ${d.tracking_number}` : ''}</span>}{d.received_by && <span className="muted small" style={{ display: 'block' }}>Signed: {d.received_by}</span>}{extras.emails[d.id] && <span className="muted small" style={{ display: 'block' }} title={extras.emails[d.id].detail || extras.emails[d.id].address || undefined}>{EMAIL_LABEL[extras.emails[d.id].status]}{extras.emails[d.id].status !== 'queued' && extras.emails[d.id].detail ? `: ${extras.emails[d.id].detail}` : ''}</span>}</> : <span className="muted">Not yet</span>}</td>
                             <td>{d.invoice_id ? <><Link href={`/dashboard/accounting/invoice/${d.invoice_id}`}>{d.invoice_number}</Link> <span className={`badge ${d.invoice_status}`}>{d.invoice_status}</span></> : <span className="muted">Not yet</span>}</td>
                             <td><span className={`badge ${cls}`}>{label}</span></td>
                             <td>
-                              {canEdit && (
-                                <div className="row-actions">
+                              <div className="row-actions">
+                                {d.status !== 'cancelled' && <Link className="button small" href={`/dashboard/inventory/print/delivery/${d.id}`} aria-label={`Print ${d.number}`}>Print</Link>}
+                                {canEdit && <>
+                                  {d.status === 'delivered' && !extras.signed.includes(d.id) && <button className="small" disabled={busy} onClick={() => setSigning(d)}>Get signature</button>}
                                   {d.status === 'picking' && <>
                                     <button className="small primary" disabled={busy} onClick={() => setDelivering({ order: o, dn: d })}>Mark delivered</button>
                                     <button className="small danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel ${d.number}? The goods go back to owed.`))) act('cancel_delivery', { p_delivery: d.id }, 'Delivery note cancelled', d.number); }}>Cancel</button>
@@ -149,8 +158,8 @@ function FulfilmentApp() {
                                   {d.status === 'delivered' && (!d.invoice_id || d.invoice_status === 'void') && (
                                     <button className="small" disabled={busy} onClick={() => act('invoice_delivery', { p_delivery: d.id }, 'Invoice drafted', `${d.number} is ready to send from Accounting`)}>Invoice delivery</button>
                                   )}
-                                </div>
-                              )}
+                                </>}
+                              </div>
                             </td>
                           </tr>
                         );
@@ -164,6 +173,8 @@ function FulfilmentApp() {
         </>
       )}
       {picking && <PickModal order={picking} places={data.locations} onClose={() => setPicking(null)} onDone={async (num) => { setPicking(null); toast.success('Delivery note ready to pick', { detail: num }); await load(); }} />}
+      {signing && <SignatureModal title={`Sign for ${signing.number}`} action="Save signature" line="The person receiving the goods signs here. It prints on the delivery note." onClose={() => setSigning(null)}
+        onSign={async (name, signature) => { await rpc('inventory', 'delivery_sign', { p_delivery: signing.id, p_name: name, p_signature: signature }); setSigning(null); toast.success('Signature saved', { detail: signing.number }); await load(); }} />}
       {delivering && <DeliverModal order={delivering.order} dn={delivering.dn} onClose={() => setDelivering(null)} onDone={async () => { const num = delivering.dn.number; setDelivering(null); toast.success('Delivered', { detail: `${num}: stock is out and cost of sales posted` }); await load(); }} />}
     </div>
   );

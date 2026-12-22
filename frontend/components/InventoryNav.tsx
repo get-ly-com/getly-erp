@@ -11,6 +11,7 @@ export const GROUPS = [
       { name: 'Items', path: '/dashboard/inventory' },
       { name: 'Warehouses', path: '/dashboard/inventory/locations' },
       { name: 'Transfers', path: '/dashboard/inventory/transfers' },
+      { name: 'Stock changes', path: '/dashboard/inventory/adjustments' },
       { name: 'Bins and cycle counts', path: '/dashboard/inventory/bins' },
       { name: 'Barcode labels', path: '/dashboard/inventory/labels' },
       { name: 'Stock counts', path: '/dashboard/inventory/counts' },
@@ -23,8 +24,10 @@ export const GROUPS = [
       { name: 'Supplier-owned stock', path: '/dashboard/inventory/supplier-stock' },
       { name: 'Warehouse receipts', path: '/dashboard/inventory/commodity' },
       { name: 'Stock value', path: '/dashboard/inventory/valuation' },
+      { name: 'Movement summary', path: '/dashboard/inventory/movement-summary' },
       { name: 'Net realisable value', path: '/dashboard/inventory/nrv' },
-      { name: 'Profit by product', path: '/dashboard/inventory/profit' }
+      { name: 'Profit by product', path: '/dashboard/inventory/profit' },
+      { name: 'Stock rules', path: '/dashboard/inventory/rules' }
     ]
   },
   {

@@ -5,6 +5,11 @@ import SavedViews, { Filters } from '@/components/SavedViews';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import { rpc } from '@/lib/db';
 import ErrorNotice from '@/components/ErrorNotice';
+import AdjustStock, { levelAt } from '@/components/AdjustStock';
+import ItemCategories, { Category, inCategory } from '@/components/ItemCategories';
+import { TagInput, TagList, useItemTags } from '@/components/ItemTags';
+import PriceItems, { PriceSuggestion } from '@/components/PriceFromCost';
+import { StockControls, useStockControls } from '@/lib/stockControls';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import Drawer from '@/components/Drawer';
 import Attachments from '@/components/Attachments';
@@ -50,9 +55,6 @@ const margin = (item: any) => {
   return `${Math.round(((price - Number(item.avg_cost)) / price) * 100)}%`;
 };
 
-const levelAt = (item: any, placeId: string) =>
-  (item.levels || []).find((level: any) => level.location_id === placeId)?.quantity || 0;
-
 export default function Inventory() {
   return <AppShell><InventoryApp /></AppShell>;
 }
@@ -66,12 +68,16 @@ function InventoryApp() {
   const origins = useOrigins('item', items.map((item) => item.id));
   const committed = useCommitted(items);
   const [places, setPlaces] = useState<any[]>([]);
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [suppliers, setSuppliers] = useState<any[]>([]);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [place, setPlace] = useState('');
   const [level, setLevel] = useState('');
+  const [tag, setTag] = useState('');
+  const tags = useItemTags();
+  const { controls } = useStockControls();
+  const [pricing, setPricing] = useState(false);
   const [scan, setScan] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -90,7 +96,7 @@ function InventoryApp() {
       const [itemRows, placeRows, categoryRows, supplierRows] = await Promise.all([
         api.get('/api/inventory/items'),
         api.get('/api/inventory/locations'),
-        api.get('/api/inventory/categories'),
+        rpc<Category[]>('inventory', 'categories_overview'),
         api.get('/api/inventory/suppliers').catch(() => [])
       ]);
       setItems(itemRows);
@@ -172,7 +178,8 @@ function InventoryApp() {
   const query = search.trim().toLowerCase();
   const visible = items.filter((item) =>
     `${item.name} ${item.sku} ${item.barcode || ''}`.toLowerCase().includes(query)
-    && (!category || (category === 'none' ? !item.category_id : item.category_id === category))
+    && (!category || (category === 'none' ? !item.category_id : inCategory(categories, item.category_id, category)))
+    && (!tag || (tags.items[item.id] || []).includes(tag))
     && (!place || levelAt(item, place) > 0)
     && (!level || stockLevel(item) === level || (level === 'low' && stockLevel(item) === 'out')));
   const costValue = items.reduce((sum, item) => sum + Number(item.stock_value || 0), 0);
@@ -181,20 +188,21 @@ function InventoryApp() {
   const lowCount = items.filter((item) => item.quantity <= item.reorder_level).length;
   const outCount = items.filter((item) => item.quantity === 0).length;
   const placeName = places.find((row) => row.id === place)?.name;
-  const filtered = Boolean(query || category || place || level);
+  const filtered = Boolean(query || category || place || level || tag);
   const goodCount = items.length - lowCount;
-  const clearFilters = () => { setSearch(''); setCategory(''); setPlace(''); setLevel(''); };
+  const clearFilters = () => { setSearch(''); setCategory(''); setPlace(''); setLevel(''); setTag(''); };
   const selection = useSelection(canEdit ? visible.map(({ id }) => id) : []);
-  // A saved view keeps the search, category, place and stock level
-  const viewFilters: Filters = { search, category, place, level };
+  // A saved view keeps the search, category, place, stock level and tag
+  const viewFilters: Filters = { search, category, place, level, tag };
   const applyView = (view: Filters) => {
     setSearch(view.search || '');
     setCategory(view.category || '');
     setPlace(view.place || '');
     setLevel(view.level || '');
+    setTag(view.tag || '');
   };
   const bulkActions: BulkAction[] = [
-    { value: 'category', label: 'Move to a category', blank: 'No category', options: categories.map((row) => ({ value: row.id, label: row.name })) },
+    { value: 'category', label: 'Move to a category', blank: 'No category', options: categories.map((row) => ({ value: row.id, label: row.path })) },
     { value: 'supplier', label: 'Set supplier', blank: 'No supplier', options: suppliers.map((row) => ({ value: row.id, label: row.name })) },
     { value: 'reorder_level', label: 'Set reorder level', input: 'number', placeholder: 'Reorder at' },
     { value: 'delete', label: 'Delete', danger: true, done: 'Deleted', confirm: 'Delete {count} and their history? Items used on other records are kept. This can’t be undone.' }
@@ -270,10 +278,18 @@ function InventoryApp() {
         <label>Category
           <select value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="">All categories</option>
-            {categories.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
+            {categories.map((row) => <option key={row.id} value={row.id}>{row.path}</option>)}
             <option value="none">No category</option>
           </select>
         </label>
+        {tags.tags.length > 0 && (
+          <label>Tag
+            <select value={tag} onChange={(e) => setTag(e.target.value)}>
+              <option value="">All tags</option>
+              {tags.tags.map((row) => <option key={row.id} value={row.name}>{row.name}</option>)}
+            </select>
+          </label>
+        )}
         {places.length > 1 && (
           <label>Place
             <select value={place} onChange={(e) => setPlace(e.target.value)}>
@@ -296,6 +312,8 @@ function InventoryApp() {
 
       <BulkBar entity="item" nouns={[itemWord, itemsWord]} selected={selection.selected} onClear={selection.clear} actions={bulkActions}
         run={runBulk} onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
+
+      {selection.selected.length > 0 && <div className="row-actions"><button type="button" className="small" onClick={() => setPricing(true)}>Set prices from cost</button></div>}
 
       {loading ? <SkeletonTable rows={8} columns={6} /> : items.length === 0 ? (
         <div className="card">
@@ -330,7 +348,7 @@ function InventoryApp() {
                   )}
                   <td className="wrap">
                     <div className={styles.itemName}>{item.name}<OriginBadge origin={origins[item.id]} /></div>
-                    {item.category && <span className="muted small">{item.category.name}</span>}
+                    {item.category && <span className="muted small">{item.category.name}</span>}<TagList tags={tags.items[item.id]} />
                   </td>
                   <td className={styles.hideSm}><span className={styles.sku}>{item.sku}</span></td>
                   <td>
@@ -364,28 +382,28 @@ function InventoryApp() {
             <button className="primary" onClick={() => fromDrawer(() => setAdjusting(open))}>Adjust stock</button>
           </>
         )}>
-        {open && <><ItemDetails item={open} places={places} suppliers={suppliers} /><Attachments recordType="item" recordId={open.id} /></>}
+        {open && <><ItemDetails item={open} places={places} suppliers={suppliers} tags={tags.items[open.id]} /><Attachments recordType="item" recordId={open.id} /></>}
       </Drawer>
 
       {itemForm && (
-        <ItemForm initial={itemForm} categories={categories} suppliers={suppliers} places={activePlaces}
-          onClose={() => setItemForm(null)} onSaved={async () => { await load(); toast.success(itemForm.id ? `${words.item} saved` : `${words.item} added`, { detail: itemForm.name }); }} />
+        <ItemForm initial={itemForm} controls={controls} tags={tags.items[itemForm.id] || []} knownTags={tags.tags.map((row) => row.name)} categories={categories} suppliers={suppliers} places={activePlaces}
+          onClose={() => setItemForm(null)} onSaved={async () => { await Promise.all([load(), tags.reload()]); toast.success(itemForm.id ? `${words.item} saved` : `${words.item} added`, { detail: itemForm.name }); }} />
       )}
       {adjusting && (
-        <AdjustForm item={adjusting} places={places} onClose={() => setAdjusting(null)}
-          onSaved={async () => { await load(); toast.success('Stock adjusted', { detail: adjusting.name }); }} />
+        <AdjustStock item={adjusting} places={places} onClose={() => setAdjusting(null)} onSaved={load} />
       )}
       {costing && (
         <CostForm item={costing} onClose={() => setCosting(null)}
           onSaved={async () => { await load(); toast.success('Cost set', { detail: `${costing.name} is valued at the new cost.` }); }} />
       )}
-      {managingCategories && <Categories rows={categories} onClose={() => setManagingCategories(false)} onSaved={load} />}
+      {managingCategories && <ItemCategories rows={categories} onClose={() => setManagingCategories(false)} onSaved={load} />}
+      {pricing && <PriceItems ids={selection.selected} controls={controls} onClose={() => setPricing(false)} onDone={load} />}
     </div>
   );
 }
 
 // What the drawer shows: the numbers, where it is, and every stock change
-function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; suppliers: any[] }) {
+function ItemDetails({ item, places, suppliers, tags }: { item: any; places: any[]; suppliers: any[]; tags?: string[] }) {
   const [rows, setRows] = useState<any[] | null>(null);
   const [error, setError] = useState('');
   const [moved, setMoved] = useState(0);
@@ -420,6 +438,7 @@ function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; su
         <div><dt>Barcode</dt><dd className={styles.sku}>{item.barcode || '—'}</dd></div>
         <div><dt>Category</dt><dd>{item.category?.name || 'None'}</dd></div>
         <div><dt>Usual supplier</dt><dd>{supplier || 'None'}</dd></div>
+        <div><dt>Tags</dt><dd>{tags?.length ? tags.join(', ') : 'None'}</dd></div>
         <div><dt>Average cost</dt><dd>{Number(item.avg_cost) ? money(item.avg_cost) : '—'}</dd></div>
         <div><dt>Selling price</dt><dd>{item.price === null ? '—' : money(item.price)}</dd></div>
       </dl>
@@ -476,10 +495,11 @@ function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; su
   );
 }
 
-function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: {
-  initial: any; categories: any[]; suppliers: any[]; places: any[]; onClose: () => void; onSaved: () => void;
+function ItemForm({ initial, controls, tags, knownTags, categories, suppliers, places, onClose, onSaved }: {
+  initial: any; controls: StockControls | null; tags: string[]; knownTags: string[]; categories: Category[]; suppliers: any[]; places: any[]; onClose: () => void; onSaved: () => void;
 }) {
   const [form, setForm] = useState<any>(initial);
+  const [chosenTags, setChosenTags] = useState<string[]>(tags);
   const [error, setError] = useState('');
   const set = (field: string, value: string) => setForm({ ...form, [field]: value });
 
@@ -493,7 +513,11 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
       const details = { sku, name, barcode, unit, category_id, vendor_id, price, reorder_level, reorder_to };
       try {
         const saved = form.id ? await api.put(`/api/inventory/items/${form.id}`, details) : await api.post('/api/inventory/items', { ...details, quantity, unit_cost, location_id });
-        await custom.save(form.id || saved?.id || saved?.item?.id).catch((err: any) => toast.error('Custom fields not saved', { detail: err.message }));
+        const id = form.id || saved?.id || saved?.item?.id;
+        await custom.save(id).catch((err: any) => toast.error('Custom fields not saved', { detail: err.message }));
+        if (id && chosenTags.join('\n') !== tags.join('\n')) {
+          await rpc('inventory', 'set_item_tags', { p_item: id, p_names: chosenTags }).catch((err: any) => toast.error('Tags not saved', { detail: err.message }));
+        }
         await onSaved();
         onClose();
       } catch (err: any) {
@@ -505,7 +529,7 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
   return (
     <Modal title={form.id ? 'Edit item' : 'New item'} onClose={onClose}>
       <form onSubmit={submit}>
-        <div className="form-grid">
+        <div className="form-grid" style={{ alignItems: 'start' }}>
           <label>SKU<input required maxLength={100} value={form.sku} onChange={(e) => set('sku', e.target.value)} /></label>
           <label>Name<input required maxLength={200} value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label>Barcode<input maxLength={64} placeholder="Optional" value={form.barcode} onChange={(e) => set('barcode', e.target.value)} /></label>
@@ -516,7 +540,7 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
           <label>Category
             <select value={form.category_id} onChange={(e) => set('category_id', e.target.value)}>
               <option value="">None</option>
-              {categories.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
+              {categories.map((row) => <option key={row.id} value={row.id}>{row.path}</option>)}
             </select>
           </label>
           <label>Usual supplier
@@ -539,9 +563,13 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
               )}
             </>
           )}
-          <label>Selling price<input type="number" min="0" step="0.01" value={form.price} onChange={(e) => set('price', e.target.value)} /></label>
+          <div>
+            <label>Selling price<input type="number" min="0" step="0.01" value={form.price} onChange={(e) => set('price', e.target.value)} /></label>
+            <PriceSuggestion cost={Number(form.id ? form.avg_cost : form.unit_cost)} controls={controls} onUse={(price) => set('price', price)} />
+          </div>
           <label>Reorder level<input type="number" min="0" step="1" value={form.reorder_level} onChange={(e) => set('reorder_level', e.target.value)} /></label>
           <label>Order up to<input type="number" min="0" step="1" value={form.reorder_to} onChange={(e) => set('reorder_to', e.target.value)} /></label>
+          <TagInput value={chosenTags} known={knownTags} onChange={setChosenTags} />
         </div>
         <RecordFieldInputs custom={custom} />
         <p className="muted">
@@ -557,80 +585,6 @@ function ItemForm({ initial, categories, suppliers, places, onClose, onSaved }: 
         </div>
       </form>
     </Modal>
-  );
-}
-
-function AdjustForm({ item, places, onClose, onSaved }: { item: any; places: any[]; onClose: () => void; onSaved: () => void }) {
-  const [change, setChange] = useState('');
-  const [unitCostValue, setUnitCost] = useState('');
-  const [reason, setReason] = useState('');
-  const [place, setPlace] = useState('');
-  const [error, setError] = useState('');
-  const adding = Number(change) > 0;
-  const average = Number(item.avg_cost);
-  const value = adding
-    ? Number(change) * (unitCostValue === '' ? average : Number(unitCostValue))
-    : item.quantity + Number(change) === 0 ? -Number(item.stock_value) : (Number(item.stock_value) * Number(change)) / (item.quantity || 1);
-  const choosable = places.filter((row) => row.active || levelAt(item, row.id) > 0);
-
-  const { busy, run } = useSubmit();
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    return run(async () => {
-      try {
-        await api.post(`/api/inventory/items/${item.id}/adjust`, { change, reason, unit_cost: adding ? unitCostValue : '', location_id: place });
-        await onSaved();
-        onClose();
-      } catch (err: any) {
-        setError(err.message);
-      }
-    });
-  };
-
-  return (
-    <Modal title={`Adjust ${item.name}`} onClose={onClose}>
-      <p>On hand: {item.quantity} {item.unit}{Number(item.stock_value) > 0 && `, worth ${money(item.stock_value)}`}</p>
-      {places.length > 1 && <PlaceBreakdown item={item} places={places} />}
-      <p className="muted">
-        For damage, returns and one-off fixes. To count a whole shelf or store, use Stock counts. Stock you buy from a supplier
-        goes on a bill in Accounting, so it's paid and costed together.
-      </p>
-      <form onSubmit={submit}>
-        <div className="form-grid">
-          <label>Change (use a minus for stock going out)<input required type="number" step="1" value={change} onChange={(e) => setChange(e.target.value)} /></label>
-          {adding && (
-            <label>Cost of each<input type="number" min="0" step="0.0001" placeholder={average ? `${average} (average)` : 'Unknown'} value={unitCostValue} onChange={(e) => setUnitCost(e.target.value)} /></label>
-          )}
-          {places.length > 1 && (
-            <label>Where
-              <select value={place} onChange={(e) => setPlace(e.target.value)}>
-                <option value="">{Number(change) < 0 ? 'Wherever it is (main warehouse first)' : places.find((row) => row.is_main)?.name || 'Main warehouse'}</option>
-                {choosable.map((row) => <option key={row.id} value={row.id}>{row.name} ({levelAt(item, row.id)})</option>)}
-              </select>
-            </label>
-          )}
-          <label>Reason<input maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
-        </div>
-        {Number(change) !== 0 && Math.round(value * 100) !== 0 && (
-          <p className="muted">{money(Math.abs(value))} {value > 0 ? 'added to' : 'taken off'} stock value, against Stock Adjustments.</p>
-        )}
-        <ErrorNotice message={error} />
-        <div className="form-actions">
-          <button disabled={busy} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
-          <button type="button" onClick={onClose}>Cancel</button>
-        </div>
-      </form>
-    </Modal>
-  );
-}
-
-function PlaceBreakdown({ item, places }: { item: any; places: any[] }) {
-  const held = places.filter((row) => levelAt(item, row.id) > 0);
-  if (!held.length) return <p className="muted">None in any place.</p>;
-  return (
-    <p className="muted">
-      {held.map((row) => `${row.name}: ${levelAt(item, row.id)}`).join(' · ')}
-    </p>
   );
 }
 
@@ -673,79 +627,6 @@ function CostForm({ item, onClose, onSaved }: { item: any; onClose: () => void; 
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
-    </Modal>
-  );
-}
-
-function Categories({ rows, onClose, onSaved }: { rows: any[]; onClose: () => void; onSaved: () => void }) {
-  const [name, setName] = useState('');
-  const [editing, setEditing] = useState<any>(null);
-  const [error, setError] = useState('');
-
-  const { busy, run: once } = useSubmit();
-  // One action at a time, so a double click cannot repeat it
-  const run = (action: () => Promise<unknown>) => once(async () => {
-    try {
-      await action();
-      await onSaved();
-      setError('');
-      return true;
-    } catch (err: any) {
-      setError(err.message);
-      return false;
-    }
-  });
-
-  const add = async (event: FormEvent) => {
-    event.preventDefault();
-    if (await run(() => api.post('/api/inventory/categories', { name }))) setName('');
-  };
-
-  const rename = async (event: FormEvent) => {
-    event.preventDefault();
-    if (await run(() => api.put(`/api/inventory/categories/${editing.id}`, { name: editing.name }))) setEditing(null);
-  };
-
-  const remove = async (row: any) => {
-    if (!(await confirmDialog(`Delete the category ${row.name}? Its ${row.items} items stay, without a category.`))) return;
-    run(() => api.delete(`/api/inventory/categories/${row.id}`));
-  };
-
-  return (
-    <Modal title="Categories" onClose={onClose}>
-      <form className="report-filters" onSubmit={add}>
-        <label>New category<input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></label>
-        <div className="form-actions"><button disabled={busy} className="primary">Add</button></div>
-      </form>
-      <ErrorNotice message={error} />
-      {rows.length === 0 ? <p className="empty">No categories yet</p> : (
-        <table>
-          <thead><tr><th>Name</th><th className="num">Items</th><th /></tr></thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.id}>
-                <td>
-                  {editing?.id === row.id ? (
-                    <form onSubmit={rename} className="row-actions">
-                      <input aria-label="Category name" required maxLength={80} value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} />
-                      <button disabled={busy} className="primary">Save</button>
-                      <button type="button" onClick={() => setEditing(null)}>Cancel</button>
-                    </form>
-                  ) : row.name}
-                </td>
-                <td className="num">{row.items}</td>
-                <td>
-                  <div className="row-actions">
-                    <button type="button" aria-label={`Rename category ${row.name}`} onClick={() => setEditing({ id: row.id, name: row.name })}>Rename</button>
-                    <button type="button" className="danger" disabled={busy} aria-label={`Delete category ${row.name}`} onClick={() => remove(row)}>Delete</button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      <div className="form-actions"><button onClick={onClose}>Close</button></div>
     </Modal>
   );
 }
