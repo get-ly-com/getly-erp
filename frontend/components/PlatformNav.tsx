@@ -9,6 +9,7 @@ export const SECTIONS = [
   { name: 'Distribution', path: '/dashboard/platform/distribution' },
   { name: 'Screen audit', path: '/dashboard/platform/screen-audit' },
   { name: 'Books check', path: '/dashboard/platform/books-check' },
+  { name: 'File scanner', path: '/dashboard/platform/file-scanner' },
   { name: 'SSO setup', path: '/dashboard/platform/sso-setup' }
 ];
 

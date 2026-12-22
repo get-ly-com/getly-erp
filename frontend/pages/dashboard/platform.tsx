@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import EmptyState from '@/components/EmptyState';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
@@ -49,6 +50,7 @@ function PlatformApp() {
           <h1>Platform admin</h1>
           <p className="muted">Every user and company on ErpJoy. Every action here is recorded in the audit log.</p>
         </div>
+        <Link className="button" href="/dashboard/platform/file-scanner">File scanner</Link>
       </div>
       <div className="tabs" role="tablist">
         {TABS.map(([key, label]) => (
