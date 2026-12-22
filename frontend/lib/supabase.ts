@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { guardGuestFiles } from './guestFiles';
 
 let client: SupabaseClient | undefined;
 
@@ -34,6 +35,7 @@ export const getSupabase = () => {
         return id ? { global: { headers: { 'x-erpjoy-device': id } } } : undefined;
       })()
     );
+    if (typeof window !== 'undefined') guardGuestFiles(client);
   }
   return client;
 };
