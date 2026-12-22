@@ -12,12 +12,11 @@ import InstallAppButton from '@/components/InstallAppButton';
 import NotificationBell from '@/components/NotificationBell';
 import { ShortcutsSheet, useShortcuts } from '@/components/Shortcuts';
 import Skeleton, { SkeletonPage } from '@/components/Skeleton';
-import { LanguageSwitcher } from '@/localization/LanguageSwitcher';
-import { useLanguage } from '@/localization/useLanguage';
+import WordsPreviewBar from '@/components/words/PreviewBar';
 import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
 import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
-import { industryCatalog, useIndustry, wordsOf, type CatalogIndustry } from '@/lib/industry';
+import { industryCatalog, useIndustry, wordsOf, type CatalogIndustry, type Words } from '@/lib/industry';
 import { industryPack } from '@/lib/packs';
 import { explainModuleFor } from '@/lib/explain';
 import { canSee, useAllowedModules } from '@/lib/navAccess';
@@ -31,6 +30,8 @@ import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
 import { ThemePref, getThemePref, onThemeChange, resolveTheme, setThemePref } from '@/lib/theme';
 import { isMac, store, useDismiss } from '@/lib/ui';
+import { ownWords, refreshWords, w, type LiveWords } from '@/lib/words/live';
+import { rpc } from '@/lib/db';
 
 type Company = { id: string; name: string; role: string };
 type Me = { user: { email: string; guest?: boolean }; tenant: Company; tenants: Company[] };
@@ -43,7 +44,11 @@ export const useAccount = () => useContext(AccountContext);
 
 // The current company's industry words (Patient/Guest/Member/... instead of Customer), for any
 // page inside the shell. Falls back to the generic defaults outside the shell or before load.
-export const useWords = () => wordsOf(useIndustry(useAccount()?.tenantId || ''));
+// These are ErpJoy's words too, so the company's own wording (Setup, Words and language) comes on top.
+export const useWords = (): Words => {
+  const { customer, customers, item, items, order, project } = wordsOf(useIndustry(useAccount()?.tenantId || ''));
+  return { customer: w(customer), customers: w(customers), item: w(item), items: w(items), order: w(order), project: w(project) };
+};
 
 // Each page wraps itself in the shell, so the account is kept here between pages.
 // A page shown after the first then draws at once and checks the account again quietly.
@@ -122,7 +127,6 @@ const ROLE_NAMES: Record<string, string> = { owner: 'Owner', admin: 'Admin', mem
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
-  useLanguage();
   const [me, setMe] = useState<Me | null>(() => cached?.me || null);
   // Before the first paint (so the skeleton never flashes), but after hydration so server and client agree
   useLayoutEffect(() => {
@@ -174,6 +178,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
           return router.replace('/start');
         }
         rememberCompany(account.tenant.id);
+        // The company's own wording. Never holds the page up: a failed check keeps what this device has
+        refreshWords(account.tenant.id, () => rpc<LiveWords>('core', 'words_live')).catch(() => undefined);
         // Two-factor: a sign-in that still owes its code, or a company that asks everyone for one,
         // goes to /mfa (outside the shell, so it is always reachable and nobody is locked out)
         if (!(await guestSession()) && await needsTwoFactor(account.tenant.id)) {
@@ -242,7 +248,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     const timer = setInterval(() => {
       tries += 1;
       const button = Array.from(document.querySelectorAll<HTMLButtonElement>('#main .page-head button.primary'))
-        .find((item) => !item.disabled && /^(New|Add)\b/.test(item.textContent?.trim() || ''));
+        .find((item) => !item.disabled && /^(New|Add)\b/.test(ownWords(item.textContent?.trim() || '')));
       if (button || tries > 50) {
         clearInterval(timer);
         button?.click();
@@ -306,7 +312,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <div className="shell-body">
           <TopBar me={me} onToggle={toggleSidebar} drawer={drawer} onHelp={showHelp} onHelpDrawer={showHelpDrawer} onSignOut={signOut} />
           <div className="shell-scroll">
-            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner /><TrialBanner tenantId={me.tenant.id} /><ModuleGate tenantId={me.tenant.id} role={role}>{children}</ModuleGate><ModuleTemplates tenantId={me.tenant.id} /></main>
+            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><WordsPreviewBar /><SupportBanner /><TrialBanner tenantId={me.tenant.id} /><ModuleGate tenantId={me.tenant.id} role={role}>{children}</ModuleGate><ModuleTemplates tenantId={me.tenant.id} /></main>
           </div>
         </div>
       </div>
@@ -380,11 +386,11 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
           href={product.path}
           className={`side-link ${active ? 'is-active' : ''}`}
           aria-current={active && pathname === product.path ? 'page' : undefined}
-          data-tip={planLocked(product) ? `${product.name} (locked)` : product.name}
+          data-tip={planLocked(product) ? `${w(product.name)} (locked)` : w(product.name)}
           onClick={onNavigate}
         >
           <Icon name={product.icon} />
-          <span className="side-label">{product.name}</span>
+          <span className="side-label">{w(product.name)}</span>
           {planLocked(product) && <Icon name="lock" size={13} className="side-lock" label="Locked on the free plan" />}
         </Link>
         {active && !collapsed && <Sections product={product} section={section?.path} onNavigate={onNavigate} />}
@@ -434,7 +440,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
         {moreOpen && <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} shows={shows} />}
         {moreOpen && others.map((group) => (
           <div className="side-group" key={group.label}>
-            <div className="side-group-label">{group.label}</div>
+            <div className="side-group-label">{w(group.label)}</div>
             <ul>{group.items.map(link)}</ul>
           </div>
         ))}
@@ -553,7 +559,7 @@ function IndustriesGroup({ collapsed, onNavigate, shows }: { collapsed: boolean;
         {modules.map((p, n) => (
           <li key={p.key}>
             <Link href={p.path} className={`side-sub side-sub-module ${activeAt === pageCount + n ? 'is-active' : ''}`} aria-current={activeAt === pageCount + n ? 'page' : undefined} onClick={onNavigate}>
-              <Icon name={p.icon} size={14} />{p.name}
+              <Icon name={p.icon} size={14} />{w(p.name)}
             </Link>
           </li>
         ))}
@@ -612,13 +618,13 @@ function Sections({ product, section, onNavigate }: { product: NavProduct; secti
         {product.groups.map((group) => (
           <li key={group.name}>
             <Link href={group.sections[0].path} className={`side-sub is-group ${group === open ? 'is-open' : ''}`} onClick={onNavigate}>
-              {group.name}
+              {w(group.name)}
             </Link>
             {group === open && (
               <ul className="side-sections nested">
                 {group.sections.map(({ name, path }) => (
                   <li key={path}>
-                    <Link href={path} className={`side-sub ${section === path ? 'is-active' : ''}`} aria-current={section === path ? 'page' : undefined} onClick={onNavigate}>{name}</Link>
+                    <Link href={path} className={`side-sub ${section === path ? 'is-active' : ''}`} aria-current={section === path ? 'page' : undefined} onClick={onNavigate}>{w(name)}</Link>
                   </li>
                 ))}
               </ul>
@@ -633,7 +639,7 @@ function Sections({ product, section, onNavigate }: { product: NavProduct; secti
     <ul className="side-sections">
       {product.sections.map(({ name, path }) => (
         <li key={path}>
-          <Link href={path} className={`side-sub ${section === path ? 'is-active' : ''}`} aria-current={section === path ? 'page' : undefined} onClick={onNavigate}>{name}</Link>
+          <Link href={path} className={`side-sub ${section === path ? 'is-active' : ''}`} aria-current={section === path ? 'page' : undefined} onClick={onNavigate}>{w(name)}</Link>
         </li>
       ))}
     </ul>
@@ -694,13 +700,13 @@ function TopBar({ me, onToggle, drawer, onHelp, onHelpDrawer, onSignOut }: {
         {product && (
           <Link href={product.path} className="crumb">
             <Icon name={product.icon} size={16} />
-            <span>{product.name}</span>
+            <span>{w(product.name)}</span>
           </Link>
         )}
         {section && section.path !== product?.path && (
           <>
             <Icon name="chevron-right" size={14} className="crumb-sep" />
-            <span className="crumb is-current">{section.name}</span>
+            <span className="crumb is-current">{w(section.name)}</span>
           </>
         )}
       </div>
@@ -716,7 +722,6 @@ function TopBar({ me, onToggle, drawer, onHelp, onHelpDrawer, onSignOut }: {
           <span className="assistant-label">Assistant</span>
         </Link>
         <NotificationBell />
-        <LanguageSwitcher />
         <ThemeMenu />
         <AccountMenu me={me} onHelp={onHelp} onHelpDrawer={onHelpDrawer} onSignOut={onSignOut} />
       </div>

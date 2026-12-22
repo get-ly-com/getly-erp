@@ -1,3 +1,6 @@
 .vercel
 
 .next-onprem/
+
+# Made by each build (scripts/words/catalogue.js)
+/public/words/

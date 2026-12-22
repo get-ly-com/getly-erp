@@ -122,6 +122,7 @@ function Wizard() {
           <Link href="/dashboard/setup/packs" className="button ghost">Browse packs</Link>
           <Link href="/dashboard/setup/fields" className="button ghost">Custom fields</Link>
           <Link href="/dashboard/setup/approval-chains" className="button ghost">Approval chains</Link>
+          <Link href="/dashboard/setup/words" className="button ghost">Words and language</Link>
           <Link href="/dashboard/setup/export" className="button ghost">Download all data</Link>
           <Link href="/dashboard/setup/documents" className="button ghost">Documents and branding</Link>
           <Link href="/dashboard/setup/email-sending" className="button ghost">Email sending</Link>
