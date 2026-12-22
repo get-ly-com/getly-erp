@@ -1,8 +1,8 @@
 import { createHash } from 'crypto';
-import { El, el, serialize } from '@/lib/zatca/xml';
-import { signElement, Signer } from './dsig';
+import { el, serialize, type El } from '@/lib/zatca/xml';
+import { signElement, type Signer } from './dsig';
 import { brTime, isCnpj, isCpf, makeChave, onlyId, randomCnf, UF } from './ids';
-import { ibscbsItem, ibscbsTotal, IbsCbsLine, IbsCbsRates, IbsCbsTotals, IbsCbsValues } from './reform';
+import { ibscbsItem, ibscbsTotal, type IbsCbsLine, type IbsCbsRates, type IbsCbsTotals, type IbsCbsValues } from './reform';
 
 // NF-e (model 55) and NFC-e (model 65), layout 4.00, built from an ERP invoice.
 // Sources: Manual de Orientação do Contribuinte (MOC) 7.0 Anexo I (leiaute), schema package

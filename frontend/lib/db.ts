@@ -79,7 +79,7 @@ const friendly = (error: any) => {
   if (code === '22P02') return new ApiError('Not found', 404);
   if (code === '23505') return new ApiError('That is already used', 409);
   if (code === '23503') return new ApiError('This is in use, so it can’t be deleted', 409);
-  if (code === 'PGRST202') return new ApiError('This part of the app isn’t switched on yet', 501);
+  if (code === 'PGRST202' || code === 'PGRST205') return new ApiError('This part of the app isn’t switched on yet', 501);
   return new ApiError(error?.message || 'That didn’t work. Please try again.', 400);
 };
 

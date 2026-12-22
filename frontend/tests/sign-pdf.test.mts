@@ -66,3 +66,17 @@ test('the fingerprint changes when one byte changes', async () => {
   assert.equal(await sha256Hex(a), await sha256Hex(new Uint8Array([1, 2, 3])));
   assert.notEqual(await sha256Hex(a), await sha256Hex(new Uint8Array([1, 2, 4])));
 });
+
+test('cover and closing pages go around the quote and the signature stays on the quote itself', async () => {
+  const short = { ...quote, lines: quote.lines.slice(0, 2) };
+  const pages = async (brand: Parameters<typeof recordToPdf>[1], source = short) => {
+    const out = await recordToPdf(source, brand);
+    return { count: (await PDFDocument.load(out.bytes)).getPageCount(), sign: out.signPage };
+  };
+  const both = { cover: true, cover_title: 'Our proposal', cover_text: 'Hello\nthere', closing: true };
+  assert.deepEqual(await pages({ company: 'Shine Co' }), { count: 1, sign: 1 });
+  assert.deepEqual(await pages({ company: 'Shine Co', accent_color: '#1f6feb', options: { quote: both } }), { count: 3, sign: 2 });
+  assert.deepEqual(await pages({ company: 'Shine Co', options: { quote: { ...both, cover: false } } }), { count: 2, sign: 1 });
+  // Another document's setting does not leak in
+  assert.deepEqual(await pages({ company: 'Shine Co', options: { contract: both } }), { count: 1, sign: 1 });
+});

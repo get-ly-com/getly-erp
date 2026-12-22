@@ -9,6 +9,8 @@ import { toast } from '@/components/Toast';
 import { LoadState, QrCode, Tabs, when } from '@/components/SectorKit';
 import { Alerts, ClientLinks, here, Licences, PayRules, SiteAreas } from '@/components/SecurityExtra';
 import { rpc } from '@/lib/db';
+import { isNativeApp } from '@/lib/native';
+import { placeProblem } from '@/lib/qrAttendance';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
@@ -71,11 +73,15 @@ function Roster({ data, onDone }: { data: any; onDone: () => void }) {
     });
   };
   const clock = (id: string, action: string) => run(async () => {
+    const pos = await here();
     try {
-      const pos = await here();
       const override = !!data.can_manage; // owners and admins may check a guard in from anywhere; it is recorded
       await rpc('hr', 'sg_clock_geo', { p_shift: id, p_action: action, p_lat: pos?.lat ?? null, p_lng: pos?.lng ?? null, p_accuracy: pos?.accuracy ?? null, p_override: override });
-      toast.success(action === 'in' ? 'Checked in' : 'Checked out, hours sent to Attendance'); onDone(); } catch (err: any) { toast.error(err.message); }
+      toast.success(action === 'in' ? 'Checked in' : 'Checked out, hours sent to Attendance'); onDone();
+    } catch (err: any) {
+      const needsPlace = !pos && isNativeApp() && /^Allow location/.test(err.message);  // app versions from before the app could ask have nothing to allow
+      toast.error(err.message, needsPlace ? { detail: placeProblem(true, 'blocked'), duration: 20000 } : undefined);
+    }
   });
   const remove = async (id: string) => { if ((await confirmDialog('Remove this shift?'))) run(async () => { try { await rpc('hr', 'sg_shift_remove', { p_shift: id }); onDone(); } catch (err: any) { toast.error(err.message); } }); };
   return (

@@ -29,6 +29,9 @@ const nextConfig = {
   // On-premises builds (GETLY_ONPREM=1): a self-contained server for scripts/onprem/release.mjs, in its own folder
   // Types are checked by the Vercel build of the same commit; a local dev server's stale .next/dev types would fail this one
   ...(process.env.GETLY_ONPREM ? { output: 'standalone', distDir: '.next-onprem', typescript: { ignoreBuildErrors: true } } : {}),
+  // Marks ErpJoy's own wording in company screens, so a company can change it (scripts/words, Setup > Words and language)
+  turbopack: { rules: { '*.tsx': { condition: { all: [{ not: 'foreign' }, { path: /(^|[\\/])(components|pages[\\/]dashboard)[\\/]/ }] }, loaders: [require.resolve('./scripts/words/loader.js')] } } },
+  webpack: (config) => { config.module.rules.push({ test: /\.tsx$/, exclude: /node_modules/, enforce: 'pre', use: [require.resolve('./scripts/words/loader.js')] }); return config; },
   // proxy.ts handles trailing slashes, so erpjoy.com/store/... (which adds them) can pass shop pages on to this app
   skipTrailingSlashRedirect: true,
   env: {

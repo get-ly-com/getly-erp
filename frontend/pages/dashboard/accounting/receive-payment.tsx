@@ -534,7 +534,7 @@ function FragmentRow({ r, cur, open, onToggle, action }: { r: Receipt; cur: stri
         <td className="num">{r.kind === 'refund' ? '-' : ''}{money(r.amount, cur)}</td>
         <td className="num">{r.kind === 'receipt' ? money(r.applied, cur) : '-'}</td>
         <td>{r.voided ? <Pill tone="muted">Voided</Pill> : r.kind === 'receipt' && Number(r.applied) < Number(r.amount) ? <Pill tone="info">Part on account</Pill> : <Pill tone="good">Recorded</Pill>}</td>
-        <td>{action}</td>
+        <td><div className="row-actions">{r.kind === 'credit' && <Link className="button small" href={`/dashboard/accounting/credit-note/${r.id}`}>Print</Link>}{action}</div></td>
       </tr>
       {open && (
         <tr>

@@ -47,12 +47,12 @@ export function code128Values(text: string): number[] {
   if (problem) throw new Error(problem);
   const values: number[] = [];
   let set: 'B' | 'C' | null = null;
-  const useB = () => {
+  const switchToB = () => {
     if (set === 'B') return;
     values.push(set === null ? START_B : CODE_B);
     set = 'B';
   };
-  const useC = () => {
+  const switchToC = () => {
     if (set === 'C') return;
     values.push(set === null ? START_C : CODE_C);
     set = 'C';
@@ -63,12 +63,12 @@ export function code128Values(text: string): number[] {
     if (set !== 'C' && run >= 4) {
       // An odd run: send one digit as text first, then the rest in pairs
       if (run % 2 === 1) {
-        useB();
+        switchToB();
         values.push(text.charCodeAt(i) - 32);
         i += 1;
         continue;
       }
-      useC();
+      switchToC();
     }
     if (set === 'C') {
       if (run >= 2) {
@@ -77,7 +77,7 @@ export function code128Values(text: string): number[] {
         continue;
       }
     }
-    useB();
+    switchToB();
     values.push(text.charCodeAt(i) - 32);
     i += 1;
   }

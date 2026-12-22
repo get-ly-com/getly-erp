@@ -43,6 +43,20 @@ function liveProduction() {
   return { id: out.match(/\bdpl_[A-Za-z0-9]+/)?.[0] || null, url: out.match(/https:\/\/[a-z0-9-]+\.vercel\.app/)?.[0] || null };
 }
 
+// Production ships only what is on master: any other checkout would remove features other sessions have
+// released. Returns the reason to stop, or null.
+function notMaster() {
+  try {
+    execSync('git fetch -q origin master', { cwd: root, stdio: ['ignore', 'ignore', 'pipe'] });
+    const [head, master] = ['HEAD', 'origin/master'].map((ref) => execSync(`git rev-parse ${ref}`, { cwd: root }).toString().trim());
+    if (head !== master) return `this folder is at ${head.slice(0, 9)} but origin/master is ${master.slice(0, 9)}`;
+    if (execSync('git status --porcelain', { cwd: root }).toString().trim()) return 'this folder has changed or untracked files';
+    return null;
+  } catch (err) {
+    return `could not compare with origin/master (${err.message.split('\n')[0]})`;
+  }
+}
+
 // Run vercel deploy (preview, or production with --production); returns the deployment URL it printed
 function vercelDeploy(cwd) {
   const cmd = `vercel deploy${production ? ' --prod' : ''} --yes --archive=tgz`;
@@ -73,6 +87,12 @@ async function main() {
   console.log(production
     ? 'Target: PRODUCTION (app.erpjoy.com will change). Only run this when the founder asked for it.'
     : 'Target: preview (production stays as it is). Add --production only when the founder asks to promote.');
+  const stale = production && !process.argv.includes('--check') ? notMaster() : null;
+  if (stale) {
+    console.error(`Not deploying to production: ${stale}. Deploy from a clean checkout of origin/master.`);
+    return 1;
+  }
+
   const url = env('NEXT_PUBLIC_SUPABASE_URL');
   const key = env('NEXT_PUBLIC_SUPABASE_ANON_KEY');
   const gateKey = env('ROLE_TESTS_KEY'); // private deploy gate key (migration 943); never commit it

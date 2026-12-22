@@ -24,7 +24,7 @@ export const byChannel = (channel?: Channel | null) => CHANNELS.find((c) => c.ke
 export const canReach = (c: Contact): boolean => c.channel === 'email' || c.phone.replace(/\D/g, '').length >= 7;
 
 // Every module that can be tried or asked for: not the basics every company gets, and not the free one
-export const TRIAL_CHOICES: NavProduct[] = ALL_PRODUCTS.filter((p) => !p.alias && !BASICS.has(p.key) && p.key !== 'brain' && p.key !== FREE_MODULE);
+export const TRIAL_CHOICES: NavProduct[] = ALL_PRODUCTS.filter((p) => !p.alias && !p.within && !BASICS.has(p.key) && p.key !== 'brain' && p.key !== FREE_MODULE);
 
 export async function startTrial(tenantId: string, modules: string[]): Promise<ModuleState> {
   const { data, error } = await getSupabase().schema('public').rpc('start_trial', { p_tenant: tenantId, p_modules: modules });

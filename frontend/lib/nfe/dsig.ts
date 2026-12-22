@@ -1,5 +1,5 @@
 import { createHash, createSign, createVerify, X509Certificate } from 'crypto';
-import { El, el, serialize } from '@/lib/zatca/xml';
+import { el, serialize, type El } from '@/lib/zatca/xml';
 
 // XML signatures (XMLDSig, enveloped) the way the Brazilian schemas ask for them: NF-e and NFC-e
 // 4.00, their events (cancellation, correction letter) and the national NFS-e DPS.

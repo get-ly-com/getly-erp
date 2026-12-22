@@ -1,4 +1,4 @@
-import { El, el } from '@/lib/zatca/xml';
+import { el, type El } from '@/lib/zatca/xml';
 
 // Brazil's consumption tax reform (EC 132/2023, LC 214/2025): IBS (states + municipalities), CBS
 // (federal) and IS (selective tax) on NF-e / NFC-e, as NT 2025.002-RTC v1.53 and schema package

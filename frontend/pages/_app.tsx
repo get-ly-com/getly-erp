@@ -2,7 +2,7 @@ import type { AppProps } from 'next/app';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import Head from 'next/head';
 import Router, { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { watchInstallPrompt } from '@/components/InstallAppButton';
 import { ConfirmProvider } from '@/components/ConfirmDialog';
 import OwnAddressGuard from '@/components/OwnAddressGuard';
@@ -10,11 +10,19 @@ import { ToastProvider } from '@/components/Toast';
 import { wantsOfflineCache } from '@/lib/offlineCache';
 import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
+import { savedCompanyId } from '@/lib/api';
+import { enterPage, onWords, startWords, wordsVersion } from '@/lib/words/live';
 import '@/styles/globals.css';
 import '@/styles/rtl.css';
 
 // Self-hosted by Next at build time, so no request goes to Google from the browser
 const sans = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-sans' });
+
+// Before the first page draws, so it opens in the company's own words
+if (typeof window !== 'undefined') {
+  startWords(savedCompanyId(), window.location.pathname);
+  Router.events.on('beforeHistoryChange', (url: string) => enterPage(url));
+}
 
 // A thin line at the top while a page takes more than a moment to arrive.
 // Fast pages never show it, so moving around feels instant.
@@ -48,6 +56,9 @@ function RouteProgress() {
 }
 
 export default function App({ Component, pageProps }: AppProps) {
+  // New wording was just published here, or arrived for the first time on this device: draw the page again
+  // (drawn again, not started again: anything typed into a form stays)
+  useSyncExternalStore(onWords, wordsVersion, () => 0);
   useEffect(() => {
     watchInstallPrompt();
     watchSystemTheme();

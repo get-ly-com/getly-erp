@@ -24,10 +24,11 @@ const ENTITIES: [string, string, string][] = [
   ['employee', 'Employees', '/dashboard/hr'],
   ['location', 'Warehouses', '/dashboard/inventory/locations'],
   ['receipt', 'Goods in', '/dashboard/inventory/receiving'],
+  ['purchase_order', 'Purchase orders', '/dashboard/accounting/purchase-orders'],
   ['crm', 'CRM', '/dashboard/crm']
 ];
 // These print on documents and show on forms; their lists have no custom columns
-const NO_LIST = ['location', 'receipt'];
+const NO_LIST = ['location', 'receipt', 'purchase_order'];
 const KINDS: Record<string, string> = { text: 'Text', number: 'Number', date: 'Date', yes_no: 'Yes or no', choice: 'Choice list' };
 const blank = (entity: string) => ({ entity, label: '', kind: 'text', choices: '', required: false, help: '', show_in_list: false });
 

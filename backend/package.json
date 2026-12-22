@@ -8,12 +8,10 @@
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace=api-gateway\" \"npm run dev --workspace=accounting-service\" \"npm run dev --workspace=crm-service\"",
     "build": "npm run build --workspaces",
-    "test": "npm test --workspaces",
-    "lint": "eslint . --ext .ts,.js"
+    "test": "node --test \"services/**/*.test.js\""
   },
   "devDependencies": {
     "concurrently": "^8.0.0",
-    "eslint": "^8.0.0",
     "typescript": "^5.0.0"
   }
 }
