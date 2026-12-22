@@ -13,6 +13,7 @@ import QuotePricing from '@/components/QuotePricing';
 import QuoteMargin from '@/components/QuoteMargin';
 import QuoteSubscription from '@/components/QuoteSubscription';
 import { api, formatDate, money, queryId } from '@/lib/api';
+import { documentLines } from '@/lib/documentLines';
 import { quoteBadge, quoteLabel } from '../quotes';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -77,6 +78,7 @@ function QuoteApp() {
     }
   });
 
+  const lines = documentLines(quote?.line_items);
   const label = quote ? quoteLabel(quote) : '';
 
   return (
@@ -141,7 +143,8 @@ function QuoteApp() {
               <table>
                 <thead><tr><th>Description</th><th className="num">Quantity</th><th className="num">Price</th><th className="num">Discount</th><th className="num">Amount</th></tr></thead>
                 <tbody>
-                  {quote.line_items.map((line: any, index: number) => (
+                  {lines.length === 0 && <tr><td colSpan={5} className="muted">This quote has no lines.</td></tr>}
+                  {lines.map((line: any, index: number) => (
                     <tr key={index}>
                       <td className="wrap">{line.description}</td>
                       <td className="num">{Number(line.quantity)}</td>

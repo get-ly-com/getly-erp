@@ -4,7 +4,7 @@
  * This calls POST /api/load-templates on the running server
  */
 
-const API_BASE = process.env.API_BASE || 'https://api.get-ly.com';
+const API_BASE = process.env.API_BASE || 'https://app.erpjoy.com';
 const BATCH_SIZE = 10; // Load in batches to avoid timeouts
 
 async function loadBatch(startIndex, limit) {

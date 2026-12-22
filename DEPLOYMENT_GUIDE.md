@@ -193,7 +193,7 @@ Get Railway API Gateway URL:
 
 At your domain registrar (Namecheap, GoDaddy, etc.):
 
-#### For get-ly.com (example):
+#### For erpjoy.com (example):
 
 **A Record (Frontend):**
 - Name: `@` (or your domain)
@@ -212,8 +212,8 @@ At your domain registrar (Namecheap, GoDaddy, etc.):
 ### 5.3 Verify DNS
 
 ```bash
-nslookup get-ly.com
-nslookup api.get-ly.com
+nslookup erpjoy.com
+nslookup app.erpjoy.com
 ```
 
 ---
@@ -223,14 +223,14 @@ nslookup api.get-ly.com
 ### 6.1 Test Frontend
 
 ```bash
-curl https://get-ly.com
+curl https://erpjoy.com
 # Should return your Next.js app
 ```
 
 ### 6.2 Test API Gateway
 
 ```bash
-curl https://api.get-ly.com/health
+curl https://app.erpjoy.com/api/health
 # Expected: { "status": "ok", "services": 13 }
 ```
 
@@ -238,15 +238,15 @@ curl https://api.get-ly.com/health
 
 ```bash
 # Accounting Service
-curl https://api.get-ly.com/api/accounting/invoices \
+curl https://app.erpjoy.com/api/accounting/invoices \
   -H "x-tenant-id: accounting"
 
 # CRM Service
-curl https://api.get-ly.com/api/crm/contacts \
+curl https://app.erpjoy.com/api/crm/contacts \
   -H "x-tenant-id: crm"
 
 # Status of all services
-curl https://api.get-ly.com/status
+curl https://app.erpjoy.com/status
 ```
 
 ---

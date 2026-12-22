@@ -108,7 +108,7 @@ function SettingsApp() {
               <label>Web address
                 <input required minLength={3} maxLength={40} pattern="[a-z0-9][a-z0-9\-]{1,38}[a-z0-9]" value={form.slug}
                   onChange={(e) => set('slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'))} />
-                <span className="muted small">get-ly.com/store/{form.slug || 'your-shop'}</span>
+                <span className="muted small">app.erpjoy.com/shop/{form.slug || 'your-shop'}</span>
               </label>
               <label>Currency<input required maxLength={3} value={form.currency} onChange={(e) => set('currency', e.target.value.toUpperCase())} />
                 <span className="muted small">Your books are in {data.base_currency}</span>
