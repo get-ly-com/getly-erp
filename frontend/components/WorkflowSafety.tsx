@@ -14,7 +14,7 @@ export type Version = {
   restored_from: number | null; at: string; by: string | null; tested_at: string | null; tested_events: number | null; tested_by: string | null;
 };
 type Step = { field: string; op: string; value: string; actual: string | null; pass: boolean; checked: boolean };
-type ActionResult = { type: 'notify'; people: number; emails: string[]; title: string; body: string } | { type: 'webhook'; url: string; signed: boolean };
+type ActionResult = { type: 'notify'; people: number; emails: string[]; title: string; body: string } | { type: 'webhook'; url: string; signed: boolean } | { type: 'pushover'; title: string; body: string; when: string; blocked: string | null };
 type TestResult = {
   workflow: string; event_type: string; is_active: boolean; checked: number; would_run: number;
   results: { event_id: string; at: string; label: string; conditions: Step[]; would_run: boolean; actions: ActionResult[] }[];
@@ -45,6 +45,7 @@ export async function untestedSinceChange(workflowId: string): Promise<boolean |
 const condLine = (c: Cond, labels: Labels) => `${nice(c.field)} ${labels.op[c.op] || c.op}${['is_set', 'is_empty'].includes(c.op) ? '' : ` ${c.value ?? ''}`}`;
 const actionLine = (a: any) => {
   if (a?.type === 'webhook') return `Send to ${a.url}`;
+  if (a?.type === 'pushover') return `Pushover: “${a.title || ''}”${a.body ? ` / ${a.body}` : ''}${a.when && a.when !== 'always' ? (a.when === 'work_hours' ? ' (working hours only)' : ' (outside working hours only)') : ''}`;
   const who = [...(a?.roles || []).map((r: string) => `every ${r}`), ...((a?.users || []).length ? [`${a.users.length} chosen ${a.users.length === 1 ? 'person' : 'people'}`] : [])].join(', ');
   return `Notify ${who || 'nobody'}: “${a?.title || ''}”${a?.body ? ` / ${a.body}` : ''}`;
 };
@@ -195,6 +196,7 @@ export function WorkflowTestRun({ workflowId, name, labels, onClose, onTested }:
                     <li key={i} className={r.would_run ? undefined : 'muted'}>
                       {a.type === 'notify'
                         ? <>Notify {a.people} {a.people === 1 ? 'person' : 'people'}{a.emails.length ? ` (${a.emails.join(', ')})` : ''}: “{a.title}”{a.body ? ` / ${a.body}` : ''}</>
+                        : a.type === 'pushover' ? <>{actionLine(a)}{a.blocked ? ` Not sent for now: ${a.blocked}` : ''}</>
                         : <>Send to {a.url}{a.signed ? ' (signed)' : ''}</>}
                     </li>
                   ))}
