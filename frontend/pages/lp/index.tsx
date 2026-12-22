@@ -47,7 +47,7 @@ export default function SelfSellingLP() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta property="og:title" content="ErpJoy AI - I Run Your Business" />
         <meta property="og:description" content="The AI that handles accounting, HR, CRM, inventory, and 47 other things while you sleep." />
-        <meta property="og:image" content="https://get-ly.com/og-image.png" />
+        <meta property="og:image" content="https://erpjoy.com/assets/og.png" />
         <style>{`
           * {
             margin: 0;
@@ -525,7 +525,7 @@ export default function SelfSellingLP() {
               <button className="btn btn-primary" onClick={() => document.querySelector('.email-form').scrollIntoView({ behavior: 'smooth' })}>
                 Start Free (No Card)
               </button>
-              <a href="https://app.get-ly.com/demo" className="btn btn-secondary">
+              <a href="https://erpjoy.com/tour/" className="btn btn-secondary">
                 Watch Me Work
               </a>
             </div>

@@ -113,7 +113,7 @@ export default function Login() {
     setBusy(false);
   };
 
-  // Links from get-ly.com can open the form ready to create an account
+  // Links from erpjoy.com can open the form ready to create an account
   useEffect(() => {
     if (router.query.mode === 'signup') setMode('signup');
   }, [router.query.mode]);

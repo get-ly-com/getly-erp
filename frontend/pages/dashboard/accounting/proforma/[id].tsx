@@ -9,6 +9,7 @@ import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, queryId, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { documentLines } from '@/lib/documentLines';
 import { INCOTERMS, PF_PILL, PF_STATUS, SHIPPING, termsText } from '@/lib/proforma';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -77,8 +78,9 @@ function ProformaDocument() {
   const canConvert = options?.can_edit && !['converted', 'cancelled'].includes(pf.status);
   const incoterm = INCOTERMS.find((t) => t.id === pf.incoterm)?.label;
   const ship = SHIPPING.find((t) => t.id === pf.shipping_method)?.label;
+  const lines = documentLines(pf.line_items);
   const hasExport = pf.incoterm || pf.country_of_origin || pf.port_of_loading || pf.port_of_discharge || pf.shipping_method
-    || (pf.line_items || []).some((l: any) => l.hs_code);
+    || lines.some((l: any) => l.hs_code);
 
   // Asked in a dialog on the page, like Delete: browsers can block window.prompt
   const cancel = (event: FormEvent) => {
@@ -224,7 +226,8 @@ function ProformaDocument() {
               <tr><th>Description</th><th className="num">Quantity</th><th className="num">Price</th><th className="num">Discount</th><th className="num">Tax</th><th className="num">Amount</th></tr>
             </thead>
             <tbody>
-              {pf.line_items.map((line: any, index: number) => (
+              {lines.length === 0 && <tr><td colSpan={6} className="muted">This proforma has no lines.</td></tr>}
+              {lines.map((line: any, index: number) => (
                 <tr key={index}>
                   <td className="wrap">{line.description}
                     {(line.hs_code || line.origin) && <div className="muted">{line.hs_code ? `HS ${line.hs_code}` : ''}{line.hs_code && line.origin ? ' · ' : ''}{line.origin ? `Origin ${line.origin}` : ''}</div>}</td>

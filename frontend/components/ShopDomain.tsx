@@ -7,7 +7,7 @@ import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
 
-// The shop's web addresses: the free get-ly.com/store/<name> link, and the company's own domain (migration 1505).
+// The shop's web addresses: the free app.erpjoy.com/shop/<name> link, and the company's own domain (migration 1505).
 // Connecting a domain: save it, add one DNS record at the domain registrar, then Check.
 const STATUS: Record<string, [string, string]> = {
   live: ['paid', 'Live'],
@@ -71,7 +71,7 @@ export default function ShopDomain() {
   };
 
   if (!data) return problem ? <ErrorNotice message={problem} /> : null;
-  const free = data.slug ? `get-ly.com/store/${data.slug}` : '';
+  const free = data.slug ? `app.erpjoy.com/shop/${data.slug}` : '';
   const apex = (data.domain || '').split('.').length === 2;
   const [tone, label] = STATUS[data.status] || ['', ''];
   const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => toast.success('Copied'));

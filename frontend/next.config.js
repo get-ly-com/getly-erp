@@ -32,7 +32,7 @@ const nextConfig = {
   // Marks ErpJoy's own wording in company screens, so a company can change it (scripts/words, Setup > Words and language)
   turbopack: { rules: { '*.tsx': { condition: { all: [{ not: 'foreign' }, { path: /(^|[\\/])(components|pages[\\/]dashboard)[\\/]/ }] }, loaders: [require.resolve('./scripts/words/loader.js')] } } },
   webpack: (config) => { config.module.rules.push({ test: /\.tsx$/, exclude: /node_modules/, enforce: 'pre', use: [require.resolve('./scripts/words/loader.js')] }); return config; },
-  // proxy.ts handles trailing slashes, so get-ly.com/store/... (which adds them) can pass shop pages on to this app
+  // proxy.ts handles trailing slashes, so erpjoy.com/store/... (which adds them) can pass shop pages on to this app
   skipTrailingSlashRedirect: true,
   env: {
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000',
@@ -60,7 +60,7 @@ const nextConfig = {
   },
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
-    // The public shop address: get-ly.com/store/<name> passes on to /store/<name> here, which is the same page as /shop/<name>
+    // The public shop address: erpjoy.com/store/<name> passes on to /store/<name> here, which is the same page as /shop/<name>
     const store = [{ source: '/store/:slug', destination: '/shop/:slug' }, { source: '/store/:slug/:rest*', destination: '/shop/:slug/:rest*' }];
     // AI tools look here to learn how to sign in to /api/mcp (lib/mcp/site.ts). Some add the server's path at the end.
     const mcp = [['oauth-protected-resource', 'resource'], ['oauth-authorization-server', 'server']].flatMap(([file, about]) =>

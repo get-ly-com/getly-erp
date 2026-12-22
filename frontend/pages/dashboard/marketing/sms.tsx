@@ -406,7 +406,7 @@ function ConnectionCard({ connection, admin, onSaved }: { connection: Connection
     try { await rpc('marketing', 'sms_save_connection', { p_data: { ...form, mode: 'test' }, p_token: '' }); setForm({ ...form, mode: 'test' }); toast.success('Removed'); onSaved(); }
     catch (err: any) { toast.error('Couldn’t remove it', { detail: err.message }); }
   });
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://api.get-ly.com';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://app.erpjoy.com';
   return (
     <section className="card">
       <h3 className={m.title}>Twilio connection</h3>

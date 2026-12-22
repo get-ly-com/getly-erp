@@ -7,6 +7,7 @@ import { watchInstallPrompt } from '@/components/InstallAppButton';
 import { ConfirmProvider } from '@/components/ConfirmDialog';
 import OwnAddressGuard from '@/components/OwnAddressGuard';
 import { ToastProvider } from '@/components/Toast';
+import { wantsOfflineCache } from '@/lib/offlineCache';
 import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
 import { savedCompanyId } from '@/lib/api';
@@ -66,8 +67,7 @@ export default function App({ Component, pageProps }: AppProps) {
     // Inside the ErpJoy phone app: links, back button, notification taps and file saving
     if ((window as any).Capacitor) import('@/lib/native').then((m) => m.startNativeShell((path) => { Router.push(path); }));
     // Only the live site gets the offline cache; in development it would hide code changes
-    // Not on public shop pages: they also run on get-ly.com/store and on companies' own domains, which aren't the app
-    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator && !/^\/(shop|store)\//.test(window.location.pathname) && /(^|\.)get-ly\.com$|vercel\.app$/.test(window.location.hostname) && window.location.hostname !== 'get-ly.com') {
+    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator && wantsOfflineCache(window.location.hostname, window.location.pathname)) {
       navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
     }
   }, []);
