@@ -106,7 +106,7 @@ function ExportApp() {
     <div className="page-head">
       <div>
         <h1>Download all your data</h1>
-        <p className="muted">Take a full copy of your company’s records: customers, vendors, invoices, bills, the books, stock, people, CRM and shop orders. Only your company’s data is included. Keep it somewhere safe, it holds private information.</p>
+        <p className="muted">Take a full copy of your company’s records: customers, vendors, invoices, bills, the books, stock, people, CRM and shop orders. Only your company’s data is included. Keep it somewhere safe, it holds private information. To have copies made for you, and to restore from them, use <Link href="/dashboard/backups">Backups</Link>.</p>
       </div>
       <div className="actions"><Link href="/dashboard/setup" className="button ghost">Back to setup</Link></div>
     </div>

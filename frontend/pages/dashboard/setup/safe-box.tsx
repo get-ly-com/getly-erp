@@ -53,7 +53,7 @@ function SafeBoxApp() {
       {head}
       <div className="card stack">
         <p>{b.open === 0 ? 'Nothing needs your attention.' : <><strong className={b.open_high ? 'text-danger' : undefined}>{b.open} thing{b.open === 1 ? '' : 's'} to check</strong>{b.open_high > 0 && ` · ${b.open_high} serious`}</>}</p>
-        <p className="muted">{b.backups} Last full export: {b.last_export?.at ? `${formatDate(b.last_export.at)} by ${b.last_export.by || 'someone'}` : 'never'} · <Link href="/dashboard/setup/export">Export everything</Link></p>
+        <p className="muted">{b.backups} Last full export: {b.last_export?.at ? `${formatDate(b.last_export.at)} by ${b.last_export.by || 'someone'}` : 'never'} · <Link href="/dashboard/setup/export">Export everything</Link> · <Link href="/dashboard/backups">Backups</Link></p>
       </div>
 
       <div className="card stack">

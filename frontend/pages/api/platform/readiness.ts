@@ -21,6 +21,7 @@ const KEYS: [string[], string][] = [
   [['SERVER_KEY_DISCOVERY'], 'Server key: Discovery'],
   [['SERVER_KEY_DOCS'], 'Server key: e-signatures'],
   [['SERVER_KEY_GUARD'], 'Server key: on-premise guard'],
+  [['SERVER_KEY_BACKUPS'], 'Server key: company backups'],
   [['WHATSAPP_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID'], 'WhatsApp messages'],
   [['FIREBASE_SERVICE_ACCOUNT'], 'Phone app push: Android (Firebase)'],
   [['APNS_KEY_P8', 'APNS_KEY_ID', 'APNS_TEAM_ID'], 'Phone app push: iPhone (APNs)']

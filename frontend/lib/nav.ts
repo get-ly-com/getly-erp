@@ -29,6 +29,7 @@ import { SECTIONS as TRAVEL } from '@/components/TravelNav';
 import { SECTIONS as SPEND } from '@/components/SpendNav';
 import { SECTIONS as COMP } from '@/components/CompNav';
 import { SECTIONS as SCHOOL } from '@/components/SchoolNav';
+import { SECTIONS as BACKUPS } from '@/components/BackupsNav';
 
 export type Section = { name: string; path: string };
 export type SectionGroup = { name: string; sections: Section[] };
@@ -92,6 +93,7 @@ const P = {
   setup: { key: 'setup', name: 'Setup', path: '/dashboard/setup', icon: 'settings', sections: [{ name: 'Get started', path: '/dashboard/setup' }, { name: 'Company profile', path: '/dashboard/setup/company' }, { name: 'Import data', path: '/dashboard/setup/import' }, { name: 'Country and industry packs', path: '/dashboard/setup/packs' }, { name: 'Modules', path: '/dashboard/setup/modules' }, { name: 'Approval chains', path: '/dashboard/setup/approval-chains' }, { name: 'Plan & billing', path: '/dashboard/setup/plan' }, { name: 'AI', path: '/dashboard/setup/ai' }], words: 'approval chains approvals approve sign-off escalate modules switch on off install uninstall enable disable plan billing upgrade price card payment subscription company profile website competitors research edge onboarding wizard get started country pack industry pack implementation migrate import quickbooks xero tally sage opening balances ai api key claude haiku' },
   access: { key: 'access', name: 'Access', path: '/dashboard/access', icon: 'governance', words: 'permissions roles super admin rbac security segregation of duties sod break glass delegation access review mfa field security' },
   security: { key: 'security', name: 'Security', path: '/dashboard/security', icon: 'governance', words: 'two step two factor 2fa mfa authenticator totp password sign in verify' },
+  backups: { key: 'backups', name: 'Backups', path: '/dashboard/backups', icon: 'copy', sections: BACKUPS, words: 'backup restore disaster recovery copy download schedule ftp sftp webdav amazon s3 storage undo deleted records' },
   morning: { key: 'morning', name: 'Morning summary', path: '/dashboard/morning', icon: 'today', words: 'daily email digest briefing morning summary cash shortfall who owes approvals whatsapp send time' },
   team: { key: 'team', name: 'Team and settings', path: '/dashboard/team', icon: 'settings', key2: 'u', words: 'members invite roles company' },
 
@@ -131,7 +133,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
 ];
 
 // Last group of the scrolling list, always shown (never folded under "More modules")
-export const NAV_ADMIN: NavProduct[] = [P.access, P.security, P.morning];
+export const NAV_ADMIN: NavProduct[] = [P.access, P.security, P.backups, P.morning];
 
 // Pinned to the bottom of the sidebar; kept short so the module list gets the height
 export const NAV_FOOT: NavProduct[] = [P.team];
