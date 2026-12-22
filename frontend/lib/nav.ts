@@ -28,10 +28,12 @@ import { SECTIONS as REVENUE } from '@/components/RevenueNav';
 import { SECTIONS as TRAVEL } from '@/components/TravelNav';
 import { SECTIONS as SPEND } from '@/components/SpendNav';
 import { SECTIONS as COMP } from '@/components/CompNav';
+import { SECTIONS as PROPERTY } from '@/components/property/sections';
 import { SECTIONS as SCHOOL } from '@/components/SchoolNav';
 import { SECTIONS as BACKUPS } from '@/components/BackupsNav';
 
-export type Section = { name: string; path: string };
+// needs: the module a person must be able to open to see this page, when it isn't the product's own
+export type Section = { name: string; path: string; needs?: string };
 export type SectionGroup = { name: string; sections: Section[] };
 export type NavProduct = {
   key: string;
@@ -48,6 +50,10 @@ export type NavProduct = {
   status?: 'live' | 'beta' | 'coming';
   // A shortcut to pages another product owns; those pages keep their home product's breadcrumb and sections
   alias?: boolean;
+  // An industry area that is part of another module: it is on, off or locked together with that module
+  within?: string;
+  // Only shown to companies with one of these industry packs (or with no pack chosen)
+  packs?: string[];
 };
 
 export const TODAY: NavProduct = { key: 'today', name: 'Today', path: '/dashboard/today', icon: 'today', key2: 't', words: 'home start dashboard' };
@@ -65,6 +71,7 @@ const P = {
   projects: { key: 'projects', name: 'Projects', path: '/dashboard/projects', icon: 'projects', key2: 'j', sections: PROJECTS, words: 'tasks board kanban timesheet time tracking billable hours jobs' },
   docs: { key: 'docs', name: 'Documents', path: '/dashboard/docs', icon: 'docs', key2: 'o', sections: DOCS, words: 'files folders spreadsheet excel worksheet workbook formulas knowledge base wiki sop sops standard operating procedures how-to e-sign signature contracts' },
   field: { key: 'field', name: 'Field service', path: '/dashboard/field', icon: 'field', key2: 'f', sections: FIELD, words: 'jobs dispatch technicians visits repairs service calls' },
+  property: { key: 'property', name: 'Property', path: '/dashboard/property', icon: 'company', sections: PROPERTY, within: 'crm', packs: ['real_estate_dev', 'property_mgmt'], words: 'real estate agency broker listings homes villas apartments buyers viewings offers deals commission off-market private collection owners landlord rent website brochure' },
   school: { key: 'school', name: 'School', path: '/dashboard/school', icon: 'docs', sections: SCHOOL, words: 'school students classes sections attendance register absence report cards marks grades terms subjects parents guardians fees education' },
   subscriptions: { key: 'subscriptions', name: 'Subscriptions', path: '/dashboard/subscriptions', icon: 'subscriptions', key2: 'r', sections: SUBSCRIPTIONS, words: 'recurring billing mrr plans rentals churn' },
   discuss: { key: 'discuss', name: 'Team chat', path: '/dashboard/discuss', icon: 'discuss', key2: 'k', sections: DISCUSS, words: 'messages channels team slack dm' },
@@ -122,7 +129,7 @@ const P = {
 // The sidebar, top to bottom. A group with no label sits at the top.
 export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: '', items: [TODAY, P.assistant, P.brain] },
-  { label: 'Sales', items: [P.crm, P.discovery, P.shop, P.marketing, P.partners, P.chat, P.social, P.ecommerce, P.pos, P.marketplace] },
+  { label: 'Sales', items: [P.crm, P.property, P.discovery, P.shop, P.marketing, P.partners, P.chat, P.social, P.ecommerce, P.pos, P.marketplace] },
   { label: 'Money', items: [P.accounting, P.finance, P.revenue, P.spend, P.inventory, P.subscriptions, P.procurement, P.supply_chain, P.tax] },
   { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot, P.contracts] },
   { label: 'People', items: [P.hr, P.compensation, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },

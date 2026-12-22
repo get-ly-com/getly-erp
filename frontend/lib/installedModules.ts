@@ -63,15 +63,17 @@ export function useModuleState(tenantId: string): ModuleState | null {
 }
 
 // The module a menu item belongs to. Shortcut items (POS, Tax...) follow the module whose page they open.
-export const moduleKeyOf = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>): string | undefined =>
-  product.alias ? productFor(product.path)?.key : product.key;
+export const moduleKeyOf = (product: Pick<NavProduct, 'key' | 'path' | 'alias' | 'within'>): string | undefined =>
+  product.within || (product.alias ? productFor(product.path)?.key : product.key);
+
+export { fitsIndustry } from './moduleFit';
 
 export function isOn(key: string | undefined, state: ModuleState | null): boolean {
   if (!key || !state || state.mode === 'all') return true;
   return !state.hidden.includes(key);
 }
 
-export const isProductOn = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>, state: ModuleState | null) =>
+export const isProductOn = (product: Pick<NavProduct, 'key' | 'path' | 'alias' | 'within'>, state: ModuleState | null) =>
   isOn(moduleKeyOf(product), state);
 
 // Every company gets these (core.base_modules, migration 4500): no need to recommend or list them
@@ -88,5 +90,5 @@ export function isPlanLocked(key: string | undefined, state: ModuleState | null)
   return !free.has(key);
 }
 
-export const isProductPlanLocked = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>, state: ModuleState | null) =>
+export const isProductPlanLocked = (product: Pick<NavProduct, 'key' | 'path' | 'alias' | 'within'>, state: ModuleState | null) =>
   isPlanLocked(moduleKeyOf(product), state);
