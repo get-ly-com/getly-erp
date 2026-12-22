@@ -9,6 +9,7 @@ import { fileSize } from '@/components/SocialForms';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { CompareBars } from '@/components/ui/DataViz';
+import { rpc } from '@/lib/db';
 
 export default function SocialSettings() {
   return <AppShell><Settings /></AppShell>;
@@ -121,10 +122,47 @@ function Settings() {
         <p className="muted">Each company has 100 MB for post images. Removing an image from a post, or deleting the post, frees its space.</p>
       </div>
 
-      <div className="card">
-        <h2>How posting works</h2>
-        <p className="muted">Posting straight to Facebook, Instagram, LinkedIn or X needs an approved developer app with each platform, so this planner doesn’t post for you. On the day, open the post, press “Post now” to copy the text and open the platform, post it there, then paste the live link and mark it as posted.</p>
-      </div>
+      <details className="card">
+        <summary><h2 style={{ display: 'inline' }}>How posting works</h2></summary>
+        <p className="muted">Connect an account under Accounts and its scheduled posts go out on their own. Bluesky, Mastodon, Telegram, Discord and Slack connect with a key or link in a minute. Facebook, Instagram, LinkedIn, X, TikTok, YouTube and Pinterest need a developer app first. TikTok and YouTube take the video from the post’s link (a public video file); Instagram and Pinterest need an image.</p>
+        <p className="muted">For accounts you don’t connect, open the post on the day, press “Post now” to copy the text and open the platform, post it there, then paste the live link and mark it as posted.</p>
+      </details>
+      <NetworkChecks />
     </div>
+  );
+}
+
+const NETWORK_NAMES: Record<string, string> = { meta: 'Facebook and Instagram', linkedin: 'LinkedIn', x: 'X', tiktok: 'TikTok', google: 'YouTube', pinterest: 'Pinterest' };
+type CheckRow = { mode: 'sandbox' | 'live'; ok: boolean; items: number; error: string | null; checked_at: string };
+
+// When each network was last tried. "Sandbox" means sample responses only; "live" means a real call returned data.
+function NetworkChecks() {
+  const [latest, setLatest] = useState<Record<string, CheckRow> | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    rpc<{ latest: Record<string, CheckRow> }>('social', 'adapter_checks_list', {})
+      .then((r) => setLatest(r.latest || {}))
+      .catch((err: any) => setError(err.message));
+  }, []);
+  return (
+    <details className="card">
+      <summary><h2 style={{ display: 'inline' }}>Network checks</h2></summary>
+      {error && <p className="error">{error}</p>}
+      {!latest && !error && <Skeleton height={40} />}
+      {latest && (
+        <ul style={{ paddingLeft: 18 }}>
+          {Object.entries(NETWORK_NAMES).map(([id, name]) => {
+            const c = latest[id];
+            return (
+              <li key={id}>
+                <strong>{name}</strong>:{' '}
+                {!c ? 'not checked yet' : `${c.mode === 'live' ? 'live check' : 'sandbox check (sample responses only)'} ${c.ok ? 'passed' : 'failed'} on ${new Date(c.checked_at).toLocaleString()}${c.error ? `: ${c.error}` : ''}`}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p className="muted small">None of the networks has been proven with a real account yet unless it says “live check passed”.</p>
+    </details>
   );
 }

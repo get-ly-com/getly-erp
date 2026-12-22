@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { NetError, reply } from '@/lib/socialNetworks';
+import { NetError } from '@/lib/socialNetworks';
+import { reply } from '@/lib/socialDispatch';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { freshConn, srvClient } from '@/lib/socialServer';
 

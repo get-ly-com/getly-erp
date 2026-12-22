@@ -18,7 +18,7 @@ const privateV6 = (ip: string) => {
 export async function publicHost(name: string): Promise<{ address: string; family: number }> {
   const host = name.replace(/^\[|\]$/g, '');
   const addresses = isIP(host) ? [{ address: host, family: isIP(host) }] : await lookup(host, { all: true }).catch(() => []);
-  if (!addresses.length) throw new RouteError(`Couldn’t find ${host}`);
+  if (!addresses.length) throw Object.assign(new RouteError(`Couldn’t find ${host}`), { code: 'ENOTFOUND' });
   if (addresses.some((a) => (a.family === 4 ? privateV4(a.address) : privateV6(a.address)))) throw new RouteError('That address isn’t on the public internet');
   return addresses[0];
 }
