@@ -12,6 +12,7 @@ import p from '@/styles/portal.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { PortalSecureInfo, SecureLines, SecurePage, SecureTicketModal } from '@/components/portal/PortalSecure';
 import { okToLeave, Unsaved } from '@/components/SecureCompose';
+import PortalSheets, { PortalSheet } from '@/components/portal/PortalSheets';
 import SupplierDeliveries from '@/components/portal/SupplierDeliveries';
 
 // The portal itself. Everything comes from /api/portal/*, which reads the httpOnly session
@@ -64,6 +65,9 @@ export default function PortalHome() {
     } catch (err: any) { setError(err.message); }
   }, []);
   useEffect(() => { load(); }, [load]);
+  // The Spreadsheets tab only shows while the company shares one with this customer
+  const [sheets, setSheets] = useState<PortalSheet[]>([]);
+  useEffect(() => { if (me?.kind === 'customer') get<PortalSheet[]>('sheets').then(setSheets, () => setSheets([])); }, [me?.kind]);
   // The Onboarding tab only shows while the customer has an onboarding plan
   useEffect(() => { if (me?.kind === 'customer') get<CustomerOnboarding[]>('onboarding').then(setOnboarding, () => setOnboarding([])); }, [me?.kind]);
 
@@ -101,7 +105,7 @@ export default function PortalHome() {
   if (error) return <div className={p.shell}><div className={p.body}><div className="card"><EmptyState icon="error" title="The portal didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div></div>;
 
   const baseTabs: readonly string[] = me?.kind === 'supplier' ? SUPPLIER_TABS : onboarding.length ? ['Overview', 'Onboarding', ...CUSTOMER_TABS.slice(1)] : CUSTOMER_TABS;
-  const tabs = secure?.page ? [...baseTabs, 'Secure message'] : baseTabs;
+  const tabs = [...baseTabs, ...(sheets.length ? ['Spreadsheets'] : []), ...(secure?.page ? ['Secure message'] : [])];
 
   return (
     <div className={p.shell}>
@@ -128,6 +132,7 @@ export default function PortalHome() {
               {tabs.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => openTab(t)}>{t}</button>)}
             </div>
             {tab === 'Secure message' && secure ? <SecurePage info={secure} company={me.company} post={post} onSent={loadSecure} onUnsaved={(what) => { unsaved.current = what; }} />
+              : tab === 'Spreadsheets' && sheets.length ? <PortalSheets sheets={sheets} open={(id) => get('sheet', { id })} onError={onError} />
               : me.kind === 'customer' && tab === 'Onboarding'
               ? <div className="stack">{onboarding.map((plan, i) => <OnboardingCustomerView key={i} plan={plan} />)}</div>
               : me.kind === 'customer' ? <Customer me={me} tab={tab} setTab={setTab} secure={secure} onSecure={loadSecure} onError={onError} /> : <Supplier me={me} tab={tab} onError={onError} />}

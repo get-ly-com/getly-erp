@@ -22,6 +22,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, queryId, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { RecordChatButton } from '@/components/DiscussWork';
+import RelatedSheets from '@/components/sheets/RelatedSheets';
 import s from '@/styles/projects.module.css';
 
 export default function ProjectPage() {
@@ -263,6 +264,8 @@ function ProjectApp() {
       ) : (
         <Board stages={sortedStages} tasks={boardTasks} allTasks={tasks} projectId={project.id} editable={!!editable} names={names} list={view === 'list'} onChanged={load} onOpen={setOpenTask} waitingOn={waitingOn} subtaskCounts={subtaskCounts} parentTitles={parentTitles} fields={fields} people={people} />
       )}
+
+      <RelatedSheets kind="project" id={project.id} name={project.name} />
 
       {managingFields && <FieldManager open projectId={project.id} fields={fields} onClose={() => setManagingFields(false)} onChanged={load} />}
       {editing && <ProjectForm project={project} onClose={() => setEditing(false)} onSaved={load} />}

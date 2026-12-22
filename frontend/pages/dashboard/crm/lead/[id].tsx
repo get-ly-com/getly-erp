@@ -18,6 +18,7 @@ import { whatsappLink, whatsappNumber } from '@/lib/whatsapp';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import RelatedSheets from '@/components/sheets/RelatedSheets';
 
 export default function Lead() {
   return <AppShell><LeadApp /></AppShell>;
@@ -194,6 +195,7 @@ function LeadApp() {
             )}
           </div>
 
+          <RelatedSheets kind="lead" id={lead.id} name={lead.name} />
           <PartnerLeadCard leadId={lead.id} open={!!open} canEdit={!!account?.canEdit} />
 
           {open && matches.contacts.length + matches.leads.length > 0 && (

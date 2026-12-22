@@ -16,6 +16,7 @@ import { api, formatDate, money, queryId } from '@/lib/api';
 import { quoteBadge, quoteLabel } from '../quotes';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import RelatedSheets from '@/components/sheets/RelatedSheets';
 
 export default function Quote() {
   return <AppShell><QuoteApp /></AppShell>;
@@ -161,6 +162,7 @@ function QuoteApp() {
           </BrandedDocument>
 
           <div className="card no-print"><Attachments recordType="quote" recordId={quote.id} /></div>
+          <div className="no-print"><RelatedSheets kind="proposal" id={quote.id} name={quote.quote_number || 'Quote'} /></div>
 
           {editing && <QuoteForm initial={{ ...quote, valid_until: quote.valid_until || '', deal_id: quote.deal_id || '', contact_id: quote.contact_id || '', company_id: quote.company_id || '' }} onClose={() => setEditing(false)} onSaved={load} />}
         </>

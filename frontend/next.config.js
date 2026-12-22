@@ -82,10 +82,10 @@ const nextConfig = {
         ]
       },
       {
-        // The app can't be shown inside another site's frame. The public chat, booking and web
+        // The app can't be shown inside another site's frame. The public chat, booking, spreadsheet (/sheet/, embed codes only) and web
         // form pages are meant to be embedded on companies' own websites, so they stay framable. SCORM course
         // files (/api/scorm/) set their own headers allowing only this site to frame them.
-        source: '/((?!chat/|book/|form/|api/scorm/).*)',
+        source: '/((?!chat/|book/|form/|sheet/|api/scorm/).*)',
         headers: [
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Content-Security-Policy', value: isProd ? `${CSP}; frame-ancestors 'none'` : "frame-ancestors 'none'" }
