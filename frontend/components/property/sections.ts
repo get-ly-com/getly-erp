@@ -7,5 +7,5 @@ export const SECTIONS: { name: string; path: string; needs?: string }[] = [
   { name: 'Offers and deals', path: '/dashboard/property/deals' },
   { name: 'Private collections', path: '/dashboard/property/collections' },
   { name: 'Owners and rent', path: '/dashboard/property/owners', needs: 'accounting' },
-  { name: 'Website', path: '/dashboard/property/website' }
+  { name: 'Website', path: '/dashboard/property/website' },
 ];

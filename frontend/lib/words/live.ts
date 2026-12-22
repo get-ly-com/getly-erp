@@ -13,8 +13,20 @@ const KEY = 'erpjoy:words:';
 const PREVIEW_KEY = 'erpjoy:words-preview';
 const EDGES = /^([\s·•:,;.)–—-]*)([\s\S]*?)([\s·•:,;(–—…-]*)$/;
 
-const saved = (tenant: string): LiveWords | null => { try { return JSON.parse(window.localStorage.getItem(KEY + tenant) || 'null'); } catch { return null; } };
-const save = (tenant: string, list: LiveWords) => { try { window.localStorage.setItem(KEY + tenant, JSON.stringify(list)); } catch { /* storage blocked: asked for again next time */ } };
+const saved = (tenant: string): LiveWords | null => {
+  try {
+    return JSON.parse(window.localStorage.getItem(KEY + tenant) || 'null');
+  } catch {
+    return null;
+  }
+};
+const save = (tenant: string, list: LiveWords) => {
+  try {
+    window.localStorage.setItem(KEY + tenant, JSON.stringify(list));
+  } catch {
+    /* storage blocked: asked for again next time */
+  }
+};
 
 let everywhere = new Map<string, string>();
 let modules = new Map<string, Map<string, string>>();
@@ -30,7 +42,7 @@ const listeners = new Set<() => void>();
 // /dashboard/crm/contacts is 'crm'. Pages outside the app (sign-in, shops, customer portals) have none and keep ErpJoy's wording.
 export const areaOf = (path: string): string | null => /^\/dashboard(?:\/([a-z0-9-]+))?/.exec(path)?.[1] ?? null;
 
-const use = (list: LiveWords) => {
+const setWords = (list: LiveWords) => {
   current = list;
   everywhere = new Map();
   modules = new Map();
@@ -41,14 +53,19 @@ const use = (list: LiveWords) => {
 };
 
 let inApp = false;
-const enter = (path: string) => { const found = areaOf(path); inApp = found !== null; area = found || ''; };
+const enter = (path: string) => {
+  const found = areaOf(path);
+  inApp = found !== null;
+  area = found || '';
+};
 
 const lookup = (source: string) => modules.get(area)?.get(source) ?? everywhere.get(source);
 
 /** The company's words for one of ErpJoy's own phrases. Anything that isn't text, or wasn't changed, comes back as it is. */
 export function w<T>(source: T, lead?: string, tail?: string): T {
   if (typeof source !== 'string') return source;
-  if (lead !== undefined || tail !== undefined) return `${lead || ''}${(inApp && lookup(source)) || source}${tail || ''}` as T;
+  if (lead !== undefined || tail !== undefined)
+    return `${lead || ''}${(inApp && lookup(source)) || source}${tail || ''}` as T;
   if (!inApp || (!everywhere.size && !modules.size)) return source;
   const exact = lookup(source);
   if (exact !== undefined) return exact as T;
@@ -62,15 +79,25 @@ export const ownWords = (shown: string): string => {
   const lists = [modules.get(area), everywhere];
   for (const list of lists) for (const [source, words] of list || []) if (words === shown) return source;
   // "Create" + an item's name: only the first part is a phrase of ours
-  for (const list of lists) for (const [source, words] of list || []) if (shown.startsWith(`${words} `)) return source + shown.slice(words.length);
+  for (const list of lists)
+    for (const [source, words] of list || [])
+      if (shown.startsWith(`${words} `)) return source + shown.slice(words.length);
   return shown;
 };
 
 export const isPreviewing = () => previewing;
 export const wordsVersion = () => version;
-export const onWords = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
+export const onWords = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
 
-const redraw = () => { version += 1; listeners.forEach((listener) => listener()); };
+const redraw = () => {
+  version += 1;
+  listeners.forEach((listener) => listener());
+};
 
 /** Start using a list now and redraw the page */
 export const applyWords = (tenant: string, list: LiveWords) => {
@@ -78,11 +105,13 @@ export const applyWords = (tenant: string, list: LiveWords) => {
   if (previewing && owner === tenant) return;
   owner = tenant;
   waiting = null;
-  use(list);
+  setWords(list);
   redraw();
 };
 
-const valid = (list: any): list is LiveWords => Array.isArray(list?.words) && list.words.every((x: any) => Array.isArray(x) && x.length === 3 && x.every((y) => typeof y === 'string'));
+const valid = (list: any): list is LiveWords =>
+  Array.isArray(list?.words) &&
+  list.words.every((x: any) => Array.isArray(x) && x.length === 3 && x.every((y) => typeof y === 'string'));
 
 // Signed in to another company in the same tab: drop the last one's words before anything of the new one shows
 const switchTo = (tenant: string) => {
@@ -92,7 +121,11 @@ const switchTo = (tenant: string) => {
   waiting = null;
   const list = saved(tenant);
   const had = Boolean(current?.words.length);
-  if (valid(list)) use(list); else { use({ version: 0, words: [] }); current = null; }
+  if (valid(list)) setWords(list);
+  else {
+    setWords({ version: 0, words: [] });
+    current = null;
+  }
   if (had || current?.words.length) redraw();
 };
 
@@ -102,15 +135,24 @@ export const startWords = (tenant: string, path: string) => {
   owner = tenant;
   try {
     const draft = JSON.parse(window.sessionStorage.getItem(PREVIEW_KEY) || 'null');
-    if (draft?.tenant === tenant && valid(draft)) { previewing = true; use({ version: 0, words: draft.words }); return; }
-  } catch { /* storage blocked: no preview */ }
+    if (draft?.tenant === tenant && valid(draft)) {
+      previewing = true;
+      setWords({ version: 0, words: draft.words });
+      return;
+    }
+  } catch {
+    /* storage blocked: no preview */
+  }
   const list = tenant ? saved(tenant) : null;
-  if (valid(list)) use(list);
+  if (valid(list)) setWords(list);
 };
 
 export const enterPage = (path: string) => {
   enter(path);
-  if (waiting && !previewing) { use(waiting); waiting = null; }
+  if (waiting && !previewing) {
+    setWords(waiting);
+    waiting = null;
+  }
 };
 
 /** Ask for the newest list. The first time on a device it is used at once; after that, from the next page. */

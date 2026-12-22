@@ -15,9 +15,16 @@ export default function ReconciliationHistory({ accountId, refreshKey }: { accou
   useEffect(() => {
     let current = true;
     rpc<Past[]>('accounting', 'reconciliation_history', { p_account: accountId })
-      .then((list) => { if (current) { setPast(Array.isArray(list) ? list : []); setError(''); } })
+      .then((list) => {
+        if (current) {
+          setPast(Array.isArray(list) ? list : []);
+          setError('');
+        }
+      })
       .catch((err) => current && setError(err.status === 501 ? '' : err.message));
-    return () => { current = false; };
+    return () => {
+      current = false;
+    };
   }, [accountId, refreshKey]);
 
   if (error) return <ErrorNotice title="Past reconciliations didn’t load" message={error} />;
@@ -26,14 +33,27 @@ export default function ReconciliationHistory({ accountId, refreshKey }: { accou
     <div className="card table-wrap">
       <h2>Finished reconciliations</h2>
       <table>
-        <thead><tr><th>Statement date</th><th className="num">Statement balance</th><th>Finished</th><th /></tr></thead>
+        <thead>
+          <tr>
+            <th>Statement date</th>
+            <th className="num">Statement balance</th>
+            <th>Finished</th>
+            <th />
+          </tr>
+        </thead>
         <tbody>
           {past.map((r) => (
             <tr key={r.id}>
               <td>{formatDate(r.statement_date)}</td>
-              <td className="num"><Amount value={r.statement_balance} /></td>
+              <td className="num">
+                <Amount value={r.statement_balance} />
+              </td>
               <td>{formatDate(r.finished_at)}</td>
-              <td className="num"><Link className="button small" href={`/dashboard/accounting/reconciliation/${r.id}`}>Open report</Link></td>
+              <td className="num">
+                <Link className="button small" href={`/dashboard/accounting/reconciliation/${r.id}`}>
+                  Open report
+                </Link>
+              </td>
             </tr>
           ))}
         </tbody>

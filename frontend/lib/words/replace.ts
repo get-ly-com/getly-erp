@@ -11,13 +11,22 @@ export type WordPair = { from: string; to: string; fromMany?: string; toMany?: s
 
 /** The phrase with the word changed, or null when it doesn't use the word. Keeps capitals, plurals, and a or an. */
 export function replaceWord(phrase: string, { from, to, fromMany, toMany }: WordPair): string | null {
-  const pairs = [[fromMany, toMany], [from, to]].map((pair) => pair.map((text) => (text || '').trim())).filter(([a, b]) => a && b);
+  const pairs = [
+    [fromMany, toMany],
+    [from, to],
+  ]
+    .map((pair) => pair.map((text) => (text || '').trim()))
+    .filter(([a, b]) => a && b);
   if (!pairs.length) return null;
   // "Customer" to "Patient" was typed with capitals out of habit: inside a sentence it's "your patients". CEO or iPhone stay as typed.
-  const plain = (a: string, b: string) => (a[0] !== a[0].toLowerCase() && b.slice(1) === b.slice(1).toLowerCase() ? b[0].toLowerCase() + b.slice(1) : b);
+  const plain = (a: string, b: string) =>
+    a[0] !== a[0].toLowerCase() && b.slice(1) === b.slice(1).toLowerCase() ? b[0].toLowerCase() + b.slice(1) : b;
   const known = new Map(pairs.map(([a, b]) => [a.toLowerCase(), plain(a, b)]));
   // Longest first, so "customers" isn't read as "customer" and an s
-  const words = [...known.keys()].sort((a, b) => b.length - a.length).map(escape).join('|');
+  const words = [...known.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map(escape)
+    .join('|');
   const find = new RegExp(`(?<![\\p{L}\\p{N}_])(?:(an?)(\\s+))?(${words})(?![\\p{L}\\p{N}_])`, 'giu');
   let hit = false;
   const out = phrase.replace(find, (_all, article: string | undefined, space: string | undefined, word: string) => {

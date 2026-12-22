@@ -1,7 +1,13 @@
 // Sub-accounts: puts accounts under their parents for the chart of accounts and the financial statements.
 
 export type TreeAccount = { id: string; parent_id?: string | null; code: string; name: string };
-export type ReportRow = { account_id?: string; code?: string; name: string; amount: number | string; previous?: number };
+export type ReportRow = {
+  account_id?: string;
+  code?: string;
+  name: string;
+  amount: number | string;
+  previous?: number;
+};
 // A line is an account's own figure; a total closes a parent that has sub-accounts shown above it
 export type ReportLine = { kind: 'heading' | 'line' | 'total'; depth: number; row: ReportRow };
 
@@ -23,7 +29,9 @@ const childrenOf = <T extends TreeAccount>(accounts: T[]) => {
 export function flattenAccounts<T extends TreeAccount>(accounts: T[]): { account: T; depth: number }[] {
   const children = childrenOf(accounts);
   const walk = (parent: string, depth: number): { account: T; depth: number }[] =>
-    [...(children.get(parent) || [])].sort(byCode).flatMap((account) => [{ account, depth }, ...walk(account.id, depth + 1)]);
+    [...(children.get(parent) || [])]
+      .sort(byCode)
+      .flatMap((account) => [{ account, depth }, ...walk(account.id, depth + 1)]);
   return walk('', 0);
 }
 
@@ -38,7 +46,9 @@ const COST_OF_SALES = ['5000', '5100'];
 // Matches accounting.cost_of_sales_codes in the database: 5000, 5100 and every account under them
 export function costOfSalesCodes(accounts: TreeAccount[]): Set<string> {
   const byId = new Map(accounts.map((a) => [a.id, a]));
-  const below = accounts.filter((a) => COST_OF_SALES.includes(a.code)).flatMap((a) => Array.from(selfAndBelow(accounts, a.id)));
+  const below = accounts
+    .filter((a) => COST_OF_SALES.includes(a.code))
+    .flatMap((a) => Array.from(selfAndBelow(accounts, a.id)));
   return new Set([...COST_OF_SALES, ...below.map((id) => byId.get(id)!.code)]);
 }
 
@@ -55,7 +65,8 @@ export function treeRows(rows: ReportRow[], accounts: TreeAccount[]): ReportLine
   // Accounts with a figure, plus the parents above them
   const needed = new Set<string>();
   rowOf.forEach((_, id) => {
-    for (let at = byId.get(id); at && !needed.has(at.id); at = at.parent_id ? byId.get(at.parent_id) : undefined) needed.add(at.id);
+    for (let at = byId.get(id); at && !needed.has(at.id); at = at.parent_id ? byId.get(at.parent_id) : undefined)
+      needed.add(at.id);
   });
   const children = childrenOf(accounts.filter((a) => needed.has(a.id)));
 
@@ -70,9 +81,10 @@ export function treeRows(rows: ReportRow[], accounts: TreeAccount[]): ReportLine
       lines: [
         own ? { kind: 'line', depth, row: own } : { kind: 'heading', depth, row: blank },
         ...below.flatMap((b) => b.lines),
-        { kind: 'total', depth, row: { name: `Total ${account.name}`, amount: now / 100, previous: then / 100 } }
+        { kind: 'total', depth, row: { name: `Total ${account.name}`, amount: now / 100, previous: then / 100 } },
       ],
-      now, then
+      now,
+      then,
     };
   };
   // Rows with no account of their own, such as earnings, stay as they are after the rest
