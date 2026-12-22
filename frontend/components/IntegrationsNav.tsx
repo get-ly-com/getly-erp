@@ -18,6 +18,7 @@ export const SECTIONS = [
   { name: 'Sync history', path: '/dashboard/integrations/sync-log' },
   { name: 'Import wizard', path: '/dashboard/integrations/import' },
   { name: 'Incoming webhooks', path: '/dashboard/integrations/inbound' },
+  { name: 'AI connections', path: '/dashboard/integrations/mcp' },
   { name: 'API keys', path: '/dashboard/integrations/keys' },
   { name: 'Rate limits', path: '/dashboard/integrations/rate-limits' },
   { name: 'API guide', path: '/dashboard/integrations/api' },
