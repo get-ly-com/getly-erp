@@ -16,7 +16,8 @@
 .personOver { outline: 2px solid var(--good); }
 .personHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: var(--text-sm); font-weight: 600; }
 .grip { cursor: grab; color: var(--muted); }
-.item { position: absolute; border: 1.5px solid var(--who, var(--danger)); background: color-mix(in srgb, var(--who, var(--danger)) 14%, transparent); border-radius: 3px; cursor: move; touch-action: none; padding: 0; min-height: 0; color: #16140f; font-size: 11px; line-height: 1.1; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; user-select: none; }
+.item { position: absolute; border: 1.5px solid var(--who, var(--danger)); background: color-mix(in srgb, var(--who, var(--danger)) 14%, transparent); border-radius: 3px; cursor: move; touch-action: none; padding: 0; min-height: 0; color: #16140f; font-size: 11px; line-height: 1.1; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; user-select: none; white-space: nowrap; }
+.item > span { overflow: hidden; text-overflow: ellipsis; padding: 0 3px; }
 .item:focus-visible, .itemOn { outline: 2px solid #16140f; outline-offset: 1px; z-index: 2; }
 .grab { position: absolute; width: 14px; height: 14px; background: #16140f; border: 2px solid #fff; border-radius: 3px; cursor: nwse-resize; touch-action: none; z-index: 3; }
 .words { position: absolute; cursor: move; touch-action: none; border: 1px dashed transparent; color: #16140f; white-space: pre-wrap; overflow-wrap: anywhere; user-select: none; text-align: left; }

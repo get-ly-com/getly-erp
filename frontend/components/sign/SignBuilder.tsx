@@ -140,7 +140,7 @@ export default function SignBuilder({ draft, onChange, onSave, onSend, busy, err
               <PlacedItem key={f.id} item={f} selected={picked === f.id} label={`${kindInfo(f.kind).label} for ${nameOf(f.signer)}`} className={s.item} locate={locate}
                 style={{ '--who': colourOf(signers.findIndex((p) => p.key === f.signer)) } as CSSProperties}
                 onSelect={() => setPicked(f.id)} onRemove={() => removePicked(f.id)} onChange={(next) => setFields(fields.map((x) => (x.id === f.id ? next : x)))}>
-                {f.kind === 'checkbox' ? '☐' : `${f.label || kindInfo(f.kind).label} · ${nameOf(f.signer)}`}
+                <span>{f.kind === 'checkbox' ? '☐' : `${f.label || kindInfo(f.kind).label} · ${nameOf(f.signer)}`}</span>
               </PlacedItem>
             ))}
           </>

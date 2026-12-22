@@ -149,10 +149,10 @@ export default function SignPage() {
     </div>
   );
 
-  if (error && !info) return shell(<div className={p.panel}><h1>This link can’t be opened</h1><p>{error}</p></div>);
-  if (!info) return shell(<div className={p.panel} role="status"><p>Opening the document…</p></div>);
-  if (done === 'signed') return shell(<div className={p.panel}><h1>Thank you, you’ve signed</h1><p>{info.company} has been told. Once everyone has signed, you can get the signed copy with its certificate from this same link. If we have your email address, we will send it to you.</p></div>);
-  if (done === 'declined') return shell(<div className={p.panel}><h1>You declined to sign</h1><p>{info.company} has been told and given your reason.</p></div>);
+  if (error && !info) return shell(<div className={`${p.panel} ${p.pad}`}><h1>This link can’t be opened</h1><p>{error}</p></div>);
+  if (!info) return shell(<div className={`${p.panel} ${p.pad}`} role="status"><p>Opening the document…</p></div>);
+  if (done === 'signed') return shell(<div className={`${p.panel} ${p.pad}`}><h1>Thank you, you’ve signed</h1><p>{info.company} has been told. Once everyone has signed, you can get the signed copy with its certificate from this same link. If we have your email address, we will send it to you.</p></div>);
+  if (done === 'declined') return shell(<div className={`${p.panel} ${p.pad}`}><h1>You declined to sign</h1><p>{info.company} has been told and given your reason.</p></div>);
   const copyButton = (
     <>
       {error && <p className="error" role="alert">{error}</p>}
@@ -160,11 +160,11 @@ export default function SignPage() {
       <p className="muted small">The file is checked against the signed original before you get it.</p>
     </>
   );
-  if (info.state === 'copy') return shell(<div className={p.panel}><h1>{info.title}</h1><p>Everyone has signed. {info.company} asked for you to get a copy.</p>{copyButton}</div>);
+  if (info.state === 'copy') return shell(<div className={`${p.panel} ${p.pad}`}><h1>{info.title}</h1><p>Everyone has signed. {info.company} asked for you to get a copy.</p>{copyButton}</div>);
   if (info.state === 'verify') {
     const sent = codeSent || info.code_active;
     return shell(
-      <div className={p.panel}>
+      <div className={`${p.panel} ${p.pad}`}>
         <h1>Confirm it is you</h1>
         <p>{info.company} asks you to sign “{info.title}”. Before it opens, we send a 6-digit code to {info.destination}.</p>
         {sent && (
@@ -185,18 +185,18 @@ export default function SignPage() {
     declined: ['This request was declined', 'Someone declined to sign, so it is closed.'],
     waiting: ['It isn’t your turn yet', `${info.waiting_for || 'Someone else'} signs first. We will email you when it’s your turn.`]
   };
-  if (info.state !== 'ready') return shell(<div className={p.panel}><h1>{closed[info.state][0]}</h1><p>{closed[info.state][1]}</p>{info.can_download && copyButton}</div>);
+  if (info.state !== 'ready') return shell(<div className={`${p.panel} ${p.pad}`}><h1>{closed[info.state][0]}</h1><p>{closed[info.state][1]}</p>{info.can_download && copyButton}</div>);
 
   return shell(
     <>
-      <div className={p.panel}>
+      <div className={`${p.panel} ${p.pad}`}>
         <p className="muted small" style={{ margin: 0 }}>{info.company} asks you to sign</p>
         <h1 style={{ margin: '4px 0' }}>{info.title}</h1>
         {info.message && <p style={{ whiteSpace: 'pre-wrap' }}>{info.message}</p>}
         <p className="muted small">Signing as <strong>{info.signer.name}</strong>{info.signer.email ? ` (${info.signer.email})` : ''}.{info.expires_at ? ` Link works until ${new Date(info.expires_at).toLocaleDateString()}.` : ''}</p>
       </div>
 
-      <div className={p.panel}>
+      <div className={`${p.panel} ${p.pad}`}>
         <h2 style={{ marginTop: 0 }}>Read the document</h2>
         {info.document_url
           ? <><iframe title={`Document: ${info.title}`} src={info.document_url} style={{ width: '100%', height: '70vh', border: '1px solid #e5e7eb', borderRadius: 8 }} />
@@ -204,7 +204,7 @@ export default function SignPage() {
           : <p>The document couldn’t be loaded. Refresh the page to try again.</p>}
       </div>
 
-      <div className={p.panel}>
+      <div className={`${p.panel} ${p.pad}`}>
         <h2 style={{ marginTop: 0 }}>Your signature</h2>
         <div role="radiogroup" aria-label="How to sign" style={{ display: 'flex', gap: 16, marginBottom: 8 }}>
           <label><input type="radio" checked={mode === 'drawn'} onChange={() => { setMode('drawn'); sigFields.forEach((f) => set(f.id, null)); }} /> Draw</label>

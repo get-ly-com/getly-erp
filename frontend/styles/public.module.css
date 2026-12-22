@@ -23,6 +23,7 @@
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-lg);
   overflow: hidden; animation: rise var(--dur-3) var(--ease-out);
 }
+.pad { padding: var(--s-5); }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* Booking: summary on the left, the step on the right */

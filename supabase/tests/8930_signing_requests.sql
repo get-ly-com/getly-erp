@@ -93,6 +93,24 @@ select pg_temp.ok((select status from docs.sign_requests where id = (select v::u
 select pg_temp.ok((select status from crm.quotes where quote_number = 'Q-1') = 'sent', 'a quote changed after sending is not accepted');
 select pg_temp.ok(exists (select 1 from docs.sign_events where event = 'record_failed'), 'the sender is told why');
 
+-- A contract, and an invoice linked to a company in the CRM
+set local session_replication_role = replica;
+insert into revenue.contracts (id, tenant_id, number, title, counterparty, body, status, currency) values ('00000000-0000-0000-0000-0000000000f2', :A, 1, 'Yearly cleaning', 'Lena Ortiz', 'We clean, you pay.', 'approved', 'USD');
+insert into accounting.customers (id, tenant_id, name) values ('00000000-0000-0000-0000-0000000000f3', :A, 'Lena Ortiz');
+insert into crm.companies (id, tenant_id, name, customer_id) values ('00000000-0000-0000-0000-0000000000f4', :A, 'Lena Ortiz', '00000000-0000-0000-0000-0000000000f3');
+insert into accounting.invoices (id, tenant_id, customer_id, invoice_number, status, invoice_date, due_date, currency, amount) values ('00000000-0000-0000-0000-0000000000f5', :A, '00000000-0000-0000-0000-0000000000f3', 'INV-T1', 'sent', current_date, current_date, 'USD', 10);
+set local session_replication_role = origin;
+insert into t select 'c1', docs.sign_start(:A, pg_temp.req(jsonb_build_object('sequential', false, 'record_type', 'contract', 'record_id', '00000000-0000-0000-0000-0000000000f2', 'record_print', docs.sign_record_print(:A, 'contract', '00000000-0000-0000-0000-0000000000f2'))));
+select docs.sign_send(:A, (select v::uuid from t where k = 'c1'));
+select pg_temp.ok((select status from revenue.contracts where id = '00000000-0000-0000-0000-0000000000f2') = 'out_for_signature', 'the contract shows it is out for signature');
+select pg_temp.sign((select v::uuid from t where k = 'c1'), 1); select pg_temp.sign((select v::uuid from t where k = 'c1'), 2);
+select pg_temp.ok((select status = 'active' and signed_at is not null from revenue.contracts where id = '00000000-0000-0000-0000-0000000000f2'), 'the contract is signed and active once everyone signs');
+insert into t select 'i1', docs.sign_start(:A, pg_temp.req(jsonb_build_object('sequential', false, 'record_type', 'invoice', 'record_id', '00000000-0000-0000-0000-0000000000f5', 'record_print', docs.sign_record_print(:A, 'invoice', '00000000-0000-0000-0000-0000000000f5'))));
+select docs.sign_send(:A, (select v::uuid from t where k = 'i1'));
+select pg_temp.sign((select v::uuid from t where k = 'i1'), 1); select pg_temp.sign((select v::uuid from t where k = 'i1'), 2);
+select pg_temp.ok((select count(*) from crm.activities where subject = 'Invoice INV-T1 signed by Ann, Bob') = 1, 'a signed invoice is noted on the customer');
+select pg_temp.ok((select status from accounting.invoices where invoice_number = 'INV-T1') = 'sent', 'and its payment status is left alone');
+
 -- Reminders, end dates, declines
 insert into t select 'r3', docs.sign_start(:A, pg_temp.req('{"sequential":false,"expire_days":0,"remind_days":2}'));
 select docs.sign_send(:A, (select v::uuid from t where k = 'r3')); set constraints all immediate; set constraints all deferred;
