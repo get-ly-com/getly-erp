@@ -7,6 +7,7 @@ import BusinessPulse from '@/components/BusinessPulse';
 import CountryPackChanges from '@/components/CountryPackChanges';
 import IndustryStart from '@/components/IndustryStart';
 import MyWork from '@/components/MyWork';
+import TargetPlan from '@/components/TargetPlan';
 import OverdueTasksByOwner from '@/components/OverdueTasksByOwner';
 import { SampleDataBanner } from '@/components/OriginBadge';
 import { celebrate } from '@/components/Celebrate';
@@ -111,6 +112,7 @@ function TodayPage() {
       {tenant && <SampleDataBanner key={tenant} />}
       {account?.isManager && tenant && <RoleToday tenant={tenant} approvals={inbox.data?.items?.length || 0} />}
       {!account?.isManager && tenant && <BusinessPulse tenant={tenant} />}
+      {tenant && <TargetPlan key={`target-${tenant}`} card />}
       {tenant && <IndustryStart tenant={tenant} />}
 
       {focus ? (
