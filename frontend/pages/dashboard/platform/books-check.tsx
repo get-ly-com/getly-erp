@@ -1,6 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
-import AppShell from '@/components/AppShell';
-import PlatformNav from '@/components/PlatformNav';
+import { PlatformPage } from '@/components/admin/PlatformGate';
 import { rpc } from '@/lib/db';
 
 // Platform admin: the nightly books check across every company.
@@ -31,7 +30,7 @@ const LABELS: Record<string, string> = {
 const when = (s: string) => new Date(s).toLocaleString();
 
 export default function BooksCheckPage() {
-  return <AppShell><PlatformNav /><BooksCheck /></AppShell>;
+  return <PlatformPage><BooksCheck /></PlatformPage>;
 }
 
 function BooksCheck() {

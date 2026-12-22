@@ -435,7 +435,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             {adminLinks.map(link)}
             {isPlatform && (
               <li>
-                <Link href="/dashboard/platform" className={`side-link ${pathname === '/dashboard/platform' ? 'is-active' : ''}`}
+                <Link href="/dashboard/platform" className={`side-link ${pathname.startsWith('/dashboard/platform') ? 'is-active' : ''}`}
                   aria-current={pathname === '/dashboard/platform' ? 'page' : undefined} data-tip="Platform admin" onClick={onNavigate}>
                   <Icon name="governance" />
                   <span className="side-label">Platform admin</span>
