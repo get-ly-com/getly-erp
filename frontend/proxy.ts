@@ -1,46 +1,57 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { APP_HOSTS } from '@/lib/appHosts';
 
 // Routing by host:
 //  * api.get-ly.com shows the developer portal at its root. Every /api/... path on that host still reaches the gateway.
 //  * A company's own shop domain (commerce.shop_domains, migration 1505) serves its online shop at the root:
 //    shop.brand.com/ -> /shop/<slug>, /p/<product> -> /shop/<slug>/p/<product>, /c/<collection> -> /shop/<slug>/c/<collection>.
+//  * A company's own address for the app (core.app_domains, migration 9060) works exactly like app.erpjoy.com.
 //  * Trailing slashes: get-ly.com (a static site that adds them) passes /store/... on to this app, so shop paths with
 //    a trailing slash are served as they are; everything else is redirected to the address without it, as before.
 
-const APP_HOSTS = /^(app\.erpjoy\.com|api\.erpjoy\.com|erpjoy\.com|www\.erpjoy\.com|app\.get-ly\.com|api\.get-ly\.com|get-ly\.com|www\.get-ly\.com|localhost|127\.0\.0\.1|[a-z0-9-]+\.vercel\.app)(:\d+)?$/i;
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-// Host -> shop slug, kept for a minute per server instance so each page view is not a database call
-const cache = new Map<string, { slug: string | null; at: number }>();
-async function shopForHost(host: string): Promise<string | null> {
+// What a host opens: the app itself, a shop, or nothing. Kept for a minute per server instance so each page view is not a
+// database call. A proven app address comes first: a shop's address is not proven.
+type Opens = { app: boolean; slug: string | null };
+const NOTHING: Opens = { app: false, slug: null };
+const cache = new Map<string, Opens & { at: number }>();
+
+async function lookUp(name: string, schema: string, host: string): Promise<unknown> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY || '', Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Content-Profile': schema },
+    body: JSON.stringify({ p_host: host }),
+    signal: AbortSignal.timeout(3000)
+  });
+  return res.ok ? res.json() : null;
+}
+
+async function opensFor(host: string): Promise<Opens> {
   const hit = cache.get(host);
-  if (hit && Date.now() - hit.at < 60_000) return hit.slug;
-  let slug: string | null = null;
+  if (hit && Date.now() - hit.at < 60_000) return hit;
+  let opens = NOTHING;
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/shop_by_domain`, {
-      method: 'POST',
-      headers: { apikey: SUPABASE_KEY || '', Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Content-Profile': 'commerce' },
-      body: JSON.stringify({ p_host: host })
-    });
-    if (res.ok) {
-      const value = await res.json();
-      slug = typeof value === 'string' && /^[a-z0-9-]{3,40}$/.test(value) ? value : null;
-    }
+    const [company, slug] = await Promise.all([lookUp('app_by_domain', 'public', host), lookUp('shop_by_domain', 'commerce', host)]);
+    if (company) opens = { app: true, slug: null };
+    else if (typeof slug === 'string' && /^[a-z0-9-]{3,40}$/.test(slug)) opens = { app: false, slug };
   } catch {
-    return hit?.slug ?? null;
+    return hit ?? NOTHING;
   }
-  cache.set(host, { slug, at: Date.now() });
-  return slug;
+  if (cache.size > 5000) cache.clear();
+  cache.set(host, { ...opens, at: Date.now() });
+  return opens;
 }
 
 export async function proxy(req: NextRequest) {
   const host = (req.headers.get('x-forwarded-host') || req.headers.get('host') || '').toLowerCase().split(',')[0].trim();
   const { pathname } = req.nextUrl;
 
-  if (!APP_HOSTS.test(host) && host) {
-    if (pathname.startsWith('/_next') || pathname.startsWith('/api/') || pathname.startsWith('/shop/') || /\.[a-z0-9]{2,5}$/i.test(pathname)) return NextResponse.next();
-    const slug = await shopForHost(host.replace(/:\d+$/, ''));
+  const isFile = /\.[a-z0-9]{2,5}$/i.test(pathname);
+  const { app: ownAddress, slug } = !host || APP_HOSTS.test(host) ? { app: true, slug: null } : await opensFor(host.replace(/:\d+$/, ''));
+  if (!ownAddress) {
+    if (pathname.startsWith('/_next') || pathname.startsWith('/api/') || pathname.startsWith('/shop/') || isFile) return NextResponse.next();
     const url = req.nextUrl.clone();
     if (!slug) {
       url.pathname = '/404';
@@ -61,7 +72,7 @@ export async function proxy(req: NextRequest) {
     return NextResponse.redirect(stripped, 308);
   }
 
-  if (host.startsWith('api.') && pathname === '/') {
+  if (host.startsWith('api.') && APP_HOSTS.test(host) && pathname === '/') {
     const url = req.nextUrl.clone();
     url.pathname = '/developers';
     return NextResponse.rewrite(url);

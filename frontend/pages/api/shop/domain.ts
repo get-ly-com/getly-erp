@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { LOOKUP_FAILED, TARGET_A, TARGET_CNAME, addToVercel, dns, pointsHere } from '@/lib/domainConnect';
 
 // Checks a shop's own domain and connects it to this app.
 //   POST /api/shop/domain   { tenant }   with the signed-in person's Supabase token as Bearer
@@ -9,21 +10,6 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const VERCEL_TOKEN = process.env.VERCEL_TOKEN;
-const VERCEL_PROJECT = process.env.VERCEL_PROJECT_ID || 'prj_vJRwUttRH7jjyg4k7mQPg1dNsjYp';
-const VERCEL_TEAM = process.env.VERCEL_TEAM_ID || 'team_fiKzv2EvZbTQAyE9y8Ay6oI6';
-const TARGET_CNAME = 'cname.vercel-dns.com';
-const TARGET_A = '76.76.21.21';
-
-async function dns(name: string, type: 'CNAME' | 'A') {
-  try {
-    const res = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`, { headers: { accept: 'application/dns-json' } });
-    const body: any = await res.json();
-    return (body.Answer || []).map((a: any) => String(a.data || '').replace(/\.$/, '').toLowerCase());
-  } catch {
-    return [] as string[];
-  }
-}
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
@@ -46,23 +32,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const domain = String(info?.domain || '');
   if (!domain) return res.status(400).json({ error: 'Save a domain first' });
 
-  let connected: boolean | null = null;
-  let connectNote = '';
-  if (VERCEL_TOKEN) {
-    const q = `teamId=${encodeURIComponent(VERCEL_TEAM)}`;
-    const head = { Authorization: `Bearer ${VERCEL_TOKEN}`, 'Content-Type': 'application/json' };
-    const got = await fetch(`https://api.vercel.com/v9/projects/${VERCEL_PROJECT}/domains/${encodeURIComponent(domain)}?${q}`, { headers: head });
-    if (got.status === 404) {
-      const add = await fetch(`https://api.vercel.com/v10/projects/${VERCEL_PROJECT}/domains?${q}`, { method: 'POST', headers: head, body: JSON.stringify({ name: domain }) });
-      connected = add.ok;
-      if (!add.ok) connectNote = ((await add.json().catch(() => ({}))) as any)?.error?.message || 'Could not connect the domain';
-    } else {
-      connected = got.ok;
-    }
-  }
-
+  const { connected, note: connectNote } = await addToVercel(domain);
   const [cname, a] = await Promise.all([dns(domain, 'CNAME'), dns(domain, 'A')]);
-  const points = cname.some((c) => c === TARGET_CNAME || c.endsWith('.vercel-dns.com')) || a.includes(TARGET_A);
+  if (!cname || !a) return res.status(503).json({ error: LOOKUP_FAILED });
+  const points = pointsHere(cname, a);
   const apex = domain.split('.').length === 2;
   const status = points && connected !== false ? (connected ? 'live' : 'pending') : points ? 'problem' : 'pending';
   const detail = !points

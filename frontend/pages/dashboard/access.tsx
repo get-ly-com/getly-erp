@@ -10,6 +10,8 @@ import { accessApi, ACTIONS, Grant, RoleDraft, SCOPES, TIERS } from '@/lib/acces
 import useSubmit from '@/lib/useSubmit';
 import CountryRulesCard from '@/components/access/CountryRulesCard';
 import DeviceRuleCard from '@/components/access/DeviceRuleCard';
+import SetupOffersCard from '@/components/access/SetupOffersCard';
+import SupportRequestsCard from '@/components/access/SupportRequestsCard';
 import a from '@/styles/access.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import AccessWhoCan from '@/components/AccessWhoCan';
@@ -79,6 +81,8 @@ function AccessApp() {
         </div>
         {!data.can_manage && <span className="badge">Your role: {data.my_role}</span>}
       </div>
+      {data.can_manage && <SupportRequestsCard />}
+      {data.can_manage && <SetupOffersCard />}
       <div className="tabs" role="tablist">
         {TABS.filter(([key]) => data.can_manage || ['brain', 'controls'].includes(key)).map(([key, label]) => (
           <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>

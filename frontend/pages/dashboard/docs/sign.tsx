@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import DocsNav from '@/components/DocsNav';
-import { SaveTemplate, SignForm, UseTemplate } from '@/components/DocsSign';
+import { SaveTemplate, UseTemplate } from '@/components/DocsSign';
+import SignSettingsForm from '@/components/sign/SignSettingsForm';
 import { DocsIcon, Pill, SIGNER_STATUS, SIGN_STATUS, ago, openFile, select, useDocsAccess } from '@/components/DocsUi';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -16,6 +18,7 @@ import Stat from '@/components/ui/Stat';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { partnerPost } from '@/lib/partnerApi';
+import { downloadSigned } from '@/lib/signFiles';
 import useSubmit from '@/lib/useSubmit';
 import d from '@/styles/docs.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -36,18 +39,21 @@ const FILTERS: { key: Show; label: string }[] = [
 
 const EVENT_WORDS: Record<string, string> = {
   created: 'Draft created', sent: 'Sent for signing', viewed: 'Opened', signed: 'Signed', declined: 'Declined',
-  cancelled: 'Cancelled', reminded: 'Reminder', completed: 'Everyone signed', certified: 'Signed copy saved'
+  cancelled: 'Cancelled', reminded: 'Reminder', completed: 'Everyone signed', certified: 'Signed copy saved',
+  verify_sent: 'Code sent', verified: 'Identity confirmed', verify_failed: 'Wrong code', emailed: 'Emailed', email_failed: 'Email not sent',
+  downloaded: 'Downloaded', blocked: 'Download refused', accepted: 'Record updated', record_failed: 'Record not updated'
 };
 
 function SignApp() {
-  const { canEdit } = useDocsAccess();
+  const { canEdit, isManager } = useDocsAccess();
+  const router = useRouter();
   const [list, setList] = useState<any[] | null>(null);
   const [templates, setTemplates] = useState<any[] | null>(null);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<'requests' | 'templates'>('requests');
   const [show, setShow] = useState<Show>('open');
   const [search, setSearch] = useState('');
-  const [creating, setCreating] = useState(false);
+  const [settings, setSettings] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [using, setUsing] = useState<any>(null);
 
@@ -68,6 +74,14 @@ function SignApp() {
     load();
     loadTemplates();
   }, []);
+  // A link from the builder, a quote, an invoice or a contract can open one request
+  useEffect(() => {
+    if (typeof router.query.open === 'string') setOpenId(router.query.open);
+  }, [router.query.open]);
+  const closeRequest = () => {
+    setOpenId(null);
+    if (router.query.open) router.replace('/dashboard/docs/sign', undefined, { shallow: true });
+  };
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -118,7 +132,10 @@ function SignApp() {
           <h1>E-sign</h1>
           <p className="muted">Send a PDF for signature, see who has signed, and keep a full record of every step.</p>
         </div>
-        {canEdit && <button className="primary" onClick={() => setCreating(true)}><Icon name="plus" size={16} /> New signing request</button>}
+        <div className="row-actions">
+          {isManager && <button onClick={() => setSettings(true)}>Settings</button>}
+          {canEdit && <Link className="button primary" href="/dashboard/docs/sign-builder"><Icon name="plus" size={16} /> New signing request</Link>}
+        </div>
       </div>
 
       <ErrorNotice message={error} onRetry={() => { load(); }} />
@@ -156,8 +173,8 @@ function SignApp() {
           </div>
           {!list ? <div aria-busy="true"><SkeletonTable rows={4} columns={5} /></div> : list.length === 0 ? (
             <div className="card">
-              <EmptyState icon="quote" title="Nothing sent for signing yet" line="Pick a PDF from Documents, say who signs and where, and send it. You’ll see each signature come in."
-                action={canEdit ? { label: 'New signing request', onClick: () => setCreating(true) } : undefined}
+              <EmptyState icon="quote" title="Nothing sent for signing yet" line="Pick a file, an invoice, a quote or a contract, show people where to sign, and send it. You’ll see each signature come in."
+                action={canEdit ? { label: 'New signing request', href: '/dashboard/docs/sign-builder' } : undefined}
                 secondary={{ label: 'Go to Documents', href: '/dashboard/docs' }} />
             </div>
           ) : shown.length === 0 ? (
@@ -220,9 +237,9 @@ function SignApp() {
         </div>
       )}
 
-      <SignDrawer id={openId} onClose={() => setOpenId(null)} onChanged={() => { load(); loadTemplates(); }} />
+      <SignDrawer id={openId} onClose={closeRequest} onChanged={() => { load(); loadTemplates(); }} />
 
-      {creating && <SignForm onClose={() => setCreating(false)} onSaved={(id) => { load(); setOpenId(id); }} />}
+      {settings && <SignSettingsForm onClose={() => setSettings(false)} />}
       {using && <UseTemplate template={using} onClose={() => setUsing(null)} onSaved={(id) => { setTab('requests'); load(); setOpenId(id); }} />}
     </div>
   );
@@ -233,7 +250,7 @@ function SignApp() {
 function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: () => void; onChanged: () => void }) {
   const [detail, setDetail] = useState<any>(null);
   const [loadError, setLoadError] = useState('');
-  const [editing, setEditing] = useState(false);
+  const [more, setMore] = useState<any>(null);
   const [confirmSend, setConfirmSend] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [templating, setTemplating] = useState(false);
@@ -242,7 +259,9 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
   const load = async (requestId = id) => {
     if (!requestId) return;
     try {
-      setDetail(await rpc('docs', 'sign_get', { p_request: requestId }));
+      const [found, extra] = await Promise.all([rpc('docs', 'sign_get', { p_request: requestId }), rpc('docs', 'sign_more', { p_request: requestId })]);
+      setDetail(found);
+      setMore(extra);
       setLoadError('');
     } catch (err: any) {
       setLoadError(err.message || 'That request didn’t load.');
@@ -251,6 +270,7 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
 
   useEffect(() => {
     setDetail(null);
+    setMore(null);
     load();
   }, [id]);
 
@@ -272,12 +292,22 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
 
   const remind = (signer: any) => run(async () => {
     try {
-      await rpc('docs', 'sign_remind', { p_request: detail.id, p_signer: signer.id });
-      toast.success('Reminder noted', { detail: `${signer.name}${signer.email ? ` (${signer.email})` : ''}` });
+      const sent = await rpc<{ emailed: boolean }>('docs', 'sign_remind', { p_request: detail.id, p_signer: signer.id });
+      if (sent.emailed) toast.success('Reminder emailed', { detail: `${signer.name} (${signer.email})` });
+      else toast.info('No email was sent', { detail: `Copy the link and send it to ${signer.name} yourself.` });
       await load();
     } catch (err: any) {
       toast.error('No reminder', { detail: err.message });
     }
+  });
+
+  const download = () => run(async () => {
+    try {
+      await downloadSigned(detail.id);
+    } catch (err: any) {
+      toast.error('Not downloaded', { detail: err.message });
+    }
+    await load();
   });
 
   const open = !!id;
@@ -290,8 +320,8 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
         footer={detail && (
           <div className={`${d.drawerFoot} ${d.page}`}>
             {status === 'draft' && <button className="primary" disabled={busy} onClick={() => setConfirmSend(true)}><DocsIcon name="send" size={15} /> Send for signing</button>}
-            {status === 'draft' && <button onClick={() => setEditing(true)}><DocsIcon name="pen" size={15} /> Edit</button>}
-            {status === 'completed' && detail.final_document_id && <Link className="button primary" href={`/dashboard/docs?doc=${detail.final_document_id}`}>Open signed copy</Link>}
+            {status === 'draft' && <Link className="button" href={`/dashboard/docs/sign-builder?request=${detail.id}`}><DocsIcon name="pen" size={15} /> Edit</Link>}
+            {status === 'completed' && detail.final_document_id && <button className="primary" disabled={busy} onClick={download}><DocsIcon name="download" size={15} /> Download signed copy</button>}
             {detail.source_path && <button onClick={() => openFile(detail.source_path).catch((err) => toast.error(err.message))}><Icon name="external" size={15} /> View PDF</button>}
             {detail.signers.length > 0 && <button onClick={() => setTemplating(true)}><DocsIcon name="layers" size={15} /> Save as a template</button>}
             {(status === 'draft' || status === 'sent') && <button className="danger" onClick={() => setCancelling(true)}>Cancel request</button>}
@@ -325,6 +355,9 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
               <dt>Created</dt><dd>{formatDate(detail.created_at)}</dd>
               {detail.sent_at && <><dt>Sent</dt><dd>{formatDate(detail.sent_at)}</dd></>}
               {detail.expires_at && <><dt>Link ends</dt><dd>{formatDate(detail.expires_at)}</dd></>}
+              {more?.record_label && <><dt>For</dt><dd>{more.record_label}</dd></>}
+              {more && status !== 'completed' && <><dt>Reminders</dt><dd>{more.remind_days ? `Every ${more.remind_days} ${more.remind_days === 1 ? 'day' : 'days'}` : 'Off'}</dd></>}
+              {more?.copies?.length > 0 && <><dt>Gets a copy</dt><dd>{more.copies.map((c: any) => c.name).join(', ')}</dd></>}
               {detail.completed_at && <><dt>Finished</dt><dd>{formatDate(detail.completed_at)}</dd></>}
             </dl>
 
@@ -348,7 +381,7 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
                           {status !== 'draft' && <Pill map={SIGNER_STATUS} status={s.status} />}
                           {status === 'sent' && s.token && ['ready', 'waiting'].includes(s.status) && (
                             <button type="button" aria-label={`Copy the signing link for ${s.name}`} title={s.status === 'waiting' ? 'They can open it now, but can sign only when it is their turn' : 'Send this link to them'}
-                              onClick={() => { const url = `${window.location.origin}/sign/${s.token}`; navigator.clipboard.writeText(url).then(() => toast.success('Signing link copied', { detail: `Send it to ${s.name}${s.email ? ` (${s.email})` : ''}. It works until ${formatDate(detail.expires_at)}.` }), () => window.prompt('Copy this signing link', url)); }}>
+                              onClick={() => { const url = `${window.location.origin}/sign/${s.token}`; navigator.clipboard.writeText(url).then(() => toast.success('Signing link copied', { detail: `Send it to ${s.name}${s.email ? ` (${s.email})` : ''}. ${detail.expires_at ? `It works until ${formatDate(detail.expires_at)}.` : 'It has no end date.'}` }), () => window.prompt('Copy this signing link', url)); }}>
                               Copy link
                             </button>
                           )}
@@ -380,7 +413,6 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
         )}
       </Drawer>
 
-      {editing && detail && <SignForm request={detail} onClose={() => setEditing(false)} onSaved={() => changed()} />}
       {templating && detail && <SaveTemplate request={detail} onClose={() => setTemplating(false)} onSaved={onChanged} />}
       {confirmSend && detail && (
         <Modal title="Send for signing?" onClose={() => setConfirmSend(false)}>

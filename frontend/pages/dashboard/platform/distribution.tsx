@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
-import PlatformNav from '@/components/PlatformNav';
+import { PlatformPage } from '@/components/admin/PlatformGate';
 import { rpc } from '@/lib/db';
 
 // Platform admin: worldwide distribution network. Distributors sign in on their own portal.
@@ -21,7 +20,7 @@ const money = (n: number) => Number(n || 0).toLocaleString(undefined, { style: '
 const EMPTY = { company_name: '', email: '', home_country: '', contact_name: '', tier: 'referral' };
 
 export default function DistributionPage() {
-  return <AppShell><PlatformNav /><Distribution /></AppShell>;
+  return <PlatformPage><Distribution /></PlatformPage>;
 }
 
 function Distribution() {

@@ -141,6 +141,7 @@ function InvoiceDocument() {
         <div className="row-actions">
           {invoice.customer_id && <Link href={`/dashboard/accounting/statements?customer=${invoice.customer_id}`}>Customer statement</Link>}
           {['sent', 'partial', 'paid'].includes(invoice.status) && <DocumentEmail kind="invoice" refId={invoice.id} label="Email invoice" />}
+          {['sent', 'partial', 'paid'].includes(invoice.status) && <Link className="button" href={`/dashboard/docs/sign-builder?type=invoice&id=${invoice.id}`}>Send for signature</Link>}
           {['sent', 'partial', 'paid'].includes(invoice.status) && <EInvoiceDownload kind="invoice" refId={invoice.id} />}
           {payable && ar?.listed && <Link className="button" href={`/dashboard/accounting/receive-payment?customer=${invoice.customer_id}`}>Receive payment</Link>}
           {payable && <button onClick={() => setLinking(true)}>Get payment link</button>}

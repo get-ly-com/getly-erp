@@ -1,0 +1,15 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.item:first-of-type { border-top: 0; }
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }

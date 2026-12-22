@@ -1,14 +1,12 @@
-import AppShell from '@/components/AppShell';
-import PlatformNav from '@/components/PlatformNav';
+import { PlatformPage } from '@/components/admin/PlatformGate';
 
 export default function SSOSetupPage() {
-  return <AppShell><SSOSetup /></AppShell>;
+  return <PlatformPage><SSOSetup /></PlatformPage>;
 }
 
 function SSOSetup() {
   return (
     <div className="stack">
-      <PlatformNav />
       <div className="page-head">
         <h1>SSO setup guide</h1>
         <p className="muted">Enable Single Sign-On for your company domain.</p>

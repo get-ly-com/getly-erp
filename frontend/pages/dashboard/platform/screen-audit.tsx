@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import { PlatformPage } from '@/components/admin/PlatformGate';
 
 export default function ScreenAudit() {
-  return <AppShell><AuditApp /></AppShell>;
+  return <PlatformPage><AuditApp /></PlatformPage>;
 }
 
 const MODULES = [

@@ -5,6 +5,7 @@ import Router, { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { watchInstallPrompt } from '@/components/InstallAppButton';
 import { ConfirmProvider } from '@/components/ConfirmDialog';
+import OwnAddressGuard from '@/components/OwnAddressGuard';
 import { ToastProvider } from '@/components/Toast';
 import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
@@ -70,6 +71,7 @@ export default function App({ Component, pageProps }: AppProps) {
         :root { --font-sans: ${sans.style.fontFamily}; }
       `}</style>
       <RouteProgress />
+      <OwnAddressGuard />
       <Component {...pageProps} />
       <ToastProvider />
       <ConfirmProvider />

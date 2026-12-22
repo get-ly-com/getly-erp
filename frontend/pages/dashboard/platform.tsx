@@ -1,6 +1,9 @@
 import EmptyState from '@/components/EmptyState';
-import { FormEvent, useCallback, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import { useCallback, useEffect, useState } from 'react';
+import PlatformAskModal from '@/components/admin/PlatformAskModal';
+import { PlatformPage } from '@/components/admin/PlatformGate';
+import PlatformSupportRequests from '@/components/admin/PlatformSupportRequests';
+import useTab from '@/components/admin/useTab';
 import PlatformHelpAdmin from '@/components/PlatformHelpAdmin';
 import PlatformStatusAdmin from '@/components/PlatformStatusAdmin';
 import PlatformGuardAdmin from '@/components/PlatformGuardAdmin';
@@ -8,10 +11,10 @@ import PlatformTempAccess from '@/components/PlatformTempAccess';
 import PlatformUpgrades from '@/components/PlatformUpgrades';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { formatDate, rememberCompany } from '@/lib/api';
+import { formatDate } from '@/lib/api';
 import { getSupabase } from '@/lib/supabase';
-import { PlatformUser, platformApi, randomPassword } from '@/lib/platform';
-import { isLeakedPassword, LEAKED_PASSWORD_MESSAGE } from '@/lib/leakedPassword';
+import { PlatformUser, platformApi } from '@/lib/platform';
+import { SUPPORT_MINUTES, supportProblems } from '@/lib/platformAdmin';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -19,38 +22,22 @@ import { confirmDialog } from '@/components/ConfirmDialog';
 // Platform admin panel: every user and every company on ErpJoy, for the platform's own staff.
 // Reached by URL (/dashboard/platform). Anyone not on the platform admin list sees nothing.
 export default function Platform() {
-  return <AppShell><PlatformApp /></AppShell>;
+  return (
+    <PlatformPage title="Platform admin" line="Every user and company on ErpJoy. Every action here is recorded in the audit log.">
+      <PlatformApp />
+    </PlatformPage>
+  );
 }
 
 const TABS = [['overview', 'Overview'], ['users', 'Users'], ['companies', 'Companies'], ['upgrades', 'Upgrades'], ['temporary', 'Temporary access'], ['admins', 'Platform admins'], ['help', 'Help articles'], ['status', 'Status page'], ['guard', 'Guard'], ['audit', 'Audit log']] as const;
 type Tab = typeof TABS[number][0];
+const TAB_KEYS = TABS.map(([key]) => key);
 
 function PlatformApp() {
-  const [allowed, setAllowed] = useState<boolean | null>(null);
-  const [tab, setTab] = useState<Tab>('overview');
-  useEffect(() => {
-    (async () => {
-      const ok = Boolean(await platformApi.isAdmin());
-      if (ok) {
-        // Admin actions need a two-factor sign-in (the database refuses them otherwise): set it up or enter the code first
-        const { data: level } = await getSupabase().auth.mfa.getAuthenticatorAssuranceLevel();
-        if (level?.currentLevel !== 'aal2') { window.location.replace('/mfa?next=%2Fsaas%2Fplatform&reason=required'); return; }
-      }
-      setAllowed(ok);
-    })().catch(() => setAllowed(false));
-  }, []);
-
-  if (allowed === null) return <div className="stack" role="status" aria-label="Loading"><Skeleton width={220} height={28} /><Skeleton width="100%" height={160} /></div>;
-  if (!allowed) return <div className="stack"><h1>Not available</h1><p className="muted">This page is for the platform&apos;s own admins.</p></div>;
+  const [tab, setTab] = useTab<Tab>(TAB_KEYS);
 
   return (
     <div className="stack">
-      <div className="page-head">
-        <div>
-          <h1>Platform admin</h1>
-          <p className="muted">Every user and company on ErpJoy. Every action here is recorded in the audit log.</p>
-        </div>
-      </div>
       <div className="tabs" role="tablist">
         {TABS.map(([key, label]) => (
           <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
@@ -171,18 +158,20 @@ function UsersTab() {
   const [query, setQuery] = useState('');
   const [data, setData] = useState<{ total: number; rows: PlatformUser[] } | null>(null);
   const [page, setPage] = useState(0);
-  const [pw, setPw] = useState<{ user: PlatformUser; password: string; confirm: string } | null>(null);
+  const [suspending, setSuspending] = useState<PlatformUser | null>(null);
   const SIZE = 25;
   const load = useCallback(() => platformApi.users(query, SIZE, page * SIZE).then(setData).catch((err) => toast.error(err.message)), [query, page]);
   useEffect(() => { load(); }, [load]);
   const { busy, act } = useAct(load);
 
-  const submitPassword = (event: FormEvent) => {
-    event.preventDefault();
-    if (!pw) return;
+  // ErpJoy staff never see or choose someone's password: the person gets the normal reset email
+  const sendReset = async (u: PlatformUser) => {
+    if (!(await confirmDialog(`Send a password reset email to ${u.email}? They choose the new password themselves.`, { confirmLabel: 'Send email' }))) return;
     act(async () => {
-      if (await isLeakedPassword(pw.password)) throw new Error(LEAKED_PASSWORD_MESSAGE);
-      await platformApi.setPassword(pw.user.id, pw.password); setPw(null); }, 'Password set. They are signed out everywhere.');
+      const { error } = await getSupabase().auth.resetPasswordForEmail(u.email, { redirectTo: `${window.location.origin}/reset-password` });
+      if (error) throw error;
+      await platformApi.noteReset(u.id);
+    }, `Reset email sent to ${u.email}`);
   };
 
   return (
@@ -192,25 +181,11 @@ function UsersTab() {
         <span className="muted">{data ? `${data.total} users` : ''}</span>
       </div>
 
-      {pw && (
-        <form onSubmit={submitPassword} className={a.section}>
-          <h2>Set a password for {pw.user.email}</h2>
-          <p className="muted">
-            Use this when someone is locked out. They are signed out everywhere and should change it after signing in. Share it in person or by phone,
-            not by email or chat. It is never saved in the audit log.
-          </p>
-          <div className={a.row}>
-            <label>New password (10+ characters, letters and numbers)
-              <input required autoComplete="new-password" value={pw.password} onChange={(e) => setPw({ ...pw, password: e.target.value })} />
-            </label>
-            <button type="button" className="ghost" onClick={() => setPw({ ...pw, password: randomPassword() })}>Generate one</button>
-          </div>
-          <div className={a.row}>
-            <label>Type their email to confirm<input required value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} placeholder={pw.user.email} /></label>
-            <button className="primary" disabled={busy || pw.confirm.trim().toLowerCase() !== pw.user.email.toLowerCase() || pw.password.length < 10}>Set password</button>
-            <button type="button" className="ghost" onClick={() => setPw(null)}>Cancel</button>
-          </div>
-        </form>
+      {suspending && (
+        <PlatformAskModal danger title={`Suspend ${suspending.email}?`} line="They are signed out and cannot sign in."
+          fields={[{ key: 'reason', label: 'Reason' }]} confirm="Suspend user"
+          onSubmit={async (v) => { await platformApi.suspendUser(suspending.id, true, v.reason); setSuspending(null); toast.success('User suspended'); await load(); }}
+          onClose={() => setSuspending(null)} />
       )}
 
       {!data ? <Skeleton width="100%" height={160} /> : (
@@ -239,7 +214,7 @@ function UsersTab() {
                   <td>
                     {!u.platform_admin && (
                       <span className="row-actions">
-                        <button className="small ghost" disabled={busy} onClick={() => setPw({ user: u, password: '', confirm: '' })}>Set password</button>
+                        <button className="small ghost" disabled={busy} onClick={() => sendReset(u)}>Send password reset</button>
                         <button className="small ghost" disabled={busy} onClick={() => act(() => platformApi.signOutUser(u.id), 'Signed out everywhere')}>Sign out</button>
                         <button className="small ghost" disabled={busy}
                           onClick={() => {
@@ -253,7 +228,7 @@ function UsersTab() {
                           <button className="small ghost" disabled={busy} onClick={() => act(() => platformApi.suspendUser(u.id, false), 'User reinstated')}>Reinstate</button>
                         ) : (
                           <button className="small ghost danger" disabled={busy}
-                            onClick={() => { const reason = window.prompt(`Suspend ${u.email}? They are signed out and cannot sign in. Reason (optional):`); if (reason !== null) act(() => platformApi.suspendUser(u.id, true, reason), 'User suspended'); }}>Suspend</button>
+                            onClick={() => setSuspending(u)}>Suspend</button>
                         )}
                       </span>
                     )}
@@ -282,21 +257,37 @@ function CompaniesTab() {
   const load = useCallback(() => platformApi.companies(query).then(setRows).catch((err) => toast.error(err.message)), [query]);
   useEffect(() => { load(); }, [load]);
   const { busy, act } = useAct(load);
-  // Read-only support view: you become a Viewer in this company for a while, with every change blocked
-  const lookInside = async (c: any) => {
-    const reason = window.prompt(`Look inside ${c.name}, read-only. Why? (they see this in their access log)`);
-    if (!reason) return;
-    const minutes = Number(window.prompt('For how many minutes? (5 to 60)', '30'));
-    if (!minutes) return;
-    try {
-      await platformApi.supportStart(c.id, reason, minutes);
-      rememberCompany(c.id);
-      window.location.href = '/dashboard/today';
-    } catch (err: any) { toast.error(err.message); }
+  const [asking, setAsking] = useState<any>(null);
+  const [suspending, setSuspending] = useState<any>(null);
+  const [asked, setAsked] = useState(0);   // reloads the request list after a new one
+  const sendRequest = async (c: any, reason: string, minutes: number) => {
+    await platformApi.supportRequest(c.id, reason, minutes);
+    setAsking(null);
+    setAsked((n) => n + 1);
+    toast.success(`Request sent to ${c.name}`);
   };
 
   return (
     <div className="card">
+      <PlatformSupportRequests version={asked} />
+      {asking && (
+        <PlatformAskModal
+          title={`Ask to look inside ${asking.name}`}
+          line="The company’s owners and admins get this request on their Access page. You can look only after one of them approves, and you cannot change anything."
+          fields={[
+            { key: 'reason', label: 'Why do you need to look?', required: true, help: 'The company reads this.' },
+            { key: 'minutes', label: 'For how many minutes?', type: 'number', initial: String(SUPPORT_MINUTES.usual), min: SUPPORT_MINUTES.min, max: SUPPORT_MINUTES.max, required: true }
+          ]}
+          validate={(v) => supportProblems({ reason: v.reason, minutes: v.minutes })}
+          confirm="Send request" onSubmit={(v) => sendRequest(asking, v.reason.trim(), Number(v.minutes))} onClose={() => setAsking(null)}
+        />
+      )}
+      {suspending && (
+        <PlatformAskModal danger title={`Suspend ${suspending.name}?`} line="Its API keys and automations stop."
+          fields={[{ key: 'reason', label: 'Reason' }]} confirm="Suspend company"
+          onSubmit={async (v) => { await platformApi.setCompanyActive(suspending.id, false, v.reason); setSuspending(null); toast.success('Company suspended'); await load(); }}
+          onClose={() => setSuspending(null)} />
+      )}
       <div className={a.row}><label>Search by company name<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} /></label></div>
       {!rows ? <Skeleton width="100%" height={140} /> : rows.length === 0 ? <EmptyState compact icon="search" title={query ? `No companies match “${query}”` : 'No companies yet'} line={query ? 'Check the spelling or search part of the name.' : 'Companies appear here as people sign up.'} action={query ? { label: 'Clear search', onClick: () => setQuery('') } : undefined} /> : rows.map((c) => (
         <div key={c.id} className={a.section}>
@@ -314,10 +305,10 @@ function CompaniesTab() {
             </div>
           ))}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button className="ghost" disabled={busy} onClick={() => lookInside(c)}>Look inside (read-only)</button>
+            <button className="ghost" disabled={busy} onClick={() => setAsking(c)}>Ask to look inside</button>
             {c.active ? (
               <button className="ghost danger" disabled={busy}
-                onClick={() => { const reason = window.prompt(`Suspend ${c.name}? Its API keys and automations stop. Reason (optional):`); if (reason !== null) act(() => platformApi.setCompanyActive(c.id, false, reason), 'Company suspended'); }}>Suspend company</button>
+                onClick={() => setSuspending(c)}>Suspend company</button>
             ) : (
               <button className="primary" disabled={busy} onClick={() => act(() => platformApi.setCompanyActive(c.id, true), 'Company reactivated')}>Reactivate company</button>
             )}

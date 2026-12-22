@@ -102,6 +102,7 @@ function QuoteApp() {
                 <>
                   <button className="primary" onClick={accept}>Accept</button>
                   <button onClick={() => setStatus('declined')}>Decline</button>
+                  <Link className="button" href={`/dashboard/docs/sign-builder?type=quote&id=${quote.id}`}>Send for signature</Link>
                 </>
               )}
               {['sent', 'declined'].includes(quote.status) && <button onClick={() => setStatus('draft')}>Back to draft</button>}
