@@ -413,32 +413,35 @@ export function StatementHeading({ title, span = 2 }: { title: string; span?: nu
 }
 
 // One indented account line. Values are money cells, in column order.
-export function StatementLine({ label, code, href, values, currency, blankZero }: {
+// depth indents a sub-account under its parent
+export function StatementLine({ label, code, href, values, currency, blankZero, depth = 0 }: {
   label: ReactNode;
   code?: string;
   href?: string;
   values: (number | string | null | undefined)[];
   currency?: string;
   blankZero?: boolean;
+  depth?: number;
 }) {
   const name = <>{code && <span className={s.code}>{code}</span>}{label}</>;
   return (
     <tr className={s.account}>
-      <td className="wrap">{href ? <Link href={href}>{name}</Link> : name}</td>
+      <td className="wrap" style={depth ? { paddingLeft: 28 + depth * 18 } : undefined}>{href ? <Link href={href}>{name}</Link> : name}</td>
       {values.map((value, index) => <td key={index} data-value={Number(value || 0)}><Amount value={value} currency={currency} blankZero={blankZero} /></td>)}
     </tr>
   );
 }
 
-export function StatementTotal({ label, values, currency, grand }: {
+export function StatementTotal({ label, values, currency, grand, depth }: {
   label: string;
   values: (number | string | null | undefined)[];
   currency?: string;
   grand?: boolean;
+  depth?: number;
 }) {
   return (
     <tr className={grand ? s.grand : s.subtotal}>
-      <td>{label}</td>
+      <td style={depth === undefined ? undefined : { paddingLeft: 28 + depth * 18 }}>{label}</td>
       {values.map((value, index) => <td key={index} data-value={Number(value || 0)}><Amount value={value} currency={currency} /></td>)}
     </tr>
   );
