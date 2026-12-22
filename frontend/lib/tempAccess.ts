@@ -104,6 +104,14 @@ const REFUSED: Record<string, string> = {
 const words = (s: string) => s.replace(/_/g, ' ').trim();
 
 // One plain sentence for a line in the activity log
+export type Over = '' | 'ended' | 'again' | 'lost';
+// What a failed "is my link still on?" means. Ending a link also ends its sign-in, and the browser can notice that first:
+// the question then goes out signed out and is refused with 42501, not PT403. Anything else is a hiccup: keep the page.
+export const overFrom = (error: { code?: string; details?: string | null }): Over => {
+  if (error.code === 'PT403') return error.details === 'signed_out' ? 'again' : 'ended';
+  return error.code === '42501' || error.code === 'PGRST301' ? 'lost' : '';
+};
+
 export const describe = (a: Activity, areas: Area[]): string => {
   const area = areas.find((x) => x.key === a.area)?.name || a.area || '';
   switch (a.kind) {
