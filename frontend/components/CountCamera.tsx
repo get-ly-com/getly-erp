@@ -48,7 +48,7 @@ async function makeReader(): Promise<Reader> {
   }
   const ZXing = await preloadBarcodeReader();
   if (!ZXing) throw new Error('No barcode reader');
-  const reader = new ZXing.BrowserMultiFormatReader();
+  const reader = new ZXing.MultiFormatReader();
   const canvas = document.createElement('canvas');
   return async (source) => {
     let from: HTMLCanvasElement;
@@ -67,8 +67,8 @@ async function makeReader(): Promise<Reader> {
       from = source;
     }
     try {
-      const result = reader.decodeFromCanvas(from);
-      return result?.getText?.()?.trim() || null;
+      const picture = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(from)));
+      return reader.decode(picture).getText().trim() || null;
     } catch {
       return null;
     }
@@ -91,7 +91,7 @@ async function readPhoto(file: File): Promise<string | null> {
   }
 }
 
-export default function CountCamera({ onCode, onClose }: { onCode: (code: string) => void; onClose: () => void }) {
+export default function CountCamera({ onCode, onClose, what = 'barcode' }: { onCode: (code: string) => void; onClose: () => void; what?: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [problem, setProblem] = useState('');
   const [ready, setReady] = useState(false);
@@ -167,18 +167,18 @@ export default function CountCamera({ onCode, onClose }: { onCode: (code: string
   };
 
   return (
-    <div className="count-camera" role="dialog" aria-label="Barcode camera">
-      {problem ? <p className="error" role="alert" style={{ margin: 0 }}>{problem}</p> : (
+    <div className="count-camera" role="dialog" aria-label={`${what} camera`}>
+      {problem ? <p className="error" role="alert" style={{ margin: 0 }}>{what === 'barcode' ? problem : `The ${what} couldn’t be read here. Allow ErpJoy to use the camera in your settings, or point your phone’s own camera app at it.`}</p> : (
         <div className="scanner-view" style={{ maxHeight: '38vh' }}>
           <video ref={video} muted playsInline aria-label="Camera view" />
           <div className="scanner-aim" aria-hidden="true" />
         </div>
       )}
       <p className="muted small" role="status" aria-live="polite" style={{ margin: '6px 0' }}>
-        {problem ? '' : ready ? (last ? `Read ${last}. Keep scanning.` : 'Point at a barcode. Each one is added as it is read.') : 'Starting the camera…'}
+        {problem ? '' : ready ? (what !== 'barcode' ? `Point at the ${what}. It is read as soon as it is clear.` : last ? `Read ${last}. Keep scanning.` : 'Point at a barcode. Each one is added as it is read.') : 'Starting the camera…'}
       </p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        {(problem || isNativeApp()) && <button type="button" className="always" onClick={photo} style={{ minHeight: 44 }}>Take a photo of the barcode</button>}
+        {(problem || isNativeApp()) && <button type="button" className="always" onClick={photo} style={{ minHeight: 44 }}>Take a photo of the {what}</button>}
         <button type="button" className="always" onClick={onClose} style={{ minHeight: 44 }}>Close camera</button>
       </div>
     </div>

@@ -11,6 +11,8 @@ export const SECTIONS = [
   { name: 'Team calendar', path: '/dashboard/hr/calendar' },
   { name: 'Leave in hours and pay', path: '/dashboard/hr/leave-hours-pay' },
   { name: 'Attendance', path: '/dashboard/hr/attendance' },
+  { name: 'QR attendance', path: '/dashboard/hr/qr-attendance' },
+  { name: 'Scan in or out', path: '/dashboard/hr/scan' },
   { name: 'Overtime', path: '/dashboard/hr/overtime' },
   { name: 'Rota', path: '/dashboard/hr/rota' },
   { name: 'Rooms and desks', path: '/dashboard/hr/spaces' },

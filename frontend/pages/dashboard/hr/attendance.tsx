@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, today } from '@/lib/api';
 import OfflineBar from '@/components/OfflineBar';
 import PaidVsAttendedCard from '@/components/PaidVsAttendedCard';
+import { rpc } from '@/lib/db';
 import { isOffline, recall, remember, runOrQueue } from '@/lib/offline';
 import styles from '@/styles/hr.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -32,6 +33,8 @@ function AttendanceApp() {
   const [pin, setPin] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // The company records time by QR code only (migration 8920), so the clock button gives way to the scanner
+  const [qrOnly, setQrOnly] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   // The last clock in or out, shown as a green confirmation by the button
   const [stamp, setStamp] = useState<{ text: string; key: number } | null>(null);
@@ -71,6 +74,10 @@ function AttendanceApp() {
   useEffect(() => {
     load();
   }, [from, open?.employee_id]);
+  useEffect(() => {
+    // If this can't be asked, the button stays and the database still decides
+    rpc<{ qr_only: boolean }>('hr', 'qr_me').then((v) => setQrOnly(Boolean(v?.qr_only))).catch(() => undefined);
+  }, []);
 
   const act = async (work: () => Promise<unknown>, done?: { title: string; detail?: string }) => {
     setBusy(true);
@@ -147,6 +154,7 @@ function AttendanceApp() {
           <p className="muted">Clock in, see the week, and approve hours for pay.</p>
         </div>
         <div className="row-actions">
+          <Link href="/dashboard/hr/qr-attendance" className="button always">QR attendance</Link>
           <Link href="/dashboard/hr/kiosk" className="button always"><Icon name="clock" size={15} /> Open the clock-in kiosk</Link>
         </div>
       </div>
@@ -166,12 +174,16 @@ function AttendanceApp() {
       {mine && (
         <div className="card">
           <div className={styles.clock}>
-            <button key={stamp?.key} className={`always ${styles.clockButton} ${clockedIn ? styles.isIn : ''} ${stamp ? styles.flash : ''}`}
+            {qrOnly ? (
+              <Link href="/dashboard/hr/scan" className={`always ${styles.clockButton} ${clockedIn ? styles.isIn : ''}`}>
+                <Icon name="clock" size={26} />Scan QR code<small>{clockedIn ? `In since ${timeOf(me.clocked_in_since)}` : 'At the screen at work'}</small>
+              </Link>
+            ) : <button key={stamp?.key} className={`always ${styles.clockButton} ${clockedIn ? styles.isIn : ''} ${stamp ? styles.flash : ''}`}
               disabled={busy} onClick={clock}>
               <Icon name={clockedIn ? 'logout' : 'clock'} size={26} />
               {clockedIn ? 'Clock out' : 'Clock in'}
               <small>{clockedIn ? `In since ${timeOf(me.clocked_in_since)}` : 'Tap to start'}</small>
-            </button>
+            </button>}
             <div style={{ display: 'grid', gap: 16, minWidth: 0 }}>
               {stamp && <span className={styles.clockDone} key={stamp.key} role="status"><Icon name="paid" size={16} />{stamp.text}</span>}
               <div className={styles.clockStats}>
@@ -278,7 +290,7 @@ function AttendanceApp() {
                     <td>{timeOf(entry.check_out)}</td>
                     <td className="num">{entry.break_minutes ? `${entry.break_minutes} min` : '—'}</td>
                     <td className="num">{entry.hours === null ? '—' : hoursText(entry.hours)}</td>
-                    <td><span className="chip">{entry.source === 'kiosk' ? 'Kiosk' : entry.source === 'self' ? 'Clocked' : 'Added'}</span></td>
+                    <td><span className="chip">{entry.source === 'kiosk' ? 'Kiosk' : entry.source === 'qr' ? 'QR code' : entry.source === 'self' ? 'Clocked' : 'Added'}</span></td>
                     <td>{!entry.check_out ? <span className="badge working">At work</span> : entry.approved_at ? <span className="badge approved">Approved</span> : <span className="badge waiting">Waiting</span>}</td>
                     <td className="wrap">{entry.note || '—'}</td>
                     <td>
