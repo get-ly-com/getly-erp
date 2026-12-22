@@ -75,7 +75,7 @@ export const isProductOn = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>,
   isOn(moduleKeyOf(product), state);
 
 // Every company gets these (core.base_modules, migration 4500): no need to recommend or list them
-export const BASICS = new Set(['access', 'analytics', 'assistant', 'countries', 'discuss', 'docs', 'import', 'industries', 'integrations', 'mobile', 'morning', 'security', 'setup', 'team', 'templates', 'today']);
+export const BASICS = new Set(['access', 'analytics', 'assistant', 'backups', 'countries', 'discuss', 'docs', 'import', 'industries', 'integrations', 'mobile', 'morning', 'security', 'setup', 'team', 'templates', 'today']);
 
 // Free plan, Odoo-style: business modules that are off still show in the menu with a lock, and
 // their page opens as a greyed preview with a way to unlock it (use a trial pick, ask for a trial, or upgrade).

@@ -1,7 +1,7 @@
 // Server only. One key per service (migration 3212). Each SERVER_KEY_<SERVICE> env var opens only that
 // service's database functions. The shared EINVOICE_SERVER_KEY no longer opens any database function
 // (migration 3213); it is only the wake-up token pg_cron sends to API routes.
-export type ServerService = 'einvoice' | 'messaging' | 'automations' | 'payments' | 'logistics' | 'discovery' | 'docs' | 'guard';
+export type ServerService = 'einvoice' | 'messaging' | 'automations' | 'payments' | 'logistics' | 'discovery' | 'docs' | 'guard' | 'backups';
 
 const MIN = 32;
 
@@ -17,7 +17,7 @@ export const serviceKey = (service: ServerService): string => {
   return own.length >= MIN ? own : '';
 };
 
-const ALL: ServerService[] = ['payments', 'messaging', 'automations', 'einvoice', 'logistics', 'discovery', 'docs', 'guard'];
+const ALL: ServerService[] = ['payments', 'messaging', 'automations', 'einvoice', 'logistics', 'discovery', 'docs', 'guard', 'backups'];
 
 // For public.srv_rate_hit, which every service key may call: the first service key set on this server, or ''
 export const anyServiceKey = (): string => {
