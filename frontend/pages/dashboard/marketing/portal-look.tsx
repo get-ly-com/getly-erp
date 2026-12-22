@@ -1,22 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
-import PortalNav from '@/components/PortalNav';
+import AppShell, { useAccount } from '@/components/AppShell';
+import { confirmDialog } from '@/components/ConfirmDialog';
+import MarketingNav from '@/components/MarketingNav';
+import PortalLogo from '@/components/portal/PortalLogo';
+import Icon from '@/components/Icon';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
+import { PORTAL_TABS, customerTabs, lookStyle } from '@/lib/portalLook';
+import c from '@/styles/companyLinks.module.css';
 
-// Portal look and welcome (migration 8280): colours, logo, menu and sections; a phone-readiness check with the
-// reason for each result; and welcome rules that show different customers a different message, with a preview
-// that says which rule matched and why.
+// Portal look and welcome (migrations 8280 and 8990): colour, logo, text size and menu, used by pages/portal/home.tsx;
+// and welcome rules that show different customers a different message, with a preview that says which rule matched and why.
 
-type Settings = { brand_color: string; logo_url: string | null; logo_kb: number | null; welcome: string; menu: string[];
-  show_kb: boolean; show_community: boolean; show_feedback: boolean; phone_layout: boolean; big_buttons: boolean; font_px: number };
+type Settings = { saved: boolean; brand_color: string; logo_url: string | null; welcome: string; menu: string[]; big_buttons: boolean; font_px: number };
 type Rule = { id: string; name: string; match_kind: Kind; match_value: string | null; message: string;
   article_id: string | null; article: string | null; priority: number; active: boolean };
-type Report = { phone_checks: { check: string; ok: boolean; why: string }[] };
 type Kind = 'everyone' | 'group' | 'new_customer' | 'owes_money';
 type Preview = { message: string; article?: string | null; why: string };
 
@@ -31,9 +33,8 @@ export default function PortalLook() {
 
 function Look() {
   const [s, setS] = useState<Settings | null>(null);
-  const [menuText, setMenuText] = useState('');
   const [rules, setRules] = useState<Rule[]>([]);
-  const [checks, setChecks] = useState<Report['phone_checks']>([]);
+  const account = useAccount();
   const [error, setError] = useState('');
   const [rule, setRule] = useState(BLANK_RULE);
   const [test, setTest] = useState({ group: '', days: 365, owes: false });
@@ -42,26 +43,23 @@ function Look() {
 
   const load = useCallback(async () => {
     try {
-      const [st, rl, rp] = await Promise.all([
-        rpc<Settings>('crm', 'cp_settings_get'), rpc<Rule[]>('crm', 'cp_rules_list'), rpc<Report>('crm', 'cp_report', { p_days: 30 })
-      ]);
-      setS(st); setMenuText(st.menu.join(', ')); setRules(rl); setChecks(rp.phone_checks); setError('');
+      const [st, rl] = await Promise.all([rpc<Settings>('crm', 'cp_settings_get'), rpc<Rule[]>('crm', 'cp_rules_list')]);
+      setS(st); setRules(rl); setError('');
     } catch (err: any) { setError(err.message); }
   }, []);
   useEffect(() => { load(); }, [load]);
 
   const head = (
     <div className="page-head"><div>
-      <h1>Look and welcome</h1>
-      <p className="muted">Make the portal look like your business, check it works well on phones, and greet different customers in different ways.</p>
+      <h1>Portal look</h1>
+      <p className="muted">Make the customer portal look like your business, choose its menu, and greet different customers in different ways.</p>
     </div></div>
   );
-  if (error) return <div className="stack"><PortalNav />{head}<ErrorNotice title="Portal settings didn’t load" message={error} onRetry={load} /></div>;
-  if (!s) return <div className="stack"><PortalNav />{head}<SkeletonText lines={8} /></div>;
+  if (error) return <div className="stack"><MarketingNav />{head}<ErrorNotice title="Portal settings didn’t load" message={error} onRetry={load} /></div>;
+  if (!s) return <div className="stack"><MarketingNav />{head}<SkeletonText lines={8} /></div>;
 
   const save = () => run(async () => {
-    const menu = menuText.split(',').map((x) => x.trim()).filter(Boolean);
-    try { await rpc('crm', 'cp_settings_save', { p: { ...s, menu } }); toast.success('Portal look saved'); load(); }
+    try { await rpc('crm', 'cp_settings_save', { p: s }); toast.success('Portal look saved'); load(); }
     catch (err: any) { toast.error('Couldn’t save the portal look', { detail: err.message }); }
   });
 
@@ -84,8 +82,8 @@ function Look() {
     } catch (err: any) { toast.error('Couldn’t change the rule', { detail: err.message }); }
   });
 
-  const del = (r: Rule) => {
-    if (!window.confirm(`Delete the rule "${r.name}"?`)) return;
+  const del = async (r: Rule) => {
+    if (!(await confirmDialog(`Delete the rule “${r.name}”?`))) return;
     run(async () => {
       try { await rpc('crm', 'cp_rule_delete', { p_id: r.id }); toast.success('Rule deleted'); load(); }
       catch (err: any) { toast.error('Couldn’t delete the rule', { detail: err.message }); }
@@ -98,49 +96,64 @@ function Look() {
   });
 
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setS({ ...s, [k]: v });
-  const passing = checks.filter((c) => c.ok).length;
+  const moveTab = (at: number, by: number) => {
+    const menu = [...s.menu];
+    [menu[at], menu[at + by]] = [menu[at + by], menu[at]];
+    set('menu', menu);
+  };
+  const checks = [
+    !s.big_buttons && 'small buttons are hard to hit with a thumb.',
+    s.font_px < 14 && 'text under 14px is hard to read.'
+  ].filter((x): x is string => !!x);
 
   return (
     <div className="stack">
-      <PortalNav />
+      <MarketingNav />
       {head}
       <section className="card stack">
         <h2>Look</h2>
+        {!s.saved && <p className="notice">Nothing is saved yet, so the portal has the standard look. Save to use yours.</p>}
         <label>Main colour <input type="color" value={s.brand_color} onChange={(e) => set('brand_color', e.target.value)} /></label>
         <label>Logo web address (https)<input value={s.logo_url || ''} maxLength={500} onChange={(e) => set('logo_url', e.target.value || null)} /></label>
-        <label>Logo size in KB<input type="number" min={0} value={s.logo_kb ?? ''} onChange={(e) => set('logo_kb', e.target.value === '' ? null : Number(e.target.value))} /></label>
-        <label>Standard welcome<input value={s.welcome} maxLength={300} onChange={(e) => set('welcome', e.target.value)} /></label>
-        <label>Menu items, separated by commas<input value={menuText} onChange={(e) => setMenuText(e.target.value)} /></label>
+        <label>Standard welcome<input value={s.welcome} maxLength={500} onChange={(e) => set('welcome', e.target.value)} />
+          <span className="muted small">The same note as in Customer portal. Suppliers see it too.</span></label>
         <label>Text size (px)<input type="number" min={12} max={24} value={s.font_px} onChange={(e) => set('font_px', Number(e.target.value))} /></label>
-        {([['show_kb', 'Show help articles'], ['show_community', 'Show customer questions'], ['show_feedback', 'Ask for feedback'],
-           ['phone_layout', 'Use the phone layout on small screens'], ['big_buttons', 'Big, thumb-sized buttons']] as [keyof Settings, string][]).map(([k, label]) => (
-          <label key={k} className="row" style={{ gap: 8 }}>
-            <input type="checkbox" checked={Boolean(s[k])} onChange={(e) => set(k, e.target.checked as never)} />{label}
-          </label>
-        ))}
-        <div className="card" style={{ borderTop: `4px solid ${s.brand_color}`, fontSize: s.font_px }}>
-          <div className="muted small">Preview</div><strong>{s.welcome}</strong>
-          <div className="row" style={{ gap: 8, flexWrap: 'wrap', marginTop: 8 }}>{menuText.split(',').filter((x) => x.trim()).map((m) => <span key={m} className="badge">{m.trim()}</span>)}</div>
+        <label className="row" style={{ gap: 8 }}>
+          <input type="checkbox" checked={s.big_buttons} onChange={(e) => set('big_buttons', e.target.checked)} />Big, thumb-sized buttons
+        </label>
+        <div role="group" aria-labelledby="menu-title">
+          <h3 id="menu-title">Customer menu</h3>
+          <p className="muted small">Overview always comes first. Leaving a tab out hides it from the menu; it doesn’t lock the records.</p>
+          <ul className={c.tabs}>
+            {[...s.menu, ...PORTAL_TABS.filter((t) => !s.menu.includes(t))].map((t) => {
+              const at = s.menu.indexOf(t);
+              return (
+                <li key={t}>
+                  <label className="row" style={{ gap: 8 }}><input type="checkbox" checked={at >= 0} onChange={() => set('menu', at >= 0 ? s.menu.filter((x) => x !== t) : [...s.menu, t])} />{t}</label>
+                  {at >= 0 && <>
+                    <button type="button" className="ghost small" disabled={at === 0} aria-label={`Move ${t} up`} onClick={() => moveTab(at, -1)}><Icon name="chevron-down" size={14} className={c.up} /></button>
+                    <button type="button" className="ghost small" disabled={at === s.menu.length - 1} aria-label={`Move ${t} down`} onClick={() => moveTab(at, 1)}><Icon name="chevron-down" size={14} /></button>
+                  </>}
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        <div><button className="btn primary" disabled={busy} onClick={save}>Save look</button></div>
-      </section>
-
-      <section className="card stack">
-        <h2>Ready for phones: {passing} of {checks.length} checks pass</h2>
-        <p className="muted small">Based on the saved settings. Save first to re-check.</p>
-        <ul>
-          {checks.map((c) => (
-            <li key={c.check}><strong className={c.ok ? '' : 'text-danger'}>{c.ok ? 'Pass' : 'Fix'}</strong> {c.check} <span className="muted small">Why? {c.why}</span></li>
-          ))}
-        </ul>
+        <div className={c.preview} style={lookStyle(s)} aria-label="Preview">
+          <div className={c.previewBar}><PortalLogo url={s.logo_url} company={account?.me.tenant.name || ''} /><strong>{account?.me.tenant.name}</strong></div>
+          <div>{s.welcome || 'Your invoices, statement and payments.'}</div>
+          <div className={c.previewTabs}>{customerTabs(s.menu).map((t) => <span key={t}>{t}</span>)}</div>
+        </div>
+        {checks.length > 0 && <ul>{checks.map((why) => <li key={why} className="small">On phones: {why}</li>)}</ul>}
+        {account?.isManager && <div><button className="primary" disabled={busy} onClick={save}>Save look</button></div>}
       </section>
 
       <section className="card stack">
         <h2>Welcome rules</h2>
-        <p className="muted small">Each customer sees the message of the first active rule that matches, lowest priority number first. If none match, the standard welcome shows.</p>
+        <p className="muted small">Each customer sees the message of the first active rule that matches, lowest priority number first. If none match, the standard welcome shows. Group names must match a customer group exactly.</p>
         {rules.length === 0 ? <EmptyState compact icon="waving_hand" title="No welcome rules yet" line="Add one below, for example a thank-you for new customers." />
           : (
-            <table className="table">
+            <div className="table-wrap"><table>
               <thead><tr><th>Priority</th><th>Name</th><th>Who</th><th>Message</th><th>On</th><th /></tr></thead>
               <tbody>
                 {rules.map((r) => (
@@ -149,13 +162,13 @@ function Look() {
                     <td>{KIND_LABEL[r.match_kind]}{r.match_value ? `: ${r.match_value}` : ''}</td>
                     <td>{r.message}</td><td>{r.active ? 'Yes' : 'No'}</td>
                     <td className="row" style={{ gap: 6 }}>
-                      <button className="btn small" disabled={busy} onClick={() => toggle(r)}>{r.active ? 'Turn off' : 'Turn on'}</button>
-                      <button className="btn small" disabled={busy} onClick={() => del(r)}>Delete</button>
+                      <button className="small" disabled={busy} onClick={() => toggle(r)}>{r.active ? 'Turn off' : 'Turn on'}</button>
+                      <button className="small" disabled={busy} onClick={() => del(r)}>Delete</button>
                     </td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <input placeholder="Rule name" maxLength={120} value={rule.name} onChange={(e) => setRule({ ...rule, name: e.target.value })} />
@@ -165,7 +178,7 @@ function Look() {
           {rule.kind === 'group' && <input placeholder="Group name" maxLength={120} value={rule.value} onChange={(e) => setRule({ ...rule, value: e.target.value })} />}
           <input style={{ flex: 1, minWidth: 220 }} placeholder="Message they see" maxLength={500} value={rule.message} onChange={(e) => setRule({ ...rule, message: e.target.value })} />
           <input type="number" min={1} max={1000} style={{ width: 90 }} title="Priority" value={rule.priority} onChange={(e) => setRule({ ...rule, priority: Number(e.target.value) })} />
-          <button className="btn" disabled={busy} onClick={addRule}>Add rule</button>
+          <button disabled={busy} onClick={addRule}>Add rule</button>
         </div>
       </section>
 
@@ -175,7 +188,7 @@ function Look() {
           <label>Customer group<input value={test.group} onChange={(e) => setTest({ ...test, group: e.target.value })} /></label>
           <label>Customer for (days)<input type="number" min={0} value={test.days} onChange={(e) => setTest({ ...test, days: Number(e.target.value) })} /></label>
           <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={test.owes} onChange={(e) => setTest({ ...test, owes: e.target.checked })} />Owes money</label>
-          <button className="btn" disabled={busy} onClick={tryIt}>Show me</button>
+          <button disabled={busy} onClick={tryIt}>Show me</button>
         </div>
         {preview && (
           <div className="card">

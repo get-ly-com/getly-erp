@@ -18,7 +18,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const day = (value: unknown) => (typeof value === 'string' && DAY.test(value) ? value : null);
 
   let result;
-  if (what === 'invoices') result = await serverRpc('portal_invoices', { p_session: session });
+  if (what === 'look') result = await serverRpc('portal_look', { p_session: session });
+  else if (what === 'invoices') result = await serverRpc('portal_invoices', { p_session: session });
   else if (what === 'invoice') {
     const id = String(req.query.id || '');
     if (!UUID.test(id)) return res.status(404).json({ error: 'Invoice not found' });

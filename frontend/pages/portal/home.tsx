@@ -13,6 +13,8 @@ import { confirmDialog } from '@/components/ConfirmDialog';
 import { PortalSecureInfo, SecureLines, SecurePage, SecureTicketModal } from '@/components/portal/PortalSecure';
 import { okToLeave, Unsaved } from '@/components/SecureCompose';
 import PortalSheets, { PortalSheet } from '@/components/portal/PortalSheets';
+import PortalLogo from '@/components/portal/PortalLogo';
+import { PortalLook, customerTabs, lookStyle, portalLinks } from '@/lib/portalLook';
 import SupplierDeliveries from '@/components/portal/SupplierDeliveries';
 
 // The portal itself. Everything comes from /api/portal/*, which reads the httpOnly session
@@ -42,7 +44,6 @@ async function post(body: Record<string, unknown>) {
   return result;
 }
 
-const CUSTOMER_TABS = ['Overview', 'Quotes', 'Orders', 'Bookings', 'Invoices', 'Statement', 'Payments', 'Help'] as const;
 const SUPPLIER_TABS = ['Overview', 'Orders', 'Deliveries', 'Requests for quotes', 'Bills', 'Payments', 'Your details'] as const;
 
 const invoiceBadge = (i: Invoice) => (i.status === 'paid' ? ['paid', 'Paid'] : i.overdue ? ['overdue', 'Overdue'] : i.status === 'partial' ? ['partial', 'Part paid'] : ['sent', 'Open']);
@@ -53,14 +54,17 @@ export default function PortalHome() {
   const [signedOut, setSignedOut] = useState(false);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<string>('Overview');
+  const [look, setLook] = useState<PortalLook | null>(null);
   const [onboarding, setOnboarding] = useState<CustomerOnboarding[]>([]);
 
   const load = useCallback(async () => {
     try {
-      const response = await fetch('/api/portal/session', { cache: 'no-store' });
+      // Asked together, so the page is drawn once in the company's look; without one it keeps the standard look
+      const [response, saved] = await Promise.all([fetch('/api/portal/session', { cache: 'no-store' }), get<PortalLook>('look').catch(() => null)]);
       const result = await response.json().catch(() => null);
       if (response.status === 401) { setSignedOut(true); return; }
       if (!response.ok) throw new Error(result?.error || 'Something went wrong. Please try again.');
+      setLook(saved);
       setMe(result);
     } catch (err: any) { setError(err.message); }
   }, []);
@@ -104,17 +108,17 @@ export default function PortalHome() {
 
   if (error) return <div className={p.shell}><div className={p.body}><div className="card"><EmptyState icon="error" title="The portal didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div></div>;
 
-  const baseTabs: readonly string[] = me?.kind === 'supplier' ? SUPPLIER_TABS : onboarding.length ? ['Overview', 'Onboarding', ...CUSTOMER_TABS.slice(1)] : CUSTOMER_TABS;
+  const chosenTabs = customerTabs(look?.menu);
+  const baseTabs: readonly string[] = me?.kind === 'supplier' ? SUPPLIER_TABS : onboarding.length ? ['Overview', 'Onboarding', ...chosenTabs.slice(1)] : chosenTabs;
+  const links = portalLinks(look);
   const tabs = [...baseTabs, ...(sheets.length ? ['Spreadsheets'] : []), ...(secure?.page ? ['Secure message'] : [])];
 
   return (
-    <div className={p.shell}>
+    <div className={`${p.shell} ${look?.big_buttons ? p.bigButtons : ''}`} style={lookStyle(look)}>
       <Head><title>{me ? `${me.company} portal` : 'Portal'}</title><meta name="robots" content="noindex" /></Head>
       {me?.preview && <div className={p.preview}><Icon name="info" size={16} /> You’re previewing the portal as {me.name}. Nothing you do here is saved or sent.</div>}
       <header className={p.bar}>
-        <div className="logo" aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 8, display: 'grid', placeItems: 'center', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>
-          {(me?.company || '?').charAt(0).toUpperCase()}
-        </div>
+        <PortalLogo url={look?.logo_url} company={me?.company || ''} />
         <div className={p.grow}>
           <strong>{me?.company || <Skeleton width={140} height={14} />}</strong>
           <span>{me ? `${me.name} · ${me.email}` : ''}</span>
@@ -126,11 +130,20 @@ export default function PortalHome() {
           <>
             <div className={p.hello}>
               <h1>Hello {me.name.split(' ')[0]}</h1>
-              <p>{me.welcome || (me.kind === 'supplier' ? `Your orders, bills and payments with ${me.company}.` : `Your invoices, statement and payments with ${me.company}.`)}</p>
+              <p>{look?.welcome || me.welcome || (me.kind === 'supplier' ? `Your orders, bills and payments with ${me.company}.` : `Your invoices, statement and payments with ${me.company}.`)}</p>
             </div>
             <div className={p.tabs} role="tablist">
               {tabs.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => openTab(t)}>{t}</button>)}
             </div>
+            {links.length > 0 && (
+              <nav className={p.links} aria-label={`Links from ${me.company}`}>
+                {links.map((l) => (
+                  <a key={l.id} href={l.url} {...(l.new_tab ? { target: '_blank' } : {})} rel="noopener noreferrer">
+                    <Icon name={l.icon} size={15} />{l.name}{l.new_tab && <span className="sr-only"> (opens a new tab)</span>}
+                  </a>
+                ))}
+              </nav>
+            )}
             {tab === 'Secure message' && secure ? <SecurePage info={secure} company={me.company} post={post} onSent={loadSecure} onUnsaved={(what) => { unsaved.current = what; }} />
               : tab === 'Spreadsheets' && sheets.length ? <PortalSheets sheets={sheets} open={(id) => get('sheet', { id })} onError={onError} />
               : me.kind === 'customer' && tab === 'Onboarding'
