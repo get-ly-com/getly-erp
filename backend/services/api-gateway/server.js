@@ -195,10 +195,18 @@ app.get('/api/me', requireUser, async (req, res, next) => {
   }
 });
 
+// Only messages our own database functions raise on purpose (P0001) or permission refusals go back to the
+// caller. Anything else (constraint, column or function names) stays in the server log.
+const safeDbMessage = (error) => {
+  if (error?.code === 'P0001' || error?.code === '42501') return error.message;
+  console.error('Database error', error?.code, error?.message);
+  return 'That did not work. Check the details and try again.';
+};
+
 app.post('/api/tenants', requireUser, express.json(), async (req, res) => {
   const { data, error } = await req.db.rpc('create_tenant', { company_name: req.body?.name });
   forgetMemberships();
-  if (error) return res.status(400).json({ error: error.message });
+  if (error) return res.status(400).json({ error: safeDbMessage(error) });
   res.status(201).json(data);
 });
 
@@ -209,7 +217,7 @@ const MEMBERSHIP_CHANGES = new Set(['accept_invite', 'set_member_role', 'remove_
 const callFunction = async (req, res, name, params, status = 200) => {
   const { data, error } = await req.db.rpc(name, params);
   if (MEMBERSHIP_CHANGES.has(name)) forgetMemberships();
-  if (error) return res.status(400).json({ error: error.message });
+  if (error) return res.status(400).json({ error: safeDbMessage(error) });
   res.status(status).json(data ?? { success: true });
 };
 
@@ -376,13 +384,16 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
 
   // Free mode: the monthly allowance is a hard cap (429). Paid mode: over the spend limit or an
   // unpaid bill gets 402.
-  // If the check itself fails the call goes through (metering still counts it).
+  // If the check itself fails, reads go through (metering still counts them) and writes get 503.
   const underSpendLimit = async (req, res, next) => {
     try {
       const { data, error } = await publicDb().schema('integrations').rpc('api_allowed', { p_key: req.apiKey, p_method: req.method });
       if (!error && data && data.allowed === false) return res.status(data.status === 429 ? 429 : 402).json({ error: data.error });
+      if (error) throw new Error(error.message);
     } catch (error) {
       console.error('[public api spend]', error.message);
+      // Reads still go through (metering counts them); a write waits until the check works again
+      if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return res.status(503).json({ error: 'The API is busy. Try again in a moment.' });
     }
     next();
   };
