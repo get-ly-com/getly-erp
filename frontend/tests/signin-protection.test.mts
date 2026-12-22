@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { blockable, endOfDay, minutesText } from '../lib/signinProtection.ts';
+import { addressList, blockable, endOfDay, minutesText } from '../lib/signinProtection.ts';
 
 test('writes minutes as days, hours and minutes', () => {
   assert.equal(minutesText(1), '1 minute');
@@ -27,3 +27,8 @@ const ids = (my_id: string, my_role: 'owner' | 'admin') => blockable({ members, 
 
 test('an owner can block admins and staff but no owner', () => assert.deepEqual(ids('o', 'owner'), ['a', 'b', 'v']));
 test('an admin can block staff only, never another admin or themselves', () => assert.deepEqual(ids('a', 'admin'), ['v']));
+
+test('reads addresses split by commas, spaces or lines, once each', () => {
+  assert.deepEqual(addressList(' 203.0.113.7, 198.51.100.0/24\n203.0.113.7 '), ['203.0.113.7', '198.51.100.0/24']);
+  assert.deepEqual(addressList('  \n'), []);
+});

@@ -5,12 +5,13 @@ import { confirmDialog } from '@/components/ConfirmDialog';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import SecurityNav from '@/components/SecurityNav';
+import { AlertSettings, BlockedEmails, EndDates, OneSignin } from '@/components/SigninProtectionMore';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { blockable, endOfDay, LockoutRules, LoginLock, minutesText, SigninBlock, SigninProtection, signinApi } from '@/lib/signinProtection';
+import { blockable, endOfDay, LockoutRules, LoginLock, minutesText, SigninBlock, SigninMore, SigninProtection, signinApi } from '@/lib/signinProtection';
 import useSubmit from '@/lib/useSubmit';
 
-// Sign-in protection (migration 8766): lockout settings, the block list, and who is locked out now. Owners and admins only.
+// Sign-in protection (migrations 8766 and 8767): who is locked out now, blocks, end dates, lockout settings and emails. Owners and admins only.
 export default function SigninProtectionPage() {
   return <AppShell><SigninProtectionApp /></AppShell>;
 }
@@ -20,11 +21,15 @@ type Act = (done: string, call: () => Promise<unknown>) => Promise<boolean>;
 
 function SigninProtectionApp() {
   const [data, setData] = useState<SigninProtection | null>(null);
+  const [more, setMore] = useState<SigninMore | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
-    try { setData(await signinApi.load()); setError(''); }
+    try {
+      const [main, rest] = await Promise.all([signinApi.load(), signinApi.more()]);
+      setData(main); setMore(rest); setError('');
+    }
     catch (e: any) { setError(e.message || 'Sign-in protection did not load.'); }
   }, []);
   useEffect(() => { load(); }, [load]);
@@ -41,19 +46,24 @@ function SigninProtectionApp() {
 
   const head = (
     <>
-      <PageHead title="Sign-in protection" line="Slow down password guessing, block addresses and people, and let someone back in." />
+      <PageHead title="Sign-in protection" line="Slow down password guessing, control who can sign in and for how long, and get told when something looks wrong." />
       <SecurityNav />
     </>
   );
-  if (error && !data) return <div className="stack">{head}<ErrorNotice title="Sign-in protection didn't load" message={error} onRetry={load} /></div>;
-  if (!data) return <div className="stack">{head}<Skeleton height={220} /></div>;
+  if (error && !(data && more)) return <div className="stack">{head}<ErrorNotice title="Sign-in protection didn't load" message={error} onRetry={load} /></div>;
+  if (!data || !more) return <div className="stack">{head}<Skeleton height={220} /></div>;
 
   return (
     <div className="stack">
       {head}
       <Locks locks={data.locks} busy={busy} act={act} />
       <Blocks data={data} busy={busy} act={act} />
+      <BlockedEmails emails={more.emails} busy={busy} act={act} />
+      <EndDates dates={more.end_dates} people={blockable(data)} busy={busy} act={act} />
+      <OneSignin on={more.single_session} owner={data.my_role === 'owner'} busy={busy} act={act} />
       <Rules rules={data.rules} busy={busy} act={act} />
+      <AlertSettings alerts={more.alerts} managers={data.members.filter((m) => m.role === 'owner' || m.role === 'admin')}
+        owner={data.my_role === 'owner'} busy={busy} act={act} />
     </div>
   );
 }

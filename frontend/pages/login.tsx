@@ -50,6 +50,9 @@ export default function Login() {
   const [error, setError] = useState('');
   useEffect(() => { if (router.query.sso_required === '1') setError('Your company requires single sign-on. Sign in with SSO.'); }, [router.query.sso_required]);
   const [notice, setNotice] = useState('');
+  useEffect(() => {
+    if (router.query.elsewhere === '1') setNotice('You were signed out here because you signed in on another device. Your company allows one sign-in at a time.');
+  }, [router.query.elsewhere]);
   const [busy, setBusy] = useState(false);
 
   const submit = async (event: FormEvent) => {

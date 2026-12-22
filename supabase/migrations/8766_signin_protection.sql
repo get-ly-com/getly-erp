@@ -14,6 +14,12 @@
 --    calls that pass through our own servers carry the server's address, and functions that check membership
 --    themselves don't ask. Only an owner can change these, as with country rules.
 -- 3. Password reset limits, asked by our reset page before Supabase sends the email. Same limit as 1.
+-- 4. One sign-in at a time (access.lockout_rules.single_session, owner-only, off by default). The newest sign-in wins:
+--    older ones are refused where the address rule is checked, and are ended for good the next time the newest one
+--    opens the app (public.my_signin_state), because functions that check membership themselves don't ask the gate.
+--    Ending a sign-in is for the whole account, so it also ends on that device for the person's other companies.
+--    Connected apps (OAuth) don't count as a sign-in. A sign-in only replaces one with the same or a lower two-step
+--    level, so someone with just the password can't push out the person who also gave their code.
 
 -- ---------------------------------------------------------------- tables
 CREATE TABLE IF NOT EXISTS access.lockout_rules (
@@ -23,6 +29,7 @@ CREATE TABLE IF NOT EXISTS access.lockout_rules (
   max_lockouts int NOT NULL DEFAULT 3 CHECK (max_lockouts BETWEEN 1 AND 10),
   long_lock_minutes int NOT NULL DEFAULT 1440 CHECK (long_lock_minutes BETWEEN 15 AND 10080),
   reset_max int NOT NULL DEFAULT 5 CHECK (reset_max BETWEEN 2 AND 20),
+  single_session boolean NOT NULL DEFAULT false,
   updated_by uuid, updated_at timestamptz NOT NULL DEFAULT now(),
   CHECK (long_lock_minutes >= lock_minutes)
 );
@@ -203,12 +210,32 @@ END;
 $function$;
 
 -- ---------------------------------------------------------------- 2. block list
--- 'blocked_ip' when the signed-in person's address is blocked by this company, else null
+-- True when this company allows one sign-in at a time and the caller's is not the person's newest.
+-- A caller without a session id (server paths) and connected apps are never refused.
+CREATE OR REPLACE FUNCTION access.session_replaced(p_tenant uuid)
+ RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO ''
+AS $function$
+DECLARE v_uid uuid := (SELECT auth.uid()); v_sid text; me auth.sessions;
+BEGIN
+  IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM access.lockout_rules WHERE tenant_id = p_tenant AND single_session) THEN RETURN false; END IF;
+  v_sid := (SELECT auth.jwt()) ->> 'session_id';
+  IF coalesce(v_sid, '') = '' THEN RETURN false; END IF;
+  SELECT * INTO me FROM auth.sessions WHERE user_id = v_uid AND id::text = v_sid;
+  IF NOT FOUND THEN RETURN true; END IF;   -- already ended, but its token still has some minutes left
+  IF me.oauth_client_id IS NOT NULL THEN RETURN false; END IF;
+  RETURN EXISTS (SELECT 1 FROM auth.sessions s
+   WHERE s.user_id = v_uid AND s.oauth_client_id IS NULL AND (s.not_after IS NULL OR s.not_after > now())
+     AND (s.created_at, s.id) > (me.created_at, me.id) AND coalesce(s.aal, 'aal1') >= coalesce(me.aal, 'aal1'));
+END $function$;
+
+-- 'session' when the person has since signed in somewhere else, 'blocked_ip' when their address is blocked by this
+-- company, else null
 CREATE OR REPLACE FUNCTION access.block_hit(p_tenant uuid)
  RETURNS text LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO ''
 AS $function$
 DECLARE v_uid uuid := (SELECT auth.uid()); v_role text; v_ip inet;
 BEGIN
+  IF access.session_replaced(p_tenant) THEN RETURN 'session'; END IF;
   IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM access.blocks WHERE tenant_id = p_tenant AND removed_at IS NULL AND kind = 'address') THEN RETURN NULL; END IF;
   v_role := access.base_role(p_tenant, v_uid);
   IF v_role IS NULL OR v_role = 'owner' THEN RETURN NULL; END IF;
@@ -283,7 +310,7 @@ begin
 end;
 $function$;
 
--- Live definition; an open break-glass session doesn't get past a blocked address
+-- Live definition; an open break-glass session doesn't get past a blocked address or a replaced sign-in
 CREATE OR REPLACE FUNCTION access.signin_ok(p_tenant uuid)
  RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO ''
 AS $function$
@@ -298,7 +325,7 @@ begin
   if v = '1' then return true; elsif v = '0' then return false; end if;
   v_why := access.policy_block(p_tenant);
   ok := v_why is null
-     or (v_why <> 'blocked_ip'
+     or (v_why NOT IN ('blocked_ip', 'session')
          and exists (select 1 from access.break_glass b
                  where b.tenant_id = p_tenant and b.user_id = v_uid and b.closed_at is null and b.ends_at > now()));
   perform set_config(k, case when ok then '1' else '0' end, true);
@@ -313,6 +340,7 @@ DECLARE v_why text := access.policy_block(p_tenant); v_feature text := core.feat
   v_life text := access.lifecycle_block(p_tenant, p_key);
 BEGIN
   IF v_why = 'blocked_ip' THEN RETURN 'This network address is blocked by your company. Ask an owner'; END IF;   -- 8766
+  IF v_why = 'session' THEN RETURN 'This sign-in is blocked because you signed in somewhere else. Sign in again to use this device'; END IF;   -- 8766
   IF v_life IS NOT NULL THEN RETURN access.lifecycle_message(p_tenant, v_life); END IF;
   IF p_key IS NOT NULL AND NOT core.feature_allowed(p_tenant, v_feature) THEN
     RETURN format('%s is not included in your company''s plan. Contact ErpJoy to add it',
@@ -336,7 +364,7 @@ CREATE OR REPLACE FUNCTION access.require_network(p_tenant uuid)
 AS $function$
 declare v_why text := access.policy_block(p_tenant);
 begin
-  if v_why in ('ip', 'sso', 'country', 'blocked_ip') then
+  if v_why in ('ip', 'sso', 'country', 'blocked_ip', 'session') then
     raise exception '%', access.deny_message(p_tenant, null) using errcode = '42501';
   end if;
 end $function$;
@@ -350,7 +378,7 @@ BEGIN
   IF r IS NULL THEN RAISE EXCEPTION 'Not found'; END IF;
   IF r NOT IN ('owner', 'admin') THEN RAISE EXCEPTION 'Only owners and admins can change access'; END IF;
   IF access.block_hit(p_tenant) IS NOT NULL THEN   -- 8766
-    RAISE EXCEPTION 'This network address is blocked by your company. Ask an owner' USING errcode = '42501';
+    RAISE EXCEPTION '%', access.deny_message(p_tenant, NULL) USING errcode = '42501';
   END IF;
   RETURN r;
 END;
@@ -465,6 +493,37 @@ BEGIN
   PERFORM access.log(p_tenant, 'signin_unlocked', NULL, l.user_id, jsonb_build_object('address', host(l.ip), 'was_until', l.ends_at));
 END $function$;
 
+-- ---------------------------------------------------------------- 4. one sign-in at a time
+CREATE OR REPLACE FUNCTION public.signin_session_save(p_tenant uuid, p_single boolean)
+ RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO ''
+AS $function$
+BEGIN
+  IF access.require_manager(p_tenant) <> 'owner' THEN RAISE EXCEPTION 'Only an owner can change this'; END IF;
+  IF p_single IS NULL THEN RAISE EXCEPTION 'Choose on or off'; END IF;
+  INSERT INTO access.lockout_rules (tenant_id, single_session, updated_by) VALUES (p_tenant, p_single, auth.uid())
+  ON CONFLICT (tenant_id) DO UPDATE SET single_session = excluded.single_session, updated_by = excluded.updated_by, updated_at = now();
+  PERFORM access.log(p_tenant, 'single_session_saved', NULL, NULL, jsonb_build_object('on', p_single));
+END $function$;
+
+-- Asked when the app opens. 'replaced' = this sign-in is over. For the newest sign-in, ends the older ones.
+CREATE OR REPLACE FUNCTION public.my_signin_state(p_tenant uuid)
+ RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path TO ''
+AS $function$
+DECLARE v_uid uuid := auth.uid(); v_sid text := auth.jwt() ->> 'session_id'; me auth.sessions; v_n int;
+BEGIN
+  IF v_uid IS NULL OR access.base_role(p_tenant, v_uid) IS NULL THEN RETURN 'ok'; END IF;
+  IF access.session_replaced(p_tenant) THEN RETURN 'replaced'; END IF;
+  IF NOT EXISTS (SELECT 1 FROM access.lockout_rules WHERE tenant_id = p_tenant AND single_session) THEN RETURN 'ok'; END IF;
+  SELECT * INTO me FROM auth.sessions WHERE user_id = v_uid AND id::text = v_sid AND oauth_client_id IS NULL;
+  IF NOT FOUND THEN RETURN 'ok'; END IF;
+  -- only older ones: a sign-in made while this runs must survive
+  DELETE FROM auth.sessions WHERE user_id = v_uid AND oauth_client_id IS NULL AND (created_at, id) < (me.created_at, me.id)
+     AND coalesce(aal, 'aal1') <= coalesce(me.aal, 'aal1');
+  GET DIAGNOSTICS v_n = ROW_COUNT;
+  IF v_n > 0 THEN PERFORM access.log(p_tenant, 'older_signins_ended', NULL, v_uid, jsonb_build_object('count', v_n)); END IF;
+  RETURN 'ok';
+END $function$;
+
 -- ---------------------------------------------------------------- housekeeping and rights
 CREATE OR REPLACE FUNCTION security.signin_protection_purge()
  RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path TO ''
@@ -480,11 +539,13 @@ SELECT cron.schedule('signin-blocks-sweep', '3,8,13,18,23,28,33,38,43,48,53,58 *
  WHERE NOT EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'signin-blocks-sweep');
 
 REVOKE ALL ON FUNCTION security.lockout_rule(text), security.login_lock_until(text, inet), security.login_lock_apply(text, inet, uuid),
-  security.signin_protection_purge(), access.block_hit(uuid), access.block_end(uuid, uuid),
+  security.signin_protection_purge(), access.block_hit(uuid), access.session_replaced(uuid), access.block_end(uuid, uuid),
   access.blocks_sweep(), access.blocked_member_guard() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.guard_reset_check(text, text, text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.guard_reset_check(text, text, text) TO anon, authenticated;
 REVOKE ALL ON FUNCTION public.signin_protection(uuid), public.signin_protection_save(uuid, int, int, int, int, int),
-  public.signin_block_add(uuid, text, text, uuid, text, timestamptz), public.signin_block_remove(uuid, uuid), public.signin_unlock(uuid, uuid) FROM PUBLIC, anon;
+  public.signin_block_add(uuid, text, text, uuid, text, timestamptz), public.signin_block_remove(uuid, uuid), public.signin_unlock(uuid, uuid),
+  public.signin_session_save(uuid, boolean), public.my_signin_state(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.signin_protection(uuid), public.signin_protection_save(uuid, int, int, int, int, int),
-  public.signin_block_add(uuid, text, text, uuid, text, timestamptz), public.signin_block_remove(uuid, uuid), public.signin_unlock(uuid, uuid) TO authenticated;
+  public.signin_block_add(uuid, text, text, uuid, text, timestamptz), public.signin_block_remove(uuid, uuid), public.signin_unlock(uuid, uuid),
+  public.signin_session_save(uuid, boolean), public.my_signin_state(uuid) TO authenticated;

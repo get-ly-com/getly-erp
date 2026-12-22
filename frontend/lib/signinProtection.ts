@@ -15,6 +15,12 @@ export type SigninProtection = {
   members: { user_id: string; email: string; role: string }[]; blocks: SigninBlock[]; locks: LoginLock[];
 };
 
+// The rest of the screen (migration 8767, and one sign-in at a time from 8766)
+export type EndDate = { user_id: string; email: string; role: string; ends_at: string };
+export type BlockedEmail = { id: string; pattern: string; reason: string; created_at: string; created_by: string | null };
+export type SigninAlerts = { after_lockouts: number | null; new_address: boolean; send_to: string | null; known: string[] };
+export type SigninMore = { single_session: boolean; alerts: SigninAlerts; end_dates: EndDate[]; emails: BlockedEmail[] };
+
 export const signinApi = {
   load: () => rpc<SigninProtection>('public', 'signin_protection'),
   saveRules: (r: LockoutRules) => rpc('public', 'signin_protection_save', {
@@ -26,7 +32,15 @@ export const signinApi = {
       p_kind: b.kind, p_address: b.address?.trim() || null, p_user: b.user || null, p_reason: b.reason.trim(), p_ends: b.ends
     }),
   removeBlock: (id: string) => rpc('public', 'signin_block_remove', { p_id: id }),
-  unlock: (id: string) => rpc('public', 'signin_unlock', { p_id: id })
+  unlock: (id: string) => rpc('public', 'signin_unlock', { p_id: id }),
+  more: () => rpc<SigninMore>('public', 'signin_protection_more'),
+  saveSingle: (on: boolean) => rpc('public', 'signin_session_save', { p_single: on }),
+  saveEndDate: (user: string, ends: string | null) => rpc('public', 'signin_expiry_save', { p_user: user, p_ends: ends }),
+  blockEmail: (pattern: string, reason: string) => rpc('public', 'signin_email_block_add', { p_pattern: pattern.trim(), p_reason: reason.trim() }),
+  unblockEmail: (id: string) => rpc('public', 'signin_email_block_remove', { p_id: id }),
+  saveAlerts: (a: SigninAlerts) => rpc('public', 'signin_alerts_save', {
+    p_after_lockouts: a.after_lockouts, p_new_address: a.new_address, p_known: a.known, p_send_to: a.send_to
+  })
 };
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -45,6 +59,9 @@ export const endOfDay = (day: string): string | null => {
   const d = new Date(`${day}T23:59:00`);
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
 };
+
+// "203.0.113.7, 198.51.100.0/24" (commas, spaces or new lines) -> a list without repeats
+export const addressList = (text: string): string[] => Array.from(new Set(text.split(/[\s,;]+/).filter(Boolean)));
 
 // Owners can never be blocked, nobody blocks themselves, and only an owner blocks an admin
 export const blockable = (p: Pick<SigninProtection, 'members' | 'my_id' | 'my_role'>) =>
