@@ -30,6 +30,11 @@ export async function getCurrentTenant(req: NextApiRequest): Promise<ApiTenant |
     if (error || !user) return null;
 
     const asked = typeof req.headers['x-tenant-id'] === 'string' ? req.headers['x-tenant-id'] : '';
+    if ((user.app_metadata as any)?.temp_access) {   // a temporary access link: its one company, while the link is on
+      const { data: guest } = await client.rpc('temp_access_boot');
+      const id = guest?.tenant?.id;
+      return id && (!asked || asked === id) ? { id, user_id: user.id, userId: user.id, client } : null;
+    }
     let query = client.from('tenant_members').select('tenant_id').eq('user_id', user.id);
     if (asked) query = query.eq('tenant_id', asked);
     const { data: member } = await query.limit(1).maybeSingle();
