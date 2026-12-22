@@ -347,7 +347,7 @@ function InvoiceDocument() {
             <tbody>
               {invoice.credit_notes.map((credit: any) => (
                 <tr key={credit.id}>
-                  <td>{credit.credit_number}{credit.refund_account_id && <> <span className="badge">Refund</span></>}</td>
+                  <td><Link href={`/dashboard/accounting/credit-note/${credit.id}`}>{credit.credit_number}</Link>{credit.refund_account_id && <> <span className="badge">Refund</span></>}</td>
                   <td>{formatDate(credit.credit_date)}</td>
                   <td className={`wrap ${styles.lo}`}>{credit.reason}</td>
                   <td className="num"><Amount value={credit.amount} currency={invoice.currency} dim={Boolean(credit.voided_at)} /></td>
