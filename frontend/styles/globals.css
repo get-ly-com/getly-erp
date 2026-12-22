@@ -1415,6 +1415,10 @@ a.crumb:hover { background: var(--hover); color: var(--text); }
   .flow-track::-webkit-scrollbar { display: none; }
   .flow-step { scroll-snap-align: start; }
   .todo-meta .chip { display: none; }
+  /* An item's buttons go under its title, so the title stays readable */
+  .today .todo-row { flex-wrap: wrap; row-gap: 4px; }
+  .today .todo-row .todo-text { flex: 1 1 calc(100% - 64px); }
+  .today .todo-row .todo-meta { flex: 1 1 100%; justify-content: flex-end; }
   .todo-go { opacity: 1; }
   .todo-row + .todo-row::before { left: var(--s-3); }
   .todo-icon { display: none; }

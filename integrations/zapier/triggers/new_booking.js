@@ -2,11 +2,10 @@
 
 const { newest } = require('../lib/api');
 
-// NOT LIVE YET. The public API does not list bookings: the gateway only serves contacts,
-// invoices, items, deals and leads to API keys. This trigger is written against the same list
-// shape (GET /api/v1/bookings, oldest first by created_at) and stays hidden in Zapier until
-// "bookings" is added to API_RESOURCES in the gateway and to integrations.api_rows in the database.
-// Then remove `hidden: true` below and push a new version.
+// NOT LIVE YET. The public API lists bookings (GET /api/v1/bookings), but by start time, not by when
+// they were made, so polling the newest page would miss a booking made today for tomorrow.
+// Use the booking.created webhook for new bookings. Keep this hidden until the list can be read by
+// created_at, and match the field names below to the API first.
 
 module.exports = {
   key: 'new_booking',

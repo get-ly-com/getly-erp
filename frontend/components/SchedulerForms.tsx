@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
+import { ApprovalBar, BookingFollowOn, Stars, VIDEO_NAMES } from '@/components/BookingExtras';
 import Modal from '@/components/Modal';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -153,7 +154,7 @@ export function NewBooking({ data, date, onClose, onSaved }: {
   const meSetUp = staff.some((row: any) => row.user_id === data.me);
   const [form, setForm] = useState<any>({
     service_id: services[0]?.id || '', staff_id: meSetUp ? data.me : staff[0]?.user_id || '', date, time: '',
-    contact_id: '', name: '', email: '', phone: '', notes: '', answers: {}
+    contact_id: '', name: '', email: '', phone: '', notes: '', answers: {}, guests: 0
   });
   const [repeat, setRepeat] = useState({ every_weeks: '', times: '4' });
   const [result, setResult] = useState<any>(null);
@@ -231,7 +232,7 @@ export function NewBooking({ data, date, onClose, onSaved }: {
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Service
-            <select required value={form.service_id} onChange={(e) => setForm({ ...form, service_id: e.target.value, answers: {} })}>
+            <select required value={form.service_id} onChange={(e) => setForm({ ...form, service_id: e.target.value, answers: {}, guests: 0 })}>
               {services.map((row: any) => <option key={row.id} value={row.id}>{row.name} ({row.duration_minutes} min{row.capacity > 1 ? `, group of ${row.capacity}` : ''})</option>)}
             </select>
           </label>
@@ -257,15 +258,22 @@ export function NewBooking({ data, date, onClose, onSaved }: {
           <label>Email<input type="email" maxLength={254} value={form.email} onChange={(e) => set('email', e.target.value)} /></label>
           <label>Phone<input maxLength={40} required={service?.location_type === 'phone'} value={form.phone} onChange={(e) => set('phone', e.target.value)} /></label>
         </div>
+        {service?.max_guests > 0 && (
+          <label style={{ marginTop: 12 }}>Extra people (up to {service.max_guests})
+            <input type="number" min={0} max={service.max_guests} value={form.guests} onChange={(e) => set('guests', e.target.value)} />
+          </label>
+        )}
         <label style={{ marginTop: 12 }}>Notes<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         <Answers questions={service?.questions || []} value={form.answers} onChange={(answers) => set('answers', answers)} />
         <div className="form-grid" style={{ marginTop: 12 }}>
           <label>Repeat
             <select value={repeat.every_weeks} onChange={(e) => setRepeat({ ...repeat, every_weeks: e.target.value })}>
               <option value="">Does not repeat</option>
+              <option value="day">Every day</option>
               <option value="1">Every week</option>
               <option value="2">Every 2 weeks</option>
               <option value="4">Every 4 weeks</option>
+              <option value="month">Every month, same date</option>
             </select>
           </label>
           {repeat.every_weeks && (
@@ -273,7 +281,7 @@ export function NewBooking({ data, date, onClose, onSaved }: {
           )}
         </div>
         {repeat.every_weeks && <p className="muted">Same time and person each time. Dates that are taken, closed or on leave are skipped and listed.</p>}
-        <p className="muted">With an email, the booking is added to that CRM contact's timeline (a new contact is made if needed).{service?.location_type === 'video' ? ' A Jitsi Meet video link is made for it.' : ''}{Number(service?.price) > 0 && data.settings?.draft_invoices !== false ? ' A draft invoice is made in Accounting for the service price.' : ''}</p>
+        <p className="muted">With an email, the booking is added to that CRM contact's timeline (a new contact is made if needed).{service?.location_type === 'video' ? ' A video link is made for it.' : ''}{Number(service?.price) > 0 && data.settings?.draft_invoices !== false ? ' A draft invoice is made in Accounting for the service price.' : ''}</p>
         {away && <AwayWarning message={away} action="Book" onConfirm={() => send(true)} onBack={() => { setAway(''); set('time', ''); }} />}
         {error && <p className="error" role="alert">{error}</p>}
         {!form.time && <p className="muted">Pick a free time to book.</p>}
@@ -296,6 +304,7 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
   const service = data.services.find((row: any) => row.id === booking.service_id);
   const staff = data.staff.filter((row: any) => row.set_up && (!service?.staff_ids?.length || service.staff_ids.includes(row.user_id)));
   const live = booking.status === 'booked';
+  const waiting = live && booking.approval === 'pending';
 
   const { busy, run: guard } = useSubmit();
   // One action at a time, so a double click cannot repeat it
@@ -363,7 +372,7 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
         <div><div className="stat-label">With</div>{booking.staff_name}</div>
         <div><div className="stat-label">Where</div>{LOCATIONS[booking.location_type]}{booking.location_detail ? `: ${booking.location_detail}` : ''}</div>
         <div><div className="stat-label">Status</div>
-          <span className={`badge ${live ? 'paid' : 'void'}`}>{live ? 'booked' : 'cancelled'}</span>
+          <span className={`badge ${waiting ? 'waiting' : live ? 'paid' : 'void'}`}>{waiting ? 'waiting for approval' : live ? 'booked' : booking.approval === 'declined' ? 'declined' : 'cancelled'}</span>
           {!live && booking.cancelled_by_visitor ? ' by the customer' : ''}
           {live && booking.attendance && <> <span className={`badge ${booking.attendance === 'attended' ? 'paid' : 'failed'}`}>{booking.attendance === 'attended' ? 'attended' : 'no-show'}</span></>}
           {booking.visitor_moves > 0 && <div className="muted">Moved by the customer {booking.visitor_moves === 1 ? 'once' : `${booking.visitor_moves} times`}</div>}
@@ -371,6 +380,8 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
         {booking.session_key && (
           <div><div className="stat-label">Group session</div>{booking.seats_taken} of {booking.capacity} places taken</div>
         )}
+        {booking.guests > 0 && <div><div className="stat-label">People</div>{booking.guests + 1}</div>}
+        {booking.rating && <div><div className="stat-label">Review</div><Stars value={booking.rating} />{booking.review_comment && <div className="muted wrap">{booking.review_comment}</div>}</div>}
         <div><div className="stat-label">Customer</div>
           {booking.contact_id ? <Link href={`/dashboard/crm/contact/${booking.contact_id}`}>{booking.customer_name}</Link> : booking.customer_name}
           {booking.customer_email && <div className="muted">{booking.customer_email}</div>}
@@ -391,6 +402,7 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
           </div>
         )}
       </div>
+      {waiting && data.can_edit && <ApprovalBar booking={booking} onDone={() => { onSaved(); onClose(); }} />}
       {booking.notes && <p className="wrap">{booking.notes}</p>}
       <AnswerList answers={booking.answers} />
       {booking.repeat_group && <p className="muted">This booking repeats.</p>}
@@ -401,7 +413,7 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
           <button type="button" disabled={busy} aria-pressed={booking.attendance === 'no_show'} className={booking.attendance === 'no_show' ? 'danger' : ''} onClick={() => mark(booking.attendance === 'no_show' ? '' : 'no_show')}>{booking.attendance === 'no_show' ? 'No-show (marked)' : 'No-show'}</button>
         </div>
       )}
-      {live && data.can_edit && !booking.has_started && (
+      {live && !waiting && data.can_edit && !booking.has_started && (
         <label className="check">
           <input type="checkbox" disabled={busy} checked={!!booking.reminded_at} onChange={(e) => remind(e.target.checked)} /> Reminded them
         </label>
@@ -409,7 +421,9 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
       {booking.cancel_reason && <p className="muted">Reason: {booking.cancel_reason}</p>}
       {live && booking.room_url && (
         <p><a className={`button always ${data.can_edit ? '' : 'primary'}`} href={booking.room_url} target="_blank" rel="noopener noreferrer">Join video call</a>
-          <span className="muted"> Calls run on Jitsi Meet, a free video service.</span></p>
+          <span className="muted">{booking.video_url && booking.video_url === booking.room_url
+            ? ` ${VIDEO_NAMES[booking.video_provider] || 'Video'} link, also in the calendar invite.`
+            : ' Calls run on Jitsi Meet, a free video service.'}</span></p>
       )}
 
       {moving && (
@@ -432,10 +446,11 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
         </div>
       )}
 
+      <BookingFollowOn booking={booking} canEdit={data.can_edit} />
       {error && <p className="error" role="alert">{error}</p>}
       <div className="form-actions">
-        {live && data.can_edit && !moving && <button type="button" className="primary" onClick={() => setMoving(true)}>Reschedule</button>}
-        {live && !booking.has_started && (
+        {live && data.can_edit && !moving && <button type="button" className={waiting ? '' : 'primary'} onClick={() => setMoving(true)}>Reschedule</button>}
+        {live && !waiting && !booking.has_started && (
           <button type="button" onClick={sendWhatsApp}
             title={booking.customer_phone ? 'Opens WhatsApp with a reminder ready to send' : 'No phone number on this booking: WhatsApp will ask who to send it to'}>
             Send on WhatsApp

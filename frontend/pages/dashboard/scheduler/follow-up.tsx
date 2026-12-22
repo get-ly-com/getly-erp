@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { SkeletonTable } from '@/components/Skeleton';
 import EmptyState from '@/components/EmptyState';
+import { ApprovalBar } from '@/components/BookingExtras';
 import { BookingDetails } from '@/components/SchedulerForms';
 import SchedulerNav, { LOCATIONS, dayLabel } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
@@ -68,6 +69,7 @@ function FollowUpList() {
   const matches = (row: any) => !needle || `${row.customer_name} ${row.service_name} ${row.staff_name}`.toLowerCase().includes(needle);
   const toRemind = lists.to_remind.filter(matches);
   const toMark = lists.to_mark.filter(matches);
+  const toApprove = (lists.to_approve || []).filter(matches);
   const notReminded = lists.to_remind.filter((row: any) => !row.reminded_at).length;
   const clearFilters = () => { setQuery(''); setStaff(''); };
 
@@ -77,10 +79,11 @@ function FollowUpList() {
       <div className="page-head">
         <div><h1>Follow-up</h1><p className="muted">Who to remind before their booking, and who to mark after it.</p></div>
       </div>
-      {(notReminded > 0 || lists.to_mark.length > 0) ? (
+      {(notReminded > 0 || lists.to_mark.length > 0 || toApprove.length > 0) ? (
         <section className={s.attention} aria-labelledby="fu-attention">
           <h2 id="fu-attention"><Icon name="warn" size={16} />Needs attention</h2>
           <ul>
+            {toApprove.length > 0 && <li><span className={s.num}>{toApprove.length}</span> {toApprove.length === 1 ? 'booking is' : 'bookings are'} waiting for your approval.</li>}
             {notReminded > 0 && <li><span className={s.num}>{notReminded}</span> {notReminded === 1 ? 'booking' : 'bookings'} in the next 2 days not reminded yet.</li>}
             {lists.to_mark.length > 0 && <li><span className={s.num}>{lists.to_mark.length}</span> past {lists.to_mark.length === 1 ? 'booking' : 'bookings'} not marked attended or no-show.</li>}
           </ul>
@@ -102,6 +105,29 @@ function FollowUpList() {
       </div>
       <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />
       <p className="sr-only" role="status" aria-live="polite">{toRemind.length} to remind, {toMark.length} to mark{busy ? ', saving' : ''}</p>
+
+      {toApprove.length > 0 && (
+        <div className="card">
+          <h2>Waiting for your approval</h2>
+          <p className="muted">The time is held until you answer.{lists.to_approve.some((row: any) => row.has_started) ? ' Customers are not emailed about times that have passed.' : ''}</p>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>When</th><th>Customer</th><th>Service</th><th className={s.hidePhone}>With</th><th><span className="sr-only">Answer</span></th></tr></thead>
+              <tbody>
+                {toApprove.map((row: any) => (
+                  <tr key={row.id}>
+                    <td>{dayLabel(row.local_date)} {row.start_time}{row.has_started && <div className="muted">Time has passed</div>}</td>
+                    <td><a href="#" onClick={(e) => { e.preventDefault(); setOpen(row); }}>{row.customer_name}</a>{row.guests > 0 && <div className="muted">{row.guests + 1} people</div>}</td>
+                    <td className="wrap">{row.service_name}</td>
+                    <td className={s.hidePhone}>{row.staff_name}</td>
+                    <td>{edit && <ApprovalBar booking={row} onDone={load} />}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       <ReminderEmails onChanged={load} />
 
@@ -175,7 +201,10 @@ function FollowUpList() {
   );
 }
 
-const KIND: Record<string, string> = { appointment: 'Appointment', recall: 'Recall' };
+const KIND: Record<string, string> = {
+  appointment: 'Reminder', recall: 'Recall', waiver: 'Form to sign', confirmation: 'Confirmation', requested: 'Request received',
+  declined: 'Declined', moved: 'New time', cancelled: 'Cancelled', review: 'Review request'
+};
 const STATUS: Record<string, string> = { queued: 'Waiting', sending: 'Sending', sent: 'Sent', failed: 'Failed' };
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -187,7 +216,7 @@ function ReminderEmails({ onChanged }: { onChanged: () => void }) {
 
   const load = () => rpc('scheduler', 'reminder_overview').then((d: any) => {
     setInfo(d);
-    setForm({ appointment_enabled: d.appointment_enabled, hours_before: String(d.hours_before), recall_enabled: d.recall_enabled, reply_to: d.reply_to || '',
+    setForm({ appointment_enabled: d.appointment_enabled, hours_before: String(d.hours_before), recall_enabled: d.recall_enabled, confirm_enabled: d.confirm_enabled, review_enabled: d.review_enabled, reply_to: d.reply_to || '',
       default_recall_months: d.default_recall_months == null ? '' : String(d.default_recall_months) });
   }).catch((err) => setError(err.message));
   useEffect(() => { load(); }, []);
@@ -200,7 +229,7 @@ function ReminderEmails({ onChanged }: { onChanged: () => void }) {
       const d: any = await rpc('scheduler', 'reminder_settings_save', { p_data: form });
       setInfo(d);
       setError('');
-      toast.success('Reminder settings saved');
+      toast.success('Email settings saved');
       onChanged();
     } catch (err: any) {
       setError(err.message);
@@ -210,8 +239,16 @@ function ReminderEmails({ onChanged }: { onChanged: () => void }) {
 
   return (
     <div className="card">
-      <h2>Automatic reminder emails</h2>
+      <h2>Automatic emails to customers</h2>
       {!info.email_connected && <p className="muted">Email sending isn't connected yet, so nothing is sent until it is.</p>}
+      <label className="check">
+        <input type="checkbox" disabled={!manage} checked={Boolean(form.confirm_enabled)} onChange={(e) => set('confirm_enabled', e.target.checked)} />
+        {' '}Email a confirmation when a booking is made, moved or cancelled, with a link to manage it
+      </label>
+      <label className="check">
+        <input type="checkbox" disabled={!manage} checked={Boolean(form.review_enabled)} onChange={(e) => set('review_enabled', e.target.checked)} />
+        {' '}Ask for a review after a booking is marked attended
+      </label>
       <label className="check">
         <input type="checkbox" disabled={!manage} checked={form.appointment_enabled} onChange={(e) => set('appointment_enabled', e.target.checked)} />
         {' '}Email each customer before their booking
@@ -240,15 +277,15 @@ function ReminderEmails({ onChanged }: { onChanged: () => void }) {
         {info.booking_page ? ' The email links to your booking page.' : ' Turn on your booking page in Settings to include a booking link.'}
       </p>
       <ErrorNotice message={error} />
-      {manage ? <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy} onClick={save}>{busy ? 'Saving…' : 'Save reminder settings'}</button></div>
+      {manage ? <div className="form-actions"><button className="primary" disabled={busy} aria-busy={busy} onClick={save}>{busy ? 'Saving…' : 'Save email settings'}</button></div>
         : <p className="muted">Only owners and admins can change these settings.</p>}
 
-      <h3 style={{ marginTop: 16 }}>Recent reminder emails</h3>
+      <h3 style={{ marginTop: 16 }}>Recent emails</h3>
       <div className="table-wrap">
         <table>
           <thead><tr><th className={s.hidePhone}>Queued</th><th className={s.hidePhone}>Type</th><th>Customer</th><th>Booking</th><th>Status</th></tr></thead>
           <tbody>
-            {info.emails.length === 0 && <tr><td colSpan={5}><EmptyState compact icon="bell" title="No reminder emails yet" line="They show here once reminders are switched on and a booking is due." /></td></tr>}
+            {info.emails.length === 0 && <tr><td colSpan={5}><EmptyState compact icon="bell" title="No emails yet" line="They show here once someone books with an email address." /></td></tr>}
             {info.emails.map((row: any) => (
               <tr key={row.id}>
                 <td className={s.hidePhone}>{when(row.created_at)}</td>

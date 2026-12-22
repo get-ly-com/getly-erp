@@ -257,7 +257,8 @@ function Bookings({ onError }: { onError: (e: any) => void }) {
               <td className="wrap"><strong>{b.title}</strong><div className="muted small">{b.kind === 'visit' ? 'Service visit' : 'Appointment'}</div></td>
               <td>{whenText(b.starts_at)}</td>
               <td className="wrap small">{b.place ? nice(b.place) : '-'}</td>
-              <td><span className={`badge ${badgeFor(b.status)}`}>{nice(b.status)}</span></td>
+              <td><span className={`badge ${badgeFor(b.status)}`}>{nice(b.status)}</span>
+                {/^[0-9a-f]{64}$/.test(b.manage || '') && <div><a href={`/book/cancel/${b.manage}`}>{new Date(b.starts_at) > new Date() ? 'Change or cancel' : 'Leave a review'}</a></div>}</td>
             </tr>
           ))}</tbody>
         </table></div>
