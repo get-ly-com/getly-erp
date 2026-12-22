@@ -7,6 +7,7 @@ const LINKS = [
   { href: '/dashboard/access', label: 'Roles and access' },
   { href: '/dashboard/security/signin-protection', label: 'Sign-in protection' },
   { href: '/dashboard/security/temporary-access', label: 'Temporary access' },
+  { href: '/dashboard/security/visitor-blocking', label: 'Visitor blocking' },
   { href: '/dashboard/security/connected-apps', label: 'Connected apps' },
   { href: '/dashboard/security/permission-audit', label: 'Permission audit' },
   { href: '/dashboard/security/permissions', label: 'Permission levels' },
