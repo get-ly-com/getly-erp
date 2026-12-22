@@ -40,6 +40,7 @@ create function grc.threat_login_record(p_key text, p_email text, p_user uuid, p
 create table crm.notifications (id uuid primary key default gen_random_uuid(), tenant_id uuid not null, user_id uuid not null, title text not null, body text, link text, dedupe_key text, category text, created_at timestamp not null default now());
 create table cron.job (jobname text primary key, schedule text, command text);
 create function cron.schedule(a text, b text, c text) returns bigint language sql as $$ insert into cron.job values (a,b,c) on conflict (jobname) do update set schedule=b, command=c returning 1::bigint $$;
+create function cron.unschedule(a text) returns boolean language sql as $$ delete from cron.job where jobname = a returning true $$;
 create table vault.decrypted_secrets (name text, decrypted_secret text);
 insert into vault.decrypted_secrets values ('resend_api_key', 'test');
 create table net.sent (body jsonb);
