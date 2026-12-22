@@ -57,6 +57,15 @@ can call it without checking where they run. It uses the bridge the shell inject
 `<input type="file">` uploads already work in the app (Capacitor opens the camera or file picker).
 Tests: `cd frontend && node --import ./tests/_alias.mjs tests/native-shell.test.mts`.
 
+## Location
+
+Pages use the browser's own `navigator.geolocation`; no plugin is needed. On Android, Capacitor's web view turns it on and
+shows the system prompt because the manifest has `ACCESS_COARSE_LOCATION` and `ACCESS_FINE_LOCATION`. On iOS the web view
+asks because `Info.plist` has `NSLocationWhenInUseUsageDescription`; iOS may ask a second time for the website itself.
+It works only while the app is open, and no background permission may be added. A website deploy can't add this permission:
+phones need a new build from the store, with a higher `versionCode` (Android) and `CURRENT_PROJECT_VERSION` (iOS). Until
+then `/dashboard/hr/scan` tells people on an older app to update it or use their phone's browser.
+
 ## Project layout
 
 ```
@@ -134,7 +143,7 @@ Ionic Appflow):
 5. For the App Store: **Product → Archive**, then **Distribute App → App Store Connect → Upload**.
    Then finish the listing in App Store Connect and send it to TestFlight or review.
 
-Camera and photo permission wording is already in `Info.plist`, as is "no non-exempt encryption"
+Camera, photo and location permission wording is already in `Info.plist`, as is "no non-exempt encryption"
 (standard HTTPS only), which skips the export-compliance question.
 
 ## Notifications: what is done and what is left
@@ -186,8 +195,8 @@ Claude did not and must not create any of these accounts or keys.
 - [ ] **Data safety form** answers (from what the app actually does):
       - Data collected: name, email, phone (account); business data the user types (financial info:
         invoices, payments, payroll); photos (receipts and job photos the user chooses to upload);
-        device or other IDs (push token); approximate location only if a field-service feature uses
-        it (check before submitting).
+        device or other IDs (push token); approximate and precise location. Exact location answers for
+        both stores: [store/PRIVACY-FORMS.md](store/PRIVACY-FORMS.md).
       - Data shared with third parties: no selling; processors only (Supabase hosting, Vercel, email
         and payment providers each company connects itself).
       - Encrypted in transit: yes (HTTPS only, no cleartext).
@@ -206,7 +215,7 @@ Claude did not and must not create any of these accounts or keys.
       (no file extension, `application/json`) at
       `https://api.get-ly.com/.well-known/apple-app-site-association`.
 - [ ] **App Privacy "nutrition label"**: same data as the Play data-safety list; "Data linked to you":
-      contact info, financial info, photos, identifiers; "Used to track you": none.
+      contact info, financial info, photos, identifiers, location; "Used to track you": none.
 - [ ] Review risk: Apple guideline 4.2 rejects apps that are "just a website". Point reviewers to
       what the app adds: works with no signal, camera receipts and job photos, native share for
       PDFs and payment files, notifications. Having native push live before submitting helps.

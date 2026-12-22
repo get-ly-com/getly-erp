@@ -35,6 +35,18 @@ export const tokenFrom = (text: string): string => {
   return found ? found[1] : '';
 };
 
+// What to tell someone whose phone gave no location. 'blocked': it said no. 'lost': no answer yet. App versions from before the app
+// could ask for location give either one, and have no location switch in the phone's settings, so the app's text covers them too.
+export const placeProblem = (inApp: boolean, problem: 'blocked' | 'lost'): string => {
+  if (inApp) {
+    return 'The app can’t see your location, and some screens need it. In your phone’s settings, check that location is on and that this app is allowed to use it. '
+      + 'If the app has no location setting there, it’s an older version: update it, or open ErpJoy in your phone’s browser to scan.';
+  }
+  return problem === 'blocked'
+    ? 'Your phone isn’t sharing its location with ErpJoy. Some screens need it: allow location for this site in your browser settings, then check again.'
+    : 'Your phone hasn’t found where you are yet, and some screens need it. Check that location is switched on, then check again.';
+};
+
 const SCREEN_KEY = /^#k=([0-9a-f]{64})$/;
 export const screenLink = (origin: string, key: string) => `${origin}/attendance-screen#k=${key}`;
 export const screenKeyFrom = (hash: string): string => SCREEN_KEY.exec(hash)?.[1] || '';

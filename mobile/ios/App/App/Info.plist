@@ -70,6 +70,8 @@
 	<string>Get-ly lets you pick a receipt, bill or job photo from your photos.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Get-ly can save photos you take for a receipt or job to your photos.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Your location is used to show you are at work when you scan in or out or check in at a site, and to record where a delivery was made. It is only used while the app is open.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
