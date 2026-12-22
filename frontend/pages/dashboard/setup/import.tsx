@@ -1,5 +1,6 @@
 import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { toast } from '@/components/Toast';
@@ -108,6 +109,12 @@ function Migration() {
     readRows<Account>('accounting', 'accounts', (q) => q.order('code')).then(setAccounts).catch(() => undefined);
     readRows<Template>('accounting', 'migration_templates', (q) => q.order('name')).then(setTemplates).catch(() => undefined);
   }, [loadHistory]);
+
+  // Links can open one list directly, such as ?dataset=employees
+  const asked = useRouter().query.dataset;
+  useEffect(() => {
+    if (DATASETS.some(({ id }) => id === asked)) setDataset(asked as Dataset);
+  }, [asked]);
 
   const clearCheck = () => { setSummary(null); setProblems([]); setProgress(null); };
   const reset = () => {

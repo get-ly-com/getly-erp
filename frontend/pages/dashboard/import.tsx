@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { ChangeEvent, useMemo, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
+import { expenseCell, ExpenseDateOrder, ExpenseNotice, RepeatChoice } from '@/components/ImportExpenses';
 import ErrorNotice from '@/components/ErrorNotice';
 import SwitchWizard from '@/components/SwitchWizard';
 import EmptyState from '@/components/EmptyState';
@@ -11,13 +12,15 @@ import Icon from '@/components/Icon';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
 import { downloadCsv, parseCsv } from '@/lib/csv';
+import { buildExpense, buildLead, ExpenseAccount, expenseKey, numberRepeats, readAllPages, settledDateFormat } from '@/lib/importLists';
+import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/settings.module.css';
 
 // Moves records in from another product's CSV export, using the same create calls the app's own
 // forms use. Opening balances are not part of this: they go in as one journal entry.
 
-type Kind = 'contacts' | 'companies' | 'customers' | 'vendors' | 'accounts' | 'items';
+type Kind = 'leads' | 'contacts' | 'companies' | 'customers' | 'vendors' | 'accounts' | 'items' | 'expenses';
 type Field = { key: string; label: string; hint?: string };
 type Presets = Record<string, string[]>;
 
@@ -25,15 +28,30 @@ const MAX_ROWS = 5000;
 const BATCH = 10;
 
 const KINDS: { id: Kind; label: string; what: string }[] = [
+  { id: 'leads', label: 'Leads', what: 'leads' },
   { id: 'contacts', label: 'CRM contacts', what: 'people' },
   { id: 'companies', label: 'CRM companies', what: 'companies' },
   { id: 'customers', label: 'Customers (accounting)', what: 'customers' },
   { id: 'vendors', label: 'Vendors (accounting)', what: 'vendors' },
   { id: 'accounts', label: 'Chart of accounts', what: 'accounts' },
-  { id: 'items', label: 'Inventory items', what: 'items' }
+  { id: 'items', label: 'Inventory items', what: 'items' },
+  { id: 'expenses', label: 'Expenses', what: 'expenses' }
 ];
 
+// Matched by their usual column names, so they are offered for every source
+const ANY_SOURCE: Kind[] = ['leads', 'expenses'];
+
 const FIELDS: Record<Kind, Field[]> = {
+  leads: [
+    { key: 'name', label: 'Full name', hint: 'Or use first and last name' },
+    { key: 'first_name', label: 'First name' },
+    { key: 'last_name', label: 'Last name' },
+    { key: 'email', label: 'Email' },
+    { key: 'phone', label: 'Phone' },
+    { key: 'company', label: 'Company' },
+    { key: 'job_title', label: 'Job title' },
+    { key: 'source', label: 'Lead source', hint: 'Saved as Import when empty' }
+  ],
   contacts: [
     { key: 'name', label: 'Full name', hint: 'Or use first and last name' },
     { key: 'first_name', label: 'First name' },
@@ -71,18 +89,27 @@ const FIELDS: Record<Kind, Field[]> = {
     { key: 'barcode', label: 'Barcode' },
     { key: 'price', label: 'Selling price' },
     { key: 'unit', label: 'Unit' }
+  ],
+  expenses: [
+    { key: 'date', label: 'Date spent' },
+    { key: 'amount', label: 'Amount' },
+    { key: 'description', label: 'Description' },
+    { key: 'category', label: 'Category' },
+    { key: 'account', label: 'Expense account', hint: 'The code or name of one of your expense accounts. General Expenses when empty.' }
   ]
 };
 FIELDS.vendors = FIELDS.customers;
 FIELDS.customers = [...FIELDS.customers, { key: 'credit_limit', label: 'Credit limit', hint: 'Leave empty for no limit' }];
 
 const REQUIRED: Record<Kind, string> = {
+  leads: 'a name (full, or first and last) or an email',
   contacts: 'a name (full, or first and last) or an email',
   companies: 'a company name',
   customers: 'a name',
   vendors: 'a name',
   accounts: 'an account code, a name and a type',
-  items: 'an item name and a SKU'
+  items: 'an item name and a SKU',
+  expenses: 'a date and an amount'
 };
 
 // Header names other tools use, tried after the source's own ones
@@ -107,7 +134,13 @@ const GENERIC: Presets = {
   sku: ['sku', 'item code', 'product code', 'internal reference', 'reference', 'part number'],
   barcode: ['barcode', 'upc', 'ean', 'gtin'],
   price: ['price', 'selling price', 'sales price', 'unit price', 'rate', 'sale price', 'list price'],
-  unit: ['unit', 'unit of measure', 'usage unit', 'uom']
+  unit: ['unit', 'unit of measure', 'usage unit', 'uom'],
+  source: ['source', 'lead source', 'original source'],
+  date: ['date', 'expense date', 'date spent', 'transaction date', 'spent date'],
+  amount: ['amount', 'expense amount', 'total', 'total amount', 'gross', 'cost'],
+  description: ['description', 'expense description', 'memo', 'memo/description', 'details', 'notes', 'note'],
+  category: ['category', 'expense category', 'category name'],
+  account: ['account', 'expense account', 'account code']
 };
 
 type Source = { id: string; label: string; howTo: string; presets: Partial<Record<Kind, Presets>> };
@@ -240,7 +273,8 @@ type Planned = { index: number; body: any; key: string; company?: string };
 type Failed = { index: number; reason: string };
 
 // Turns one row into what the create call takes, or says why it can't be imported
-const buildRow = (kind: Kind, get: (key: string) => string): { body?: any; key?: string; company?: string; problem?: string } => {
+const buildRow = (kind: Exclude<Kind, 'expenses'>, get: (key: string) => string): { body?: any; key?: string; company?: string; problem?: string } => {
+  if (kind === 'leads') return buildLead(get);
   if (kind === 'contacts') {
     const email = lower(get('email'));
     const name = get('name') || `${get('first_name')} ${get('last_name')}`.trim() || email;
@@ -295,12 +329,14 @@ const buildRow = (kind: Kind, get: (key: string) => string): { body?: any; key?:
 };
 
 const LIST_PATH: Record<Kind, string> = {
+  leads: '/api/crm/leads',
   contacts: '/api/crm/contacts',
   companies: '/api/crm/companies',
   customers: '/api/accounting/customers',
   vendors: '/api/accounting/vendors',
   accounts: '/api/accounting/accounts',
-  items: '/api/inventory/items'
+  items: '/api/inventory/items',
+  expenses: '/api/accounting/expenses'
 };
 
 // The keys already in the app, so those rows are skipped
@@ -318,13 +354,28 @@ const existingKeys = (kind: Kind, rows: any[]) => {
   return keys;
 };
 
+// Read page by page: the list calls can stop at a row limit, and a missed row would be added twice
+const readSaved = async (schema: string, table: string, columns: string) => {
+  const { tenant } = await api.get('/api/me');
+  return readAllPages<any>((from, to) => getSupabase().schema(schema).from(table)
+    .select(columns).eq('tenant_id', tenant.id).order('id').range(from, to));
+};
+
+const savedExpenseKeys = async () => {
+  const rows = await readSaved('accounting', 'expenses', 'expense_date, amount, description, category');
+  const numbered = numberRepeats();
+  return new Set(rows.map((row) => numbered(expenseKey(row))));
+};
+
 const DUPLICATE_BY: Record<Kind, string> = {
+  leads: 'email (or name when there is no email)',
   contacts: 'email (or name when there is no email)',
   companies: 'name',
   customers: 'email (or name when there is no email)',
   vendors: 'email (or name when there is no email)',
   accounts: 'account code',
-  items: 'SKU'
+  items: 'SKU',
+  expenses: 'date, amount, description and category'
 };
 
 export default function Import() {
@@ -359,7 +410,9 @@ function ImportApp() {
   const [headers, setHeaders] = useState<string[]>([]);
   const [rows, setRows] = useState<string[][]>([]);
   const [mapping, setMapping] = useState<Record<string, number>>({});
-  const [plan, setPlan] = useState<{ add: Planned[]; duplicates: number[]; failed: Failed[] } | null>(null);
+  const [dateFormat, setDateFormat] = useState('');
+  const [addRepeats, setAddRepeats] = useState(false);
+  const [plan, setPlan] = useState<{ add: Planned[]; duplicates: Planned[]; failed: Failed[] } | null>(null);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [summary, setSummary] = useState<{ added: number; duplicates: number; failed: Failed[] } | null>(null);
   const [error, setError] = useState('');
@@ -369,7 +422,7 @@ function ImportApp() {
   const source =SOURCES.find(({ id }) => id === sourceId) || SOURCES[0];
   const fields = FIELDS[kind];
   const presets = source.presets[kind] || {};
-  const offered = source.id === 'csv' ? KINDS : KINDS.filter(({ id }) => source.presets[id]);
+  const offered = source.id === 'csv' ? KINDS : KINDS.filter(({ id }) => source.presets[id] || ANY_SOURCE.includes(id));
 
   const reset = () => {
     setFileName('');
@@ -385,7 +438,7 @@ function ImportApp() {
   const pickSource = (id: string) => {
     const next = SOURCES.find((option) => option.id === id) || SOURCES[0];
     setSourceId(id);
-    if (next.id !== 'csv' && !next.presets[kind]) setKind((Object.keys(next.presets)[0] as Kind) || 'contacts');
+    if (next.id !== 'csv' && !next.presets[kind] && !ANY_SOURCE.includes(kind)) setKind((Object.keys(next.presets)[0] as Kind) || 'contacts');
     reset();
   };
 
@@ -413,11 +466,12 @@ function ImportApp() {
         guessed[key] = fromSource >= 0 ? fromSource : guessColumn(head, GENERIC[key] || []);
       });
       // A "Company Name" column is the contact's company, not the person's name
-      if (kind === 'contacts' && guessed.name >= 0 && guessed.name === guessed.company) guessed.name = -1;
+      if ((kind === 'contacts' || kind === 'leads') && guessed.name >= 0 && guessed.name === guessed.company) guessed.name = -1;
       setFileName(file.name);
       setHeaders(head);
       setRows(body);
       setMapping(guessed);
+      if (kind === 'expenses') setDateFormat(settledDateFormat(body.map((row) => row[guessed.date] || '')));
     } catch (err: any) {
       setError(err.message || 'That file could not be read. Save it as CSV and try again.');
     }
@@ -428,6 +482,12 @@ function ImportApp() {
     return column >= 0 ? (row[column] || '').trim() : '';
   };
 
+  const pickColumn = (key: string, column: number) => {
+    setMapping({ ...mapping, [key]: column });
+    setPlan(null);
+    if (kind === 'expenses' && key === 'date') setDateFormat(settledDateFormat(rows.map((row) => row[column] || '')));
+  };
+
   const preview = useMemo(() => rows.slice(0, 10), [rows]);
   const mappedFields = fields.filter(({ key }) => mapping[key] >= 0);
 
@@ -435,31 +495,44 @@ function ImportApp() {
     setError('');
     setSummary(null);
     try {
-      const existing = existingKeys(kind, await api.get(LIST_PATH[kind]));
+      const expenses = kind === 'expenses';
+      const existing = expenses ? await savedExpenseKeys() : existingKeys(kind, kind === 'leads' ? await readSaved('crm', 'leads', 'name, email') : await api.get(LIST_PATH[kind]));
+      const accounts: ExpenseAccount[] = expenses
+        ? (await api.get('/api/accounting/accounts')).filter((row: any) => row.type === 'expense' && row.is_active !== false)
+        : [];
+      const numbered = numberRepeats();
       const seen = new Set<string>();
       const add: Planned[] = [];
-      const duplicates: number[] = [];
+      const duplicates: Planned[] = [];
       const failed: Failed[] = [];
       rows.forEach((row, index) => {
-        const built = buildRow(kind, (key) => valueOf(row, key));
+        const get = (key: string) => valueOf(row, key);
+        const built: ReturnType<typeof buildRow> = kind === 'expenses' ? buildExpense(get, dateFormat, accounts) : buildRow(kind, get);
         if (built.problem) return failed.push({ index, reason: built.problem });
+        if (expenses) built.key = numbered(built.key);
         // The same record twice in the file counts once
-        if (existing.has(built.key) || seen.has(built.key)) return duplicates.push(index);
+        const item = { index, body: built.body, key: built.key, company: built.company };
+        if (existing.has(built.key) || seen.has(built.key)) return duplicates.push(item);
         seen.add(built.key);
-        add.push({ index, body: built.body, key: built.key, company: built.company });
+        add.push(item);
       });
+      setAddRepeats(false);
       setPlan({ add, duplicates, failed });
     } catch (err: any) {
       setError(err.message);
     }
   });
 
+  const toAdd = plan ? [...plan.add, ...(addRepeats ? plan.duplicates : [])] : [];
+  const needsDateOrder = kind === 'expenses' && mapping.date >= 0 && !dateFormat;
+
   const start = () => run(async () => {
     if (!plan) return;
     setError('');
     const failed = [...plan.failed];
     let added = 0;
-    setProgress({ done: 0, total: plan.add.length });
+    let already = 0;
+    setProgress({ done: 0, total: toAdd.length });
 
     // Contacts are linked to CRM companies by name; a missing company is added once
     const companyIds = new Map<string, Promise<string>>();
@@ -483,6 +556,11 @@ function ImportApp() {
     };
 
     const send = async (item: Planned) => {
+      // The lead import also skips anyone who is already a contact
+      if (kind === 'leads') {
+        const { created } = await api.post('/api/crm/leads/import', { rows: [item.body] });
+        return created > 0;
+      }
       let body = item.body;
       if (item.company) {
         try {
@@ -494,20 +572,22 @@ function ImportApp() {
       const { credit_limit, ...rest } = body;
       const made = await api.post(LIST_PATH[kind], rest);
       if (credit_limit != null && made?.id) await saveCreditLimit(made.id, credit_limit);
+      return true;
     };
 
-    for (let at = 0; at < plan.add.length; at += BATCH) {
-      const batch = plan.add.slice(at, at + BATCH);
+    for (let at = 0; at < toAdd.length; at += BATCH) {
+      const batch = toAdd.slice(at, at + BATCH);
       const results = await Promise.allSettled(batch.map(send));
       results.forEach((result, i) => {
-        if (result.status === 'fulfilled') added += 1;
+        if (result.status === 'fulfilled' && result.value) added += 1;
+        else if (result.status === 'fulfilled') already += 1;
         else failed.push({ index: batch[i].index, reason: result.reason?.message || 'Could not be saved' });
       });
-      setProgress({ done: Math.min(at + BATCH, plan.add.length), total: plan.add.length });
+      setProgress({ done: Math.min(at + BATCH, toAdd.length), total: toAdd.length });
     }
 
     failed.sort((a, b) => a.index - b.index);
-    setSummary({ added, duplicates: plan.duplicates.length, failed });
+    setSummary({ added, duplicates: plan.add.length + plan.duplicates.length - toAdd.length + already, failed });
     setPlan(null);
     // A finished move is a real win: one burst and a toast, once per import
     if (added > 0) {
@@ -550,6 +630,10 @@ function ImportApp() {
         </p>
       </div>
 
+      <p className="muted small" style={{ margin: 0 }}>
+        Bringing in staff? <Link href="/dashboard/setup/import?dataset=employees">Import employees</Link>. You can match columns there too.
+      </p>
+
       <ErrorNotice title="Import stopped" message={error} />
 
       <div className="card stack">
@@ -582,19 +666,23 @@ function ImportApp() {
           <div>
             <h2 style={{ margin: 0 }}>Check which column is which</h2>
             <p className="muted small" style={{ margin: '4px 0 0' }}>
-              We matched the columns from a standard {source.label} export. Change any that are wrong. Each row needs {REQUIRED[kind]}.
+              {source.presets[kind] ? `We matched the columns from a standard ${source.label} export.` : 'We matched the columns by their usual names.'} Change any that are wrong. Each row needs {REQUIRED[kind]}.
             </p>
           </div>
           <div className="form-grid">
             {fields.map(({ key, label, hint }) => (
               <label key={key} title={hint}>{label}
-                <select value={mapping[key] ?? -1} disabled={busy} onChange={(e) => { setMapping({ ...mapping, [key]: Number(e.target.value) }); setPlan(null); }}>
+                <select value={mapping[key] ?? -1} disabled={busy} onChange={(e) => pickColumn(key, Number(e.target.value))}>
                   <option value={-1}>Not in this file</option>
                   {headers.map((header, column) => <option key={column} value={column}>{header || `Column ${column + 1}`}</option>)}
                 </select>
               </label>
             ))}
+            {kind === 'expenses' && (
+              <ExpenseDateOrder value={dateFormat} disabled={busy} onChange={(format) => { setDateFormat(format); setPlan(null); }} />
+            )}
           </div>
+          {kind === 'expenses' && <ExpenseNotice needsDateOrder={needsDateOrder} />}
           {kind === 'accounts' && (
             <p className="muted small">
               Account types are read from words like bank, receivable, payable, equity, income, sales, cost and expense.
@@ -610,7 +698,7 @@ function ImportApp() {
                 {preview.map((row, index) => (
                   <tr key={index}>
                     <td className="num muted">{index + 1}</td>
-                    {mappedFields.map(({ key }) => <td key={key} className="wrap">{valueOf(row, key) || <span className="muted">Empty</span>}</td>)}
+                    {mappedFields.map(({ key }) => <td key={key} className="wrap">{(kind === 'expenses' ? expenseCell(key, valueOf(row, key), dateFormat) : valueOf(row, key)) || <span className="muted">Empty</span>}</td>)}
                   </tr>
                 ))}
                 {!mappedFields.length && <tr><td className="empty">Pick at least one column above</td></tr>}
@@ -626,7 +714,7 @@ function ImportApp() {
             <h2 style={{ margin: 0 }}>Look for records you already have</h2>
             <p className="muted small" style={{ margin: '4px 0 0' }}>Rows are skipped when the {DUPLICATE_BY[kind]} is already here, or appears earlier in the file.</p>
           </div>
-          {!plan && <div><button className="primary" disabled={busy || !mappedFields.length} onClick={check}>{busy ? 'Checking…' : 'Check for duplicates'}</button></div>}
+          {!plan && <div><button className="primary" disabled={busy || !mappedFields.length || needsDateOrder} onClick={check}>{busy ? 'Checking…' : 'Check for duplicates'}</button></div>}
           {plan && (
             <>
               <div className="stats">
@@ -634,6 +722,7 @@ function ImportApp() {
                 <div className="card"><div className="stat-label">Already here</div><div className="stat-value">{plan.duplicates.length.toLocaleString()}</div></div>
                 <div className="card"><div className="stat-label">Missing something</div><div className="stat-value">{plan.failed.length.toLocaleString()}</div></div>
               </div>
+              {kind === 'expenses' && <RepeatChoice count={plan.duplicates.length} checked={addRepeats} disabled={busy} onChange={setAddRepeats} />}
               {running && (
                 <div role="progressbar" aria-label="Import progress" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done}>
                   <div className={s.progress}><span style={{ width: `${percent}%` }} /></div>
@@ -644,8 +733,8 @@ function ImportApp() {
                 </div>
               )}
               <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
-                <button className="primary" disabled={busy || !plan.add.length} onClick={start}>
-                  {running ? 'Importing…' : `Import ${plan.add.length.toLocaleString()} ${kindLabel?.what}`}
+                <button className="primary" disabled={busy || !toAdd.length} onClick={start}>
+                  {running ? 'Importing…' : `Import ${toAdd.length.toLocaleString()} ${kindLabel?.what}`}
                 </button>
                 <button disabled={busy} onClick={() => setPlan(null)}>Back</button>
               </div>
@@ -698,10 +787,12 @@ function AuditNote() {
 const STEPS = ['Choose a file', 'Match columns', 'Check and import', 'Done'];
 
 const LINKS: Record<Kind, string> = {
+  leads: '/dashboard/crm/leads',
   contacts: '/dashboard/crm/contacts',
   companies: '/dashboard/crm/companies',
   customers: '/dashboard/accounting/customers',
   vendors: '/dashboard/accounting/vendors',
   accounts: '/dashboard/accounting/accounts',
-  items: '/dashboard/inventory'
+  items: '/dashboard/inventory',
+  expenses: '/dashboard/accounting?tab=expenses'
 };
