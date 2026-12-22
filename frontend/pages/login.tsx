@@ -32,6 +32,16 @@ const lockedMinutes = async (email: string): Promise<number | null> => {
   } catch { return null; }
 };
 
+// Password reset limit (migration 8766). Fails open.
+const resetAllowed = async (email: string): Promise<boolean> => {
+  try {
+    const r = await fetch('/api/security/reset-check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email })
+    });
+    return r.status !== 429 && (await r.json())?.allowed !== false;
+  } catch { return true; }
+};
+
 export default function Login() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>('signin');
@@ -40,6 +50,9 @@ export default function Login() {
   const [error, setError] = useState('');
   useEffect(() => { if (router.query.sso_required === '1') setError('Your company requires single sign-on. Sign in with SSO.'); }, [router.query.sso_required]);
   const [notice, setNotice] = useState('');
+  useEffect(() => {
+    if (router.query.elsewhere === '1') setNotice('You were signed out here because you signed in on another device. Your company allows one sign-in at a time.');
+  }, [router.query.elsewhere]);
   const [busy, setBusy] = useState(false);
 
   const submit = async (event: FormEvent) => {
@@ -52,6 +65,11 @@ export default function Login() {
     const origin = window.location.origin;
 
     if (mode === 'reset') {
+      if (!(await resetAllowed(email))) {
+        setError('Too many reset emails. Check your inbox and spam folder, or try again in an hour.');
+        setBusy(false);
+        return;
+      }
       const { error } = await auth.resetPasswordForEmail(email, { redirectTo: `${origin}/reset-password` });
       if (error) setError(error.message);
       else setNotice('If that email has an account, a reset link is on its way.');
