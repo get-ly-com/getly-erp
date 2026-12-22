@@ -317,7 +317,7 @@ function ThemeApp() {
               options={[{ value: 'desktop', label: 'Desktop' }, { value: 'phone', label: 'Phone' }]} />
           </div>
           <div className={s.frame} style={{ maxWidth: device === 'phone' ? 390 : '100%' }}>
-            <div className={s.frameChrome} aria-hidden="true"><i /><i /><i /><span>{data?.slug ? `get-ly.com/store/${data.slug}` : ''}</span></div>
+            <div className={s.frameChrome} aria-hidden="true"><i /><i /><i /><span>{data?.slug ? `app.erpjoy.com/shop/${data.slug}` : ''}</span></div>
             <div className={s.frameBody}>
               <Preview form={valid ? form : saved} shopName={data.shop_name} about={data.about} products={products} currency={currency} phone={device === 'phone'} />
             </div>

@@ -29,7 +29,7 @@ const nextConfig = {
   // On-premises builds (GETLY_ONPREM=1): a self-contained server for scripts/onprem/release.mjs, in its own folder
   // Types are checked by the Vercel build of the same commit; a local dev server's stale .next/dev types would fail this one
   ...(process.env.GETLY_ONPREM ? { output: 'standalone', distDir: '.next-onprem', typescript: { ignoreBuildErrors: true } } : {}),
-  // proxy.ts handles trailing slashes, so get-ly.com/store/... (which adds them) can pass shop pages on to this app
+  // proxy.ts handles trailing slashes, so erpjoy.com/store/... (which adds them) can pass shop pages on to this app
   skipTrailingSlashRedirect: true,
   env: {
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000',
@@ -57,7 +57,7 @@ const nextConfig = {
   },
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
-    // The public shop address: get-ly.com/store/<name> passes on to /store/<name> here, which is the same page as /shop/<name>
+    // The public shop address: erpjoy.com/store/<name> passes on to /store/<name> here, which is the same page as /shop/<name>
     const store = [{ source: '/store/:slug', destination: '/shop/:slug' }, { source: '/store/:slug/:rest*', destination: '/shop/:slug/:rest*' }];
     // AI tools look here to learn how to sign in to /api/mcp (lib/mcp/site.ts). Some add the server's path at the end.
     const mcp = [['oauth-protected-resource', 'resource'], ['oauth-authorization-server', 'server']].flatMap(([file, about]) =>

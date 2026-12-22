@@ -2,7 +2,7 @@
 // Deploy the frontend, but only after the role access tests pass.
 // PREVIEW IS THE DEFAULT (founder rule 2026-11-28): production stays on the known-good version and new work
 // goes out as a preview link. Production changes only when the founder asks for that promotion.
-//   node scripts/deploy.mjs                      run the tests, then deploy a PREVIEW (app.get-ly.com unchanged)
+//   node scripts/deploy.mjs                      run the tests, then deploy a PREVIEW (app.erpjoy.com unchanged)
 //   node scripts/deploy.mjs --check              run the tests only
 //   node scripts/deploy.mjs --head               preview of committed code only (clean checkout of HEAD); use this
 //                                                while other sessions have unfinished files in the folder
@@ -36,9 +36,9 @@ function env(name) {
 const production = process.argv.includes('--production') || process.argv.includes('--prod');
 const gitDir = () => execSync('git rev-parse --path-format=absolute --git-common-dir', { cwd: root }).toString().trim();
 
-// What app.get-ly.com serves right now, so a production deploy can always be undone
+// What app.erpjoy.com serves right now, so a production deploy can always be undone
 function liveProduction() {
-  const r = spawnSync('vercel inspect https://app.get-ly.com', { cwd: root, shell: true, encoding: 'utf8' });
+  const r = spawnSync('vercel inspect https://app.erpjoy.com', { cwd: root, shell: true, encoding: 'utf8' });
   const out = `${r.stdout || ''}\n${r.stderr || ''}`;
   return { id: out.match(/\bdpl_[A-Za-z0-9]+/)?.[0] || null, url: out.match(/https:\/\/[a-z0-9-]+\.vercel\.app/)?.[0] || null };
 }
@@ -64,14 +64,14 @@ function recordRollbackPoint(commit, url, previous) {
     } catch (err) { console.warn(`Could not tag daily/${day}: ${err.message}`); }
   }
   if (production && previous?.id) {
-    console.log(`Before this deploy production was ${previous.id}. To put it back, point app.get-ly.com, api.get-ly.com and multi-saas-frontend.vercel.app at that deployment again (vercel alias set ${previous.url || previous.id} <domain>).`);
+    console.log(`Before this deploy production was ${previous.id}. To put it back, point app.erpjoy.com and multi-saas-frontend.vercel.app at that deployment again (vercel alias set ${previous.url || previous.id} <domain>).`);
   }
 }
 
 // Exit by setting the code, not process.exit(): on Windows, exiting right after fetch() can crash Node
 async function main() {
   console.log(production
-    ? 'Target: PRODUCTION (app.get-ly.com / api.get-ly.com will change). Only run this when the founder asked for it.'
+    ? 'Target: PRODUCTION (app.erpjoy.com will change). Only run this when the founder asked for it.'
     : 'Target: preview (production stays as it is). Add --production only when the founder asks to promote.');
   const url = env('NEXT_PUBLIC_SUPABASE_URL');
   const key = env('NEXT_PUBLIC_SUPABASE_ANON_KEY');
