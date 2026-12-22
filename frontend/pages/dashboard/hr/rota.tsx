@@ -39,8 +39,14 @@ const blankShift = (date: string, employee: string | null) => ({
   employee_id: employee || '', template_id: '', date, start: '09:00', end: '17:00', break_minutes: 30, location: '', role: '', note: '', colour: ''
 });
 
+// Today links a shift claim to the week of its shift: ?week=2026-12-28
+const askedWeek = () => {
+  const week = typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('week') || '';
+  return /^\d{4}-\d{2}-\d{2}$/.test(week) && !Number.isNaN(Date.parse(week)) ? week : '';
+};
+
 function RotaApp() {
-  const [from, setFrom] = useState(() => weekStart(today()));
+  const [from, setFrom] = useState(() => weekStart(askedWeek() || today()));
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<any>(null);
