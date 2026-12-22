@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import DocsNav from '@/components/DocsNav';
-import { SignForm } from '@/components/DocsSign';
 import Modal from '@/components/Modal';
 import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -54,7 +53,7 @@ function ContractApp() {
   const [data, setData] = useState<Detail | null>(null);
   const [members, setMembers] = useState<Clm['members']>([]);
   const [error, setError] = useState('');
-  const [dialog, setDialog] = useState<'details' | 'submit' | 'sign' | 'link' | 'paper' | 'end' | 'obligation' | null>(null);
+  const [dialog, setDialog] = useState<'details' | 'submit' | 'link' | 'paper' | 'end' | 'obligation' | null>(null);
   const [editing, setEditing] = useState(false);
   const [body, setBody] = useState('');
   const [versionNote, setVersionNote] = useState('');
@@ -141,7 +140,7 @@ function ContractApp() {
             }}>Delete</button>
           </>}
           {canEdit && c.status === 'approved' && <>
-            <button className="primary" onClick={() => setDialog('sign')}>Send for e-signature</button>
+            <button className="primary" onClick={() => router.push(`/dashboard/docs/sign-builder?type=contract&id=${c.id}`)}>Send for e-signature</button>
             <button onClick={() => setDialog('link')}>Link a signing request</button>
             <button onClick={() => setDialog('paper')}>Signed on paper</button>
           </>}
@@ -208,7 +207,7 @@ function ContractApp() {
           )}
           {data.sign_request && (
             <div style={{ marginTop: 'var(--s-3)' }}>
-              <p style={{ margin: 0 }}>Signing request <Link href="/dashboard/docs/sign">{data.sign_request.title}</Link> <span className={`badge ${data.sign_request.status === 'completed' ? 'paid' : data.sign_request.status === 'sent' ? 'sent' : ''}`}>{data.sign_request.status === 'completed' ? 'Signed' : data.sign_request.status === 'sent' ? 'Waiting for signatures' : 'Draft, not sent yet'}</span></p>
+              <p style={{ margin: 0 }}>Signing request <Link href={`/dashboard/docs/sign?open=${data.sign_request.id}`}>{data.sign_request.title}</Link> <span className={`badge ${data.sign_request.status === 'completed' ? 'paid' : data.sign_request.status === 'sent' ? 'sent' : ''}`}>{data.sign_request.status === 'completed' ? 'Signed' : data.sign_request.status === 'sent' ? 'Waiting for signatures' : 'Draft, not sent yet'}</span></p>
               {signers.length > 0 && <p className="small" style={{ margin: '4px 0' }}>{signedCount} of {signers.length} signed</p>}
               {signers.map((s, i) => <div key={i} className="muted small">{s.name}: {SIGNER_STATUS[s.status]?.[1] || s.status}</div>)}
               {data.sign_request.status === 'draft' && <p className="muted small">Open it in E-sign to place the fields and send it. The contract becomes active by itself once everyone signs.</p>}
@@ -305,7 +304,6 @@ function ContractApp() {
       )}
       {dialog === 'submit' && <SubmitDialog members={members} onClose={() => setDialog(null)} onSend={async (ids) => { if (await act('submit_contract', { p_approvers: ids }, 'Sent for approval', ids.length ? 'Approvers are asked in order' : 'Any owner or admin can approve')) setDialog(null); }} />}
       {dialog === 'details' && <DetailsDialog contract={c} members={members} onClose={() => setDialog(null)} onSaved={load} />}
-      {dialog === 'sign' && <SignForm onClose={() => setDialog(null)} onSaved={async (requestId) => { await status('link_signature', { sign_request_id: requestId }, 'Signing request drafted'); }} />}
       {dialog === 'link' && <LinkSignature onClose={() => setDialog(null)} onPick={async (requestId) => { setDialog(null); await status('link_signature', { sign_request_id: requestId }, 'Signing request linked'); }} />}
       {dialog === 'paper' && <DateDialog title="Signed on paper" button="Mark signed" line="Upload the signed copy to Documents so it is kept with your files." onClose={() => setDialog(null)} onSave={(date) => { setDialog(null); status('signed', { date }, 'Marked signed'); }} />}
       {dialog === 'end' && <DateDialog title="End this contract" button="End contract" withNote line="It stops renewing and its alerts stop." onClose={() => setDialog(null)} onSave={(date, n) => { setDialog(null); status('terminate', { date, note: n }, 'Contract ended'); }} />}

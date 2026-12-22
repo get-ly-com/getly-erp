@@ -1,9 +1,12 @@
-// Supabase Edge Function "esign": the signer's side of Get-ly e-signatures.
-//   POST { action: 'open',    token }                                  -> document details + a 30-minute link to the PDF
+// Supabase Edge Function "esign": the signer's side of ErpJoy e-signatures.
+//   POST { action: 'open',    token, proof? }                          -> document details + a 30-minute link to the PDF
+//   POST { action: 'code',    token }                                  -> emails a 6-digit code, when the sender asked for one
+//   POST { action: 'check',   token, code }                            -> checks the code, returns the proof used by open and submit
+//   POST { action: 'download', token }                                 -> the signed copy, only if it still matches its SHA-256
 //   POST { action: 'submit',  token, values, kind, consent: true }      -> signs; when the last signer signs, builds the signed copy
 //   POST { action: 'decline', token, reason }                          -> declines
 //   POST { action: 'finalize', request, key }                          -> (server key) rebuild a signed copy that failed
-// The signer is not a Get-ly user, so this runs with the service role inside Supabase, and records the real client IP and
+// The signer is not a ErpJoy user, so this runs with the service role inside Supabase, and records the real client IP and
 // browser from the request (not from the page). Everything is logged in docs.sign_events by the database functions.
 //
 // The signed copy: the original PDF (its SHA-256 is checked first, so a changed file is refused), every field stamped at
@@ -14,7 +17,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'npm
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 const BUCKET = 'docs-files';
-const ORIGINS = ['https://api.get-ly.com', 'https://app.get-ly.com', 'https://get-ly.com', 'http://localhost:3000'];
+const ORIGINS = ['https://app.erpjoy.com', 'https://erpjoy.com', 'https://app.get-ly.com', 'http://localhost:3000', 'http://localhost:3100'];
 
 function cors(req: Request) {
   const origin = req.headers.get('origin') || '';
@@ -96,6 +99,7 @@ async function finalize(requestId: string) {
   // Certificate of completion
   const signers: any[] = audit.signers || [];
   const events: any[] = audit.events || [];
+  const checks: any[] = (await rpc<any[]>('sign_verify_evidence', { p_request: requestId })) || [];
   let cert: PDFPage = pdf.addPage([595.28, 841.89]);
   const M = 48, width = 595.28 - M * 2;
   let y = 841.89 - M;
@@ -112,20 +116,23 @@ async function finalize(requestId: string) {
   const rule = () => { newPageIfNeeded(12); cert.drawLine({ start: { x: M, y: y - 4 }, end: { x: M + width, y: y - 4 }, thickness: 0.6, color: rgb(0.8, 0.82, 0.86) }); y -= 12; };
 
   line('Certificate of completion', { size: 18, font: bold, gap: 4 });
-  line(`${latin1(audit.company)} · electronic signatures by Get-ly`, { color: [0.4, 0.42, 0.46], gap: 8 });
+  line(`${latin1(audit.company)} · electronic signatures by ErpJoy`, { color: [0.4, 0.42, 0.46], gap: 8 });
   line(`Document: ${latin1(audit.title)}${audit.document_name ? ` (${latin1(audit.document_name)})` : ''}`, { font: bold });
   line(`Request ID: ${audit.id}`);
   line(`Original file SHA-256: ${originalSha}`);
   line(`Created ${when(audit.created_at)} · sent ${when(audit.sent_at)} · completed ${when(audit.completed_at)}`, { gap: 6 });
-  line('This page records who signed, when, from where and how. The SHA-256 of this signed file is recorded in Get-ly when it is saved, so any later change to the file can be detected.', { color: [0.4, 0.42, 0.46], gap: 6 });
+  line('This page records who signed, when, from where and how. The SHA-256 of this signed file is recorded in ErpJoy when it is saved, so any later change to the file can be detected.', { color: [0.4, 0.42, 0.46], gap: 6 });
   rule();
   line(`Signers (${signers.length})`, { size: 12, font: bold, gap: 2 });
   for (const s of signers) {
     line(`${s.position}. ${latin1(s.name)} <${latin1(s.email || 'no email')}>`, { font: bold });
     line(`Status: ${s.status} · opened ${when(s.viewed_at)} · signed ${when(s.signed_at)}`);
-    line(`Signature: ${s.signature_kind === 'drawn' ? 'drawn' : s.signature_kind === 'typed' ? 'typed' : '—'} · IP address: ${latin1(s.ip || '—')}`);
+    line(`Signature: ${s.signature_kind === 'drawn' ? 'drawn' : s.signature_kind === 'typed' ? 'typed' : s.signature_kind === 'recorded' ? 'recorded by the sender' : '—'} · IP address: ${latin1(s.ip || '—')}`);
     line(`Browser: ${latin1(s.user_agent || '—')}`, { color: [0.4, 0.42, 0.46] });
-    line('Agreed to use electronic records and signatures before signing.', { color: [0.4, 0.42, 0.46], gap: 6 });
+    const check = checks.find((c) => c.signer_id === s.id);
+    if (check?.verified_at) line(`Identity: confirmed a code emailed to ${latin1(check.destination)} on ${when(check.verified_at)}`);
+    if (s.signature_kind !== 'recorded') line('Agreed to use electronic records and signatures before signing.', { color: [0.4, 0.42, 0.46] });
+    y -= 6;
   }
   rule();
   line(`Event log (${events.length})`, { size: 12, font: bold, gap: 2 });
@@ -135,7 +142,7 @@ async function finalize(requestId: string) {
   }
 
   pdf.setTitle(`${latin1(audit.title)} (signed)`);
-  pdf.setProducer('Get-ly e-signatures');
+  pdf.setProducer('ErpJoy e-signatures');
   const signed = await pdf.save();
   const finalSha = await sha256Hex(signed);
   const path = `${audit.tenant_id}/signed/${audit.id}.pdf`;
@@ -152,7 +159,32 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json(req, { error: 'Send JSON' }, 400); }
   const token = String(body?.token || '');
   try {
+    if (['open', 'submit', 'decline'].includes(body.action)) {
+      // A signer who must pass an emailed code sees and does nothing until they have
+      const check = await rpc<any>('sign_verify_state', { p_token: token, p_proof: String(body.proof || '') });
+      if (check?.gate) {
+        if (body.action !== 'open') return json(req, { error: 'Confirm it is you with the emailed code first' }, 403);
+        return json(req, { state: 'verify', title: check.title, company: check.company, destination: check.destination, code_active: check.code_active, signer: { name: check.signer_name } });
+      }
+    }
+    if (body.action === 'code') return json(req, await rpc('sign_verify_send', { p_token: token, p_ip: clientIp(req), p_agent: clientAgent(req) }));
+    if (body.action === 'check') {
+      return json(req, await rpc('sign_verify_check', { p_token: token, p_code: String(body.code || ''), p_ip: clientIp(req), p_agent: clientAgent(req) }));
+    }
+    if (body.action === 'download') {
+      const file = await rpc<any>('sign_download_info', { p_token: token });
+      if (!file?.path) return json(req, { error: 'The signed copy isn’t ready yet. Try again in a few minutes.' }, 404);
+      const { data, error } = await db.storage.from(BUCKET).download(file.path);
+      if (error || !data) return json(req, { error: 'The signed copy could not be read. Ask the sender for it.' }, 502);
+      const bytes = new Uint8Array(await data.arrayBuffer());
+      const ok = !!file.sha256 && await sha256Hex(bytes) === file.sha256;
+      await rpc('sign_download_log', { p_token: token, p_ok: ok, p_ip: clientIp(req), p_agent: clientAgent(req) });
+      if (!ok) return json(req, { error: 'This file no longer matches the copy that was signed, so it can’t be downloaded. Ask the sender about it.' }, 409);
+      return new Response(bytes, { headers: { ...cors(req), 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="signed.pdf"', 'Cache-Control': 'no-store' } });
+    }
     if (body.action === 'open') {
+      const copy = await rpc<any>('sign_download_info', { p_token: token });
+      if (copy?.kind === 'copy') return json(req, { state: 'copy', title: copy.title, company: copy.company, completed_at: copy.completed_at, signer: { name: copy.name }, can_download: true });
       const info = await rpc<any>('sign_open', { p_token: token, p_ip: clientIp(req), p_agent: clientAgent(req) });
       if (!info) return json(req, { error: 'This signing link isn’t valid. Ask the sender for a new one.' }, 404);
       let url: string | null = null;
@@ -161,7 +193,7 @@ Deno.serve(async (req) => {
         url = data?.signedUrl || null;
       }
       delete info.source_path; delete info.tenant_id;
-      return json(req, { ...info, document_url: url });
+      return json(req, { ...info, document_url: url, can_download: !!copy?.path });
     }
     if (body.action === 'submit') {
       if (body.consent !== true) return json(req, { error: 'Tick the box to agree to sign electronically first' }, 400);
@@ -178,7 +210,7 @@ Deno.serve(async (req) => {
       return json(req, { ok: true });
     }
     if (body.action === 'finalize') {
-      // Retry for a request whose signed copy failed; only Get-ly's server can ask (same key as the deploy server key)
+      // Retry for a request whose signed copy failed; only ErpJoy's server can ask (same key as the documents server key)
       const { data: ok } = await db.schema('docs').rpc('sign_server_key_ok', { p_key: String(body.key || '') });
       if (!ok) return json(req, { error: 'Not allowed' }, 403);
       return json(req, { ok: true, ...(await finalize(String(body.request || ''))) });
