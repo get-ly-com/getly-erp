@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import OnboardingCustomerView, { CustomerOnboarding } from '@/components/OnboardingCustomerView';
@@ -10,6 +10,8 @@ import { toast } from '@/components/Toast';
 import { dayText, moneyText } from '@/lib/marketing';
 import p from '@/styles/portal.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { PortalSecureInfo, SecureLines, SecurePage, SecureTicketModal } from '@/components/portal/PortalSecure';
+import { okToLeave, Unsaved } from '@/components/SecureCompose';
 import SupplierDeliveries from '@/components/portal/SupplierDeliveries';
 
 // The portal itself. Everything comes from /api/portal/*, which reads the httpOnly session
@@ -65,6 +67,15 @@ export default function PortalHome() {
   // The Onboarding tab only shows while the customer has an onboarding plan
   useEffect(() => { if (me?.kind === 'customer') get<CustomerOnboarding[]>('onboarding').then(setOnboarding, () => setOnboarding([])); }, [me?.kind]);
 
+  // Secure messages show only when the company has switched them on
+  const [secure, setSecure] = useState<PortalSecureInfo | null>(null);
+  const loadSecure = useCallback(() => { get<PortalSecureInfo>('secure').then(setSecure, () => setSecure(null)); }, []);
+  // Leaving the tab with an unsent message or an uncopied link asks first
+  const unsaved = useRef<Unsaved>('');
+  const openTab = async (next: string) => { if (await okToLeave(unsaved.current)) setTab(next); };
+  const personKind = me?.kind;
+  useEffect(() => { if (personKind) loadSecure(); }, [personKind, loadSecure]);
+
   const onError = (err: any) => {
     if (err instanceof SignedOut) setSignedOut(true);
     else toast.error('That didn’t load', { detail: err.message });
@@ -89,7 +100,8 @@ export default function PortalHome() {
 
   if (error) return <div className={p.shell}><div className={p.body}><div className="card"><EmptyState icon="error" title="The portal didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div></div>;
 
-  const tabs: readonly string[] = me?.kind === 'supplier' ? SUPPLIER_TABS : onboarding.length ? ['Overview', 'Onboarding', ...CUSTOMER_TABS.slice(1)] : CUSTOMER_TABS;
+  const baseTabs: readonly string[] = me?.kind === 'supplier' ? SUPPLIER_TABS : onboarding.length ? ['Overview', 'Onboarding', ...CUSTOMER_TABS.slice(1)] : CUSTOMER_TABS;
+  const tabs = secure?.page ? [...baseTabs, 'Secure message'] : baseTabs;
 
   return (
     <div className={p.shell}>
@@ -113,11 +125,12 @@ export default function PortalHome() {
               <p>{me.welcome || (me.kind === 'supplier' ? `Your orders, bills and payments with ${me.company}.` : `Your invoices, statement and payments with ${me.company}.`)}</p>
             </div>
             <div className={p.tabs} role="tablist">
-              {tabs.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
+              {tabs.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => openTab(t)}>{t}</button>)}
             </div>
-            {me.kind === 'customer' && tab === 'Onboarding'
+            {tab === 'Secure message' && secure ? <SecurePage info={secure} company={me.company} post={post} onSent={loadSecure} onUnsaved={(what) => { unsaved.current = what; }} />
+              : me.kind === 'customer' && tab === 'Onboarding'
               ? <div className="stack">{onboarding.map((plan, i) => <OnboardingCustomerView key={i} plan={plan} />)}</div>
-              : me.kind === 'customer' ? <Customer me={me} tab={tab} setTab={setTab} onError={onError} /> : <Supplier me={me} tab={tab} onError={onError} />}
+              : me.kind === 'customer' ? <Customer me={me} tab={tab} setTab={setTab} secure={secure} onSecure={loadSecure} onError={onError} /> : <Supplier me={me} tab={tab} onError={onError} />}
           </>
         )}
       </main>
@@ -150,7 +163,7 @@ function InvoiceTable({ rows, compact }: { rows: Invoice[]; compact?: boolean })
   );
 }
 
-function Customer({ me, tab, setTab, onError }: { me: Me; tab: string; setTab: (t: string) => void; onError: (e: any) => void }) {
+function Customer({ me, tab, setTab, secure, onSecure, onError }: { me: Me; tab: string; setTab: (t: string) => void; secure: PortalSecureInfo | null; onSecure: () => void; onError: (e: any) => void }) {
   const [invoices, setInvoices] = useState<Invoice[] | null>(null);
   useEffect(() => { get<Invoice[]>('invoices').then(setInvoices, onError); }, []);
 
@@ -184,7 +197,7 @@ function Customer({ me, tab, setTab, onError }: { me: Me; tab: string; setTab: (
   if (tab === 'Bookings') return <Bookings onError={onError} />;
   if (tab === 'Statement') return <Statement onError={onError} />;
   if (tab === 'Payments') return <Payments onError={onError} />;
-  return <Help me={me} onError={onError} />;
+  return <Help me={me} secure={secure} onSecure={onSecure} onError={onError} />;
 }
 
 const nice = (s: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ') : '-');
@@ -342,9 +355,10 @@ const TICKET: Record<string, [string, string]> = {
   new: ['new', 'Received'], in_progress: ['pending', 'Being looked at'], waiting: ['waiting', 'Waiting for you'], solved: ['solved', 'Solved'], closed: ['closed', 'Closed']
 };
 
-function Help({ me, onError }: { me: Me; onError: (e: any) => void }) {
+function Help({ me, secure, onSecure, onError }: { me: Me; secure: PortalSecureInfo | null; onSecure: () => void; onError: (e: any) => void }) {
   const [rows, setRows] = useState<any[] | null>(null);
   const [subject, setSubject] = useState('');
+  const [sending, setSending] = useState<any>(null);
   const [description, setDescription] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -380,11 +394,13 @@ function Help({ me, onError }: { me: Me; onError: (e: any) => void }) {
             <thead><tr><th>Request</th><th>Status</th><th>Sent</th></tr></thead>
             <tbody>{rows.map((t) => {
               const [badge, label] = TICKET[t.status] || ['draft', t.status];
-              return <tr key={t.number}><td className="wrap"><strong>#{t.number}</strong> {t.subject}</td><td><span className={`badge ${badge}`}>{label}</span></td><td>{dayText(t.created_at)}</td></tr>;
+              return <tr key={t.number}><td className="wrap"><strong>#{t.number}</strong> {t.subject}<SecureLines log={(secure?.log || []).filter((l) => l.ticket === t.number)} />
+                {secure?.tickets && t.status !== 'closed' && <div style={{ marginTop: 6 }}><button type="button" className="small" onClick={() => setSending(t)}>Send secure message</button></div>}</td><td><span className={`badge ${badge}`}>{label}</span></td><td>{dayText(t.created_at)}</td></tr>;
             })}</tbody>
           </table></div>
         )}
       </section>
+      {secure && sending && <SecureTicketModal info={secure} ticket={sending} post={post} onClose={() => { setSending(null); onSecure(); }} />}
     </div>
   );
 }
