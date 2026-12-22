@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { ChangeEvent, useEffect, useState } from 'react';
+import { ChangeEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import { RecordDrawer, openInDrawer } from '@/components/CrmRecord';
+import LeadChecksNotice from '@/components/LeadChecksNotice';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -13,6 +14,7 @@ import SavedViews, { Filters, ListFilters, matchesFilters } from '@/components/S
 import BulkBar, { useSelection } from '@/components/BulkBar';
 import { TagChips, TagFilter, tagNames, useTags } from '@/components/Tags';
 import { api, formatDate, today } from '@/lib/api';
+import { CHECK_OPTIONS, checkLeads, isSerious, matchesCheck, summarise } from '@/lib/leadChecks';
 import styles from '@/styles/crm.module.css';
 import { downloadCsv, readPeople } from '@/lib/csv';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -65,12 +67,17 @@ function LeadsApp() {
   const set = (name: string, value: string) => setFilters({ ...filters, [name]: value });
   const sources = Array.from(new Set([...SOURCES, ...leads.map((lead) => lead.source).filter(Boolean)]));
 
+  const hasTeam = members.length > 1;
+  const checks = useMemo(() => checkLeads(leads, hasTeam), [leads, hasTeam]);
+  const checkCounts = useMemo(() => summarise(checks), [checks]);
+
   const visible = leads
     .filter((lead) => {
       if (filters.status === 'open' && !['new', 'working'].includes(lead.status)) return false;
       if (filters.status && filters.status !== 'open' && lead.status !== filters.status) return false;
       if (filters.source && lead.source !== filters.source) return false;
       if (filters.temperature && scoreLabel(lead.score) !== filters.temperature) return false;
+      if (!matchesCheck(checks.get(lead.id), filters.check)) return false;
       return matchesFilters(lead, filters, fields, [lead.name, lead.email, lead.company_name, lead.phone]);
     })
     .sort((a, b) => b.score - a.score);
@@ -122,6 +129,8 @@ function LeadsApp() {
         </div>
       )}
 
+      {!loading && <LeadChecksNotice counts={checkCounts} loaded={leads.length} onShow={(check) => setFilters({ status: 'open', check })} />}
+
       <div className="card stack">
         <div className={styles.listTools}>
           <Segmented label="Lead status" value={(filters.status || '') as string} onChange={(status) => set('status', status)} options={[
@@ -150,6 +159,12 @@ function LeadsApp() {
               {sources.map((source) => <option key={source}>{source}</option>)}
             </select>
           </label>
+          <label>Lead check
+            <select value={filters.check || ''} onChange={(e) => set('check', e.target.value)}>
+              <option value="">Any</option>
+              {CHECK_OPTIONS.filter(({ value }) => hasTeam || value !== 'no_owner').map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </label>
           <TagFilter value={filters.tag || ''} onChange={(tag) => set('tag', tag)} tags={tags} />
           <ListFilters filters={filters} onChange={setFilters} members={members} fields={fields} />
         </div>
@@ -173,7 +188,11 @@ function LeadsApp() {
               {visible.map((lead) => (
                 <tr key={lead.id} className={selection.has(lead.id) ? 'picked' : ''}>
                   <td className="pick"><input type="checkbox" aria-label={`Select ${lead.name}`} checked={selection.has(lead.id)} onChange={() => selection.toggle(lead.id)} /></td>
-                  <td className="wrap"><Link href={`/dashboard/crm/lead/${lead.id}`} className={styles.rowOpen} onClick={openInDrawer(() => setOpened(lead))}>{lead.name}</Link></td>
+                  <td className="wrap"><Link href={`/dashboard/crm/lead/${lead.id}`} className={styles.rowOpen} onClick={openInDrawer(() => setOpened(lead))}>{lead.name}</Link>
+                    {(checks.get(lead.id) || []).filter(isSerious).map((issue) => (
+                      <div key={issue.kind} className="muted small">{issue.kind === 'duplicate' ? issue.detail : issue.label}</div>
+                    ))}
+                  </td>
                   <td className={`wrap ${styles.hideSm}`}>{lead.company_name || '—'}</td>
                   <td className="num">{lead.score} <span className={`badge ${scoreBadge(lead.score)}`}>{scoreLabel(lead.score)}</span></td>
                   <td><span className={`badge ${statusBadge[lead.status]}`}>{statusLabel[lead.status]}</span></td>
