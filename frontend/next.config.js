@@ -51,7 +51,9 @@ const nextConfig = {
     // The app moved from /saas to /dashboard; old links, bookmarks and emailed links keep working.
     return [{ source: '/dashboard', destination: '/dashboard/today', permanent: false },
       { source: '/saas', destination: '/dashboard/today', permanent: false },
-      { source: '/saas/:path*', destination: '/dashboard/:path*', permanent: false }, ...eng];
+      { source: '/saas/:path*', destination: '/dashboard/:path*', permanent: false },
+      // Approval chains moved from Integrations to Setup; alerts already sent, and the database functions that send them, use the old address.
+      { source: '/dashboard/integrations/approval-chains', destination: '/dashboard/setup/approval-chains', permanent: false }, ...eng];
   },
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');

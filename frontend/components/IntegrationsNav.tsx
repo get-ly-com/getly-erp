@@ -12,7 +12,6 @@ export const SECTIONS = [
   { name: 'Outgoing events', path: '/dashboard/integrations/events' },
   { name: 'Workflows', path: '/dashboard/integrations/workflows' },
   { name: 'Push alerts', path: '/dashboard/integrations/push-alerts' },
-  { name: 'Approval chains', path: '/dashboard/integrations/approval-chains' },
   { name: 'Connectors', path: '/dashboard/integrations/connectors' },
   { name: 'Data sync', path: '/dashboard/integrations/sync' },
   { name: 'Sync history', path: '/dashboard/integrations/sync-log' },
