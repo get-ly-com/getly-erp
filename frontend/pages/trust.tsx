@@ -79,7 +79,7 @@ export default function Trust() {
         ))}
         <section id="report">
           <h2>Report a problem</h2>
-          <p>If you think you have found a security issue, email <a href="mailto:security@get-ly.com">security@get-ly.com</a>. Please give us a chance to fix it before telling others. We will reply and keep you updated.</p>
+          <p>If you think you have found a security issue, email <a href="mailto:support@erpjoy.com">support@erpjoy.com</a>. Please give us a chance to fix it before telling others. We will reply and keep you updated.</p>
         </section>
       </main>
     </div>

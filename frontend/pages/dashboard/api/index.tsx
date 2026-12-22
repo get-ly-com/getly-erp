@@ -60,7 +60,7 @@ function Console() {
         <h1>Developer API</h1>
         <p className="muted">Pay only for what you use. Keys, usage, charges and limits for the ErpJoy API.</p>
       </div>
-      <a className="button" href="https://api.get-ly.com" target="_blank" rel="noreferrer"><Icon name="external" size={15} />API docs</a>
+      <a className="button" href="https://app.erpjoy.com/developers" target="_blank" rel="noreferrer"><Icon name="external" size={15} />API docs</a>
     </div>
   );
 
@@ -342,9 +342,9 @@ function Quickstart() {
     <div className="card stack">
       <h2>Make your first call</h2>
       <p className="muted">Create a key under API keys, then:</p>
-      <CodeBlock value={`curl https://api.get-ly.com/api/v1/contacts?limit=5 \\\n  -H "Authorization: Bearer gk_your_key"`} />
-      <CodeBlock value={`const res = await fetch('https://api.get-ly.com/api/v1/leads', {\n  method: 'POST',\n  headers: { Authorization: 'Bearer ' + process.env.GETLY_API_KEY, 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Ada Lovelace', email: 'ada@example.com' })\n});`} />
-      <p className="muted">Full reference, errors and rate limits: <a href="https://api.get-ly.com" target="_blank" rel="noreferrer">api.get-ly.com</a> · <Link href="/dashboard/integrations/api">in-app guide</Link></p>
+      <CodeBlock value={`curl https://app.erpjoy.com/api/v1/contacts?limit=5 \\\n  -H "Authorization: Bearer gk_your_key"`} />
+      <CodeBlock value={`const res = await fetch('https://app.erpjoy.com/api/v1/leads', {\n  method: 'POST',\n  headers: { Authorization: 'Bearer ' + process.env.GETLY_API_KEY, 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Ada Lovelace', email: 'ada@example.com' })\n});`} />
+      <p className="muted">Full reference, errors and rate limits: <a href="https://app.erpjoy.com/developers" target="_blank" rel="noreferrer">app.erpjoy.com/developers</a> · <Link href="/dashboard/integrations/api">in-app guide</Link></p>
     </div>
   );
 }
@@ -404,7 +404,7 @@ function FreePlan({ billing }: { billing: any }) {
         </div>
       </div>
       <div className={s.section}>
-        <div className={s.sectionText}><h2>Coming soon: pay as you go</h2><p>The same free allowance every month, then {usd(p.read_cents_per_1000)} per 1,000 reads and {usd(p.write_cents_per_1000)} per 1,000 writes. Need higher limits now? <a href="mailto:developers@get-ly.com">developers@get-ly.com</a></p></div>
+        <div className={s.sectionText}><h2>Coming soon: pay as you go</h2><p>The same free allowance every month, then {usd(p.read_cents_per_1000)} per 1,000 reads and {usd(p.write_cents_per_1000)} per 1,000 writes. Need higher limits now? <a href="mailto:support@erpjoy.com">support@erpjoy.com</a></p></div>
       </div>
     </div>
   );

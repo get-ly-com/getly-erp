@@ -122,16 +122,16 @@ vercel deploy --prod
 
 ```bash
 # Get invoices
-curl https://api.get-ly.com/api/accounting/invoices \
+curl https://app.erpjoy.com/api/accounting/invoices \
   -H "x-tenant-id: accounting"
 
 # Get contacts
-curl https://api.get-ly.com/api/crm/contacts \
+curl https://app.erpjoy.com/api/crm/contacts \
   -H "x-tenant-id: crm"
 
 # Service health
-curl https://api.get-ly.com/health
-curl https://api.get-ly.com/status
+curl https://app.erpjoy.com/api/health
+curl https://app.erpjoy.com/status
 ```
 
 ## 🛠️ Development

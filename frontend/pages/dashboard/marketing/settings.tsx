@@ -113,7 +113,7 @@ function SettingsApp() {
               <strong>Bounces and spam complaints</strong>
               <span className="muted small">Added to the unsubscribe list automatically once Resend’s webhook is connected.</span>
               <details><summary className="small">For your administrator</summary>
-                <p className="muted small">In Resend, add a webhook to <code>https://api.get-ly.com/api/m/events</code> for bounced, complained and delivered events, and save its signing secret in Supabase Vault as <code>resend_webhook_secret</code>.</p>
+                <p className="muted small">In Resend, add a webhook to <code>https://app.erpjoy.com/api/m/events</code> for bounced, complained and delivered events, and save its signing secret in Supabase Vault as <code>resend_webhook_secret</code>.</p>
               </details>
             </li>
           </ul>

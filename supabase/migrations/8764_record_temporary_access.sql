@@ -3,8 +3,7 @@
 -- Found 2026-12-22: the tables and functions below were live in the database but had no migration file, so a
 -- rebuilt database would not have them. Copied from the live database as it is today; nothing changes.
 -- Safe to run again: tables use IF NOT EXISTS, functions CREATE OR REPLACE with the same bodies.
--- Not recorded here (also DB-only, separate follow-up): core.passkeys and the passkey policy functions
--- (core.passkey_step_up_required, core.passkey_policy_get, core.passkey_policy_set).
+-- Passkey tables are here too (has_step_up reads them); the passkey functions are in 8766.
 --
 -- How it works: a viewer or accountant asks for accountant or admin rights for 15 min to 8 h with a reason;
 -- another owner or admin approves (or turns it down with a note); the person switches it on, which changes
@@ -61,23 +60,60 @@ ALTER TABLE core.elevations ENABLE ROW LEVEL SECURITY;
 CREATE INDEX IF NOT EXISTS elevations_active_ends ON core.elevations USING btree (ends_at) WHERE (status = 'active'::text);
 CREATE INDEX IF NOT EXISTS elevations_tenant_idx ON core.elevations USING btree (tenant_id, requested_at DESC);
 
--- core.passkey_step_ups references core.passkeys, which is not recorded yet; only create it where passkeys exist.
-DO $$ BEGIN
-  IF to_regclass('core.passkeys') IS NOT NULL THEN
-    CREATE TABLE IF NOT EXISTS core.passkey_step_ups (
-      tenant_id uuid NOT NULL,
-      user_id uuid NOT NULL,
-      passkey_id uuid,
-      verified_at timestamp with time zone DEFAULT now() NOT NULL,
-      expires_at timestamp with time zone NOT NULL,
-      CONSTRAINT passkey_step_ups_pkey PRIMARY KEY (tenant_id, user_id),
-      CONSTRAINT passkey_step_ups_passkey_id_fkey FOREIGN KEY (passkey_id) REFERENCES core.passkeys(id) ON DELETE SET NULL,
-      CONSTRAINT passkey_step_ups_tenant_id_fkey FOREIGN KEY (tenant_id) REFERENCES public.tenants(id) ON DELETE CASCADE,
-      CONSTRAINT passkey_step_ups_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
-    );
-    ALTER TABLE core.passkey_step_ups ENABLE ROW LEVEL SECURITY;
-  END IF;
-END $$;
+CREATE TABLE IF NOT EXISTS core.passkeys (
+  id uuid DEFAULT gen_random_uuid() NOT NULL,
+  user_id uuid NOT NULL,
+  credential_id text NOT NULL,
+  public_key text NOT NULL,
+  alg integer NOT NULL,
+  sign_count bigint DEFAULT 0 NOT NULL,
+  transports text[] DEFAULT '{}'::text[] NOT NULL,
+  backed_up boolean DEFAULT false NOT NULL,
+  name text NOT NULL,
+  created_at timestamp with time zone DEFAULT now() NOT NULL,
+  last_used_at timestamp with time zone,
+  CONSTRAINT passkeys_alg_check CHECK ((alg = ANY (ARRAY['-7'::integer, '-257'::integer]))),
+  CONSTRAINT passkeys_credential_id_check CHECK (((credential_id ~ '^[A-Za-z0-9_-]+$'::text) AND ((length(credential_id) >= 22) AND (length(credential_id) <= 1400)))),
+  CONSTRAINT passkeys_credential_id_key UNIQUE (credential_id),
+  CONSTRAINT passkeys_name_check CHECK (((length(btrim(name)) >= 1) AND (length(btrim(name)) <= 60))),
+  CONSTRAINT passkeys_pkey PRIMARY KEY (id),
+  CONSTRAINT passkeys_public_key_check CHECK (((public_key ~ '^[A-Za-z0-9+/]+=*$'::text) AND ((length(public_key) >= 40) AND (length(public_key) <= 2000)))),
+  CONSTRAINT passkeys_sign_count_check CHECK ((sign_count >= 0)),
+  CONSTRAINT passkeys_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE core.passkeys ENABLE ROW LEVEL SECURITY;
+CREATE INDEX IF NOT EXISTS passkeys_user_idx ON core.passkeys USING btree (user_id);
+
+CREATE TABLE IF NOT EXISTS core.passkey_challenges (
+  id uuid DEFAULT gen_random_uuid() NOT NULL,
+  tenant_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  kind text NOT NULL,
+  challenge text NOT NULL,
+  created_at timestamp with time zone DEFAULT now() NOT NULL,
+  expires_at timestamp with time zone DEFAULT (now() + '00:05:00'::interval) NOT NULL,
+  used_at timestamp with time zone,
+  CONSTRAINT passkey_challenges_challenge_check CHECK ((challenge ~ '^[A-Za-z0-9_-]{43}$'::text)),
+  CONSTRAINT passkey_challenges_kind_check CHECK ((kind = ANY (ARRAY['register'::text, 'auth'::text]))),
+  CONSTRAINT passkey_challenges_pkey PRIMARY KEY (id),
+  CONSTRAINT passkey_challenges_tenant_id_fkey FOREIGN KEY (tenant_id) REFERENCES public.tenants(id) ON DELETE CASCADE,
+  CONSTRAINT passkey_challenges_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE core.passkey_challenges ENABLE ROW LEVEL SECURITY;
+CREATE INDEX IF NOT EXISTS passkey_challenges_user_idx ON core.passkey_challenges USING btree (user_id, created_at);
+
+CREATE TABLE IF NOT EXISTS core.passkey_step_ups (
+  tenant_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  passkey_id uuid,
+  verified_at timestamp with time zone DEFAULT now() NOT NULL,
+  expires_at timestamp with time zone NOT NULL,
+  CONSTRAINT passkey_step_ups_pkey PRIMARY KEY (tenant_id, user_id),
+  CONSTRAINT passkey_step_ups_passkey_id_fkey FOREIGN KEY (passkey_id) REFERENCES core.passkeys(id) ON DELETE SET NULL,
+  CONSTRAINT passkey_step_ups_tenant_id_fkey FOREIGN KEY (tenant_id) REFERENCES public.tenants(id) ON DELETE CASCADE,
+  CONSTRAINT passkey_step_ups_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE core.passkey_step_ups ENABLE ROW LEVEL SECURITY;
 
 CREATE OR REPLACE FUNCTION core.has_step_up(p_tenant uuid)
  RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''

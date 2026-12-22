@@ -48,7 +48,7 @@ export const pct = (value: number | string | null | undefined) =>
 export const cash = (value: number | string | null | undefined, currency?: string) => money(value, currency || undefined);
 
 export const portalUrl = (token: string) =>
-  `${typeof window === 'undefined' ? 'https://api.get-ly.com' : window.location.origin}/partner/${token}`;
+  `${typeof window === 'undefined' ? 'https://app.erpjoy.com' : window.location.origin}/partner/${token}`;
 
 // One database read with a reload, the way every Partners page loads
 export function useData<T>(schema: string, name: string, params?: Record<string, unknown>) {

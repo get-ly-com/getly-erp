@@ -1,4 +1,4 @@
--- Tests 9070 to 9072 on a throwaway local copy of the schema (never live). Prints one line per check.
+-- Tests 9070 to 9072, 9081 and 9082 on a throwaway local copy of the schema (never live). Prints one line per check.
 create schema if not exists t; grant usage on schema t to public;
 create table if not exists t.results (n serial, ok boolean, name text); create table if not exists t.v (k text primary key, val text);
 truncate t.results, t.v; grant all on all tables in schema t to public; grant all on all sequences in schema t to public;
@@ -111,6 +111,30 @@ select t.put('rej', t.call(t.g('annw'), 'create_contact', '{"name":"Rejected Per
 set role authenticated; select t.who(t.g('ann')::uuid); select public.mcp_decide(t.g('A')::uuid, t.g('rej')::uuid, false); reset role;
 select t.ok(not exists (select 1 from crm.contacts where name = 'Rejected Person'), 'rejecting saves nothing');
 
+-- A change that could never be saved is refused when it is asked for, and trying it out leaves nothing behind (9082)
+create or replace function t.rows() returns text language sql as $$ select concat_ws(' ', (select count(*) from crm.leads), (select count(*) from crm.contacts), (select count(*) from crm.deals),
+  (select count(*) from crm.activities), (select count(*) from crm.quotes), (select count(*) from projects.projects), (select count(*) from projects.tasks), (select count(*) from chat.tickets),
+  (select count(*) from chat.ticket_notes), (select count(*) from crm.notifications where dedupe_key is null or dedupe_key not like 'mcp-requests:%'), (select count(*) from core.events)) $$;
+select t.who(t.g('ann')::uuid); insert into crm.contacts (id, tenant_id, name) values ('ac000000-0000-4000-8000-0000000000c1', t.g('A')::uuid, 'Quote Person');
+do $$ declare v jsonb; before text := t.rows(); waiting int := (select count(*) from mcp.requests); refused int := (select count(*) from mcp.calls where outcome = 'error'); r record; begin
+  v := t.call(t.g('annw'), 'create_lead', '{"name":"Nobody"}'); perform t.ok(v ->> 'error' = 'A lead needs an email or a phone number', 'a lead with no contact details is refused at once: ' || v::text);
+  v := t.call(t.g('annw'), 'log_activity', '{"kind":"call","subject":"About whom"}'); perform t.ok(v ->> 'error' ~ 'Say which lead', 'an activity about nothing is refused at once: ' || v::text);
+  v := t.call(t.g('annw'), 'create_quote', '{"lines":[{"description":"Try","quantity":1,"unit_price":5}]}'); perform t.ok(v ->> 'error' = 'Choose a contact or company', 'a quote for nobody is refused at once: ' || v::text);
+  perform t.ok((select count(*) from mcp.requests) = waiting, 'a refused change does not wait for approval');
+  perform t.ok((select count(*) from mcp.calls where outcome = 'error') = refused + 3, 'the log shows all three were refused');
+  for r in select * from (values
+      ('create_lead', '{"name":"Try","email":"try@a.invalid"}'::jsonb), ('create_contact', '{"name":"Try"}'),
+      ('update_lead', jsonb_build_object('lead_id', (select id from crm.leads where name = 'Lead Two'), 'name', 'Changed')),
+      ('create_deal', '{"title":"Try","value":5}'), ('log_activity', '{"kind":"task","subject":"Try"}'), ('create_quote', '{"contact_id":"ac000000-0000-4000-8000-0000000000c1","lines":[{"description":"Try","quantity":1,"unit_price":5}]}'),
+      ('create_project', '{"name":"Try"}'), ('create_ticket', '{"subject":"Try"}')) x(tool, a) loop
+    v := t.call(t.g('annw'), r.tool, r.a); perform t.ok(v ? 'waiting', r.tool || ' waits: ' || v::text);
+  end loop;
+  perform t.ok(t.rows() = before, 'nothing is saved while changes wait: ' || before || ' then ' || t.rows());
+  perform t.ok(exists (select 1 from crm.leads where name = 'Lead Two'), 'a record is unchanged while its change waits');
+  delete from mcp.requests where args ->> 'name' in ('Try', 'Changed') or args ->> 'title' = 'Try' or args ->> 'subject' = 'Try' or tool = 'create_quote';
+  delete from crm.contacts where name = 'Quote Person';
+end $$;
+
 do $$ declare v uuid; x text; begin
   v := (t.call(t.g('annw'), 'update_lead', jsonb_build_object('lead_id', (select id from crm.leads where name = 'Lead Two'), 'owner_id', t.g('ada'))) ->> 'waiting')::uuid;
   select target into x from mcp.requests where id = v; perform t.ok(x like 'Lead: Lead Two, Person: %@test.invalid', 'approval names the record and the person: ' || coalesce(x, 'none'));
@@ -143,6 +167,40 @@ do $$ declare v jsonb; lead text; c text; d text; act text; p text; k text; tk t
 end $$;
 select t.ok((select count(*) from mcp.requests where status = 'done' and tenant_id = t.g('A')::uuid) >= 16, 'straight-away changes are still written down');
 select t.ok(t.call(t.g('vicw'), 'create_lead', '{"name":"N","email":"n@a.invalid"}') ->> 'error' ~ 'only view', 'a viewer still cannot change anything');
+
+-- Back to waiting: the other kinds of change, now that there are records to change
+set role authenticated; select t.who(t.g('ann')::uuid); select public.mcp_settings_save(t.g('A')::uuid, '{"write_mode":"approve"}'); reset role;
+create or replace function t.fail_late() returns trigger language plpgsql as $$ begin if new.name = 'Too Late' then raise exception 'Refused after saving'; end if; return new; end $$;
+create trigger zz_fail_late after insert on crm.leads for each row execute function t.fail_late();
+do $$ declare v jsonb; before text; waiting int; r record; v_role uuid;
+  con uuid := (select id from crm.contacts where name = 'Con Tact'); deal uuid := (select id from crm.deals where title = 'Big deal'); act uuid := (select id from crm.activities where subject = 'Call back');
+  proj uuid := (select id from projects.projects where name = 'Proj'); task uuid := (select id from projects.tasks where title = 'Do it'); tick uuid := (select id from chat.tickets where subject = 'Broken');
+  state text := 'select md5(concat((select c::text from crm.contacts c where id = $1), (select d::text from crm.deals d where id = $2), (select k::text from projects.tasks k where id = $3), (select x::text from chat.tickets x where id = $4)))';
+  was text; now_is text; begin
+  before := t.rows(); execute state into was using con, deal, task, tick;
+  for r in select * from (values
+      ('update_contact', jsonb_build_object('contact_id', con, 'phone', '777')), ('update_deal', jsonb_build_object('deal_id', deal, 'value', 9)), ('complete_activity', jsonb_build_object('activity_id', act)),
+      ('create_task', jsonb_build_object('project_id', proj, 'title', 'Try', 'assignees', jsonb_build_array(t.g('ada')))), ('update_task', jsonb_build_object('task_id', task, 'priority', 'low')),
+      ('comment_on_task', jsonb_build_object('task_id', task, 'body', 'Try')), ('update_ticket', jsonb_build_object('ticket_id', tick, 'priority', 'low')), ('add_ticket_note', jsonb_build_object('ticket_id', tick, 'body', 'Try'))) x(tool, a) loop
+    v := t.call(t.g('annw'), r.tool, r.a); perform t.ok(v ? 'waiting', r.tool || ' waits: ' || v::text);
+  end loop;
+  execute state into now_is using con, deal, task, tick;
+  perform t.ok(t.rows() = before and was = now_is, 'and none of them saves or changes anything');
+  waiting := (select count(*) from mcp.requests);
+  v := t.call(t.g('annw'), 'create_lead', '{"name":"Too Late","email":"late@a.invalid"}');
+  perform t.ok(v ->> 'error' = 'Refused after saving' and t.rows() = before and (select count(*) from mcp.requests) = waiting, 'a refusal that comes after the save is undone too: ' || v::text);
+  -- Someone who can add tickets but not see contacts can't find out which contacts exist
+  insert into access.roles (tenant_id, name) values (t.g('A')::uuid, 'Tickets only') returning id into v_role;
+  insert into access.member_roles (tenant_id, user_id, role_id) values (t.g('A')::uuid, t.g('ada')::uuid, v_role);
+  insert into access.role_permissions (role_id, perm_key, effect) values (v_role, 'chat.create', 'allow'), (v_role, 'chat.view', 'allow'), (v_role, 'crm.view', 'deny');
+  v := t.call(t.g('adaw'), 'create_ticket', '{"subject":"Plain"}'); perform t.ok(v ? 'waiting', 'they can ask for a ticket: ' || v::text);
+  v := t.call(t.g('adaw'), 'create_ticket', jsonb_build_object('subject', 'Try', 'contact_id', con));
+  perform t.ok(v ->> 'error' ~ 'does not include' and v = t.call(t.g('adaw'), 'create_ticket', jsonb_build_object('subject', 'Try', 'contact_id', gen_random_uuid())), 'and get the same answer for a real contact and a made-up one: ' || v::text);
+  delete from access.roles where id = v_role;
+  delete from mcp.requests where status = 'pending' and (args::text ~ '"(Try|Plain)"' or tool in ('update_contact', 'update_deal', 'complete_activity', 'update_task', 'update_ticket'));
+end $$;
+drop trigger zz_fail_late on crm.leads;
+set role authenticated; select t.who(t.g('ann')::uuid); select public.mcp_settings_save(t.g('A')::uuid, '{"write_mode":"direct"}'); reset role;
 
 -- 5. Access page rules: a denied module, a hidden field
 do $$ declare v_role uuid; begin
@@ -219,6 +277,7 @@ select t.ok(t.call(t.g('annr'), 'company_overview') is null, 'disconnecting work
 -- 7. OAuth
 set role anon;
 select t.ok(t.err($$select public.mcp_register_client('nope', 'X', array['https://a.invalid/'])$$) <> 'no error', 'only our own web server can register a tool');
+select t.ok(t.err($$select public.mcp_register_client('local-other-key-that-is-at-least-32-long', 'X', array['https://a.invalid/'])$$) <> 'no error', 'nor can a key that is not meant for it');
 select t.ok(public.mcp_register_client('local-test-key-that-is-at-least-32-long', 'X', array[u]) ->> 'error' = 'invalid_redirect_uri', 'refuses return address ' || u) from unnest(array['javascript:alert(1)', 'javascript://x/%0aalert(1)', 'http://evil.invalid/cb', 'https://good.com@evil.invalid/', 'data://x', 'https://a.invalid/#x', E'https://a.invalid/\n', 'https://a.invalid\@b']) u;
 select t.put('client', public.mcp_register_client('local-test-key-that-is-at-least-32-long', 'Claude <b>', array['https://claude.ai/api/mcp/auth_callback', 'http://127.0.0.1:5000/cb', 'cursor://anysphere.cursor/cb']) ->> 'client_id');
 reset role; set role authenticated; select t.who(t.g('ann')::uuid);
