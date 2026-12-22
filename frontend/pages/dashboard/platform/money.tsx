@@ -6,17 +6,18 @@ import Contracts from '@/components/admin/money/Contracts';
 import CostEntry from '@/components/admin/money/CostEntry';
 import CustomerCosts from '@/components/admin/money/CustomerCosts';
 import Movements from '@/components/admin/money/Movements';
+import Profit from '@/components/admin/money/Profit';
 import Summary from '@/components/admin/money/Summary';
 import useTab from '@/components/admin/useTab';
 import type { Env } from '@/lib/platformAdmin';
 
 const TABS = [
-  ['summary', 'Summary'], ['contracts', 'Contracts'], ['changes', 'Changes'], ['customer-costs', 'Cost per customer'],
+  ['summary', 'Summary'], ['contracts', 'Contracts'], ['changes', 'Changes'], ['profit', 'Profit by company'], ['customer-costs', 'Cost per customer'],
   ['costs', 'Our costs'], ['price-history', 'Price history']
 ] as const;
 type Tab = typeof TABS[number][0];
 const KEYS = TABS.map(([key]) => key);
-const BY_ENV: Tab[] = ['summary', 'changes', 'customer-costs'];
+const BY_ENV: Tab[] = ['summary', 'changes', 'profit', 'customer-costs'];
 
 export default function PlatformMoneyPage() {
   return (
@@ -36,6 +37,7 @@ function Money() {
       {tab === 'summary' && <Summary env={env} onOpenContracts={() => setTab('contracts')} />}
       {tab === 'contracts' && <Contracts />}
       {tab === 'changes' && <Movements env={env} onOpenContracts={() => setTab('contracts')} />}
+      {tab === 'profit' && <Profit env={env} onEnterCosts={() => setTab('costs')} />}
       {tab === 'customer-costs' && <CustomerCosts env={env} onEnterCosts={() => setTab('costs')} />}
       {tab === 'costs' && <CostEntry />}
       {tab === 'price-history' && <ContractHistory />}
