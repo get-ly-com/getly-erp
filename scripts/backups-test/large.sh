@@ -39,7 +39,7 @@ Q
 wait $W
 db <<Q || exit 1
 insert into backup.restores (id, tenant_id, run_id, file_name, mode, status) values ('$X', '$T', '$R', 'large.zip', 'rewind', 'checking');
-insert into backup.restore_tables (restore_id, tenant_id, tbl, module, mode, columns, row_count) select '$X', tenant_id, tbl, module, 'restore', columns, row_count from backup.table_list where owner_id = '$R' and tbl like 'zzbig.%';
+select planning.backup_srv_restore_tables('local-test-only-backups-key-0000000000', '$X', (select jsonb_agg(jsonb_build_object('tbl', tbl, 'columns', columns, 'rows', row_count)) from backup.table_list where owner_id = '$R' and tbl like 'zzbig.%'), '[]', true, now());
 insert into backup.restore_rows (restore_id, tbl, row_data) select '$X', c.tbl, l::jsonb from backup.chunks c cross join lateral regexp_split_to_table(c.lines, E'\n') l where c.run_id = '$R' and c.tbl like 'zzbig.%';
 delete from zzbig.t0700;
 update zzbig.t0701 set b = 'changed';
@@ -55,4 +55,5 @@ select pg_temp.ok((select missing from backup.restore_tables where restore_id = 
 select pg_temp.ok(count(*) = 2 and min(tbl) = 'zzbig.t0000' and max(tbl) = 'zzbig.t1299', 'only the two lists being written to have newer records') from backup.restore_tables where restore_id = '$X' and newer > 0;
 select pg_temp.ok(sum(missing) = 1 and sum(changed) = 1, 'and nothing else differs') from backup.restore_tables where restore_id = '$X';
 Q
+[ "$(db -c "select count(*) from pg_proc where pronamespace = 'planning'::regnamespace and proname in ('backup_srv_restore_tables','backup_srv_claim','backup_srv_made','backup_srv_finish') and array_to_string(proconfig, ' ') like '%statement_timeout%'")" = 4 ] && echo "PASS long steps have their own time limit" || { echo "FAIL a long step has no time limit of its own"; exit 1; }
 echo "large.sh done"
