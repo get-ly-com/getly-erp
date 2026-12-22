@@ -9,8 +9,10 @@ import { AddToCalendar, Answers } from '@/components/SchedulerForms';
 import { LOCATIONS, addDays, dayLabel, placesText } from '@/components/SchedulerNav';
 import Skeleton from '@/components/Skeleton';
 import { BookingForms } from '@/components/WaiverSign';
+import { videoNote } from '@/components/BookingExtras';
 import { money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { guestLimit, localTime, publicLogo, visitorZone } from '@/lib/visitorTime';
 import p from '@/styles/public.module.css';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -42,12 +44,15 @@ export default function BookingPage() {
   const [slot, setSlot] = useState<any>(null);
   const [picked, setPicked] = useState('');
   const [form, setForm] = useState({ name: '', email: '', phone: '', notes: '', website: '' });
+  const [guests, setGuests] = useState(0);
+  const [zone, setZone] = useState('');
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [done, setDone] = useState<any>(null);
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [cancelLink, setCancelLink] = useState('');
   const tick = useRef<HTMLDivElement>(null);
+  useEffect(() => setZone(visitorZone()), []);
 
   useEffect(() => {
     if (!key) return;
@@ -55,7 +60,13 @@ export default function BookingPage() {
       .then((result) => {
         setInfo(result);
         setFrom(result.today);
-        if (result.services.length === 1) setServiceId(result.services[0].id);
+        // "Book again" links name the service and the person
+        const one = (value: any) => (Array.isArray(value) ? value[0] : value || '');
+        const wanted = result.services.find((row: any) => row.id === one(router.query.service)) || (result.services.length === 1 ? result.services[0] : null);
+        if (wanted) {
+          setServiceId(wanted.id);
+          if (wanted.staff.some((row: any) => row.id === one(router.query.staff))) setStaffId(one(router.query.staff));
+        }
       })
       .catch(() => setClosed(true));
   }, [key]);
@@ -93,6 +104,7 @@ export default function BookingPage() {
     setServiceId(id);
     setAnswers({});
     setStaffId('');
+    setGuests(0);
     setSlot(null);
     setError('');
   };
@@ -107,13 +119,13 @@ export default function BookingPage() {
         const result = await getJson(`/api/book/${encodeURIComponent(key as string)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...form, answers, service_id: service.id, staff_id: staffId || null, start: slot.start, campaign })
+          body: JSON.stringify({ ...form, answers, guests: people - 1, service_id: service.id, staff_id: staffId || null, start: slot.start, campaign })
         });
         setDone(result);
       } catch (err: any) {
         setError(err.message);
         // The time may have just gone, so show fresh times
-        if (/no longer free|already booked|session is full|away on leave|closed that day/i.test(err.message)) {
+        if (/no longer free|already booked|session is full|enough places|away on leave|closed that day/i.test(err.message)) {
           setSlot(null);
           setSlots(null);
           const params = new URLSearchParams({ service: service.id, from, days: String(WINDOW) });
@@ -127,6 +139,13 @@ export default function BookingPage() {
   };
 
   const stepNames = [...(info?.services.length > 1 ? ['Service'] : []), 'Date and time', 'Your details'];
+  const people = 1 + Math.min(guests, guestLimit(service?.max_guests, slot?.seats_left));
+  const places = service?.capacity > 1 ? people : 1;
+  const mine = (iso: string) => localTime(iso, info?.time_zone || done?.time_zone, zone);
+  const mineText = (iso: string, date: string) => {
+    const own = mine(iso);
+    return own ? `${own.time}${own.date === date ? '' : ` ${dayLabel(own.date)}`}` : '';
+  };
   const stepNow = !service ? 0 : !slot ? stepNames.length - 2 : stepNames.length - 1;
   const priceOf = (row: any) => (row.price !== null && row.price !== undefined ? money(row.price, info.currency || 'USD') : '');
 
@@ -158,26 +177,29 @@ export default function BookingPage() {
             {done.token ? (
               <div className={p.done}>
                 <div className={p.tick} ref={tick} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
-                <h1>You&apos;re booked</h1>
-                <p>All set{done.name ? `, ${String(done.name).split(' ')[0]}` : ''}. Here are the details.</p>
+                <h1>{done.approval === 'pending' ? 'Request sent' : <>You&apos;re booked</>}</h1>
+                <p>{done.approval === 'pending' ? `We are holding this time for you. ${done.company} will confirm it.`
+                  : `All set${done.name ? `, ${String(done.name).split(' ')[0]}` : ''}. Here are the details.`}</p>
                 <dl className={p.summary}>
                   <div><dt>What</dt><dd><strong>{done.service}</strong> with {done.with}</dd></div>
-                  <div><dt>When</dt><dd>{dayLabel(done.local_date, true)}, {done.start_time} to {done.end_time}<br /><span className="muted">{done.time_zone}</span></dd></div>
+                  <div><dt>When</dt><dd>{dayLabel(done.local_date, true)}, {done.start_time} to {done.end_time}<br /><span className="muted">{done.time_zone}{mineText(done.starts_at, done.local_date) && `. Your time: ${mineText(done.starts_at, done.local_date)}`}</span></dd></div>
+                  {done.guests > 0 && <div><dt>People</dt><dd>{done.guests + 1}</dd></div>}
                   <div><dt>Where</dt><dd>{LOCATIONS[done.location_type]}{done.location_detail ? `: ${done.location_detail}` : ''}</dd></div>
                   {done.room_url && (
                     <div><dt>Video link</dt><dd><a href={done.room_url} target="_blank" rel="noopener noreferrer">{done.room_url}</a><br />
-                      <span className="muted">Calls run on Jitsi Meet, a free video service. Open the link at the time of your booking.</span></dd></div>
+                      <span className="muted">{videoNote(done.room_url)}Open the link at the time of your booking.</span></dd></div>
                   )}
                   {done.deposit && (
                     <div><dt>Deposit</dt><dd>{money(done.deposit, info?.currency || 'USD')}
                       {done.deposit_pay_token ? <><br /><a href={`/pay/${done.deposit_pay_token}`}>Pay the deposit now</a></> : <><br /><span className="muted">An invoice for the deposit is on its way, or pay at your visit.</span></>}</dd></div>
                   )}
                 </dl>
-                <AddToCalendar booking={done} token={done.token} />
+                {done.video_coming && done.approval !== 'pending' && <p className="muted">Your video link will be on your booking page in a few minutes.</p>}
+                {done.approval !== 'pending' && <AddToCalendar booking={done} token={done.token} />}
                 <BookingForms token={done.token} onBooking compact />
                 {done.token && <SaveCardOffer token={done.token} />}
                 <div className={p.keep}>
-                  <p><strong>Save this link.</strong> We don&apos;t send emails, so this is how you get back to your booking to change the time or cancel it:</p>
+                  <p><strong>Save this link.</strong> {done.emailed ? 'We are emailing it to you too. ' : ''}Use it to change the time or cancel:</p>
                   <p><Link href={`/book/cancel/${done.token}`}>{cancelLink || 'Manage your booking'}</Link></p>
                 </div>
               </div>
@@ -189,11 +211,13 @@ export default function BookingPage() {
           <div className={p.panel}>
             <div className={p.split}>
               <aside className={p.side}>
-                <div className={p.logo} aria-hidden="true">{initial(info.company)}</div>
+                {info.logo_path ? <img className={p.logoImage} src={publicLogo(info.logo_path)} alt="" />
+                  : <div className={p.logo} aria-hidden="true">{initial(info.company)}</div>}
                 <div>
                   <p className="muted small" style={{ margin: 0 }}>{info.company}</p>
                   <h1>{service ? service.name : 'Book a time'}</h1>
                 </div>
+                {service?.image_url && <img className={p.serviceImage} src={service.image_url} alt="" referrerPolicy="no-referrer" />}
                 {info.welcome && !service && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{info.welcome}</p>}
                 {service?.description && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{service.description}</p>}
                 {service && (
@@ -202,9 +226,10 @@ export default function BookingPage() {
                     <li><Icon name={LOCATION_ICONS[service.location_type] || 'company'} size={16} /><span>{LOCATIONS[service.location_type]}</span></li>
                     {service.capacity > 1 && <li><Icon name="team" size={16} /><span>Group session</span></li>}
                     {priceOf(service) && <li><Icon name="money" size={16} /><span>{priceOf(service)}</span></li>}
-                    {service.deposit && <li><Icon name="paid" size={16} /><span>{money(service.deposit, info.currency || 'USD')} deposit when you book</span></li>}
+                    {service.deposit && <li><Icon name="paid" size={16} /><span>{money(service.deposit * places, info.currency || 'USD')} deposit {service.needs_approval ? 'once it is confirmed' : 'when you book'}</span></li>}
+                    {service.needs_approval && <li><Icon name="check" size={16} /><span>{info.company} confirms each booking</span></li>}
                     {service.late_cancel_fee && <li><Icon name="warn" size={16} /><span>Cancel at least {service.late_cancel_hours} hours ahead, or a {money(service.late_cancel_fee, info.currency || 'USD')} fee applies</span></li>}
-                    {slot && <li><Icon name="scheduler" size={16} /><span><strong>{dayLabel(slot.date, true)}</strong><br />{slot.time}</span></li>}
+                    {slot && <li><Icon name="scheduler" size={16} /><span><strong>{dayLabel(slot.date, true)}</strong><br />{slot.time}{mineText(slot.start, slot.date) && <><br /><span className="muted">Your time: {mineText(slot.start, slot.date)}</span></>}</span></li>}
                     <li><Icon name="monitor" size={16} /><span>Times in {info.time_zone}</span></li>
                   </ul>
                 )}
@@ -239,7 +264,8 @@ export default function BookingPage() {
                     <h2>What would you like to book?</h2>
                     <div className={p.services}>
                       {info.services.map((row: any) => (
-                        <button key={row.id} type="button" className={p.service} onClick={() => chooseService(row.id)}>
+                        <button key={row.id} type="button" className={`${p.service} ${row.image_url ? p.withImage : ''}`} onClick={() => chooseService(row.id)}>
+                          {row.image_url && <img src={row.image_url} alt="" loading="lazy" referrerPolicy="no-referrer" />}
                           <strong>{row.name}</strong>
                           <span>{row.duration_minutes} min · {LOCATIONS[row.location_type]}{row.capacity > 1 ? ' · group session' : ''}{priceOf(row) ? ` · ${priceOf(row)}` : ''}</span>
                           {row.description && <small>{row.description}</small>}
@@ -256,12 +282,14 @@ export default function BookingPage() {
                   <>
                     <h2>Pick a day and time</h2>
                     {service.staff.length > 1 && (
-                      <label>With
-                        <select value={staffId} onChange={(e) => { setStaffId(e.target.value); setSlot(null); }}>
-                          <option value="">Anyone</option>
-                          {service.staff.map((row: any) => <option key={row.id} value={row.id}>{row.name}</option>)}
-                        </select>
-                      </label>
+                      <div className={p.people} role="group" aria-label="Who with">
+                        {[{ id: '', name: 'Anyone', photo_url: '' }, ...service.staff].map((row: any) => (
+                          <button key={row.id || 'any'} type="button" aria-pressed={staffId === row.id} onClick={() => { setStaffId(row.id); setSlot(null); }}>
+                            {row.photo_url ? <img src={row.photo_url} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <i aria-hidden="true">{row.id ? initial(row.name) : <Icon name="team" size={14} />}</i>}
+                            {row.name}
+                          </button>
+                        ))}
+                      </div>
                     )}
                     <div className={p.weekHead}>
                       <strong>{windowDays.length ? new Date(`${from}T00:00:00Z`).toLocaleDateString(undefined, { timeZone: 'UTC', month: 'long', year: 'numeric' }) : ''}</strong>
@@ -301,7 +329,7 @@ export default function BookingPage() {
                         <div className={p.times}>
                           {byDay[picked].map((row) => (
                             <button type="button" className={p.time} key={row.start} onClick={() => setSlot(row)}>
-                              {row.time}{row.seats_left ? <small>{placesText(row.seats_left)}</small> : null}
+                              {row.time}{mineText(row.start, row.date) ? <small>{mineText(row.start, row.date)} your time</small> : null}{row.seats_left ? <small>{placesText(row.seats_left)}</small> : null}
                             </button>
                           ))}
                         </div>
@@ -327,12 +355,20 @@ export default function BookingPage() {
                     <label>Phone{service.location_type === 'phone' ? '' : ' (optional)'}
                       <input required={service.location_type === 'phone'} maxLength={40} autoComplete="tel" inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
                     </label>
+                    {guestLimit(service.max_guests, slot.seats_left) > 0 && (
+                      <label>How many people?
+                        <select value={people} onChange={(e) => setGuests(Number(e.target.value) - 1)}>
+                          {Array.from({ length: 1 + guestLimit(service.max_guests, slot.seats_left) }, (_, n) => <option key={n} value={n + 1}>{n === 0 ? 'Just me' : `${n + 1} people`}</option>)}
+                        </select>
+                        {places > 1 && Number(service.price) > 0 && <span className="muted small">{people} × {priceOf(service)} = {money(service.price * places, info.currency || 'USD')}</span>}
+                      </label>
+                    )}
                     <Answers online questions={service.questions || []} value={answers} onChange={setAnswers} />
                     <label>Anything else we should know? (optional)<textarea rows={3} maxLength={2000} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></label>
                     <label className="trap" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} /></label>
-                    {service.location_type === 'video' && <p className="muted small" style={{ margin: 0 }}>You&apos;ll get a video link after booking. Calls run on Jitsi Meet, a free video service.</p>}
+                    {service.location_type === 'video' && <p className="muted small" style={{ margin: 0 }}>You&apos;ll get a video link {service.needs_approval ? 'once it is confirmed' : 'after booking'}.</p>}
                     {error && <p className="error">{error}</p>}
-                    <button className="primary" disabled={busy || sending}>{sending ? 'Booking…' : `Book ${slot.time} on ${dayLabel(slot.date)}`}</button>
+                    <button className="primary" disabled={busy || sending}>{sending ? 'Sending…' : `${service.needs_approval ? 'Ask for' : 'Book'} ${slot.time} on ${dayLabel(slot.date)}`}</button>
                   </form>
                 )}
                 {!slot && error && <p className="error">{error}</p>}
