@@ -21,6 +21,7 @@ import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
 import docStyles from '@/styles/document.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import RelatedSheets from '@/components/sheets/RelatedSheets';
 
 export default function Invoice() {
   return <AppShell><InvoiceDocument /></AppShell>;
@@ -297,6 +298,7 @@ function InvoiceDocument() {
       <div className="card no-print"><TraceChain kind="invoice" id={invoice.id} /></div>
 
       <div className="card no-print"><Attachments recordType="invoice" recordId={invoice.id} /></div>
+      <div className="no-print"><RelatedSheets kind="invoice" id={invoice.id} name={invoice.invoice_number || 'Invoice'} /></div>
 
       {invoice.payments.length > 0 && (
         <div className="card table-wrap no-print">

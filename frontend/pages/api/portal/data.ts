@@ -33,7 +33,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   else if (what === 'quotes') result = await serverRpc('portal_quotes', { p_session: session });
   else if (what === 'supplier') result = await serverRpc('portal_supplier', { p_session: session });
   else if (what === 'deliveries') result = await serverRpc('portal_supplier_deliveries', { p_session: session });
-  else if (what === 'onboarding') result = await serverRpc('portal_onboarding', { p_session: session });
+  else if (what === 'sheets') result = await serverRpc('portal_sheets', { p_session: session });
+  else if (what === 'sheet') {
+    const id = String(req.query.id || '');
+    if (!UUID.test(id)) return res.status(404).json({ error: 'Spreadsheet not found' });
+    result = await serverRpc('portal_sheet', { p_session: session, p_id: id });
+  } else if (what === 'onboarding') result = await serverRpc('portal_onboarding', { p_session: session });
   else return res.status(404).json({ error: 'Not found' });
 
   if (!result.ok) {

@@ -22,6 +22,7 @@ import ContractShare from '@/components/ContractShare';
 import ContractRedline from '@/components/ContractRedline';
 import ContractPlaybookReview from '@/components/ContractPlaybookReview';
 import ContractPerformance from '@/components/ContractPerformance';
+import RelatedSheets from '@/components/sheets/RelatedSheets';
 
 export default function ContractPage() {
   return <AppShell><ContractApp /></AppShell>;
@@ -269,6 +270,8 @@ function ContractApp() {
             </div>
           )}
         </section>
+
+        <RelatedSheets kind="contract" id={c.id} name={c.title} />
 
         <section className="card">
           <h3 className={r.title}>Versions</h3>

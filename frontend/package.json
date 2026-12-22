@@ -3,13 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3100",
-    "build": "next build",
+    "dev": "node scripts/patch-fortune-sheet.mjs && next dev -p 3100",
+    "build": "node scripts/patch-fortune-sheet.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
     "test": "node --import ./tests/_alias.mjs --test \"tests/**/*.test.{mjs,mts}\""
   },
   "dependencies": {
+    "@corbe30/fortune-excel": "2.3.5",
+    "@fortune-sheet/core": "1.0.4",
+    "@fortune-sheet/react": "1.0.4",
     "@livekit/components-react": "2.9.25",
     "@livekit/components-styles": "1.2.0",
     "@supabase/supabase-js": "^2.38.0",
@@ -19,6 +22,7 @@
     "next": "^16.4.6",
     "nodemailer": "^10.6.6",
     "pdf-lib": "^1.17.1",
+    "exceljs": "4.4.0",
     "pdfjs-dist": "^4.10.38",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

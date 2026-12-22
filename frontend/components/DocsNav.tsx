@@ -6,6 +6,7 @@ import { rpc } from '@/lib/db';
 export const SECTIONS = [
   { name: 'Documents', path: '/dashboard/docs' },
   { name: 'Knowledge base', path: '/dashboard/docs/knowledge' },
+  { name: 'Spreadsheets', path: '/dashboard/docs/sheets' },
   { name: 'Contracts', path: '/dashboard/docs/contracts' },
   { name: 'Renewals', path: '/dashboard/docs/contracts/renewals' },
   { name: 'Clauses and templates', path: '/dashboard/docs/contracts/templates' },
@@ -33,7 +34,7 @@ export default function DocsNav() {
     return () => { live = false; };
   }, []);
   // A contract's own page belongs to the contracts list
-  const current = pathname === '/dashboard/docs/contracts/[id]' ? '/dashboard/docs/contracts' : pathname;
+  const current = pathname === '/dashboard/docs/contracts/[id]' ? '/dashboard/docs/contracts' : pathname === '/dashboard/docs/sheets/[id]' ? '/dashboard/docs/sheets' : pathname;
   const sections = withSops ? [SECTIONS[0], SECTIONS[1], SOPS, ...SECTIONS.slice(2)] : SECTIONS;
   return (
     <nav className="subnav">
