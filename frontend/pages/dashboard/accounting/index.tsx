@@ -124,6 +124,9 @@ function AccountingApp() {
   const account = useAccount();
   const canEdit = account?.canEdit !== false;
   const [tab, setTab] = useState<'invoices' | 'expenses'>('invoices');
+  useEffect(() => {
+    if (router.query.tab === 'expenses') setTab('expenses');
+  }, [router.query.tab]);
   const [filter, setFilter] = useState<Filter>('all');
   const [q, setQ] = useState('');
   const [invoices, setInvoices] = useState<any[]>([]);
