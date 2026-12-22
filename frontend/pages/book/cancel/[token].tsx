@@ -5,6 +5,7 @@ import { AddToCalendar, AnswerList } from '@/components/SchedulerForms';
 import { LOCATIONS, addDays, dayLabel, placesText } from '@/components/SchedulerNav';
 import Icon from '@/components/Icon';
 import SaveCardOffer from '@/components/SaveCardOffer';
+import { ReviewForm, videoNote } from '@/components/BookingExtras';
 import Skeleton from '@/components/Skeleton';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/public.module.css';
@@ -79,7 +80,7 @@ export default function ManageBooking() {
       setBooking(result);
       setMoving(false);
       setError('');
-      setNotice('Your booking has been moved. If you added it to your calendar, add it again with the new time.');
+      setNotice(result.approval === 'pending' ? 'We are holding the new time for you. You will hear when it is confirmed.' : 'Your booking has been moved. If you added it to your calendar, add it again with the new time.');
     } catch (err: any) {
       setError(err.message);
       if (/no longer free|session is full|already booked/i.test(err.message)) loadSlots(from);
@@ -87,6 +88,17 @@ export default function ManageBooking() {
       setSending(false);
     }
   };
+
+  const review = async (rating: number, comment: string) => {
+    setBooking(await getJson(`${path}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rating, comment })
+    }));
+  };
+  const again = booking?.book_again && `/book/${booking.book_again.key}?${new URLSearchParams({ service: booking.book_again.service, ...(booking.book_again.staff ? { staff: booking.book_again.staff } : {}) })}`;
+  const waiting = booking?.status === 'booked' && booking?.approval === 'pending';
+  const statusText = waiting ? 'waiting for approval' : booking?.approval === 'declined' ? 'not confirmed' : booking?.status === 'booked' ? 'booked' : 'cancelled';
 
   const { busy, run } = useSubmit();
   const cancel = async (event: FormEvent) => {
@@ -112,7 +124,9 @@ export default function ManageBooking() {
   };
 
   const byDay: Record<string, any[]> = {};
-  for (const row of slots || []) (byDay[row.date] = byDay[row.date] || []).push(row);
+  // Only times with room for everyone in this booking
+  const fits = slots && slots.filter((row) => typeof row.seats_left !== 'number' || row.seats_left >= 1 + (booking?.guests || 0));
+  for (const row of fits || []) (byDay[row.date] = byDay[row.date] || []).push(row);
 
   return (
     <div className={p.page}>
@@ -141,22 +155,26 @@ export default function ManageBooking() {
                 <span className={p.payLabel}>{booking.service}{booking.group ? ', group session' : ''}</span>
                 <span style={{ fontSize: 'var(--text-2xl)', fontWeight: 650, letterSpacing: '-0.02em' }}>{dayLabel(booking.local_date, true)}</span>
                 <span className="muted">{booking.start_time} to {booking.end_time}, {booking.time_zone}</span>
-                <span><span className={`badge ${booking.status === 'booked' ? 'booked' : 'cancelled'}`}>{booking.status === 'booked' ? 'booked' : 'cancelled'}</span></span>
+                <span><span className={`badge ${waiting ? 'waiting' : booking.status === 'booked' ? 'booked' : 'cancelled'}`}>{statusText}</span></span>
               </div>
               <div className={p.payBody}>
                 {notice && <p className="notice" style={{ margin: 0 }}>{notice}</p>}
                 <dl className={p.payRows}>
                   <div><dt>With</dt><dd>{booking.with}</dd></div>
                   <div><dt>Where</dt><dd>{LOCATIONS[booking.location_type]}{booking.location_detail ? `: ${booking.location_detail}` : ''}</dd></div>
+                  {booking.guests > 0 && <div><dt>People</dt><dd>{booking.guests + 1}</dd></div>}
                 </dl>
+                {waiting && <p className="notice" style={{ margin: 0 }}>{booking.company} still has to confirm this.{booking.can_cancel ? ' The time is held for you.' : ''}</p>}
+                {booking.video_coming && !waiting && <p className="muted" style={{ margin: 0 }}>Your video link will show here in a few minutes.</p>}
+                {booking.can_review && token && <ReviewForm booking={booking} onSend={review} />}
                 {booking.room_url && (
                   <div>
                     <a className="button primary" href={booking.room_url} target="_blank" rel="noopener noreferrer"><Icon name="meetings" size={16} />Join video call</a>
-                    <p className="muted small" style={{ margin: '6px 0 0' }}>Calls run on Jitsi Meet, a free video service.</p>
+                    {videoNote(booking.room_url) && <p className="muted small" style={{ margin: '6px 0 0' }}>{videoNote(booking.room_url)}</p>}
                   </div>
                 )}
                 <AnswerList answers={booking.answers} />
-                {token && <AddToCalendar booking={booking} token={token} />}
+                {token && !waiting && booking.can_cancel && <AddToCalendar booking={booking} token={token} />}
                 {token && booking.status === 'booked' && <SaveCardOffer token={token} />}
 
                 {booking.can_reschedule && !moving && (
@@ -179,7 +197,7 @@ export default function ManageBooking() {
                     </div>
                     <p className="muted small" style={{ margin: 0 }}>Times are in {booking.time_zone}.</p>
                     {slots === null && <div className={p.times} aria-busy="true">{Array.from({ length: 6 }, (_, n) => <Skeleton key={n} height={42} radius={8} />)}</div>}
-                    {slots?.length === 0 && <p className="muted" style={{ margin: 0 }}>No free times in these days. Try the next week with the arrow above.</p>}
+                    {fits?.length === 0 && <p className="muted" style={{ margin: 0 }}>No free times in these days. Try the next week with the arrow above.</p>}
                     {Object.entries(byDay).map(([date, times]) => (
                       <div key={date}>
                         <p className="muted small" style={{ marginBottom: 6 }}>{dayLabel(date, true)}</p>
@@ -205,8 +223,9 @@ export default function ManageBooking() {
                     <div><button className="danger" disabled={busy || sending}>Cancel booking</button></div>
                   </form>
                 )}
-                {booking.status === 'cancelled' && <p className="muted" style={{ margin: 0 }}>This booking is cancelled. You can book again from the company&apos;s booking page.</p>}
-                {booking.status === 'booked' && !booking.can_cancel && <p className="muted" style={{ margin: 0 }}>This booking has started, so it can&apos;t be changed here. Please contact {booking.company}.</p>}
+                {booking.status === 'cancelled' && <p className="muted" style={{ margin: 0 }}>{booking.approval === 'declined' ? 'This booking could not be confirmed.' : 'This booking is cancelled.'}</p>}
+                {booking.status === 'booked' && !booking.can_cancel && !booking.can_review && <p className="muted" style={{ margin: 0 }}>This booking has started, so it can&apos;t be changed here. Please contact {booking.company}.</p>}
+                {again && !booking.can_cancel && <div><a className="button" href={again}>Book again</a></div>}
                 {booking.status === 'booked' && booking.can_cancel && !booking.can_reschedule && (
                   <p className="muted" style={{ margin: 0 }}>To change the time, please contact {booking.company}, or cancel and book again.</p>
                 )}

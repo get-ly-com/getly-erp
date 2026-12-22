@@ -4,6 +4,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import { CandidateEmailsCard } from '@/components/CandidateEmails';
 import EmptyState from '@/components/EmptyState';
 import HrNav from '@/components/HrNav';
 import Icon from '@/components/Icon';
@@ -180,6 +181,8 @@ function RecruitmentApp() {
               </div>
             </div>
           )}
+
+          {manager && <CandidateEmailsCard />}
 
           {manager && (
             <div className="card stack">

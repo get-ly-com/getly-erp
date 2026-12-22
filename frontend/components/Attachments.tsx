@@ -7,10 +7,10 @@ import { getSupabase } from '@/lib/supabase';
 import RecordComments, { COMMENT_RECORD_TYPES, CommentRecordType } from '@/components/RecordComments';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
-// Files attached to a core record (customer, vendor, deal, quote, purchase order, inventory item, bill, invoice).
+// Files attached to a core record (customer, vendor, deal, quote, purchase order, inventory item, bill, invoice, booking).
 // Files sit in the private record-files bucket at <tenant>/<record type>/<record id>/<uuid>-<file name>.
 // You see them if you can see the record; anyone who can edit the record can add them. Migrations 883 and 901.
-export type AttachmentRecordType = 'customer' | 'vendor' | 'deal' | 'quote' | 'purchase_order' | 'item' | 'bill' | 'invoice';
+export type AttachmentRecordType = 'customer' | 'vendor' | 'deal' | 'quote' | 'purchase_order' | 'item' | 'bill' | 'invoice' | 'booking';
 
 const BUCKET = 'record-files';
 const MAX_BYTES = 10 * 1024 * 1024;

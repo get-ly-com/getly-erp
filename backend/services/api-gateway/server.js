@@ -316,7 +316,7 @@ app.post('/api/forms/:key', formLimit, express.json({ limit: '16kb' }), async (r
 // the company.
 {
   const crypto = require('crypto');
-  const API_RESOURCES = ['contacts', 'invoices', 'items', 'deals', 'leads'];
+  const API_RESOURCES = ['contacts', 'invoices', 'items', 'deals', 'leads', 'bookings'];
   const API_WRITABLE = ['contacts', 'leads'];
   const API_KEY = /^gk_[0-9a-f]{48}$/;
   const API_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -567,6 +567,18 @@ app.post('/api/book/cancel/:token/move', bookingLimit, express.json({ limit: '4k
 });
 
 // A team member's private, read-only calendar feed. Calendar apps can't sign in; the link is the key.
+// Stars and a comment after the visit. The database checks the booking has happened.
+app.post('/api/book/cancel/:token/review', bookingLimit, express.json({ limit: '8kb' }), async (req, res) => {
+  const rating = Number(req.body?.rating);
+  if (!BOOKING_TOKEN.test(req.params.token)) return res.status(404).json({ error: 'Booking not found' });
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return res.status(400).json({ error: 'Choose 1 to 5 stars' });
+  const { data, error } = await publicDb().rpc('review_booking_by_token', {
+    p_token: req.params.token, p_rating: rating, p_comment: typeof req.body.comment === 'string' ? req.body.comment.slice(0, 1000) : null
+  });
+  if (error) return bookingReply(res, error, 'Could not save your review. Please try again.');
+  res.json(data);
+});
+
 app.get('/api/book/feed/:file', bookingReadLimit, async (req, res) => {
   const token = req.params.file.replace(/\.ics$/, '');
   if (!BOOKING_TOKEN.test(token)) return res.status(404).json({ error: 'Calendar not found' });
@@ -622,7 +634,9 @@ app.post('/api/book/:key', bookingLimit, express.json({ limit: '16kb' }), async 
     p_service: service,
     p_staff: staff || null,
     p_start: new Date(start).toISOString(),
-    p_visitor: { name: field('name', 200), email: field('email', 254), phone: field('phone', 40), notes: field('notes', 2000), campaign, answers }
+    p_visitor: { name: field('name', 200), email: field('email', 254), phone: field('phone', 40), notes: field('notes', 2000), campaign, answers,
+      // Extra people besides the one booking. The database checks the service allows it and there is room.
+      guests: Number.isInteger(req.body.guests) && req.body.guests > 0 ? String(req.body.guests).slice(0, 3) : '0' }
   });
   if (error) return bookingReply(res, error, 'Could not book. Please try again.');
   res.status(201).json(data);

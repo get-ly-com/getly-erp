@@ -11,7 +11,9 @@ import Stat from '@/components/ui/Stat';
 import {
   PLATFORMS, PlatformMark, PlatformMarks, PostForm, PostView, formatWhen, memberName, statusClass, statusLabel, toLocalInput
 } from '@/components/SocialForms';
+import { toast } from '@/components/Toast';
 import { api, isUuid } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import ss from '@/styles/social.module.css';
 
 export default function Social() {
@@ -47,6 +49,8 @@ function Planner() {
   const [open, setOpen] = useState<any>(null);
   const [editing, setEditing] = useState<any>(null);
   const [error, setError] = useState('');
+  const [dragging, setDragging] = useState<any>(null);
+  const [over, setOver] = useState('');
   const latest = useRef(0);
 
   const loadSetup = async () => {
@@ -191,12 +195,33 @@ function Planner() {
     setEditing({ post: null, startDate: start ? toLocalInput(start.toISOString()) : '' });
   };
 
+  // Dropping a post on a day keeps its time; one with no date yet gets 9:00. The date box in the form does the same by keyboard.
+  const canMove = (post: any) => overview.can_edit && post.status !== 'posted' && !(post.targets || []).some((target: any) => target.posted_at);
+  const drop = async (date: Date) => {
+    const post = dragging;
+    setDragging(null);
+    setOver('');
+    if (!post) return;
+    const time = post.scheduled_at ? new Date(post.scheduled_at) : new Date(2000, 0, 1, 9, 0);
+    if (post.scheduled_at && dayKey(time) === dayKey(date)) return;
+    const at = new Date(date.getFullYear(), date.getMonth(), date.getDate(), time.getHours(), time.getMinutes());
+    try {
+      const moved = await rpc<any>('social', 'move_post', { p_post: post.id, p_at: at.toISOString() });
+      toast.success(`Moved to ${formatWhen(at.toISOString())}`, moved.approval_reset ? { detail: 'The date changed, so it needs approval again.' } : undefined);
+      await refresh();
+    } catch (err: any) {
+      toast.error('That post didn’t move', { detail: err.message });
+    }
+  };
+
   const moveMonth = (by: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + by, 1));
   const platformsOf = (post: any) => (post.targets || []).map((target: any) => target.platform);
   const filtered = Object.values(filters).some(Boolean) || Boolean(needle);
 
   const card = (post: any, withTime = true) => (
     <button key={post.id} type="button" className={`${ss.card} ${ss[post.status] || ''}`} onClick={() => setOpen(post)}
+      draggable={view === 'calendar' && canMove(post)} onDragEnd={() => { setDragging(null); setOver(''); }}
+      onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', post.title); setDragging(post); }}
       aria-label={`${post.title}, ${statusLabel(post.status, approvalOn)}${post.scheduled_at ? `, ${formatWhen(post.scheduled_at)}` : ''}${overdueIds.has(post.id) ? ', date passed' : ''}`}
       title={`${post.title}, ${statusLabel(post.status, approvalOn)}`}>
       <span className={ss.cardTop}>
@@ -220,7 +245,7 @@ function Planner() {
       <div className="page-head">
         <div>
           <h1>Social planner</h1>
-          <p className="muted">Plan and approve posts here, then publish them yourself from each platform. We never post for you or ask for your passwords.</p>
+          <p className="muted">Plan and approve posts here. Connected accounts post by themselves at the time you set. For the rest, we remind you and you post.</p>
         </div>
         {overview.can_edit && accounts.length > 0 && <button className="primary" onClick={() => newOn()}><Icon name="plus" size={16} />New post</button>}
       </div>
@@ -229,7 +254,7 @@ function Planner() {
       {accounts.length === 0 ? (
         <div className="card">
           <EmptyState icon="social" title="Add your accounts to start planning"
-            line="List the company's X, LinkedIn, Facebook and Instagram accounts. Then plan posts for each one here."
+            line="Connect the company's accounts, or list the ones you post to by hand. Then plan posts for each one here."
             action={{ label: 'Add accounts', href: '/dashboard/social/accounts' }} />
         </div>
       ) : (
@@ -338,7 +363,9 @@ function Planner() {
                 const items = byDay.get(key) || [];
                 const other = date.getMonth() !== month.getMonth();
                 return (
-                  <div key={key} className={`${ss.day} ${other ? ss.other : ''} ${key === today ? ss.today : ''} ${key < today ? ss.past : ''}`}>
+                  <div key={key} className={`${ss.day} ${other ? ss.other : ''} ${key === today ? ss.today : ''} ${key < today ? ss.past : ''} ${dragging && over === key ? ss.dropHere : ''}`}
+                    onDragOver={(e) => { if (!dragging || key < today) return; e.preventDefault(); if (over !== key) setOver(key); }}
+                    onDrop={(e) => { e.preventDefault(); drop(date); }}>
                     <div className={ss.dayHead}>
                       <span className={ss.date}>
                         <span aria-hidden="true">{date.getDate()}</span>
