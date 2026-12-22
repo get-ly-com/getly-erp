@@ -15,7 +15,7 @@ import { mkdtempSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildNfe, BuildError, NfeInput, nfeProc } from '../lib/nfe/build.ts';
+import { buildNfe, BuildError, nfeProc, type NfeInput } from '../lib/nfe/build.ts';
 import { verifyElement, NS_DSIG } from '../lib/nfe/dsig.ts';
 import { chaveDv, isCnpj, isCpf, makeChave, readChave } from '../lib/nfe/ids.ts';
 import { ratesFor } from '../lib/nfe/reform.ts';

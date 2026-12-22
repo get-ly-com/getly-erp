@@ -10,6 +10,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import SocialConnect from '@/components/SocialConnect';
 import SocialNav from '@/components/SocialNav';
 import { PLATFORMS, PlatformMark } from '@/components/SocialForms';
+import { isKeyNetwork } from '@/lib/socialText';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -69,11 +70,11 @@ function Accounts() {
       <div className="page-head">
         <div>
           <h1>Accounts</h1>
-          <p className="muted">The company&apos;s profiles you plan posts for. Only the name and profile link are kept here.</p>
+          <p className="muted">The profiles you plan posts for. Connect one and its posts go out by themselves.</p>
         </div>
         {canEdit && <button className="primary" onClick={() => setEditing({ ...EMPTY })}><Icon name="plus" size={16} />Add account</button>}
       </div>
-      <p className="notice" style={{ margin: 0 }}>Never enter passwords here. To post for you, an account is connected by signing in on the network itself.</p>
+      <p className="notice" style={{ margin: 0 }}>Never enter your normal password here. Accounts connect by signing in on the network itself, or with a key you make there and can switch off.</p>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
       <SocialConnect onChange={load} />
 
@@ -81,7 +82,7 @@ function Accounts() {
       {accounts?.length === 0 && (
         <div className="card">
           <EmptyState icon="social" title="No accounts yet"
-            line="Add your company's X, LinkedIn, Facebook or Instagram profile to start planning posts."
+            line="Connect an account above, or add a profile to plan posts you put out by hand."
             action={canEdit ? { label: 'Add account', onClick: () => setEditing({ ...EMPTY }) } : undefined} />
         </div>
       )}
@@ -174,7 +175,7 @@ function AccountForm({ initial, onClose, onSaved }: { initial: any; onClose: () 
         <div className="form-grid">
           <label>Platform
             <select value={form.platform} disabled={Boolean(form.id)} onChange={(e) => set('platform', e.target.value)}>
-              {Object.entries(PLATFORMS).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
+              {Object.entries(PLATFORMS).filter(([key]) => form.id || !isKeyNetwork(key)).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
             </select>
           </label>
           <label>Name or handle<input required maxLength={100} placeholder="@yourcompany" value={form.handle} onChange={(e) => set('handle', e.target.value)} /></label>

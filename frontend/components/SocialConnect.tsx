@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
 import { PlatformMark } from '@/components/SocialForms';
+import SocialKeyConnect from '@/components/SocialKeyConnect';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { socialApi } from '@/lib/socialApi';
@@ -11,14 +12,18 @@ import Skeleton from '@/components/Skeleton';
 import ss from '@/styles/social.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
-// "Connect Facebook / Instagram / LinkedIn / X" on the social Accounts page. Each network needs a
+// Bluesky, Mastodon, Telegram, Discord and Slack are in SocialKeyConnect.
+// "Connect Facebook / Instagram / LinkedIn / X / TikTok / YouTube / Pinterest" on the social Accounts page. Each network needs a
 // developer app (the company's own, or ErpJoy's shared one). The client ID is kept in the
 // database and the secret in Vault; sign-ins for each account are kept in Vault too.
 
 const NETWORKS: { id: Network; name: string; platforms: string[]; button: string }[] = [
   { id: 'meta', name: 'Facebook and Instagram', platforms: ['facebook', 'instagram'], button: 'Connect Facebook / Instagram' },
   { id: 'linkedin', name: 'LinkedIn', platforms: ['linkedin'], button: 'Connect LinkedIn' },
-  { id: 'x', name: 'X', platforms: ['x'], button: 'Connect X' }
+  { id: 'x', name: 'X', platforms: ['x'], button: 'Connect X' },
+  { id: 'tiktok', name: 'TikTok', platforms: ['tiktok'], button: 'Connect TikTok' },
+  { id: 'google', name: 'YouTube', platforms: ['youtube'], button: 'Connect YouTube' },
+  { id: 'pinterest', name: 'Pinterest', platforms: ['pinterest'], button: 'Connect Pinterest' }
 ];
 
 const SETUP: Record<Network, { where: string; href: string; steps: string[] }> = {
@@ -50,6 +55,35 @@ const SETUP: Record<Network, { where: string; href: string; steps: string[] }> =
       'Add the redirect URL below as the Callback URI.',
       'Copy the OAuth 2.0 Client ID and Client Secret and paste them here.',
       'Posting works on every plan. Bringing mentions into the inbox needs the Basic tier or higher.'
+    ]
+  },
+  tiktok: {
+    where: 'TikTok for Developers', href: 'https://developers.tiktok.com/apps',
+    steps: [
+      'Create an app and add the “Login Kit” and “Content Posting API” products, with Direct Post switched on.',
+      'Add the redirect URL below under Login Kit.',
+      'Verify the website your videos are stored on (URL properties), so TikTok can fetch them from a link.',
+      'Copy the Client key and Client secret and paste them here.',
+      'Until TikTok audits the app, posts can only be private. TikTok does not let apps read or answer comments.'
+    ]
+  },
+  google: {
+    where: 'Google Cloud Console', href: 'https://console.cloud.google.com/apis/credentials',
+    steps: [
+      'Create a project and turn on the “YouTube Data API v3”.',
+      'Set up the OAuth consent screen, then create an OAuth client ID of type “Web application”.',
+      'Add the redirect URL below to “Authorised redirect URIs”.',
+      'Copy the Client ID and Client secret and paste them here.',
+      'Videos are copied from the post’s link (a public video file, up to 50 MB). Until Google audits the app, uploads stay private.'
+    ]
+  },
+  pinterest: {
+    where: 'Pinterest Developers', href: 'https://developers.pinterest.com/apps/',
+    steps: [
+      'Create an app and ask for Standard access (trial access only creates pins you can see).',
+      'Add the redirect URL below under “Redirect URIs”.',
+      'Copy the App ID and App secret key and paste them here.',
+      'Each board connects as its own account. Every pin needs an image. Pinterest does not let apps read or answer comments.'
     ]
   }
 };
@@ -99,6 +133,33 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
   const app = (n: Network) => (data.networks || []).find((x: any) => x.network === n) || {};
   const conns = (n: Network) => (data.connections || []).filter((c: any) => c.network === n);
 
+  // The accounts connected on one network
+  const rows = (list: any[], reconnect: (c: any) => void, name: string) => (
+    <div className="table-wrap">
+      <table>
+        <caption className="sr-only">{name} accounts connected</caption>
+        <tbody>
+          {list.map((c: any) => (
+            <tr key={c.account_id}>
+              <td><PlatformMark platform={c.platform} /> <strong>{c.handle}</strong></td>
+              <td><span className={`badge ${STATUS[c.status]?.cls || ''}`}>{STATUS[c.status]?.label || c.status}</span>
+                {c.last_error && <div className="muted small">{c.last_error}</div>}</td>
+              <td className={`muted small ${ss.hideSm}`}>{c.last_sync_at && !['telegram', 'discord', 'slack'].includes(c.platform) ? `Comments checked ${new Date(c.last_sync_at).toLocaleString()}` : ['telegram', 'discord', 'slack'].includes(c.platform) ? '' : 'Comments not checked yet'}</td>
+              <td>
+                {data.can_manage && !data.demo && (
+                  <div className={`row-actions ${ss.itemActions}`}>
+                    {c.status !== 'connected' && <button className="small" disabled={busy} onClick={() => reconnect(c)} aria-label={`Reconnect ${c.handle}`}>Reconnect</button>}
+                    {c.status !== 'disconnected' && <button className="small ghost danger" disabled={busy} onClick={() => disconnect(c)} aria-label={`Disconnect ${c.handle}`}>Disconnect</button>}
+                  </div>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+
   return (
     <div className="card stack">
       <div>
@@ -119,6 +180,10 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
       {data.demo && <p className="notice" style={{ margin: 0 }}>The demo company never connects to real networks. Sign up for your own account to try this.</p>}
       {!data.demo && !data.server_ready && <p className="notice" style={{ margin: 0 }}>Automatic posting isn’t switched on for this server yet, so connected posts will wait.</p>}
 
+      <h3 style={{ margin: 0 }}>Ready in a minute</h3>
+      <SocialKeyConnect data={data} rows={rows} onConnected={() => { load(); onChange?.(); }} />
+
+      <h3 style={{ margin: 0 }}>Needs a developer app first</h3>
       {NETWORKS.map((n) => {
         const a = app(n.id);
         const ready = Boolean(a.company_app?.has_secret || a.getly_app);
@@ -142,31 +207,7 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
               {a.company_app ? `Uses your own app (client ID ${a.company_app.client_id}).` : a.getly_app ? 'Uses ErpJoy’s shared app.' : 'No app set up yet.'}{' '}
               {VERIFIED[n.id].note}
             </p>
-            {list.length > 0 && (
-              <div className="table-wrap">
-                <table>
-                  <caption className="sr-only">{n.name} accounts connected</caption>
-                  <tbody>
-                    {list.map((c: any) => (
-                      <tr key={c.account_id}>
-                        <td><PlatformMark platform={c.platform} /> <strong>{c.handle}</strong></td>
-                        <td><span className={`badge ${STATUS[c.status]?.cls || ''}`}>{STATUS[c.status]?.label || c.status}</span>
-                          {c.last_error && <div className="muted small">{c.last_error}</div>}</td>
-                        <td className={`muted small ${ss.hideSm}`}>{c.last_sync_at ? `Comments checked ${new Date(c.last_sync_at).toLocaleString()}` : 'Comments not checked yet'}</td>
-                        <td>
-                          {data.can_manage && !data.demo && (
-                            <div className={`row-actions ${ss.itemActions}`}>
-                              {c.status !== 'connected' && <button className="small" disabled={busy} onClick={() => connect(n.id)} aria-label={`Reconnect ${c.handle}`}>Reconnect</button>}
-                              {c.status !== 'disconnected' && <button className="small ghost danger" disabled={busy} onClick={() => disconnect(c)} aria-label={`Disconnect ${c.handle}`}>Disconnect</button>}
-                            </div>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+            {list.length > 0 && rows(list, () => connect(n.id), n.name)}
           </div>
         );
       })}
@@ -196,7 +237,7 @@ function AppSetup({ network, current, onClose, onSaved }: { network: Network; cu
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
   const info = SETUP[network];
-  const redirect = typeof window !== 'undefined' ? `${window.location.origin}${REDIRECT_PATH}` : `https://app.get-ly.com${REDIRECT_PATH}`;
+  const redirect = typeof window !== 'undefined' ? `${window.location.origin}${REDIRECT_PATH}` : `https://app.erpjoy.com${REDIRECT_PATH}`;
   const name = NETWORKS.find((n) => n.id === network)!.name;
 
   const submit = (e: FormEvent) => {
@@ -227,8 +268,8 @@ function AppSetup({ network, current, onClose, onSaved }: { network: Network; cu
         </label>
         <p className="muted small">Permissions ErpJoy asks for: {SCOPES[network].join(', ')}</p>
         <div className="form-grid">
-          <label>{network === 'meta' ? 'App ID' : 'Client ID'}<input required maxLength={200} value={clientId} onChange={(e) => setClientId(e.target.value)} /></label>
-          <label>{network === 'meta' ? 'App secret' : 'Client secret'}
+          <label>{network === 'meta' || network === 'pinterest' ? 'App ID' : network === 'tiktok' ? 'Client key' : 'Client ID'}<input required maxLength={200} value={clientId} onChange={(e) => setClientId(e.target.value)} /></label>
+          <label>{network === 'meta' || network === 'pinterest' ? 'App secret' : 'Client secret'}
             <input type="password" autoComplete="off" maxLength={500} required={!current?.has_secret} placeholder={current?.has_secret ? 'Saved. Paste a new one to replace it' : ''}
               value={secret} onChange={(e) => setSecret(e.target.value)} />
           </label>

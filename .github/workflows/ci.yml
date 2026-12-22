@@ -1,7 +1,5 @@
-# Type-check and unit tests on every push and pull request. Needs no secrets and no database.
+# Type-check, lint, format and unit tests on every push and pull request. Needs no secrets and no database.
 # Left out on purpose:
-#  - frontend/tests/nfe-brazil.test.mts: imports tests/fixtures/nfe-cert.ts, which is not in the repo
-#    (lost in the rollback), so the file cannot load. Put it back in once the fixture is restored.
 #  - integrations/zapier/test: a separate package outside the workspaces with no lockfile (jest + nock).
 #  - Role/report gates in scripts/deploy.mjs: they run against the live database with a key.
 name: CI
@@ -14,7 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # Every push to master gets its own full run; on branches only the newest push matters
+  group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/master' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:
@@ -22,7 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Full history without file contents: the format check compares with master
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: actions/setup-node@v4
         with:
@@ -36,6 +39,17 @@ jobs:
       - name: Type-check frontend
         run: npx tsc --noEmit -p frontend
 
-      - name: Unit tests
-        working-directory: frontend
-        run: node --import ./tests/_alias.mjs --test $(ls tests/*.test.mts tests/*.test.mjs | grep -v 'nfe-brazil')
+      - name: Lint (bug-finding rules)
+        run: npm run lint
+
+      # On master itself the new files are the ones in this push
+      - name: Format check (new files only)
+        env:
+          FORMAT_BASE: ${{ github.ref == 'refs/heads/master' && github.event.before || 'origin/master' }}
+        run: npm run format:check
+
+      - name: Backend unit tests
+        run: npm test --workspace=backend
+
+      - name: Frontend unit tests
+        run: npm test --workspace=frontend

@@ -136,7 +136,7 @@ function ThemeApp() {
     return () => window.removeEventListener('keydown', key);
   });
   const set = <K extends keyof Form>(key: K, value: Form[K]) => change((f) => ({ ...f, [key]: value, preset: key === 'announcement' || key === 'logo_url' || key === 'sections' ? f.preset : 'custom' }), typeof value === 'string');
-  const usePreset = (key: string) => {
+  const applyPreset = (key: string) => {
     const p = LIBRARY.find((x) => x.key === key);
     if (p) change((f) => ({ ...f, ...(p.theme as any), preset: key }));
   };
@@ -211,7 +211,7 @@ function ThemeApp() {
                 onUse={(key, next) => { const p = LIBRARY.find((x) => x.key === key); change((f) => ({ ...f, ...((p?.theme || {}) as any), preset: p ? key : f.preset, sections: next })); }} />
             </div>
             <div className={s.libGrid} style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
-              {quick.map((t) => <ThemeCard key={t.key} item={t} chosen={form.preset === t.key} compact onPick={() => usePreset(t.key)} />)}
+              {quick.map((t) => <ThemeCard key={t.key} item={t} chosen={form.preset === t.key} compact onPick={() => applyPreset(t.key)} />)}
             </div>
             <button type="button" className="always" style={{ marginTop: 10, width: '100%' }} onClick={() => setBrowsing(true)}>Browse all {LIBRARY.length} themes</button>
           </section>
@@ -325,7 +325,7 @@ function ThemeApp() {
         </div>
       </div>
 
-      {browsing && <ThemeLibrary chosen={form.preset} onPick={(key) => { usePreset(key); setBrowsing(false); toast.success('Theme applied to the preview', { detail: 'Save to make it live' }); }} onClose={() => setBrowsing(false)} />}
+      {browsing && <ThemeLibrary chosen={form.preset} onPick={(key) => { applyPreset(key); setBrowsing(false); toast.success('Theme applied to the preview', { detail: 'Save to make it live' }); }} onClose={() => setBrowsing(false)} />}
       {canEdit && dirty && (
         <div className={s.saveBar} role="region" aria-label="Unsaved changes">
           <span>{failures.length ? 'Colours fail the contrast check, so the theme can’t be saved yet' : 'Unsaved changes'}</span>

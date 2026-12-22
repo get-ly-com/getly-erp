@@ -36,6 +36,8 @@ export const SECTIONS = [
   { name: 'Campaign advisor', path: '/dashboard/marketing/advisor' },
   { name: 'Unsubscribes', path: '/dashboard/marketing/audience' },
   { name: 'Customer portal', path: '/dashboard/marketing/portal' },
+  { name: 'Portal look', path: '/dashboard/marketing/portal-look' },
+  { name: 'Portal links', path: '/dashboard/marketing/portal-links' },
   { name: 'Settings', path: '/dashboard/marketing/settings' }
 ];
 

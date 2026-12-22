@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { Network, REDIRECT_PATH, authorizeUrl } from '@/lib/socialNetworks';
+import { Network, REDIRECT_PATH, authorizeUrl, isNetwork } from '@/lib/socialNetworks';
 import { RouteError, appOrigin, sendError, signedIn } from '@/lib/serverDb';
 
 // POST /api/social/oauth/start { tenant, network } -> { url }
@@ -11,7 +11,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     const { tenant, db } = signedIn(req);
     const network = String(req.body?.network || '') as Network;
-    if (!['meta', 'linkedin', 'x'].includes(network)) throw new RouteError('Choose Facebook and Instagram, LinkedIn or X');
+    if (!isNetwork(network)) throw new RouteError('Choose Facebook and Instagram, LinkedIn, X, TikTok, YouTube or Pinterest');
     const { data, error } = await db.schema('social').rpc('oauth_begin', { p_tenant: tenant, p_network: network });
     if (error) throw new RouteError(error.message, error.code === '42501' ? 403 : 400);
     const redirect = `${appOrigin(req)}${REDIRECT_PATH}`;
