@@ -1,4 +1,4 @@
-# Testing Backups (migrations 8950 to 8952)
+# Testing Backups (migrations 8950 to 8953)
 
 Everything here is for a local test database. Nothing points at a live system.
 
@@ -8,6 +8,7 @@ Everything here is for a local test database. Nothing points at a live system.
 | `rules.sql` | Schedules, permissions, copy, compare, restore, undo. Rolls back. `sh sql.sh rules.sql` | 55 s |
 | `safety-setup.sql` + `safety-restore.sql` | What a restore must never remove or change. Rolls back. Give both files to `sql.sh`. | 50 s |
 | `safety-setup.sql` + `safety-copies.sql` | Second check at confirm, undo, clearing old copies, uploads and passwords. | 60 s |
+| `large.sh` | A company with 1,300 lists, more than the database has locks for, while another session writes. Removes what it makes; `sh large.sh clean` if it was stopped. | 100 s |
 | `e2e.mts` | The whole journey against real FTP, SFTP, WebDAV, S3 and storage servers. | 50 s |
 | `ui.mjs` | Runs the app on port 3190 against the local database, to use the screens by hand. | |
 
