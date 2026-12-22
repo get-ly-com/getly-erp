@@ -239,13 +239,14 @@ export async function enableNativePush(): Promise<NativePushToken | null> {
 // ---------------------------------------------------------------------------------------------
 // Links into the app
 
-const LIVE_HOSTS = /^(api\.)?get-ly\.com$/i;
+// The get-ly.com addresses are gone from the web, but a notification from before the move can still carry one
+const LIVE_HOSTS = /^(app\.erpjoy\.com|(api\.)?get-ly\.com)$/i;
 
 /**
  * Turn a link the phone handed to the app into a page path of this app, or null if it isn't ours.
  *   getly://dashboard/sales/invoices?id=5   -> /dashboard/sales/invoices?id=5
  *   getly:///dashboard/today                -> /dashboard/today
- *   https://api.get-ly.com/portal/x    -> /portal/x
+ *   https://app.erpjoy.com/portal/x         -> /portal/x
  * Old /saas/... links (the app's earlier address) become /dashboard/..., the same page the website
  * redirects them to. Opening it directly also works with no signal, because the phone keeps its
  * saved copy under /dashboard/...; a redirect needs the network.
@@ -291,7 +292,7 @@ export function startNativeShell(navigate: (path: string) => void = (p) => windo
     if (path) navigate(path);
   };
 
-  // getly:// and https://api.get-ly.com links tapped elsewhere on the phone
+  // getly:// and https://app.erpjoy.com links tapped elsewhere on the phone
   stops.push(listen('App', 'appUrlOpen', (e) => open(e?.url)));
   // A cold start from a link: the app was closed when the link was tapped
   call('App', 'getLaunchUrl').then((r) => r?.url && open(r.url)).catch(() => undefined);

@@ -27,16 +27,16 @@
                 <data android:scheme="getly" />
             </intent-filter>
 
-            <!-- https://api.get-ly.com/... links open in the app once the founder publishes
+            <!-- https://app.erpjoy.com/... links open in the app once the founder publishes
                  .well-known/assetlinks.json with the release signing fingerprint (see mobile/README.md) -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="api.get-ly.com" android:pathPrefix="/dashboard" />
-                <data android:scheme="https" android:host="api.get-ly.com" android:pathPrefix="/saas" />
-                <data android:scheme="https" android:host="api.get-ly.com" android:pathPrefix="/portal" />
-                <data android:scheme="https" android:host="api.get-ly.com" android:pathPrefix="/pay" />
+                <data android:scheme="https" android:host="app.erpjoy.com" android:pathPrefix="/dashboard" />
+                <data android:scheme="https" android:host="app.erpjoy.com" android:pathPrefix="/saas" />
+                <data android:scheme="https" android:host="app.erpjoy.com" android:pathPrefix="/portal" />
+                <data android:scheme="https" android:host="app.erpjoy.com" android:pathPrefix="/pay" />
             </intent-filter>
         </activity>
 

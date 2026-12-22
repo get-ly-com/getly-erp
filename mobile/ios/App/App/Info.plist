@@ -86,8 +86,7 @@
 	<!-- The live app's service worker (offline pages) only runs in an app-bound domain -->
 	<key>WKAppBoundDomains</key>
 	<array>
-		<string>api.get-ly.com</string>
-		<string>get-ly.com</string>
+		<string>app.erpjoy.com</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
