@@ -1,7 +1,9 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { SkeletonTable } from '@/components/Skeleton';
+import MediaPicker from '@/components/MediaPicker';
 import Modal from '@/components/Modal';
+import { currentTenantId, rpc } from '@/lib/db';
 import SchedulerNav, { WEEKDAYS, dayLabel } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -170,6 +172,9 @@ function HoursForm({ person, onClose, onSaved }: { person: any; onClose: () => v
   const [blocks, setBlocks] = useState<any[]>(start);
   const [name, setName] = useState(person.display_name);
   const [bookable, setBookable] = useState(person.set_up ? person.is_bookable : true);
+  const [photo, setPhoto] = useState<string>(person.photo_url || '');
+  const [tenant, setTenant] = useState('');
+  useEffect(() => { currentTenantId().then((id) => setTenant(id || '')); }, []);
   const [error, setError] = useState('');
 
   const change = (index: number, field: string, value: string) =>
@@ -181,6 +186,7 @@ function HoursForm({ person, onClose, onSaved }: { person: any; onClose: () => v
     return run(async () => {
       try {
         await api.put(`/api/scheduler/staff/${person.user_id}`, { display_name: name, is_bookable: bookable, hours: blocks });
+        if (photo !== (person.photo_url || '')) await rpc('scheduler', 'staff_photo_save', { p_user: person.user_id, p_url: photo || null });
         await onSaved();
         toast.success(`Hours saved for ${name}`);
         onClose();
@@ -197,6 +203,12 @@ function HoursForm({ person, onClose, onSaved }: { person: any; onClose: () => v
           <label>Name visitors see<input required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} /></label>
         </div>
         <label className="check"><input type="checkbox" checked={bookable} onChange={(e) => setBookable(e.target.checked)} /> Takes bookings</label>
+        {tenant && (
+          <div style={{ marginTop: 12 }}>
+            <div className="stat-label">Photo on the booking page (optional)</div>
+            <MediaPicker tenantId={tenant} folder="booking" max={1} value={photo ? [photo] : []} onChange={(urls) => setPhoto(urls[0] || '')} />
+          </div>
+        )}
         <div className="stack" style={{ gap: 8, marginTop: 12 }}>
           {ORDER.map((day) => {
             const rows = blocks.map((block, index) => ({ block, index })).filter(({ block }) => Number(block.weekday) === day);

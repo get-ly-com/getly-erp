@@ -144,3 +144,16 @@
   .panel, .tick { animation: none; }
   .tick path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Photos on the booking page (migration 9100) */
+.logoImage { max-width: 160px; max-height: 48px; object-fit: contain; object-position: left; }
+.serviceImage { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-lg); }
+.withImage { grid-template-columns: 64px 1fr auto; }
+.withImage img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--r-md); grid-column: 1; grid-row: 1 / span 3; }
+.withImage strong, .withImage span, .withImage small { grid-column: 2; }
+.withImage :global(.icon) { grid-column: 3; }
+.people { display: flex; flex-wrap: wrap; gap: 8px; }
+.people button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.people button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.people img, .people i { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.people i { display: grid; place-items: center; background: var(--accent-soft); color: var(--link); font-style: normal; font-size: var(--text-sm); font-weight: 650; }
