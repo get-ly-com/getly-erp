@@ -26,6 +26,7 @@ import ModuleGate from '@/components/ModuleOff';
 import GuestShell from '@/components/GuestShell';
 import { guestSession } from '@/lib/tempAccess';
 import { TrialBanner } from '@/components/LockedModule';
+import SendingBanner from '@/components/SendingBanner';
 import { ALL_PRODUCTS, NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
@@ -313,7 +314,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <div className="shell-body">
           <TopBar me={me} onToggle={toggleSidebar} drawer={drawer} onHelp={showHelp} onHelpDrawer={showHelpDrawer} onSignOut={signOut} />
           <div className="shell-scroll">
-            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><WordsPreviewBar /><SupportBanner /><TrialBanner tenantId={me.tenant.id} /><ModuleGate tenantId={me.tenant.id} role={role}>{children}</ModuleGate><ModuleTemplates tenantId={me.tenant.id} /></main>
+            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><WordsPreviewBar /><SupportBanner /><SendingBanner tenantId={me.tenant.id} /><TrialBanner tenantId={me.tenant.id} /><ModuleGate tenantId={me.tenant.id} role={role}>{children}</ModuleGate><ModuleTemplates tenantId={me.tenant.id} /></main>
           </div>
         </div>
       </div>

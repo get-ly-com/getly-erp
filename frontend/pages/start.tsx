@@ -13,6 +13,7 @@ import ContactFields from '@/components/ContactFields';
 import BusinessFinder, { type IndustryHit } from '@/components/BusinessFinder';
 import Icon from '@/components/Icon';
 import { api, openCompany, rememberCompany } from '@/lib/api';
+import { createCompany } from '@/lib/createCompany';
 import { setFocusModules } from '@/lib/companyProfile';
 import { rpc } from '@/lib/db';
 import { BASICS } from '@/lib/installedModules';
@@ -176,7 +177,7 @@ export default function Start() {
       await task(text, fn, required);
       finished.current.add(key);
     };
-    if (!id) await task(`Creating ${company.trim()}`, async () => { id = (await api.post('/api/tenants', { name: company.trim() })).id; }, true);
+    if (!id) await task(`Creating ${company.trim()}`, async () => { id = (await createCompany(company)).id; }, true);
     setTenantId(id);
     rememberCompany(id);
     // Must run before start_setup sets the country, which is when a partner lead would be created

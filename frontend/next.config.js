@@ -7,7 +7,7 @@
 // 'unsafe-inline' stays because most pages are prerendered, so there is no per-request nonce.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdn.plaid.com https://cdn.leantech.me https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/ https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com",
+  "script-src 'self' 'unsafe-inline' https://cdn.plaid.com https://cdn.leantech.me https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/ https://js.stripe.com https://challenges.cloudflare.com https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",

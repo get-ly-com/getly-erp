@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
 import { api, openCompany, rememberCompany } from '@/lib/api';
+import { createCompany } from '@/lib/createCompany';
 import { rpc } from '@/lib/db';
 import { parseAmount } from '@/lib/parseAmount';
 import { NAV_GROUPS, type NavProduct } from '@/lib/nav';
@@ -280,7 +281,7 @@ export default function Onboarding() {
     guard(async () => {
       let id = tenantId;
       if (!id) {
-        const company = await api.post('/api/tenants', { name: name.trim() });
+        const company = await createCompany(name);
         id = company.id;
         setTenantId(id);
       }
