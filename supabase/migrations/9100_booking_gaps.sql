@@ -436,7 +436,7 @@ CREATE POLICY tenant_rows ON scheduler.reviews FOR SELECT TO authenticated
 CREATE FUNCTION scheduler.can_review(b scheduler.bookings)
 RETURNS boolean LANGUAGE sql STABLE SET search_path TO '' AS $$
   SELECT b.status = 'booked' AND b.approval IS DISTINCT FROM 'pending' AND b.attendance IS DISTINCT FROM 'no_show'
-    AND (b.ends_at <= now() OR b.attendance = 'attended') AND b.ends_at > now() - interval '90 days';
+    AND (b.ends_at <= now() OR b.attendance IS NOT DISTINCT FROM 'attended') AND b.ends_at > now() - interval '90 days';
 $$;
 REVOKE ALL ON FUNCTION scheduler.can_review(scheduler.bookings) FROM PUBLIC, anon, authenticated;
 

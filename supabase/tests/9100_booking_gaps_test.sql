@@ -131,6 +131,7 @@ BEGIN
   INSERT INTO core.msg_rules (tenant_id, event_key, name, channels, email_subject, email_body) VALUES (ten, 'scheduler.booking_confirmed', 'mine', '{email}', 's', 'b');
   r := public.book_slot(bkey, svc, staff_pub, (d + 3 + time '10:00') AT TIME ZONE z, '{"name":"Rule","email":"rule@example.com"}')::jsonb;
   PERFORM pg_temp.ok(NOT EXISTS (SELECT 1 FROM scheduler.reminder_emails WHERE to_address = 'rule@example.com'), 'no second email when the company has its own rule');
+  PERFORM pg_temp.fails(format('select public.review_booking_by_token(%L,5,null)', r->>'token'), 'can''t be reviewed', 'no review before the visit, also without approval');
   -- its rule never says "confirmed" to someone who was declined, and says it again after a second yes
   r := public.book_slot(bkey, pend, staff_pub, (d + 4 + time '10:00') AT TIME ZONE z, '{"name":"No","email":"no@example.com"}')::jsonb;
   SELECT booking_id INTO b1 FROM scheduler.booking_tokens WHERE token = r->>'token';
