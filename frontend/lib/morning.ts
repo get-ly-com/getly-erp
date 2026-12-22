@@ -1,5 +1,6 @@
-// Server only: the owner's morning summary. The numbers come from planning.morning_build (worked out
-// as the person it goes to). When the company opted in to AI, Claude writes a short plain-English opening from
+// Server only: the morning email. Everyone can get their own shift, approvals and tasks (scope
+// 'personal', migration 9280); owners and managers also get the company's money and agent decisions.
+// The numbers come from planning.morning_build (worked out as the person it goes to). When the company opted in to AI, Claude writes a short plain-English opening from
 // those numbers (otherwise a rule-based paragraph does); the
 // lists underneath are drawn straight from the database so every figure in the email is exact.
 // Each pending agent proposal gets signed Approve / Reject links (HMAC, short-lived, single use).
@@ -16,7 +17,20 @@ export type MorningData = {
   owed_total: number; overdue_total: number;
   proposals: { id: string; agent: string; title: string; summary: string; total: number | null; currency: string | null; items: number; expires_soon?: boolean }[];
   tasks: { title: string; due_date: string; priority: string; overdue: boolean }[];
+  // The person's own part (9280). Missing until that migration is in, and then the email is as before.
+  scope?: 'personal' | 'company';
+  shifts?: { start: string; end: string; role: string | null; location: string | null }[];
+  approvals?: { title: string; detail: string | null; link: string | null; since: string | null }[];
+  blocked?: string; // why the company's sign-in rules keep this person's details out of a scheduled email
+  failed?: string[]; // parts that couldn't be read: 'shifts', 'approvals', 'tasks'
 };
+
+const isPersonal = (d: MorningData) => d.scope === 'personal';
+const shiftLine = (s: NonNullable<MorningData['shifts']>[number]) => [`${s.start} to ${s.end}`, s.role, s.location].filter(Boolean).join(', ');
+
+// Staff get no email on a day with nothing in it. Owners always get theirs, and so does anyone we couldn't check properly.
+export const nothingToSay = (d: MorningData) =>
+  isPersonal(d) && !d.shifts?.length && !d.approvals?.length && !d.tasks.length && !d.failed?.length;
 
 // Yesterday and the week ahead (planning.morning_yesterday, migration 1608). Optional: when the
 // function isn't there yet or fails, the email is exactly as before. Money parts are present only
@@ -78,7 +92,20 @@ export const fmt = (n: number | null | undefined, currency: string) => {
   catch { return `${Math.round(Number(n || 0)).toLocaleString('en')} ${currency}`; }
 };
 
+const taskNote = (d: MorningData) => `You have ${d.tasks.length} task${d.tasks.length === 1 ? '' : 's'} due today or late.`;
+const approvalNote = (n: number) => `${n} request${n === 1 ? ' is' : 's are'} waiting for your approval.`;
+
+function personalNote(d: MorningData) {
+  const out: string[] = [];
+  if (d.shifts?.length) out.push(`You’re working ${d.shifts.map((s) => `${s.start} to ${s.end}`).join(' and ')} today.`);
+  if (d.approvals?.length) out.push(approvalNote(d.approvals.length));
+  if (d.tasks.length) out.push(taskNote(d));
+  if (!out.length) out.push(d.failed?.length ? 'We couldn’t check everything this morning.' : 'Nothing is waiting for you this morning.');
+  return out.join(' ');
+}
+
 function plainNote(d: MorningData, x?: MorningExtra | null) {
+  if (isPersonal(d)) return personalNote(d);
   const out: string[] = [];
   const short = d.cash.find((c) => c.kind === 'shortfall');
   if (short) out.push(`Cash runs short in the week of ${short.week_start}: you need about ${fmt(short.amount, d.currency)} more to stay above zero.`);
@@ -87,7 +114,8 @@ function plainNote(d: MorningData, x?: MorningExtra | null) {
   if (x?.bills_due?.count) out.push(`${x.bills_due.count} bill${x.bills_due.count === 1 ? '' : 's'} worth ${fmt(x.bills_due.total, x.currency)} ${x.bills_due.count === 1 ? 'is' : 'are'} due in the next 7 days or already late.`);
   if (d.overdue_total > 0) out.push(`Customers owe ${fmt(d.owed_total, d.currency)}, of which ${fmt(d.overdue_total, d.currency)} is overdue${d.owed[0]?.overdue ? ` (most from ${d.owed[0].name})` : ''}.`);
   if (d.proposals.length) out.push(`${d.proposals.length} thing${d.proposals.length === 1 ? ' is' : 's are'} waiting for your yes or no below.`);
-  if (d.tasks.length) out.push(`You have ${d.tasks.length} task${d.tasks.length === 1 ? '' : 's'} due today or late.`);
+  if (d.approvals?.length) out.push(approvalNote(d.approvals.length));
+  if (d.tasks.length) out.push(taskNote(d));
   return out.join(' ');
 }
 
@@ -100,7 +128,7 @@ If nothing is urgent say so briefly.`;
 // ai: the company's AI gate (aiFor / aiForServer). Without one (the company has not switched AI on in
 // Settings → AI) the opening is the plain rule-based paragraph; the platform key is never used here.
 export async function writeNote(d: MorningData, x?: MorningExtra | null, ai?: AiGate | null): Promise<{ text: string; ai: boolean }> {
-  if (!ai) return { text: plainNote(d, x), ai: false };
+  if (!ai || isPersonal(d)) return { text: plainNote(d, x), ai: false };
   try {
     const reply = await ai.call({
       max_tokens: 400,
@@ -110,11 +138,12 @@ export async function writeNote(d: MorningData, x?: MorningExtra | null, ai?: Ai
         cash: d.cash.slice(0, 4).map(({ kind, amount, detail }) => ({ kind, amount, detail })),
         owed_total: d.owed_total, overdue_total: d.overdue_total, top_owing: d.owed.slice(0, 3),
         waiting_for_approval: d.proposals.map((p) => ({ title: p.title, amount: ['close', 'triage', 'chase'].includes(p.agent) ? null : p.total })),
+        staff_requests_waiting: d.approvals?.length || 0,
         tasks_due: d.tasks.map((t) => ({ title: t.title, late: t.overdue })),
         ...(x ? { yesterday: { invoiced: x.invoiced?.total, received: x.received?.total, deals_won: x.won.count },
                   bills_due_7_days: x.bills_due ? { count: x.bills_due.count, total: x.bills_due.total } : undefined } : {})
       }) }]
-    });
+    }, { timeoutMs: 15000 }); // the plain wording goes out instead of a late email
     const text = textOf(reply.content).replace(/\s+/g, ' ').trim();
     return text ? { text: text.slice(0, 1200), ai: true } : { text: plainNote(d, x), ai: false };
   } catch {
@@ -139,16 +168,94 @@ export function linksFor(d: MorningData, origin: string): Links {
   return out;
 }
 
+const heading = (t: string) => `<h2 style="font-size:15px;margin:24px 0 8px;color:${INK}">${esc(t)}</h2>`;
+const mutedLine = (t: string) => `<p style="font-size:13px;color:${MUTED};margin:4px 0">${esc(t)}</p>`;
+const MOST_APPROVALS = 10;
+type Section = { parts: string[]; text: string[] };
+
+// Links come from the database; only a path inside ErpJoy is ever put in the email
+const inApp = (link: string | null, origin: string) => (link && /^\/[a-z]/i.test(link) ? `${origin}${link}` : '');
+
+function shiftSection(d: MorningData): Section {
+  if (d.failed?.includes('shifts')) {
+    const l = 'We couldn’t check your shift. Look at the rota in ErpJoy.';
+    return { parts: [heading('Your shift today'), mutedLine(l)], text: ['YOUR SHIFT TODAY', l, ''] };
+  }
+  if (!d.shifts?.length) return { parts: [], text: [] };
+  const lines = d.shifts.map(shiftLine);
+  return {
+    parts: [heading('Your shift today'), ...lines.map((l) => `<p style="font-size:14px;color:${INK};margin:4px 0">${esc(l)}</p>`)],
+    text: ['YOUR SHIFT TODAY', ...lines.map((l) => `- ${l}`), '']
+  };
+}
+
+function approvalSection(d: MorningData, origin: string): Section {
+  const all = d.approvals || [];
+  const failed = d.failed?.includes('approvals');
+  if (!all.length && !failed) return { parts: [], text: [] };
+  const parts = [heading('Waiting for your approval')], text = ['WAITING FOR YOUR APPROVAL'];
+  for (const a of all.slice(0, MOST_APPROVALS)) {
+    const url = inApp(a.link, origin);
+    const title = url ? `<a href="${esc(url)}" style="color:${INK};font-weight:600">${esc(a.title)}</a>` : `<b>${esc(a.title)}</b>`;
+    parts.push(`<p style="font-size:14px;color:${INK};margin:8px 0">${title}${a.detail ? `<br><span style="font-size:13px;color:${MUTED}">${esc(a.detail)}</span>` : ''}</p>`);
+    text.push(`- ${a.title}${a.detail ? ` (${a.detail})` : ''}`, ...(url ? [`  ${url}`] : []));
+  }
+  const notes = [
+    ...(all.length > MOST_APPROVALS ? [`And ${all.length - MOST_APPROVALS} more on Today in ErpJoy.`] : []),
+    ...(failed ? ['We couldn’t check all your approvals. Open Today in ErpJoy to be sure.'] : [])
+  ];
+  return { parts: [...parts, ...notes.map(mutedLine)], text: [...text, ...notes, ''] };
+}
+
+function taskSection(d: MorningData): Section {
+  if (d.failed?.includes('tasks')) {
+    const l = 'We couldn’t check your tasks. Open My tasks in ErpJoy to be sure.';
+    return { parts: [heading('Today'), mutedLine(l)], text: ['TODAY', l] };
+  }
+  if (!d.tasks.length) return { parts: [heading('Today'), mutedLine('No tasks due today.')], text: ['TODAY', 'No tasks due today.'] };
+  const list = d.tasks.slice(0, 15);
+  return {
+    parts: [heading('Today'), `<ul style="padding-left:18px;margin:4px 0;font-size:13px;color:${INK}">${list.map((t) => `<li style="margin:3px 0">${esc(t.title)}${t.overdue ? ` <span style="color:${RED}">(late, due ${esc(t.due_date)})</span>` : ''}</li>`).join('')}</ul>`],
+    text: ['TODAY', ...list.map((t) => `- ${t.title}${t.overdue ? ` (late, due ${t.due_date})` : ''}`)]
+  };
+}
+
+const page = (d: MorningData, parts: string[], origin: string) => `<!doctype html><html><body style="margin:0;background:#f6f7f9;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:12px;border:1px solid ${LINE}"><tr><td style="padding:24px">
+    <div style="font-size:12px;color:${MUTED}">${esc(d.company)} · ${esc(d.date)}</div>
+    <h1 style="font-size:20px;margin:6px 0 16px;color:${INK}">Good morning${d.name ? `, ${esc(d.name)}` : ''}</h1>
+    ${parts.join('\n')}
+    <p style="font-size:12px;color:${MUTED};margin-top:28px;border-top:1px solid ${LINE};padding-top:12px">
+      <a href="${esc(origin)}/dashboard/today" style="color:${MUTED}">Open ErpJoy</a> · <a href="${esc(origin)}/dashboard/morning" style="color:${MUTED}">Change or stop this email</a></p>
+  </td></tr></table></td></tr></table></body></html>`;
+
+const noteLine = (note: string) => `<p style="font-size:15px;line-height:1.55;color:${INK};margin:0 0 8px">${esc(note)}</p>`;
+
+function renderPersonal(d: MorningData, note: string, origin: string) {
+  const sections = [shiftSection(d), approvalSection(d, origin), taskSection(d)];
+  const bits = [
+    d.approvals?.length ? `${d.approvals.length} to approve` : '',
+    d.tasks.length ? `${d.tasks.length} task${d.tasks.length === 1 ? '' : 's'}` : '',
+    d.shifts?.length ? `shift at ${d.shifts[0].start}` : ''
+  ].filter(Boolean);
+  return {
+    subject: bits.length ? `${d.company}: ${bits.join(', ')}` : `${d.company} this morning`,
+    html: page(d, [noteLine(note), ...sections.flatMap((s) => s.parts)], origin),
+    text: [note, '', ...sections.flatMap((s) => s.text)].join('\n')
+  };
+}
+
 export function renderMorning(d: MorningData, note: string, links: Links, origin: string, x?: MorningExtra | null) {
+  if (isPersonal(d)) return renderPersonal(d, note, origin);
   const cur = d.currency;
-  const h = (t: string) => `<h2 style="font-size:15px;margin:24px 0 8px;color:${INK}">${esc(t)}</h2>`;
-  const muted = (t: string) => `<p style="font-size:13px;color:${MUTED};margin:4px 0">${esc(t)}</p>`;
+  const h = heading, muted = mutedLine;
   const short = d.cash.find((c) => c.kind === 'shortfall');
   const risks = d.cash.filter((c) => c.kind !== 'shortfall').slice(0, 4);
   const parts: string[] = [];
   const text: string[] = [];
 
-  parts.push(`<p style="font-size:15px;line-height:1.55;color:${INK};margin:0 0 8px">${esc(note)}</p>`);
+  parts.push(noteLine(note));
   text.push(note, '');
 
   // Yesterday (1608): only what the person may see; skipped when there is nothing to say
@@ -225,14 +332,11 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
     });
     if (d.proposals.length > 10) parts.push(muted(`And ${d.proposals.length - 10} more in ErpJoy.`));
     parts.push(muted(`Links work once and expire after ${LINK_HOURS()} hours.`));
-  } else { parts.push(muted('Nothing is waiting for you.')); text.push('Nothing is waiting for you.'); }
+  } else { parts.push(muted('Your agents have nothing for you to decide.')); text.push('Your agents have nothing for you to decide.'); }
 
-  parts.push(h('Today'));
-  text.push('', 'TODAY');
-  if (d.tasks.length) {
-    parts.push(`<ul style="padding-left:18px;margin:4px 0;font-size:13px;color:${INK}">${d.tasks.slice(0, 15).map((t) => `<li style="margin:3px 0">${esc(t.title)}${t.overdue ? ` <span style="color:${RED}">(late, due ${esc(t.due_date)})</span>` : ''}</li>`).join('')}</ul>`);
-    d.tasks.slice(0, 15).forEach((t) => text.push(`- ${t.title}${t.overdue ? ` (late, due ${t.due_date})` : ''}`));
-  } else { parts.push(muted('No tasks due today.')); text.push('No tasks due today.'); }
+  for (const section of [approvalSection(d, origin), shiftSection(d), taskSection(d)]) {
+    if (section.text.length) { parts.push(...section.parts); text.push('', ...section.text); }
+  }
 
   // Also worth a look (1608): low stock and customers waiting for a first reply
   if (x && (x.low_stock.count || x.tickets.unanswered)) {
@@ -249,24 +353,20 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
     }
   }
 
+  const toApprove = d.proposals.length + (d.approvals?.length || 0);
   const subject = short
-    ? `${d.company}: cash short by ${fmt(short.amount, cur)}${d.proposals.length ? `, ${d.proposals.length} to approve` : ''}`
-    : `${d.company} this morning${d.proposals.length ? `: ${d.proposals.length} to approve` : ''}`;
-
-  const html = `<!doctype html><html><body style="margin:0;background:#f6f7f9;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:12px;border:1px solid ${LINE}"><tr><td style="padding:24px">
-    <div style="font-size:12px;color:${MUTED}">${esc(d.company)} · ${esc(d.date)}</div>
-    <h1 style="font-size:20px;margin:6px 0 16px;color:${INK}">Good morning${d.name ? `, ${esc(d.name)}` : ''}</h1>
-    ${parts.join('\n')}
-    <p style="font-size:12px;color:${MUTED};margin-top:28px;border-top:1px solid ${LINE};padding-top:12px">
-      <a href="${esc(origin)}/dashboard/today" style="color:${MUTED}">Open ErpJoy</a> · <a href="${esc(origin)}/dashboard/morning" style="color:${MUTED}">Change or stop this email</a></p>
-  </td></tr></table></td></tr></table></body></html>`;
+    ? `${d.company}: cash short by ${fmt(short.amount, cur)}${toApprove ? `, ${toApprove} to approve` : ''}`
+    : `${d.company} this morning${toApprove ? `: ${toApprove} to approve` : ''}`;
+  const html = page(d, parts, origin);
 
   return { subject, html, text: text.filter((x) => x !== undefined).join('\n') };
 }
 
 // WhatsApp: short text. Behind MORNING_WHATSAPP=1 and the company's WhatsApp connection.
 export function whatsappText(d: MorningData, note: string, origin: string) {
+  if (isPersonal(d)) {
+    const n = d.approvals?.length || 0;
+    return `${d.company} · ${d.date}\n\n${note}\n\n${n ? `${n} waiting for you: ` : ''}${origin}/dashboard/today`.trim().slice(0, 1000);
+  }
   return `${d.company} · ${d.date}\n\n${note}\n\n${d.proposals.length ? `${d.proposals.length} waiting for you: ${origin}/dashboard/brain/agents` : ''}`.trim().slice(0, 1000);
 }

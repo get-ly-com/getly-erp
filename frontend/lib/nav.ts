@@ -94,7 +94,7 @@ const P = {
   access: { key: 'access', name: 'Access', path: '/dashboard/access', icon: 'governance', words: 'permissions roles super admin rbac security segregation of duties sod break glass delegation access review mfa field security' },
   security: { key: 'security', name: 'Security', path: '/dashboard/security', icon: 'governance', words: 'two step two factor 2fa mfa authenticator totp password sign in verify' },
   backups: { key: 'backups', name: 'Backups', path: '/dashboard/backups', icon: 'copy', sections: BACKUPS, words: 'backup restore disaster recovery copy download schedule ftp sftp webdav amazon s3 storage undo deleted records' },
-  morning: { key: 'morning', name: 'Morning summary', path: '/dashboard/morning', icon: 'today', words: 'daily email digest briefing morning summary cash shortfall who owes approvals whatsapp send time' },
+  morning: { key: 'morning', name: 'Morning email', path: '/dashboard/morning', icon: 'today', words: 'daily email digest briefing morning summary my shift tasks cash shortfall who owes approvals whatsapp send time' },
   team: { key: 'team', name: 'Team and settings', path: '/dashboard/team', icon: 'settings', key2: 'u', words: 'members invite roles company' },
 
   // Shortcuts: each opens the product that already does this job
