@@ -21,6 +21,17 @@ const recordSignIn = (email: string, success: boolean, token?: string) => {
   }).catch(() => undefined);
 };
 
+// Speed bump (migration 8765): too many wrong passwords from here stops this page for a while. Fails open.
+const lockedMinutes = async (email: string): Promise<number | null> => {
+  try {
+    const r = await fetch('/api/security/login-check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email })
+    });
+    const d = await r.json();
+    return d?.locked ? Math.max(1, Number(d.minutes) || 15) : null;
+  } catch { return null; }
+};
+
 export default function Login() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>('signin');
@@ -58,6 +69,12 @@ export default function Login() {
       if (SSO) {
         const { data: sso } = await getSupabase().schema('integrations').rpc('sso_lookup', { p_email: email });
         if ((sso as any)?.enforced) { setBusy(false); await ssoSignIn(); return; }
+      }
+      const wait = await lockedMinutes(email);
+      if (wait) {
+        setError(`Too many wrong passwords. Try again in ${wait} minute${wait === 1 ? '' : 's'}, or reset your password.`);
+        setBusy(false);
+        return;
       }
       const { data: signedIn, error } = await auth.signInWithPassword({ email, password });
       recordSignIn(email, !error, signedIn?.session?.access_token);

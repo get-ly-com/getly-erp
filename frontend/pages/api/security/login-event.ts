@@ -3,7 +3,8 @@ import { clientIp, overLimit, tokenOf, userClient } from '@/lib/serverDb';
 import { serviceKey } from '@/lib/serverKeys';
 
 // POST /api/security/login-event { email, success }
-// Records one sign-in attempt for Threat watch (grc.threat_login_record, migration 8600). The address, country,
+// Records one sign-in attempt for Threat watch via public.guard_login_record (8765; it calls grc.threat_login_record
+// from 8600, which signed-out visitors could not reach, and raises the repeated-failure alert). The address, country,
 // city and rough position come from this server's own request headers, never from the body. A successful
 // sign-in must carry the new session's token, so the user id is the one Supabase vouches for. Failed sign-ins
 // only name an email (there is no session yet); they are rate limited per address.
@@ -49,7 +50,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const country = header(req, 'x-vercel-ip-country').toUpperCase();
-    const { error } = await userClient('').schema('grc').rpc('threat_login_record', {
+    const { error } = await userClient('').rpc('guard_login_record', {
       p_key: key,
       p_email: success ? null : email,
       p_user: userId,
