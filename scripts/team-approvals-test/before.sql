@@ -14,8 +14,8 @@ insert into hr.expense_claims (tenant_id, claim_number, employee_id, expense_dat
 create function t9290.leave_of(n int) returns uuid language sql immutable as $$ select ('92900000-0000-4000-8000-0000000001' || lpad(n::text, 2, '0'))::uuid $$;
 create function t9290.kinds() returns text language sql as $$ select coalesce(string_agg(i->>'kind', ',' order by i->>'kind'), '') from json_array_elements(core.approvals_inbox(t9290.co())->'items') i $$;
 select t9290.be(t9290.u(1));
-select t9290.ok(t9290.kinds() = '', 'before 9290 a line manager sees nothing');
-select t9290.fails('select hr.decide_leave(t9290.co(), t9290.leave_of(2), ''approved'', null)', 'only view', 'before 9290 they cannot decide leave');
+select t9290.ok(t9290.kinds() = '', 'before 9350 a line manager sees nothing');
+select t9290.fails('select hr.decide_leave(t9290.co(), t9290.leave_of(2), ''approved'', null)', 'only view', 'before 9350 they cannot decide leave');
 -- What the owner sees must not change
 select t9290.be(owner) from t9290.co;
 create table t9290.owner_before as select core.approvals_inbox(t9290.co())::text t;

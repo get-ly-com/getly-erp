@@ -1,6 +1,6 @@
 // "Why am I seeing this?" on Today: the rule that puts each item on the page, and what takes it off again.
 // The to-do rules live in backend/services/analytics-service (business.js and assistant.js) and the approval rules in
-// core.approvals_inbox (migrations 888, 8910, 8960, 9290). When a rule changes there, change its line here:
+// core.approvals_inbox (migrations 888, 8910, 8960, 9350). When a rule changes there, change its line here:
 // tests/today-why.test.mts fails if a kind has no explanation or a limit below no longer matches.
 
 export type Why = { rule: string; clears: string };

@@ -1,4 +1,4 @@
--- 9290: Line managers with the basic staff role see their team's requests on Today.
+-- 9350: Line managers with the basic staff role see their team's requests on Today.
 -- Role "viewer" got an empty core.approvals_inbox, even when people report to them. Now a viewer who
 -- leads a team gets the three kinds they may decide: leave, overtime and shift claims. Expenses and
 -- bills stay out: approving those writes to the books, which this role may not do.
@@ -38,7 +38,7 @@ BEGIN
   LOOP
     v_def := pg_get_functiondef(r.fn::regprocedure);
     IF (length(v_def) - length(replace(v_def, r.old_text, ''))) <> length(r.old_text) THEN
-      RAISE EXCEPTION '9290: % has changed, check it first', r.fn;
+      RAISE EXCEPTION '9350: % has changed, check it first', r.fn;
     END IF;
     EXECUTE replace(v_def, r.old_text, r.new_text);
   END LOOP;

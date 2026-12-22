@@ -1,5 +1,5 @@
 // Line managers often have the view-only staff role, whose pages hide buttons that aren't marked "always".
-// The kinds core.approvals_inbox sends them (migration 9290) must have approve and reject buttons they can see.
+// The kinds core.approvals_inbox sends them (migration 9350) must have approve and reject buttons they can see.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -21,7 +21,7 @@ test('approve and reject buttons stay visible for the staff role', () => {
 });
 
 test('the kinds a line manager gets are explained on Today', () => {
-  const kinds = read('supabase/migrations/9290_team_approvals_for_line_managers.sql').match(/'kind' IN \(([^)]*)\)/)![1].match(/\w+/g)!;
+  const kinds = read('supabase/migrations/9350_team_approvals_for_line_managers.sql').match(/'kind' IN \(([^)]*)\)/)![1].match(/\w+/g)!;
   assert.deepEqual(kinds, ['leave', 'overtime', 'rota_claim']);
   for (const kind of kinds) assert.ok(approvalWhy(kind), kind);
 });

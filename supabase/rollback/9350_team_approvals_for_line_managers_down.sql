@@ -1,4 +1,4 @@
--- Undoes 9290: the same edits, the other way round. Run this before undoing 9280.
+-- Undoes 9350: the same edits, the other way round. Run this before undoing 9280.
 DO $do$
 DECLARE r RECORD; v_def TEXT;
 BEGIN
@@ -16,7 +16,7 @@ BEGIN
   LOOP
     v_def := pg_get_functiondef(r.fn::regprocedure);
     IF (length(v_def) - length(replace(v_def, r.old_text, ''))) <> length(r.old_text) THEN
-      RAISE EXCEPTION '9290 undo: % has changed, check it first', r.fn;
+      RAISE EXCEPTION '9350 undo: % has changed, check it first', r.fn;
     END IF;
     EXECUTE replace(v_def, r.old_text, r.new_text);
   END LOOP;
