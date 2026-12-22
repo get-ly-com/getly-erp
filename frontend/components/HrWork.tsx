@@ -7,6 +7,7 @@ import ReceiptReader, { ReceiptFields } from '@/components/ReceiptReader';
 import { api, formatDate, today } from '@/lib/api';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { fromWallTime, wallTime } from '@/lib/zoneTime';
 
 // Shared pieces for attendance, expense claims and onboarding/offboarding checklists
 
@@ -20,9 +21,11 @@ export const timeZone = () => {
 
 export const hoursText = (value: number | string | null | undefined) => {
   const hours = Number(value || 0);
-  const whole = Math.floor(hours);
-  const minutes = Math.round((hours - whole) * 60);
-  return minutes ? `${whole}h ${String(minutes).padStart(2, '0')}m` : `${whole}h`;
+  const total = Math.round(Math.abs(hours) * 60);
+  const whole = Math.floor(total / 60);
+  const minutes = total % 60;
+  const sign = hours < 0 && total ? '-' : '';
+  return minutes ? `${sign}${whole}h ${String(minutes).padStart(2, '0')}m` : `${sign}${whole}h`;
 };
 
 export const timeOf = (value: string | null | undefined) =>
@@ -48,12 +51,15 @@ export const addDays = (iso: string, days: number) => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 
-export function TimeEntryForm({ entry, employeeId, onClose, onSaved }: {
-  entry: any; employeeId: string; onClose: () => void; onSaved: () => void;
+// The boxes show this browser's time, or the company's when a zone is given
+export function TimeEntryForm({ entry, employeeId, day = today(), zone, onClose, onSaved }: {
+  entry: any; employeeId: string; day?: string; zone?: string; onClose: () => void; onSaved: () => void;
 }) {
+  const shown = (value: string | null | undefined) => (value && zone ? wallTime(value, zone) : localInput(value));
+  const moment = (local: string) => (zone ? fromWallTime(local, zone) : new Date(local).toISOString());
   const [form, setForm] = useState({
-    check_in: localInput(entry?.check_in) || `${today()}T09:00`,
-    check_out: entry ? localInput(entry.check_out) : `${today()}T17:00`,
+    check_in: shown(entry?.check_in) || `${day}T09:00`,
+    check_out: entry ? shown(entry.check_out) : `${day}T17:00`,
     break_minutes: String(entry?.break_minutes ?? 30),
     note: entry?.note || ''
   });
@@ -66,12 +72,12 @@ export function TimeEntryForm({ entry, employeeId, onClose, onSaved }: {
     return run(async () => {
       const body = {
         employee_id: employeeId,
-        check_in: new Date(form.check_in).toISOString(),
-        check_out: form.check_out ? new Date(form.check_out).toISOString() : null,
+        check_in: moment(form.check_in),
+        check_out: form.check_out ? moment(form.check_out) : null,
         break_minutes: form.break_minutes || 0,
         work_date: form.check_in.slice(0, 10),
         note: form.note,
-        tz: timeZone()
+        tz: zone || timeZone()
       };
       try {
         if (entry?.id) await api.put(`/api/hr/attendance/${entry.id}`, body);
