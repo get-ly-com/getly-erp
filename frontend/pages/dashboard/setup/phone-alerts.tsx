@@ -81,6 +81,7 @@ function PhoneAlerts() {
       <div className="actions">
         <Link href="/dashboard/mobile" className="button ghost">Phone home</Link>
         <Link href="/dashboard/setup/notifications" className="button ghost">App and email alerts</Link>
+        <Link href="/dashboard/integrations/push-alerts" className="button ghost">Team alerts (Pushover)</Link>
       </div>
     </div>
   );

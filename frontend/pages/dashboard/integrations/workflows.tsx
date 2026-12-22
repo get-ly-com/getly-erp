@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -8,13 +9,14 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import DescribeWorkflow, { describeAvailable } from '@/components/DescribeWorkflow';
+import { LOUDNESS, SEND_WHEN } from '@/lib/pushoverChoices';
 import { WORKFLOW_TEMPLATES } from '@/lib/workflowTemplates';
 import { Labels, WorkflowTestRun, WorkflowVersions, untestedSinceChange, workflowSafetyAvailable } from '@/components/WorkflowSafety';
 
 // Workflows: "when this happens, and these hold, do this". Runs in the database on every event; rules only.
 
 type Cond = { field: string; op: string; value: string };
-type Action = { type: 'notify'; roles: string[]; users: string[]; title: string; body: string; link: string } | { type: 'webhook'; url: string };
+type Action = { type: 'notify'; roles: string[]; users: string[]; title: string; body: string; link: string } | { type: 'webhook'; url: string } | { type: 'pushover'; title: string; body: string; priority: number; when: string };
 type Workflow = { id: string; name: string; event_type: string; conditions: Cond[]; actions: Action[]; is_active: boolean; runs: number; last_run_at: string | null; has_secret: boolean; failed: number };
 type Overview = { workflows: Workflow[]; runs: { workflow: string; outcome: string; detail: any; at: string }[]; events: Record<string, string[]>; people: { id: string; role: string; email: string }[] };
 type Draft = { id: string | null; name: string; event_type: string; conditions: Cond[]; actions: Action[]; is_active: boolean; webhook_secret: string; has_secret: boolean };
@@ -28,12 +30,26 @@ const EVENT_LABEL: Record<string, string> = {
   'quote.draft': 'A quote is drafted', 'quote.sent': 'A quote is sent', 'quote.accepted': 'A quote is accepted', 'quote.declined': 'A quote is declined',
   'request.draft': 'A purchase request is drafted', 'request.pending': 'A purchase request waits for approval', 'request.approved': 'A purchase request is approved',
   'request.rejected': 'A purchase request is rejected', 'request.cancelled': 'A purchase request is cancelled',
-  'job.completed': 'A field job is completed', 'job.invoiced': 'A field job is invoiced', 'stock.low': 'Stock runs low'
+  'job.completed': 'A field job is completed', 'job.invoiced': 'A field job is invoiced', 'stock.low': 'Stock runs low',
+  'ticket.created': 'A support ticket arrives', 'lead.created': 'A lead arrives', 'deal.created': 'A deal is added',
+  'task.created': 'A project task is added', 'project.created': 'A project is added'
 };
+// Fields of the record itself, offered as conditions even before the first of these events has happened
+const RECORD_FIELDS: Record<string, string[]> = {
+  'ticket.created': ['subject', 'priority', 'type', 'channel', 'tier', 'customer_name', 'customer_email', 'number'],
+  'lead.created': ['name', 'company_name', 'source', 'country', 'industry', 'score', 'email'],
+  'deal.created': ['title', 'value', 'source'],
+  'task.created': ['title', 'priority', 'due_date'],
+  'project.created': ['name', 'number', 'status', 'budget_amount']
+};
+const recordFields = (type: string) => (RECORD_FIELDS[type] || []).map((f) => `record.${f}`);
+const newAction = (type: string): Action => (type === 'webhook' ? { type: 'webhook', url: '' }
+  : type === 'pushover' ? { type: 'pushover', title: '', body: '', priority: 0, when: 'always' }
+  : { type: 'notify', roles: ['owner'], users: [], title: '', body: '', link: '' });
 const OPS: [string, string][] = [['equals', 'is'], ['not_equals', 'is not'], ['contains', 'contains'], ['greater_than', 'is more than'], ['less_than', 'is less than'], ['is_set', 'is filled in'], ['is_empty', 'is empty']];
 const ROLES = ['owner', 'admin', 'accountant', 'member', 'viewer'];
 const NEW: Draft = { id: null, name: '', event_type: 'invoice.created', conditions: [], actions: [{ type: 'notify', roles: ['owner'], users: [], title: '', body: '', link: '' }], is_active: true, webhook_secret: '', has_secret: false };
-const nice = (k: string) => k.replace(/_/g, ' ');
+const nice = (k: string) => k.replace(/^record\./, '').replace(/_/g, ' ');
 const LABELS: Labels = { event: (t) => EVENT_LABEL[t] || t, op: Object.fromEntries(OPS) };
 
 export default function WorkflowsPage() {
@@ -53,6 +69,10 @@ function Workflows() {
   const [describe, setDescribe] = useState(false);
   const [describeKey, setDescribeKey] = useState(0);
   useEffect(() => { describeAvailable().then(setDescribe); }, []);
+
+  // Pushover action (migration 8930); hidden until that is applied.
+  const [pushover, setPushover] = useState(false);
+  useEffect(() => { rpc('core', 'pushover_get').then(() => setPushover(true)).catch(() => setPushover(false)); }, []);
 
   const load = useCallback(async () => {
     try { setData(await rpc<Overview>('core', 'workflows_overview')); setError(''); } catch (e: any) { setError(e.message); }
@@ -85,7 +105,7 @@ function Workflows() {
   if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <IntegrationsLoading />}</div>;
 
   const events = Array.from(new Set([...Object.keys(EVENT_LABEL), ...Object.keys(data.events)])).sort((a, b) => (EVENT_LABEL[a] || a).localeCompare(EVENT_LABEL[b] || b));
-  const fields = draft ? Array.from(new Set(['amount', ...(data.events[draft.event_type] || [])])) : [];
+  const fields = draft ? Array.from(new Set([...(RECORD_FIELDS[draft.event_type] ? recordFields(draft.event_type) : ['amount']), ...(data.events[draft.event_type] || [])])) : [];
   const setCond = (i: number, c: Partial<Cond>) => draft && setDraft({ ...draft, conditions: draft.conditions.map((x, n) => (n === i ? { ...x, ...c } : x)) });
   const setAct = (i: number, a: any) => draft && setDraft({ ...draft, actions: draft.actions.map((x, n) => (n === i ? { ...x, ...a } : x)) as Action[] });
 
@@ -131,8 +151,9 @@ function Workflows() {
             {draft.actions.map((a, i) => (
               <div key={i} className="card stack" style={{ padding: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <select aria-label="Action" value={a.type} onChange={(e) => setAct(i, e.target.value === 'webhook' ? { type: 'webhook', url: '' } : { type: 'notify', roles: ['owner'], users: [], title: '', body: '', link: '' })}>
+                  <select aria-label="Action" value={a.type} onChange={(e) => setDraft({ ...draft, actions: draft.actions.map((x, n) => (n === i ? newAction(e.target.value) : x)) })}>
                     <option value="notify">Notify people in ErpJoy</option>
+                    {(pushover || a.type === 'pushover') && <option value="pushover">Send Pushover notification</option>}
                     <option value="webhook">Send to another app (webhook)</option>
                   </select>
                   {draft.actions.length > 1 && <button type="button" className="ghost small" onClick={() => setDraft({ ...draft, actions: draft.actions.filter((_, n) => n !== i) })}>Remove</button>}
@@ -150,6 +171,17 @@ function Workflows() {
                     <label>Title<input required value={a.title} maxLength={200} placeholder="Invoice {{number}} is over 10,000" onChange={(e) => setAct(i, { title: e.target.value })} /></label>
                     <label>Message (optional)<input value={a.body} maxLength={500} onChange={(e) => setAct(i, { body: e.target.value })} /></label>
                     <p className="muted small" style={{ margin: 0 }}>Put a field in double braces to fill it in: {fields.slice(0, 6).map((f) => `{{${f}}}`).join(' ')}</p>
+                  </>
+                ) : a.type === 'pushover' ? (
+                  <>
+                    <label>Title<input required value={a.title} maxLength={250} placeholder="New ticket: {{record.subject}}" onChange={(e) => setAct(i, { title: e.target.value })} /></label>
+                    <label>Message (optional)<input value={a.body} maxLength={1000} onChange={(e) => setAct(i, { body: e.target.value })} /></label>
+                    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                      <label>How loud<select value={a.priority} onChange={(e) => setAct(i, { priority: Number(e.target.value) })}>{LOUDNESS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+                      <label>When to send<select value={a.when} onChange={(e) => setAct(i, { when: e.target.value })}>{SEND_WHEN.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+                    </div>
+                    <p className="muted small" style={{ margin: 0 }}>Put a field in double braces to fill it in: {fields.slice(0, 6).map((f) => `{{${f}}}`).join(' ')}</p>
+                    <p className="muted small" style={{ margin: 0 }}>Set the account and working hours in <Link href="/dashboard/integrations/push-alerts">Push alerts</Link>.</p>
                   </>
                 ) : (
                   <>
@@ -218,7 +250,7 @@ function Workflows() {
           <h2>Recent runs</h2>
           <ul className="small">{data.runs.map((r, i) => (
             <li key={i}>{dateTime(r.at)} · {r.workflow}: {r.outcome === 'failed' ? <span className="error">failed, {r.detail?.error}</span>
-              : (r.detail?.actions || []).map((a: any) => (a.type === 'notify' ? `notified ${a.people}` : `sent to ${a.url}`)).join(', ')}</li>
+              : (r.detail?.actions || []).map((a: any) => (a.type === 'notify' ? `notified ${a.people}` : a.type === 'pushover' ? (a.result === 'queued' ? 'sent to Pushover' : `Pushover: ${a.result}`) : `sent to ${a.url}`)).join(', ')}</li>
           ))}</ul>
         </div>
       )}
