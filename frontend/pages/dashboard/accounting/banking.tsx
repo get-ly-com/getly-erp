@@ -5,6 +5,8 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import FeeFinder from '@/components/FeeFinder';
 import BankImport from '@/components/BankImport';
+import BankRuleSplits, { RuleSplit, cleanSplits } from '@/components/BankRuleSplits';
+import ReconciliationHistory from '@/components/ReconciliationHistory';
 import BankBalanceGuard from '@/components/BankBalanceGuard';
 import RecLagCard from '@/components/RecLagCard';
 import BankFeeWatch from '@/components/BankFeeWatch';
@@ -412,6 +414,7 @@ function Reconcile({ accountId }: { accountId: string }) {
   const [balance, setBalance] = useState('');
   const [status, setStatus] = useState<any>(null);
   const [error, setError] = useState('');
+  const [finished, setFinished] = useState(0);
   const finishButton = useRef<HTMLButtonElement>(null);
 
   const load = async () => {
@@ -454,6 +457,7 @@ function Reconcile({ accountId }: { accountId: string }) {
         celebrate({ from: finishButton.current });
         toast.success(`Reconciled to ${formatDate(asOf)}`, { detail: 'Your books match the bank. Cleared items up to that date are now locked.' });
         setBalance('');
+        setFinished((n) => n + 1);
       } catch (err: any) {
         setError(err.message);
       }
@@ -531,12 +535,14 @@ function Reconcile({ accountId }: { accountId: string }) {
           </table>
         )}
       </div>
+
+      <ReconciliationHistory accountId={accountId} refreshKey={finished} />
     </>
   );
 }
 
 const DIRECTIONS: Record<string, string> = { any: 'Money in or out', in: 'Money in', out: 'Money out' };
-const blankRule = { name: '', match_text: '', direction: 'out', min_amount: '', max_amount: '', bank_account_id: '', account_id: '', memo: '', position: '100', is_active: true };
+const blankRule = { name: '', match_text: '', direction: 'out', min_amount: '', max_amount: '', bank_account_id: '', account_id: '', memo: '', position: '100', is_active: true, splits: [] as RuleSplit[] };
 
 // Rules post routine statement lines, such as bank fees or subscriptions, without choosing an account each time
 function Rules({ accounts }: { accounts: any[] }) {
@@ -621,7 +627,7 @@ function Rules({ accounts }: { accounts: any[] }) {
                     {DIRECTIONS[rule.direction]} · {amounts(rule)}
                     {rule.bank_account && <div className="muted">Only {rule.bank_account.code} {rule.bank_account.name}</div>}
                   </td>
-                  <td className="wrap">{rule.account?.code} {rule.account?.name}{rule.memo && <div className="muted">As &ldquo;{rule.memo}&rdquo;</div>}</td>
+                  <td className="wrap">{rule.account?.code} {rule.account?.name}{rule.splits?.length > 0 && <div className="muted">What is left after {rule.splits.length} {rule.splits.length === 1 ? 'split' : 'splits'}</div>}{rule.memo && <div className="muted">As &ldquo;{rule.memo}&rdquo;</div>}</td>
                   <td>
                     <div className="row-actions">
                       <button onClick={() => setForm({
@@ -666,7 +672,10 @@ function RuleForm({ initial, accounts, onClose, onSaved }: { initial: any; accou
     return run(async () => {
       try {
         const { id, name, match_text, direction, min_amount, max_amount, bank_account_id, account_id, memo, position, is_active } = form;
-        await api.post('/api/accounting/bank/rules', { id, name, match_text, direction, min_amount, max_amount, bank_account_id, account_id, memo, position, is_active });
+        const rule = { id, name, match_text, direction, min_amount, max_amount, bank_account_id, account_id, memo, position, is_active };
+        const splits = cleanSplits(form.splits);
+        if (splits.length || initial.splits?.length) await rpc('accounting', 'save_split_bank_rule', { p_rule: { ...rule, splits } });
+        else await api.post('/api/accounting/bank/rules', rule);
         toast.success(id ? 'Rule saved' : 'Rule added', { detail: `Lines with “${match_text}” will be suggested for posting.` });
         await onSaved();
         onClose();
@@ -695,7 +704,7 @@ function RuleForm({ initial, accounts, onClose, onSaved }: { initial: any; accou
           </label>
           <label>Smallest amount<input type="number" min="0" step="0.01" placeholder="Any" value={form.min_amount} onChange={(e) => set('min_amount', e.target.value)} /></label>
           <label>Largest amount<input type="number" min="0" step="0.01" placeholder="Any" value={form.max_amount} onChange={(e) => set('max_amount', e.target.value)} /></label>
-          <label>Post to account
+          <label>{form.splits?.length ? 'Post the rest to' : 'Post to account'}
             <select required value={form.account_id} onChange={(e) => set('account_id', e.target.value)}>
               <option value="">Choose an account</option>
               {targets.map((account) => <option key={account.id} value={account.id}>{account.code} {account.name}</option>)}
@@ -704,6 +713,7 @@ function RuleForm({ initial, accounts, onClose, onSaved }: { initial: any; accou
           <label>Description in the books<input maxLength={200} placeholder="Keep the bank's wording" value={form.memo} onChange={(e) => set('memo', e.target.value)} /></label>
           <label>Order<input type="number" min="0" max="9999" step="1" value={form.position} onChange={(e) => set('position', e.target.value)} /></label>
         </div>
+        <BankRuleSplits splits={form.splits || []} accounts={targets} onChange={(splits) => set('splits', splits)} />
         <p className="muted">Amounts are compared without their sign, so 50 matches both 50 coming in and 50 going out.</p>
         <label className="check">
           <input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} />
