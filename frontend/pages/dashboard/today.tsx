@@ -17,6 +17,7 @@ import RealProfitCard from '@/components/RealProfitCard';
 import RoleToday from '@/components/RoleToday';
 import SeasonPrep from '@/components/SeasonPrep';
 import StaffHome from '@/components/StaffHome';
+import WhyThis from '@/components/WhyThis';
 import EmptyState from '@/components/EmptyState';
 import GoLiveCard from '@/components/GoLiveCard';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -30,6 +31,7 @@ import { cachedGet, forget } from '@/lib/cache';
 import { rpc } from '@/lib/db';
 import { change, compactMoney, count, monthRange, plural } from '@/lib/format';
 import { hideSetup, useSetup } from '@/lib/setup';
+import { approvalWhy, todoWhy } from '@/lib/todayWhy';
 import { store } from '@/lib/ui';
 
 export default function Today() {
@@ -365,6 +367,7 @@ function ToDo({ feed, tenant, setup, marks }: { feed: Source<Feed>; tenant: stri
                   <span>{row.detail}</span>
                 </Link>
                 <span className="todo-meta">
+                  <WhyThis title={row.title} detail={row.detail} why={todoWhy(row.kind)} />
                   <ItemControls itemKey={`todo:${row.id}`} title={row.title} marks={marks} />
                   <span className="chip" title={KIND_LABELS[row.kind]} aria-label={`About ${row.minutes === 1 ? '1 minute' : `${row.minutes} minutes`}`}>{row.minutes === 1 ? '1 minute' : `${row.minutes} minutes`}</span>
                   <Link href={row.link} className="button ghost small todo-go">{row.linkLabel}<Icon name="arrow-right" size={14} /></Link>
@@ -560,6 +563,7 @@ function ApprovalRow({ item, marks }: { item: Approval; marks: Marks }) {
         <span>{[APPROVAL_LABELS[item.kind], item.detail, amount].filter(Boolean).join(' · ')}</span>
       </Link>
       <span className="todo-meta">
+        <WhyThis title={item.title} detail={item.detail} since={item.since} why={approvalWhy(item.kind)} />
         <ItemControls itemKey={item.key} title={item.title} marks={marks} />
         {item.since && <span className="chip">{waited(item.since)}</span>}
         <Link href={item.link} className="button ghost small todo-go">Decide<Icon name="arrow-right" size={14} /></Link>
@@ -638,6 +642,7 @@ function FocusCard({ feed, inbox, marks, setup, tenant, onExit }: {
                 <span className="todo-icon" aria-hidden="true"><Icon name={KIND_ICONS[pick.row.kind] || 'sparkle'} size={16} /></span>
                 <Link href={pick.row.link} className="todo-text"><strong>{pick.row.title}</strong><span>{pick.row.detail}</span></Link>
                 <span className="todo-meta">
+                  <WhyThis title={pick.row.title} detail={pick.row.detail} why={todoWhy(pick.row.kind)} />
                   <ItemControls itemKey={pick.key} title={pick.row.title} marks={marks} />
                   <Link href={pick.row.link} className="button ghost small todo-go">{pick.row.linkLabel}<Icon name="arrow-right" size={14} /></Link>
                 </span>

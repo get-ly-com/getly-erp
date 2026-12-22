@@ -283,16 +283,17 @@ const bookingData = (body) => ({
   time: time(body.time, 'Choose a time'),
   contact_id: optionalId(body.contact_id, 'Contact') || '',
   ...customer(body),
+  guests: String(whole(body.guests || 0, 'Extra people', 0, 50)),
   // Set only after the person saw the warning that someone is on leave or the company is closed
   override_away: body.override_away === true ? 'true' : ''
 });
 
-// One booking, or the same booking every 1, 2 or 4 weeks (dates that can't be booked are skipped and listed)
+// One booking, or the same booking every day, every 1, 2 or 4 weeks, or every month (dates that can't be booked are skipped and listed)
 app.post('/bookings', async (req, res) => {
   try {
     const repeat = req.body.repeat;
     if (repeat && repeat.every_weeks) {
-      if (!['1', '2', '4'].includes(String(repeat.every_weeks))) throw new Error('Choose how often it repeats');
+      if (!['1', '2', '4', 'day', 'month'].includes(String(repeat.every_weeks))) throw new Error('Choose how often it repeats');
       const data = await call(req, 'create_repeat_bookings', {
         p_data: { ...bookingData(req.body), every_weeks: String(repeat.every_weeks), times: whole(repeat.times, 'Times', 2, 26) }
       });

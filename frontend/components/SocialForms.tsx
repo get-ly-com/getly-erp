@@ -8,11 +8,15 @@ import useSubmit from '@/lib/useSubmit';
 import ss from '@/styles/social.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { NextSlotButton } from '@/components/SocialPostingSchedule';
+import { FollowUp, FollowUpsEditor, FollowUpsView, followUpProblem } from '@/components/SocialFollowups';
+import SocialPreview from '@/components/SocialPreview';
+import { rpc } from '@/lib/db';
+import { PLATFORM_LIMITS, countFor, finalText, textProblem } from '@/lib/socialText';
 
 // A small tile with the platform's initial, in its own colour, so posts read at a glance
 export function PlatformMark({ platform, large = false }: { platform: string; large?: boolean }) {
   const name = PLATFORMS[platform]?.name || platform;
-  const letter = platform === 'linkedin' ? 'in' : platform === 'instagram' ? 'IG' : (name || '?').charAt(0).toUpperCase();
+  const letter = ({ linkedin: 'in', instagram: 'IG', tiktok: 'TT', youtube: 'YT', bluesky: 'BS', mastodon: 'M', telegram: 'TG', discord: 'DC', slack: 'SL' } as Record<string, string>)[platform] || (name || '?').charAt(0).toUpperCase();
   return <span className={`${ss.mark} ${ss[platform] || ''} ${large ? ss.large : ''}`} title={name} aria-label={name} role="img">{letter}</span>;
 }
 
@@ -22,15 +26,9 @@ export function PlatformMarks({ platforms }: { platforms: string[] }) {
   return <span className={ss.marks}>{unique.map((platform) => <PlatformMark key={platform} platform={platform} />)}</span>;
 }
 
-// Nothing here posts for you. Each platform needs its own approved developer app to post
-// automatically, so people post from the platform and record the live link here.
-
-export const PLATFORMS: Record<string, { name: string; limit: number }> = {
-  x: { name: 'X', limit: 280 },
-  linkedin: { name: 'LinkedIn', limit: 3000 },
-  facebook: { name: 'Facebook', limit: 63206 },
-  instagram: { name: 'Instagram', limit: 2200 }
-};
+// Connected accounts post by themselves (pages/api/social/publish). For the rest, people post from the
+// platform and record the live link here.
+export const PLATFORMS = PLATFORM_LIMITS;
 
 export const IMAGE_BUCKET = 'social-media';
 const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
@@ -92,6 +90,14 @@ const composeUrl = (platform: string, body: string, link: string | null) => {
   if (platform === 'facebook') {
     return link ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}` : 'https://www.facebook.com/';
   }
+  if (platform === 'tiktok') return 'https://www.tiktok.com/upload';
+  if (platform === 'youtube') return 'https://studio.youtube.com/';
+  if (platform === 'pinterest') return 'https://www.pinterest.com/pin-creation-tool/';
+  if (platform === 'bluesky') return `https://bsky.app/intent/compose?text=${encodeURIComponent(finalText('telegram', { body, link }))}`;
+  if (platform === 'mastodon') return `https://share.joinmastodon.org/#text=${encodeURIComponent(finalText('telegram', { body, link }))}`;
+  if (platform === 'telegram') return 'https://web.telegram.org/';
+  if (platform === 'discord') return 'https://discord.com/channels/@me';
+  if (platform === 'slack') return 'https://app.slack.com/client';
   return 'https://www.instagram.com/';
 };
 
@@ -99,27 +105,38 @@ const POST_HINT: Record<string, string> = {
   x: 'X opens with your text filled in. Add the image if there is one, then post.',
   linkedin: 'LinkedIn opens a new post. If the text isn’t there, paste it (it’s copied). Add the image if there is one.',
   facebook: 'Facebook opens. Paste the text (it’s copied) and add the image if there is one.',
-  instagram: 'Instagram opens. Choose Create, add the image (download it below first), and paste the text as the caption.'
+  instagram: 'Instagram opens. Choose Create, add the image (download it below first), and paste the text as the caption.',
+  tiktok: 'TikTok opens its upload page. Add the video, and paste the text as the caption (it’s copied).',
+  youtube: 'YouTube Studio opens. Choose Create > Upload videos, add the video, and paste the text as the description (it’s copied).',
+  pinterest: 'Pinterest opens a new pin. Add the image (download it below first), paste the text as the description, and pick the board.',
+  bluesky: 'Bluesky opens with your text filled in. Add the image if there is one, then post.',
+  mastodon: 'Pick your server and your text is filled in. Add the image if there is one, then post.',
+  telegram: 'Telegram opens. Go to your channel and paste the text (it’s copied).',
+  discord: 'Discord opens. Go to your channel and paste the text (it’s copied).',
+  slack: 'Slack opens. Go to your channel and paste the text (it’s copied).'
 };
 
 const STAT_FIELDS: [string, string][] = [['likes', 'Likes'], ['comments', 'Comments'], ['shares', 'Shares'], ['clicks', 'Clicks'], ['views', 'Views']];
 
-function TextCounter({ platform, body }: { platform: string; body: string }) {
+function TextCounter({ platform, body, link, image }: { platform: string; body: string; link?: string | null; image?: boolean }) {
   const limit = PLATFORMS[platform]?.limit || 0;
-  const used = charCount(body);
+  const used = countFor(platform, finalText(platform, { body, link, image }));
   const tags = hashtagCount(body);
   return (
     <small className={used > limit ? 'error' : 'muted'}>
-      {used.toLocaleString()} / {limit.toLocaleString()} characters · {tags} hashtag{tags === 1 ? '' : 's'}
+      {used.toLocaleString()} / {limit.toLocaleString()} characters{link && finalText(platform, { body, link, image }) !== body ? ' with the link' : ''} · {tags} hashtag{tags === 1 ? '' : 's'}
       {platform === 'instagram' && tags > 30 ? ' (Instagram allows 30)' : ''}
-      {platform === 'x' && /https?:\/\//.test(body) ? ' · X counts each link as 23' : ''}
+      {platform === 'x' && (link || /https?:\/\//.test(body)) ? ' · X counts each link as 23' : ''}
     </small>
   );
 }
 
-export function PostForm({ overview, accounts, post, startDate, onClose, onSaved }: {
+export function PostForm({ overview, accounts, post: given, startDate, onClose, onSaved }: {
   overview: any; accounts: any[]; post?: any; startDate?: string; onClose: () => void; onSaved: (post: any) => void;
 }) {
+  // Set when the post was saved but its follow-ups weren't: saving again then changes that post, not a second one
+  const [saved, setSaved] = useState<any>(null);
+  const post = saved || given;
   const existing = new Map<string, string>((post?.targets || []).map((target: any) => [target.account_id, target.body]));
   const usable = accounts.filter((account) => account.is_active || existing.has(account.id));
   const [form, setForm] = useState({
@@ -138,9 +155,23 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [library, setLibrary] = useState<any[]>([]);
+  const [groups, setGroups] = useState<{ id: string; name: string; account_ids: string[] }[]>([]);
+  // null: follow-ups couldn't be read, so they are neither shown nor changed
+  const [followUps, setFollowUps] = useState<FollowUp[] | null>(null);
+  const [savedFollowUps, setSavedFollowUps] = useState('[]');
   const set = (field: string, value: string) => setForm({ ...form, [field]: value });
+  const platformOf = (accountId: string) => accounts.find((account) => account.id === accountId)?.platform || '';
+  const hasImage = Boolean(file || (keepImage && post?.image_path));
 
   useEffect(() => {
+    rpc('social', 'automation', {}).then((all: any) => {
+      setGroups(all.groups || []);
+      if (!post) return setFollowUps([]);
+      return rpc('social', 'followups_of', { p_post: post.id }).then((own: any) => {
+        setFollowUps(own.items);
+        setSavedFollowUps(JSON.stringify(own.items));
+      });
+    }).catch(() => setFollowUps(null));
     api.get('/api/social-media/snippets').then(setLibrary).catch(() => setLibrary([]));
   }, []);
 
@@ -171,9 +202,10 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    const over = chosen.map((accountId) => accounts.find((account) => account.id === accountId))
-      .find((account) => account && charCount(bodies[account.id] || '') > PLATFORMS[account.platform].limit);
-    if (over) return setError(`The text for ${over.handle} is too long for ${PLATFORMS[over.platform].name}.`);
+    const over = chosen.map((accountId) => textProblem(platformOf(accountId), { body: bodies[accountId] || '', link: form.link_url, image: hasImage })).find(Boolean);
+    if (over) return setError(over);
+    const wrong = followUps && followUpProblem(followUps, chosen.map(platformOf));
+    if (wrong) return setError(wrong);
     setBusy(true);
     setError('');
     const storage = getSupabase().storage.from(IMAGE_BUCKET);
@@ -208,7 +240,17 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
         throw err;
       }
       await removeImage(result.removed_image);
-      if (result.approval_reset) window.alert('You changed what was approved, so this post is back in draft. Send it for approval again.');
+      let followUpsReset = false;
+      if (followUps && JSON.stringify(followUps) !== savedFollowUps) {
+        try { followUpsReset = (await rpc<any>('social', 'save_followups', { p_post: result.post.id, p_items: followUps })).approval_reset; }
+        catch (err: any) {
+          setSaved(result.post);
+          setFile(null);
+          setKeepImage(Boolean(result.post.image_path));
+          return setError(`The post is saved, but its follow-ups aren’t: ${err.message} Press Save to try again.`);
+        }
+      }
+      if (result.approval_reset || followUpsReset) window.alert('You changed what was approved, so this post is back in draft. Send it for approval again.');
       onSaved(result.post);
       onClose();
     } catch (err: any) {
@@ -218,8 +260,13 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
     }
   };
 
+  const close = () => {
+    if (saved) onSaved(saved);
+    onClose();
+  };
+
   return (
-    <Modal title={post ? 'Edit post' : 'New post'} onClose={onClose}>
+    <Modal title={post ? 'Edit post' : 'New post'} onClose={close}>
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Name (only your team sees this)<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} /></label>
@@ -241,6 +288,14 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
 
         <h3 className="social-heading">Accounts and text</h3>
         {usable.length === 0 && <p className="muted">Add your accounts under Accounts first.</p>}
+        {groups.length > 0 && (
+          <div className="row-actions social-left" role="group" aria-label="Choose a group of accounts">
+            {groups.map((group) => (
+              <button key={group.id} type="button" className="small"
+                onClick={() => setChosen([...new Set([...chosen, ...group.account_ids.filter((id) => usable.some((account) => account.id === id && account.is_active))])])}>{group.name}</button>
+            ))}
+          </div>
+        )}
         <div className="social-accounts">
           {usable.map((account) => (
             <label key={account.id} className="check">
@@ -259,7 +314,7 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
                   onChange={(e) => setBodies({ ...bodies, [accountId]: e.target.value })} />
               </label>
               <div className="social-target-foot">
-                <TextCounter platform={account.platform} body={bodies[accountId] || ''} />
+                <TextCounter platform={account.platform} body={bodies[accountId] || ''} link={form.link_url} image={hasImage} />
                 {library.length > 0 && (
                   <select aria-label="Add from library" value="" onChange={(e) => addSnippet(accountId, e.target.value)} className="social-library-pick">
                     <option value="">Add from library…</option>
@@ -283,14 +338,18 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
         )}
         <p className="muted">JPEG, PNG, GIF or WebP up to 5 MB. Images are public to anyone who has the link, so platforms can show them.</p>
 
+        {followUps && chosen.length > 0 && <FollowUpsEditor items={followUps} onChange={setFollowUps} platforms={chosen.map(platformOf)} />}
+        <SocialPreview link={form.link_url} file={file} imageUrl={keepImage && post?.image_path ? imageUrl(post.image_path) : null}
+          items={chosen.map((id) => accounts.find((account) => account.id === id)).filter(Boolean).map((account) => ({ id: account.id, platform: account.platform, handle: account.handle, body: bodies[account.id] || '' }))} />
+
         <label style={{ marginTop: 12 }}>Notes for the team<textarea rows={2} maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         {post && overview.require_approval && !overview.is_manager && ['approved', 'scheduled'].includes(post.status) && (
-          <p className="muted">Changing the text, image, link or date sends this post back to draft for approval again.</p>
+          <p className="muted">Changing the text, image, link, date or follow-ups sends this post back to draft for approval again.</p>
         )}
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
           <button className="primary" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
-          <button type="button" onClick={onClose} disabled={busy}>Cancel</button>
+          <button type="button" onClick={close} disabled={busy}>Cancel</button>
         </div>
       </form>
     </Modal>
@@ -298,6 +357,7 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
 }
 
 // One post: its text for each account, the steps to get it out, and recording the live links
+type PublishState = { target_id: string; status: string; error: string | null; gave_up: boolean };
 export function PostView({ post, overview, onClose, onEdit, onChanged }: {
   post: any; overview: any; onClose: () => void; onEdit: () => void; onChanged: () => void;
 }) {
@@ -309,7 +369,18 @@ export function PostView({ post, overview, onClose, onEdit, onChanged }: {
   const [comment, setComment] = useState('');
   const [repeat, setRepeat] = useState({ open: false, every: 'week', count: '4' });
   const [stats, setStats] = useState<Record<string, any>>({});
+  const [connected, setConnected] = useState<string[]>([]);
+  const [states, setStates] = useState<PublishState[]>([]);
   const approvalOn = overview.require_approval;
+
+  useEffect(() => {
+    rpc('social', 'connect_status', {}).then((all: any) => setConnected((all.connections || []).filter((c: any) => c.status === 'connected').map((c: any) => c.account_id))).catch(() => setConnected([]));
+  }, []);
+  const loadStates = () => rpc<PublishState[]>('social', 'publish_state', { p_post: post.id }).then(setStates).catch(() => setStates([]));
+  useEffect(() => { loadStates(); }, [post]);
+  const stateOf = (target: any) => states.find((state) => state.target_id === target.id);
+  // Won't post by itself any more: it failed for good, or it went out and someone pressed "Undo posted"
+  const byHand = (target: any) => !connected.includes(target.account_id) || Boolean(stateOf(target)?.gave_up) || stateOf(target)?.status === 'published';
 
   const loadComments = () =>
     api.get(`/api/social-media/posts/${post.id}/comments`).then(setComments).catch(() => setComments([]));
@@ -421,7 +492,12 @@ export function PostView({ post, overview, onClose, onEdit, onChanged }: {
           </div>
         )}
 
-        <p className="muted">You post from each platform yourself: “Post now” copies the text and opens the platform. Then paste the live post’s link to mark it as posted.</p>
+        {post.targets.some((target: any) => !target.posted_at && !byHand(target)) && (
+          <p className="muted">{post.status === 'scheduled' ? 'Connected accounts post by themselves at this time.' : 'Connected accounts post by themselves once this is scheduled.'}</p>
+        )}
+        {post.targets.some((target: any) => !target.posted_at && byHand(target)) && (
+          <p className="muted">For accounts that don’t post by themselves, “Post now” copies the text and opens the platform. Then paste the live post’s link to mark it as posted.</p>
+        )}
         {waiting && <p className="muted">This post needs approval before it goes out.</p>}
 
         {post.targets.map((target: any) => (
@@ -431,11 +507,17 @@ export function PostView({ post, overview, onClose, onEdit, onChanged }: {
               {target.posted_at ? <span className="badge posted">Posted</span> : <span className="badge">Not posted yet</span>}
             </div>
             <p className="social-body">{target.body || <span className="muted">No text</span>}</p>
-            <TextCounter platform={target.platform} body={target.body} />
+            <TextCounter platform={target.platform} body={target.body} link={post.link_url} image={Boolean(post.image_path)} />
+            {!target.posted_at && stateOf(target)?.error && <p className="error small">{stateOf(target)!.error}{stateOf(target)!.gave_up ? '' : ' We’ll try again by ourselves.'}</p>}
+            {!target.posted_at && canEdit && stateOf(target)?.gave_up && connected.includes(target.account_id) && (
+              <div className="row-actions social-left">
+                <button type="button" onClick={() => act(async () => { await rpc('social', 'retry_publish', { p_target: target.id }); await loadStates(); }, 'We’ll try again in the next few minutes.')}>Try posting it again</button>
+              </div>
+            )}
             {target.posted_at ? (
               <>
                 <div className="row-actions social-left">
-                  <a href={target.post_url} target="_blank" rel="noopener noreferrer">View live post</a>
+                  {target.post_url && <a href={target.post_url} target="_blank" rel="noopener noreferrer">View live post</a>}
                   {canEdit && <button onClick={() => act(() => api.delete(`/api/social-media/targets/${target.id}/posted`))}>Undo posted</button>}
                 </div>
                 <div className="social-stats">
@@ -447,8 +529,10 @@ export function PostView({ post, overview, onClose, onEdit, onChanged }: {
                   ))}
                   {canEdit && <button type="button" onClick={() => saveStats(target)}>Save results</button>}
                 </div>
-                <small className="muted">{target.stats_at ? `Results from the platform, last typed in ${formatWhen(target.stats_at)}` : 'Type in the results from the platform to see your best times under Results.'}</small>
+                <small className="muted">{target.stats_at ? `Results from the platform, last updated ${formatWhen(target.stats_at)}` : 'Type in the results from the platform to see your best times under Results.'}</small>
               </>
+            ) : canEdit && !waiting && !byHand(target) ? (
+              <small className="muted">{post.status === 'scheduled' ? `Posts by itself ${formatWhen(post.scheduled_at)}` : 'Schedule the post and it goes out by itself'}</small>
             ) : canEdit && !waiting ? (
               <>
                 {opened === target.id && <p className="muted">{POST_HINT[target.platform]}</p>}
@@ -466,6 +550,8 @@ export function PostView({ post, overview, onClose, onEdit, onChanged }: {
           </div>
         ))}
         {post.targets.length === 0 && <p className="muted">No accounts chosen yet.</p>}
+
+        <FollowUpsView postId={post.id} canEdit={canEdit} />
 
         <h3 className="social-heading">Comments</h3>
         {comments.length === 0 && <p className="muted">No comments yet. Use them to talk the post over before it’s approved.</p>}

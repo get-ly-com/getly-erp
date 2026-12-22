@@ -10,6 +10,7 @@ import Modal from '@/components/Modal';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SocialNav from '@/components/SocialNav';
 import { PLATFORMS, PlatformMark } from '@/components/SocialForms';
+import { isKeyNetwork } from '@/lib/socialText';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
@@ -304,7 +305,7 @@ function MonitorForm({ initial, people, canDelete, onClose, onSaved }: {
         <fieldset className={m.fields}>
           <legend className="small">Networks</legend>
           <div className={m.chips}>
-            {Object.entries(PLATFORMS).map(([id, p]) => <button type="button" key={id} aria-pressed={f.platforms.includes(id)} onClick={() => toggle('platforms', id)}>{p.name}</button>)}
+            {Object.entries(PLATFORMS).filter(([id]) => !isKeyNetwork(id)).map(([id, p]) => <button type="button" key={id} aria-pressed={f.platforms.includes(id)} onClick={() => toggle('platforms', id)}>{p.name}</button>)}
           </div>
           <span className={m.hint}>{f.platforms.length ? 'Only these networks.' : 'All networks, and mentions added by hand.'}</span>
         </fieldset>
