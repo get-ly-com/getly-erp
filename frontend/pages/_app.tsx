@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { watchInstallPrompt } from '@/components/InstallAppButton';
 import { ConfirmProvider } from '@/components/ConfirmDialog';
 import { ToastProvider } from '@/components/Toast';
+import PasswordRotationGate from '@/components/PasswordRotationGate';
 import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
 import '@/styles/globals.css';
@@ -71,6 +72,7 @@ export default function App({ Component, pageProps }: AppProps) {
       `}</style>
       <RouteProgress />
       <Component {...pageProps} />
+      <PasswordRotationGate />
       <ToastProvider />
       <ConfirmProvider />
     </>

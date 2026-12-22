@@ -2,6 +2,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import DeleteAccountCard from '@/components/DeleteAccountCard';
+import PasswordPolicyCard from '@/components/PasswordPolicyCard';
 import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -146,6 +147,7 @@ function SecurityApp() {
           </div>
         )}
       </div>
+      <PasswordPolicyCard />
       <DeleteAccountCard />
     </div>
   );
