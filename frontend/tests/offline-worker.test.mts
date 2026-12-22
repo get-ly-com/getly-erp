@@ -15,19 +15,31 @@ function start() {
     const m = stores.get(name)!;
     return {
       match: async (r: any) => m.get(key(r))?.clone(),
-      put: async (r: any, v: any) => { m.set(key(r), v); },
+      put: async (r: any, v: any) => {
+        m.set(key(r), v);
+      },
       keys: async () => [...m.keys()],
       delete: async (k: any) => m.delete(key(k)),
-      addAll: async () => {}
+      addAll: async () => {},
     };
   };
   const net = { online: true, headers: {} as Record<string, string> };
   const on: Record<string, (e: any) => void> = {};
   const self: any = {
-    location: { origin: ORIGIN }, addEventListener: (n: string, f: any) => { on[n] = f; }, skipWaiting() {},
-    clients: { claim() {}, matchAll: async () => [] }, registration: {}
+    location: { origin: ORIGIN },
+    addEventListener: (n: string, f: any) => {
+      on[n] = f;
+    },
+    skipWaiting() {},
+    clients: { claim() {}, matchAll: async () => [] },
+    registration: {},
   };
-  const caches = { open, keys: async () => [...stores.keys()], delete: async (n: string) => stores.delete(n), match: async () => new Response('offline page') };
+  const caches = {
+    open,
+    keys: async () => [...stores.keys()],
+    delete: async (n: string) => stores.delete(n),
+    match: async () => new Response('offline page'),
+  };
   const fetch = async (r: any) => {
     if (!net.online) throw new TypeError('offline');
     const res = new Response(`live ${key(r)}`, { headers: net.headers });
@@ -38,18 +50,32 @@ function start() {
   // What the page gets, or null when the worker leaves the request to the browser
   const get = async (path: string, mode = 'navigate') => {
     let answer: Promise<Response> | null = null;
-    on.fetch({ request: { method: 'GET', url: ORIGIN + path, mode }, respondWith: (p: any) => { answer = p; } });
+    on.fetch({
+      request: { method: 'GET', url: ORIGIN + path, mode },
+      respondWith: (p: any) => {
+        answer = p;
+      },
+    });
     return answer ? (await (answer as Promise<Response>)).text() : null;
   };
   const settle = () => new Promise((r) => setTimeout(r, 5));
-  const saved = (kind: string) => [...stores].filter(([n]) => n.startsWith(`getly-${kind}-`)).flatMap(([, m]) => [...m.keys()]);
+  const saved = (kind: string) =>
+    [...stores].filter(([n]) => n.startsWith(`getly-${kind}-`)).flatMap(([, m]) => [...m.keys()]);
   return { get, net, saved, settle, on };
 }
 
 test('switched on for the live app only', () => {
   assert.equal(wantsOfflineCache('app.erpjoy.com', '/dashboard/today'), true);
   assert.equal(wantsOfflineCache('app.erpjoy.com', '/login'), true);
-  for (const [host, path] of [['app.erpjoy.com', '/pay/x'], ['app.erpjoy.com', '/shop/a'], ['app.erpjoy.com', '/dashboards'], ['erpjoy.com', '/dashboard'], ['shop.brand.com', '/dashboard'], ['localhost', '/dashboard'], ['app.erpjoy.com.evil.com', '/login']])
+  for (const [host, path] of [
+    ['app.erpjoy.com', '/pay/x'],
+    ['app.erpjoy.com', '/shop/a'],
+    ['app.erpjoy.com', '/dashboards'],
+    ['erpjoy.com', '/dashboard'],
+    ['shop.brand.com', '/dashboard'],
+    ['localhost', '/dashboard'],
+    ['app.erpjoy.com.evil.com', '/login'],
+  ])
     assert.equal(wantsOfflineCache(host, path), false, host + path);
 });
 
@@ -72,7 +98,8 @@ test('a page is always fetched fresh while there is a signal', async () => {
 
 test('public pages and API calls are left alone', async () => {
   const w = start();
-  for (const path of ['/pay/secret', '/sign/secret', '/portal/secret', '/shop/a', '/api/v1/contacts']) assert.equal(await w.get(path), null, path);
+  for (const path of ['/pay/secret', '/sign/secret', '/portal/secret', '/shop/a', '/api/v1/contacts'])
+    assert.equal(await w.get(path), null, path);
   assert.deepEqual(w.saved('pages'), []);
 });
 
