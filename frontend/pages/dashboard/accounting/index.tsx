@@ -18,6 +18,7 @@ import Modal from '@/components/Modal';
 import PaymentForm from '@/components/PaymentForm';
 import PaymentLinkModal from '@/components/PaymentLinkModal';
 import ReceiptReader from '@/components/ReceiptReader';
+import SalespersonSelect from '@/components/SalespersonSelect';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import WriteOffForm from '@/components/WriteOffForm';
@@ -739,7 +740,9 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
     event.preventDefault();
     return run(async () => {
       const { customer_id, invoice_date, due_date, description, line_items, cost_center_id, currency, exchange_rate } = form;
-      const body = { customer_id, invoice_date, due_date, description, line_items, cost_center_id, currency, exchange_rate };
+      // Sent only when changed: left alone, a new invoice credits whoever saves it
+      const sold = form.salesperson_id !== initial.salesperson_id ? { salesperson_id: form.salesperson_id || null } : {};
+      const body = { customer_id, invoice_date, due_date, description, line_items, cost_center_id, currency, exchange_rate, ...sold };
       try {
         if (form.id) await api.put(`/api/accounting/invoices/${form.id}`, body);
         else await api.post('/api/accounting/invoices', body);
@@ -772,6 +775,7 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
           <label>Invoice date<input required type="date" value={form.invoice_date} onChange={(e) => set('invoice_date', e.target.value)} /></label>
           <label>Due date<input type="date" value={form.due_date} onChange={(e) => set('due_date', e.target.value)} /></label>
           <CostCenterSelect value={form.cost_center_id} costCenters={costCenters} onChange={(value) => set('cost_center_id', value)} />
+          <SalespersonSelect value={form.salesperson_id} isNew={!form.id} onChange={(value) => set('salesperson_id', value)} />
           <CurrencyFields
             currency={form.currency}
             rate={form.exchange_rate}

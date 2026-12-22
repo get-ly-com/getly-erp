@@ -9,6 +9,7 @@ export const SECTIONS = [
   { name: 'Today', path: '/dashboard/crm' },
   { name: 'Pipeline', path: '/dashboard/crm/pipeline' },
   { name: 'Forecast', path: '/dashboard/crm/forecast' },
+  { name: 'Sales targets', path: '/dashboard/crm/sales-targets' },
   { name: 'Win chances', path: '/dashboard/crm/deal-scores' },
   { name: 'Deal insights', path: '/dashboard/crm/deal-insights' },
   { name: 'Territories', path: '/dashboard/crm/territories' },

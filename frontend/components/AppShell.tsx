@@ -23,6 +23,8 @@ import { explainModuleFor } from '@/lib/explain';
 import { canSee, useAllowedModules } from '@/lib/navAccess';
 import { isProductOn, isProductPlanLocked, useModuleState } from '@/lib/installedModules';
 import ModuleGate from '@/components/ModuleOff';
+import GuestShell from '@/components/GuestShell';
+import { guestSession } from '@/lib/tempAccess';
 import { TrialBanner } from '@/components/LockedModule';
 import { ALL_PRODUCTS, NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
@@ -31,7 +33,7 @@ import { ThemePref, getThemePref, onThemeChange, resolveTheme, setThemePref } fr
 import { isMac, store, useDismiss } from '@/lib/ui';
 
 type Company = { id: string; name: string; role: string };
-type Me = { user: { email: string }; tenant: Company; tenants: Company[] };
+type Me = { user: { email: string; guest?: boolean }; tenant: Company; tenants: Company[] };
 
 // What a page inside the shell knows about who is signed in. useAccount() returns null
 // on pages outside the shell.
@@ -134,6 +136,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [help, setHelp] = useState(false);
   // Product help drawer (migration 892): articles for this page, search, contact support
   const [helpDrawer, setHelpDrawer] = useState(false);
+  // Someone on a temporary access link (migration 8810) gets a small frame of their own instead of the full app
+  const [guestSignIn, setGuest] = useState(false);
+  const guest = guestSignIn || Boolean(me?.user.guest);
 
   useEffect(() => {
     const load = async () => {
@@ -152,6 +157,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         clearCached();
         return router.replace(`/login?next=${encodeURIComponent(router.asPath)}`);
       }
+      if ((data.session.user.app_metadata as any)?.temp_access) setGuest(true);
       // Never show one person's account to another who signed in on the same tab
       if (cached && cached.userId !== data.session.user.id) {
         clearCached();
@@ -170,7 +176,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         rememberCompany(account.tenant.id);
         // Two-factor: a sign-in that still owes its code, or a company that asks everyone for one,
         // goes to /mfa (outside the shell, so it is always reachable and nobody is locked out)
-        if (await needsTwoFactor(account.tenant.id)) {
+        if (!(await guestSession()) && await needsTwoFactor(account.tenant.id)) {
           clearCached();
           return router.replace(`/mfa?next=${encodeURIComponent(router.asPath)}${twoFactorReason}`);
         }
@@ -250,7 +256,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   // A company that requires SSO: a password session for its email domain is signed out and sent to SSO
   useEffect(() => {
-    if (!me) return;
+    if (!me || guest) return;
     getSupabase().schema('integrations').rpc('sso_session_ok').then(async ({ data, error }) => {
       if (error || data !== false) return;
       clearCached();
@@ -277,7 +283,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
     );
   }
 
-  if (!me) return <ShellSkeleton collapsed={collapsed} />;
+  if (!me && !guest) return <ShellSkeleton collapsed={collapsed} />;
+  if (!me) return <GuestShell><Skeleton height={200} /></GuestShell>;
 
   const role = me.tenant.role;
   const account: Account = {
@@ -287,6 +294,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
     canEdit: role !== 'viewer',
     isManager: role === 'owner' || role === 'admin'
   };
+
+  if (guest) return <AccountContext.Provider value={account}><GuestShell>{children}</GuestShell></AccountContext.Provider>;
 
   return (
     <AccountContext.Provider value={account}>
@@ -435,7 +444,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             {adminLinks.map(link)}
             {isPlatform && (
               <li>
-                <Link href="/dashboard/platform" className={`side-link ${pathname === '/dashboard/platform' ? 'is-active' : ''}`}
+                <Link href="/dashboard/platform" className={`side-link ${pathname.startsWith('/dashboard/platform') ? 'is-active' : ''}`}
                   aria-current={pathname === '/dashboard/platform' ? 'page' : undefined} data-tip="Platform admin" onClick={onNavigate}>
                   <Icon name="governance" />
                   <span className="side-label">Platform admin</span>

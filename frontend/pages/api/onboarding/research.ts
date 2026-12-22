@@ -1,7 +1,7 @@
 import { AiGuardBlocked, guardRequest, unmaskDeep } from '@/lib/aiGuard';
 import { usageLimitMessage, aiKey } from '@/lib/claude';
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { RouteError, limit, limitShared, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
+import { RouteError, limit, limitShared, noGuests, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
 
 // POST /api/onboarding/research { website, name?, hints?, competitors?: string[] }
 //   -> { profile, competitors, edge, sources, searches }
@@ -79,6 +79,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   try {
     const token = tokenOf(req);
+    noGuests(token);
     if (!token) throw new RouteError('Sign in first', 401);
     const { data: who } = await userClient(token).auth.getUser(token);
     if (!who?.user) throw new RouteError('Sign in first', 401);

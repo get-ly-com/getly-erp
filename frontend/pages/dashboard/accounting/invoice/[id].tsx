@@ -2,12 +2,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Amount, StatusPill, shownStatus, styles } from '@/components/AccountingKit';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import Attachments from '@/components/Attachments';
 import BrandedDocument, { useDocumentBranding } from '@/components/BrandedDocument';
 import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import PaymentLinkModal, { payLinkUrl } from '@/components/PaymentLinkModal';
+import SalespersonSelect from '@/components/SalespersonSelect';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import TraceChain from '@/components/TraceChain';
 import { toast } from '@/components/Toast';
@@ -26,6 +27,7 @@ export default function Invoice() {
 }
 
 function InvoiceDocument() {
+  const canEdit = useAccount()?.canEdit !== false;
   const router = useRouter();
   const id = queryId(router.query.id);
   const [invoice, setInvoice] = useState<any>(null);
@@ -274,6 +276,21 @@ function InvoiceDocument() {
             <div><div className="stat-label">Cost of stock</div><div className="stat-value">{money(invoice.stock_cost)}</div></div>
             <div><div className="stat-label">Gross profit</div><div className="stat-value">{money(sales - Number(invoice.stock_cost))}</div><div className="muted">{sales ? `${Math.round(((sales - Number(invoice.stock_cost)) / sales) * 100)}% margin` : ''}</div></div>
           </div>
+        </div>
+      )}
+
+      {canEdit && invoice.status !== 'void' && (
+        <div className="card no-print">
+          <SalespersonSelect value={invoice.salesperson_id} disabled={busy} onChange={(value) => once(async () => {
+            try {
+              const saved = await api.put(`/api/accounting/invoices/${invoice.id}`, { salesperson_id: value || null });
+              if ((saved?.salesperson_id ?? '') !== value) throw new Error('The salesperson was not saved. Try again in a few minutes.');
+              await load();
+              toast.success('Salesperson saved', { detail: value ? 'This invoice now counts towards their sales target.' : 'This invoice now counts towards nobody.' });
+            } catch (err: any) {
+              setError(err.message);
+            }
+          })} />
         </div>
       )}
 

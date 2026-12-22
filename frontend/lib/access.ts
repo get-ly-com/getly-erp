@@ -1,3 +1,4 @@
+import type { SupportStatus } from './platformAdmin';
 import { currentTenantId, rpc } from './db';
 import { getSupabase } from './supabase';
 
@@ -26,7 +27,17 @@ export type CountryRules = {
   events?: { day: string; email: string | null; country: string; outcome: 'blocked' | 'would_block'; hits: number }[];
 };
 
+export type SupportAsk = {
+  id: string; who: string | null; reason: string; minutes: number; status: SupportStatus;
+  created_at: string; decided_at: string | null; note: string | null; start_by: string | null;
+};
+export type SupportState = { requests: SupportAsk[]; active: { id: string; who: string | null; reason: string; started_at: string; ends_at: string } | null };
+
 export const accessApi = {
+  // ErpJoy support asks before looking inside. Owners and admins approve, refuse, or end a view that is running.
+  support: () => call<SupportState>('support_requests_list'),
+  supportDecide: (request: string, approve: boolean, note?: string) => call('support_request_decide', { p_request: request, p_approve: approve, p_note: note || null }),
+  supportEnd: () => call('support_session_end'),
   overview: () => call('access_overview'),
   me: () => call('access_me'),
   can: (key: string) => call<boolean>('access_can', { p_key: key }),

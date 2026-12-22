@@ -363,10 +363,17 @@ app.get('/invoices/:id', async (req, res) => {
   }
 });
 
+// Who sold it. Blank clears it; the database refuses anyone outside the company
+const parseSalesperson = (value) => {
+  if (value === null || value === '') return null;
+  if (typeof value !== 'string' || !UUID.test(value)) throw new Error('Choose a salesperson');
+  return value;
+};
+
 // Create invoice
 app.post('/invoices', async (req, res) => {
   try {
-    const { customer_id, invoice_date, due_date, description, invoice_number, line_items, cost_center_id, currency, exchange_rate } = req.body;
+    const { customer_id, invoice_date, due_date, description, invoice_number, line_items, cost_center_id, currency, exchange_rate, salesperson_id } = req.body;
     if (!UUID.test(customer_id || '')) throw new Error('Choose a customer');
     const number = parseInvoiceNumber(invoice_number);
 
@@ -384,6 +391,8 @@ app.post('/invoices', async (req, res) => {
     if (invoice_date) row.invoice_date = invoice_date;
     // Left out, the database gives the next number
     if (number) row.invoice_number = number;
+    // Left out, the database credits the person saving it
+    if (salesperson_id !== undefined) row.salesperson_id = parseSalesperson(salesperson_id);
 
     const { data, error } = await invoices(req).insert([row]).select();
 
@@ -397,13 +406,14 @@ app.post('/invoices', async (req, res) => {
 // Update invoice
 app.put('/invoices/:id', async (req, res) => {
   try {
-    const { customer_id, invoice_date, due_date, description, status, line_items, cost_center_id, currency, exchange_rate } = req.body;
+    const { customer_id, invoice_date, due_date, description, status, line_items, cost_center_id, currency, exchange_rate, salesperson_id } = req.body;
     const updates = { updated_at: new Date().toISOString() };
 
     if (customer_id !== undefined) {
       if (!UUID.test(customer_id || '')) throw new Error('Choose a customer');
       updates.customer_id = customer_id;
     }
+    if (salesperson_id !== undefined) updates.salesperson_id = parseSalesperson(salesperson_id);
     if (invoice_date) updates.invoice_date = invoice_date;
     if (cost_center_id !== undefined) updates.cost_center_id = cost_center_id || null;
     if (currency) updates.currency = currency;

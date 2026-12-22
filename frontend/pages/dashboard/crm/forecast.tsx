@@ -6,7 +6,6 @@ import { useTeam } from '@/components/CrmForms';
 import { StatTile } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
-import TargetsForm from '@/components/TargetsForm';
 import TargetPace from '@/components/TargetPace';
 import { toast } from '@/components/Toast';
 import styles from '@/styles/crm.module.css';
@@ -50,7 +49,6 @@ function ForecastApp() {
   const [pipelines, setPipelines] = useState<any[]>([]);
   const [data, setData] = useState<any>(null);
   const [filters, setFilters] = useState({ owner: '', category: '' });
-  const [targets, setTargets] = useState(false);
   const [error, setError] = useState('');
 
   const [from, to] = range;
@@ -117,7 +115,7 @@ function ForecastApp() {
         <h1>Forecast</h1>
         <div className="row-actions">
           <button onClick={download} disabled={!deals.length}>Download CSV</button>
-          <button className="primary" onClick={() => setTargets(true)}>Set targets</button>
+          <Link className="button" href="/dashboard/crm/sales-targets?tab=set">Sales targets</Link>
         </div>
       </div>
 
@@ -202,7 +200,7 @@ function ForecastApp() {
               <tbody>
                 {data.people.length === 0 && (
                   <tr><td colSpan={9}><EmptyState compact icon="target" title="Nothing in this period yet" line="Deals with an expected close in these months, and any targets, show up here."
-                    action={{ label: 'Set targets', onClick: () => setTargets(true) }} /></td></tr>
+                    action={{ label: 'Sales targets', href: '/dashboard/crm/sales-targets?tab=set' }} /></td></tr>
                 )}
                 {data.people.map((row: any) => {
                   const sure = Number(row.won) + Number(row.commit);
@@ -320,7 +318,6 @@ function ForecastApp() {
         </>
       )}
 
-      {targets && <TargetsForm month={from} members={members} onClose={() => setTargets(false)} onSaved={async () => { toast.success('Targets saved'); await load(); }} />}
     </div>
   );
 }
