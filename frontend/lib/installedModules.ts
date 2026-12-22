@@ -17,8 +17,16 @@ export type ModuleState = {
   plan?: string;
   modules_limit?: number | null;
   plan_free?: string[];
-  // Business modules a free company had on during its trial: kept, but locked until it upgrades (6826)
+  // Business modules a free company has set up but can't use now: kept, but locked until it upgrades
   plan_locked?: string[];
+  // Free plan (8780): what it may use now, the module that is free for good, the picks still to choose,
+  // each module on trial, the ones it asked ErpJoy for, and how it asked to be contacted
+  allowed?: string[] | null;
+  free_modules?: string[];
+  trial_picks_left?: number;
+  trial_modules?: { key: string; ends_at: string; active: boolean; days_left: number }[];
+  requested?: string[];
+  contact?: { channel: 'whatsapp' | 'call' | 'sms' | 'email'; phone: string | null } | null;
   trial?: { started_at: string; ends_at: string; active: boolean; days_left: number } | null;
 };
 
@@ -70,7 +78,7 @@ export const isProductOn = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>,
 export const BASICS = new Set(['access', 'analytics', 'assistant', 'countries', 'discuss', 'docs', 'import', 'industries', 'integrations', 'mobile', 'morning', 'security', 'setup', 'team', 'templates', 'today']);
 
 // Free plan, Odoo-style: business modules that are off still show in the menu with a lock, and
-// their page opens as a greyed preview with a way to unlock it (trial, swap or upgrade).
+// their page opens as a greyed preview with a way to unlock it (use a trial pick, ask for a trial, or upgrade).
 export const onFreePlan = (state: ModuleState | null): boolean => state?.plan === 'free';
 
 export function isPlanLocked(key: string | undefined, state: ModuleState | null): boolean {
@@ -82,9 +90,3 @@ export function isPlanLocked(key: string | undefined, state: ModuleState | null)
 
 export const isProductPlanLocked = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>, state: ModuleState | null) =>
   isPlanLocked(moduleKeyOf(product), state);
-
-// The business modules a company has on now, not counting the basics every company gets
-export const businessModulesOn = (state: ModuleState): string[] => {
-  const free = new Set([...(state.plan_free || BASICS), ...state.locked]);
-  return state.modules.filter((k) => !free.has(k));
-};

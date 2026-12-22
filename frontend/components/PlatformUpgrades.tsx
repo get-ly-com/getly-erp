@@ -1,9 +1,11 @@
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { TRIAL_DAYS, byChannel, type Channel } from '@/lib/moduleTrial';
 
 // Platform admin: companies asking to upgrade, and their prices (migration 6828). Setting a price
 // shows "Your price: X a month" on the company's Plan & billing page, where they pay by card.
@@ -34,13 +36,57 @@ export default function PlatformUpgrades() {
     .then(setRows).catch((e) => toast.error(e.message)), []);
   useEffect(() => { load(); }, [load]);
 
+  return <div className="stack"><TrialRequests /><Prices rows={rows} onSaved={setRows} /></div>;
+}
+
+type Ask = {
+  tenant_id: string; company: string; modules: { key: string; name: string }[];
+  channel: Channel; phone: string | null; email: string | null; requested_at: string; lead_id: string | null;
+};
+
+// Free companies asking to try more modules (migration 8780). The same request is a lead with a task in ErpJoy's CRM.
+function TrialRequests() {
+  const [asks, setAsks] = useState<Ask[] | null>(null);
+  const [busy, setBusy] = useState('');
+  useEffect(() => { rpc<Ask[]>('public', 'platform_module_requests', {}, false).then(setAsks).catch((e) => { setAsks([]); toast.error(e.message); }); }, []);
+  if (!asks?.length) return null;
+
+  const give = async (ask: Ask) => {
+    setBusy(ask.tenant_id);
+    try {
+      setAsks(await rpc<Ask[]>('public', 'platform_give_trial', { p_tenant: ask.tenant_id, p_modules: ask.modules.map((m) => m.key), p_days: TRIAL_DAYS }, false));
+      toast.success(`${ask.company} can use ${ask.modules.map((m) => m.name).join(', ')} for ${TRIAL_DAYS} days`);
+    } catch (e: any) { toast.error(e.message); }
+    setBusy('');
+  };
+
+  return (
+    <section className="card">
+      <h2>Asking for a trial</h2>
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {asks.map((a) => (
+          <li key={a.tenant_id} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', padding: '8px 0' }}>
+            <span style={{ flex: 1, minWidth: 220 }}>
+              <strong>{a.company}</strong> wants {a.modules.map((m) => m.name).join(', ')}<br />
+              <span className="muted">Contact {byChannel(a.channel)}: {a.channel === 'email' ? a.email : a.phone} · asked {formatDate(a.requested_at)}</span>
+            </span>
+            {a.lead_id && <Link className="button small ghost" href={`/dashboard/crm/lead/${a.lead_id}`}>Open lead</Link>}
+            <button type="button" className="button small primary" disabled={!!busy} onClick={() => give(a)}>{busy === a.tenant_id ? 'Giving…' : `Give ${TRIAL_DAYS} days`}</button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Prices({ rows, onSaved }: { rows: Row[] | null; onSaved: (rows: Row[]) => void }) {
   if (!rows) return <div className="card"><Skeleton width="100%" height={140} /></div>;
   if (!rows.length) {
     return <div className="card"><EmptyState compact icon="paid" title="No upgrade requests yet" line="When a company asks for its price on Plan & billing, it shows up here." /></div>;
   }
   return (
     <div className="stack">
-      {rows.map((r) => <UpgradeRow key={r.tenant_id} row={r} onSaved={setRows} />)}
+      {rows.map((r) => <UpgradeRow key={r.tenant_id} row={r} onSaved={onSaved} />)}
     </div>
   );
 }

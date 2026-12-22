@@ -1,13 +1,15 @@
 // Start: five screens, about 90 seconds. What you do, what hurts, your team, your ErpJoy, then start.
 // Customers never see the word "module": they pick problems, see their own ErpJoy build up on the right.
 // The last screen's primary path is "Start free now" — no card, no sales call, no quote to wait for;
-// new companies land on the free plan automatically (migration 6800). A secondary "request a custom
+// new companies land on the free plan automatically: CRM free for good, 2 modules of their choice free for
+// 15 days, any other module by asking (migration 8780). A secondary "request a custom
 // quote" path stays for anyone who wants more than the free plan (core.request_price puts the brief
 // into the sales desk's CRM). The full 12-step Setup Assistant stays at /onboarding for groups with
 // several companies or countries.
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import ContactFields from '@/components/ContactFields';
 import BusinessFinder, { type IndustryHit } from '@/components/BusinessFinder';
 import Icon from '@/components/Icon';
 import { api, openCompany, rememberCompany } from '@/lib/api';
@@ -15,6 +17,7 @@ import { setFocusModules } from '@/lib/companyProfile';
 import { rpc } from '@/lib/db';
 import { BASICS } from '@/lib/installedModules';
 import { MODULES } from '@/lib/modules';
+import { FREE_MODULE, TRIAL_CHOICES, TRIAL_DAYS, TRIAL_PICKS, byChannel, canReach, requestModules, startTrial, type Contact } from '@/lib/moduleTrial';
 import { NAV_ADMIN, NAV_FOOT, NAV_GROUPS, type NavProduct } from '@/lib/nav';
 import { BEST_TIMES, LOCATIONS, MAX_PAINS, SIZES, TOOLS, briefNote, painsFor, type Brief } from '@/lib/startFlow';
 import { getSupabase } from '@/lib/supabase';
@@ -57,8 +60,11 @@ export default function Start() {
   const [size, setSize] = useState('');
   const [locations, setLocations] = useState('');
   const [tools, setTools] = useState<string[]>([]);
-  const [off, setOff] = useState<string[]>([]);
-  const [freePick, setFreePick] = useState('');
+  const [picked, setPicked] = useState<string[] | null>(null);
+  const [wanted, setWanted] = useState<string[]>([]);
+  const [reach, setReach] = useState<Contact>({ channel: 'whatsapp', phone: '' });
+  const [showAll, setShowAll] = useState(false);
+  const [blocked, setBlocked] = useState('');
 
   const [company, setCompany] = useState('');
   const [contact, setContact] = useState('');
@@ -67,6 +73,7 @@ export default function Start() {
   const [bestTime, setBestTime] = useState<string>(BEST_TIMES[0]);
   const [partnerHelp, setPartnerHelp] = useState(true);
   const [tenantId, setTenantId] = useState('');
+  const finished = useRef(new Set<string>());
   const [tasks, setTasks] = useState<Task[]>([]);
   const [setupIssues, setSetupIssues] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
@@ -88,6 +95,8 @@ export default function Start() {
         const me = await api.get('/api/me').catch(() => null);
         if (me?.tenant?.id) return router.replace(auditFirst() ? '/dashboard/brain/audit' : '/dashboard/today');
       }
+      // One free company per person and one company per company email: say so before the form, not after it
+      getSupabase().rpc('signup_check').then(({ data: check }) => { if (check && !check.ok) setBlocked(check.message); }, () => undefined);
       api.get('/api/invites').then((list) => setInvites(Array.isArray(list) ? list : [])).catch(() => setInvites([]));
       setReady(true);
     });
@@ -109,25 +118,31 @@ export default function Start() {
 
   const painList = useMemo(() => painsFor(trade?.pack), [trade?.pack]);
   const chosen = painList.filter((p) => pains.includes(p.key));
-  // Shown on the right and on "Your ErpJoy": the trade's modules plus what the chosen problems need
-  const offered = useMemo(() => {
-    // Only business modules: the basics (and Brain) are free for everyone, so they can't be the one free pick
-    const fromPains = chosen.flatMap((p) => p.modules).filter((k) => PRODUCTS.has(k) && !BASICS.has(k) && k !== 'brain');
-    return Array.from(new Set([...fromPains, ...suggested]));
+  // CRM is free for good. The trade and the chosen problems put the modules that help most first; the first
+  // two are ticked to start with, and the company can choose any others instead.
+  const suggestedKeys = useMemo(() => {
+    const keys = [...chosen.flatMap((p) => p.modules), ...suggested];
+    return Array.from(new Set(keys)).filter((k) => TRIAL_CHOICES.some((p) => p.key === k));
   }, [suggested, pains, painList]);
-  // Like Odoo's "One App Free": one module is free for good, the rest they keep ticked start a 15-day trial
-  const freeKey = freePick && offered.includes(freePick) ? freePick : offered[0] || '';
-  const trialKeys = offered.filter((k) => k !== freeKey && !off.includes(k));
-  const kept = freeKey ? [freeKey, ...trialKeys] : [];
+  const trialKeys = picked ?? suggestedKeys.slice(0, TRIAL_PICKS);
+  const picksFull = trialKeys.length >= TRIAL_PICKS;
+  const choices = [...suggestedKeys, ...TRIAL_CHOICES.map((p) => p.key).filter((k) => !suggestedKeys.includes(k))];
+  const shown = showAll ? choices : choices.filter((k, i) => i < Math.max(suggestedKeys.length, 4) || trialKeys.includes(k) || wanted.includes(k));
+  const kept = [FREE_MODULE, ...trialKeys];
   const promiseOf = (key: string) => chosen.find((p) => p.modules.includes(key))?.plan[0] || doesOf(key);
   const fixes = (key: string) => chosen.filter((p) => p.modules.includes(key)).map((p) => p.label);
 
   const togglePain = (key: string) => {
     setPains((list) => (list.includes(key) ? list.filter((k) => k !== key) : list.length >= MAX_PAINS ? list : [...list, key]));
-    setOff((list) => list.filter((k) => !painList.find((p) => p.key === key)?.modules.includes(k)));
+    setPicked(null);
+    setWanted([]);
   };
   const toggleTool = (tool: string) => setTools((list) => (list.includes(tool) ? list.filter((t) => t !== tool) : [...list, tool]));
-  const toggleModule = (key: string) => setOff((list) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]));
+  const togglePick = (key: string) => {
+    setPicked(trialKeys.includes(key) ? trialKeys.filter((k) => k !== key) : picksFull ? trialKeys : [...trialKeys, key]);
+    setWanted((list) => list.filter((k) => k !== key));
+  };
+  const toggleWanted = (key: string) => setWanted((list) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]));
 
   const say = (text: string) => setTasks((t) => [...t, { text, state: 'wait' }]);
   const settle = (state: Task['state']) => setTasks((t) => t.map((x, i) => (i === t.length - 1 ? { ...x, state } : x)));
@@ -145,7 +160,7 @@ export default function Start() {
       company: company.trim(), contact_name: contact.trim(), email: email.trim(), phone: phone.trim(), best_time: bestTime,
       country, country_name: countries.find((c) => c.country === country)?.name || country,
       trade: trade?.code || '', trade_name: trade?.name || '', pack: trade?.pack || null,
-      pains, size, locations, tools, modules: kept, switched_off: off.filter((k) => offered.includes(k)),
+      pains, size, locations, tools, modules: kept, switched_off: suggestedKeys.filter((k) => !trialKeys.includes(k)),
       seconds: Math.round((Date.now() - opened) / 1000)
     };
     return { ...b, note: briefNote(b, (k) => painList.find((p) => p.key === k)?.label || k, nameOf) };
@@ -153,15 +168,20 @@ export default function Start() {
 
   // Creates the tenant (free plan by default) and switches on the chosen modules. Shared by both
   // "Start free" and "Request a custom quote" — the workspace itself needs no quote or approval.
+  // After a failure the button runs this again: steps that finished are skipped, so a retry picks up where it stopped.
   const createWorkspace = async (): Promise<string> => {
     let id = tenantId;
-    if (id) return id;
-    await task(`Creating ${company.trim()}`, async () => { id = (await api.post('/api/tenants', { name: company.trim() })).id; }, true);
+    const step = async (key: string, text: string, fn: () => Promise<unknown>, required = false) => {
+      if (finished.current.has(key)) return;
+      await task(text, fn, required);
+      finished.current.add(key);
+    };
+    if (!id) await task(`Creating ${company.trim()}`, async () => { id = (await api.post('/api/tenants', { name: company.trim() })).id; }, true);
     setTenantId(id);
     rememberCompany(id);
     // Must run before start_setup sets the country, which is when a partner lead would be created
     if (!partnerHelp) {
-      await task('Keeping your details private from partners', async () => {
+      await step('private', 'Keeping your details private from partners', async () => {
         const { error: e } = await getSupabase().schema('distribution').rpc('set_partner_sharing', { p_tenant: id, p_share: false });
         if (e) throw e;
       }, true);
@@ -169,14 +189,14 @@ export default function Start() {
     // Claim referral if the user came through a partner link
     const refCode = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('ref') : null;
     if (refCode) {
-      await task('Crediting partner', async () => {
+      await step('partner', 'Crediting partner', async () => {
         const { error: e } = await rpc('distribution', 'claim_referral', { p_tenant: id, p_code: refCode }, true);
         if (e?.code === 'PGRST') return; // Silent fail for unknown/inactive codes
         if (e) throw e;
       });
     }
     // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
-    await task(`Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
+    await step('setup', `Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
       const { data, error: e } = await getSupabase().schema('core').rpc('start_setup', {
         p_tenant: id, p_country: country || null, p_trade: trade?.code || null,
         p_profile: {
@@ -192,21 +212,13 @@ export default function Start() {
         throw new Error(failed.map(([key, why]) => `${SETUP_STEPS[key] || key}: ${why}`).join('; '));
       }
     });
-    // The free module goes on first: the trial remembers it as the one that stays when the trial ends
-    if (freeKey) {
-      await task(`Switching on ${nameOf(freeKey)}, free for good`, async () => {
-        const { error: e } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, freeKey] });
-        if (e) throw e;
-      });
-    }
-    if (trialKeys.length) {
-      await task(`Starting your 15-day free trial of ${trialKeys.length} more module${trialKeys.length === 1 ? '' : 's'}`, async () => {
-        const { error: t } = await getSupabase().schema('public').rpc('start_trial', { p_tenant: id });
-        if (t) throw t;
-        const { error: e } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, ...kept] });
-        if (e) throw e;
-      });
-    }
+    // These three are required: a lost trial or request must not pass silently
+    await step('free', `Switching on ${nameOf(FREE_MODULE)}, free for good`, async () => {
+      const { error: e } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, FREE_MODULE] });
+      if (e) throw e;
+    }, true);
+    if (trialKeys.length) await step('trial', `Starting your ${TRIAL_DAYS}-day free trial of ${trialKeys.map(nameOf).join(' and ')}`, () => startTrial(id, trialKeys), true);
+    if (wanted.length) await step('ask', `Asking for a trial of ${wanted.map(nameOf).join(', ')}`, () => requestModules(id, wanted, reach, contact), true);
     setFocusModules(id, kept);
     return id;
   };
@@ -250,10 +262,11 @@ export default function Start() {
 
   if (!ready) return <div className={s.boot} aria-busy="true" aria-label="Starting ErpJoy"><div className={s.logo}>E</div><div className={s.bootBar}><div className={s.bootFill} /></div></div>;
 
-  const canNext = [Boolean(trade && country), pains.length > 0, Boolean(size && locations), kept.length > 0, false][step];
   const reachable = Boolean(phone.trim() || email.trim());
-  const canStartFree = Boolean(company.trim() && contact.trim()) && !busy;
-  const canRequestQuote = Boolean(company.trim() && contact.trim() && reachable) && !busy;
+  const askOk = !wanted.length || canReach(reach);
+  const canNext = [Boolean(trade && country) && !blocked, pains.length > 0, Boolean(size && locations), askOk, false][step];
+  const canStartFree = Boolean(company.trim() && contact.trim()) && askOk && !busy;
+  const canRequestQuote = Boolean(company.trim() && contact.trim() && reachable) && askOk && !busy;
 
   return (
     <div className={s.desk}>
@@ -290,9 +303,14 @@ export default function Start() {
                     <button type="button" className="primary" disabled={busy} onClick={async () => openCompany(await api.post(`/api/invites/${invite.id}/accept`, {}))}>Join {invite.company}</button>
                   </div>
                 ))}
+                {blocked && (
+                  <div className={s.card} role="alert" style={{ marginBottom: 12 }}>
+                    <strong>You can&apos;t start another free company.</strong> {blocked}
+                  </div>
+                )}
                 <h1 className={s.h}>What does your business do?</h1>
                 <p className={s.sub}>Type it in your own words. We set ErpJoy up for exactly that business.</p>
-                <BusinessFinder value={trade?.code} autoFocus onPick={(h) => { setTrade(h); setPains([]); setOff([]); track('trade_picked', { code: h.code }); }} />
+                <BusinessFinder value={trade?.code} autoFocus onPick={(h) => { setTrade(h); setPains([]); setPicked(null); setWanted([]); track('trade_picked', { code: h.code }); }} />
                 {trade && <p className={s.sub} style={{ marginTop: 8 }}>Selected: <strong>{trade.name}</strong></p>}
                 <label className={s.field} style={{ marginTop: 12 }}>Where is it based?
                   <select value={country} onChange={(e) => setCountry(e.target.value)}>
@@ -327,37 +345,50 @@ export default function Start() {
             ) : step === 3 ? (
               <>
                 <h1 className={s.h}>Here's your ErpJoy</h1>
-                <p className={s.sub}>Built for {trade?.name || 'your business'}. Pick the one module that's free for good. The others you leave ticked are free to try for 15 days; after that they lock until you upgrade, and nothing you entered is lost.</p>
-                <div className={s.list} role="radiogroup" aria-label="Your free module">
-                  {offered.map((key) => {
-                    const free = key === freeKey;
-                    const trying = !free && !off.includes(key);
+                <p className={s.sub}>CRM is free for good. Choose {TRIAL_PICKS} more modules to use free for {TRIAL_DAYS} days. Want others too? Ask, and we&apos;ll contact you to set up a trial.</p>
+                <div className={`${s.row} ${s.rowOn}`} style={{ alignItems: 'flex-start', gap: 10 }}>
+                  <Icon name={PRODUCTS.get(FREE_MODULE)?.icon || 'crm'} size={18} />
+                  <span style={{ display: 'grid', gap: 2, flex: 1 }}><strong>{nameOf(FREE_MODULE)}</strong><small className="muted">{promiseOf(FREE_MODULE)}</small></span>
+                  <span className="badge" style={{ whiteSpace: 'nowrap' }}>Free for good</span>
+                </div>
+                <p style={{ margin: '14px 0 8px', fontWeight: 600 }} role="status">{trialKeys.length} of {TRIAL_PICKS} chosen to try</p>
+                <div className={s.list} style={{ maxHeight: 'none' }} role="group" aria-label={`Choose ${TRIAL_PICKS} modules to try`}>
+                  {shown.map((key) => {
+                    const trying = trialKeys.includes(key);
+                    const asked = wanted.includes(key);
                     return (
-                      <div key={key} className={`${s.row} ${free || trying ? s.rowOn : ''}`} style={{ alignItems: 'flex-start', gap: 10 }}>
-                        <input type="radio" name="free-module" aria-label={`Make ${nameOf(key)} my free module`} style={{ width: 'auto', marginTop: 3 }} checked={free} onChange={() => { setFreePick(key); setOff((list) => list.filter((k) => k !== key)); }} />
-                        <span style={{ display: 'grid', gap: 2, flex: 1 }}>
-                          <strong>{nameOf(key)}</strong>
-                          <small className="muted">{promiseOf(key)}</small>
-                          {fixes(key).length > 0 && <small>Fixes: {fixes(key).join(', ')}</small>}
-                        </span>
-                        {free ? (
-                          <span className="badge" style={{ whiteSpace: 'nowrap' }}>Free for good</span>
-                        ) : (
-                          <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13, whiteSpace: 'nowrap' }}>
-                            <input type="checkbox" style={{ width: 'auto' }} checked={trying} onChange={() => toggleModule(key)} />
-                            Try 15 days
-                          </label>
-                        )}
+                      <div key={key} className={`${s.row} ${trying ? s.rowOn : ''}`} style={{ alignItems: 'flex-start', gap: 10 }}>
+                        <label style={{ display: 'flex', flexDirection: 'row', gap: 10, alignItems: 'flex-start', flex: 1, minWidth: 0 }}>
+                          {trying || !picksFull
+                            ? <input type="checkbox" style={{ width: 'auto', marginTop: 3 }} checked={trying} onChange={() => togglePick(key)} />
+                            : <Icon name="lock" size={16} />}
+                          <span style={{ display: 'grid', gap: 2 }}>
+                            <strong>{nameOf(key)}</strong>
+                            <small className="muted">{promiseOf(key)}</small>
+                            {fixes(key).length > 0 && <small>Fixes: {fixes(key).join(', ')}</small>}
+                          </span>
+                        </label>
+                        {trying ? <span className="badge" style={{ whiteSpace: 'nowrap' }}>Free {TRIAL_DAYS} days</span>
+                          : (picksFull || asked) && <button type="button" className={`small ${asked ? 'primary' : ''}`} aria-pressed={asked} aria-label={`Ask for a trial of ${nameOf(key)}`} style={{ whiteSpace: 'nowrap' }} onClick={() => toggleWanted(key)}>{asked ? 'Asked' : 'Ask for a trial'}</button>}
                       </div>
                     );
                   })}
                 </div>
+                {!showAll && shown.length < choices.length && (
+                  <button type="button" className={`ghost ${s.linkish}`} style={{ marginTop: 10 }} onClick={() => setShowAll(true)}>Show all {choices.length} modules</button>
+                )}
+                {wanted.length > 0 && (
+                  <div className={s.card} style={{ marginTop: 12 }}>
+                    <p style={{ margin: '0 0 8px' }}>We&apos;ll contact you about a trial of <strong>{wanted.map(nameOf).join(', ')}</strong>.</p>
+                    <ContactFields value={reach} onChange={setReach} />
+                  </div>
+                )}
                 <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>Today, Team chat, Documents, Templates, Import and Security are always included.</p>
               </>
             ) : (
               <>
                 <h1 className={s.h}>Start free — no card, no sales call</h1>
-                <p className={s.sub}>Your ErpJoy is ready the moment you press the button. Free covers 1 person, your trade, 1 module and 1 country{trialKeys.length ? `, plus a 15-day trial of ${trialKeys.length} more module${trialKeys.length === 1 ? '' : 's'}` : ''}. Upgrade any time by asking for a custom quote.</p>
+                <p className={s.sub}>Your ErpJoy is ready the moment you press the button. Free covers 1 person, your trade, 1 country and CRM for good{trialKeys.length ? `, plus ${trialKeys.map(nameOf).join(' and ')} for ${TRIAL_DAYS} days` : ''}. After that they lock until you upgrade, and nothing you entered is lost.{wanted.length ? ` We'll contact you ${byChannel(reach.channel)} about ${wanted.map(nameOf).join(', ')}.` : ''}</p>
                 <label className={s.field}>Company name<input required value={company} maxLength={200} onChange={(e) => setCompany(e.target.value)} placeholder="Al Noor Cleaning LLC" disabled={Boolean(tenantId)} /></label>
                 <label className={s.field}>Your name<input required value={contact} maxLength={120} onChange={(e) => setContact(e.target.value)} autoComplete="name" /></label>
                 <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginTop: 10, fontSize: 13 }}>
@@ -396,8 +427,7 @@ export default function Start() {
             </dl>
             <span className="muted" style={{ fontSize: 12 }}>Your menu ({kept.length})</span>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>
-              {kept.map((key) => <li key={key} style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 14 }}><Icon name={PRODUCTS.get(key)?.icon || 'sparkle'} size={16} />{nameOf(key)}<small className="muted" style={{ marginLeft: 'auto' }}>{key === freeKey ? 'Free' : '15-day trial'}</small></li>)}
-              {kept.length === 0 && <li className="muted" style={{ fontSize: 13 }}>Pick your business to see your menu.</li>}
+              {kept.map((key) => <li key={key} style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 14 }}><Icon name={PRODUCTS.get(key)?.icon || 'sparkle'} size={16} />{nameOf(key)}<small className="muted" style={{ marginLeft: 'auto' }}>{key === FREE_MODULE ? 'Free' : `${TRIAL_DAYS}-day trial`}</small></li>)}
             </ul>
           </aside>
         </div>
@@ -415,7 +445,7 @@ export default function Start() {
             wantQuote ? (
               <button type="button" className="primary" disabled={!canRequestQuote} onClick={requestQuote}>{busy ? 'Setting up…' : tenantId ? 'Try again' : 'Create my ErpJoy and request a quote'}</button>
             ) : (
-              <button type="button" className="primary" disabled={!canStartFree} onClick={startFree}>{busy ? 'Setting up…' : 'Start free now'}</button>
+              <button type="button" className="primary" disabled={!canStartFree} onClick={startFree}>{busy ? 'Setting up…' : tenantId ? 'Try again' : 'Start free now'}</button>
             )
           ) : (
             <button type="button" className="primary" disabled={!canNext} onClick={() => setStep(step + 1)}>Continue</button>

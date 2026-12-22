@@ -43,7 +43,7 @@ const money = (cents: number, currency: string) => {
 };
 
 const PAID_GETS = [
-  'Every module, with no 1-module limit',
+  'Every module, for as long as you like',
   'Your whole team: invite as many people as you need',
   'More than one trade and more than one country',
   'Everything you entered on the free plan or trial stays, nothing to set up again'
@@ -135,7 +135,7 @@ function Plan() {
         <div>
           <h1>Plan &amp; billing</h1>
           <p className="muted">
-            {up.plan === 'paid' ? 'Your company is on the paid plan.' : 'Your company is on the free plan: 1 person, 1 trade, 1 business module and 1 country.'}
+            {up.plan === 'paid' ? 'Your company is on the paid plan.' : 'Your company is on the free plan: 1 person, 1 trade, 1 country and CRM, plus 2 modules of your choice free for 15 days.'}
             {up.plan !== 'paid' && trial?.active ? ` Your free trial has ${trial.days_left} day${trial.days_left === 1 ? '' : 's'} left.` : ''}
           </p>
         </div>

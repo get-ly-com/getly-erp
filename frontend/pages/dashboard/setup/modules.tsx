@@ -2,12 +2,14 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
-import PlanLimitNote, { atPlanCap } from '@/components/PlanLimitNote';
+import Icon from '@/components/Icon';
+import { UPGRADE_HREF } from '@/components/PlanLimitNote';
 import { toast } from '@/components/Toast';
 import { SkeletonTable } from '@/components/Skeleton';
-import { BASICS, loadModules, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
+import { BASICS, loadModules, onFreePlan, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
 import { MODULES } from '@/lib/modules';
 import { switchModule } from '@/lib/moduleSwitch';
+import { TRIAL_DAYS } from '@/lib/moduleTrial';
 import { NAV_ADMIN, NAV_FOOT, NAV_GROUPS, type NavProduct } from '@/lib/nav';
 import { getSupabase } from '@/lib/supabase';
 
@@ -48,14 +50,16 @@ function Modules() {
   const recommended = new Set(state.recommended || []);
   const changed = !same(draft, state.modules);
   const doesOf = (key: string) => MODULES.find((m) => m.key === key)?.does;
-  // Only business modules count toward the free plan; the basics every company gets are free (core.base_modules)
-  const planFree = new Set([...(state.plan_free || BASICS), ...locked]);
-  const draftUsed = draft.filter((k) => !planFree.has(k)).length;
-  const moduleCapped = atPlanCap(state.plan, draftUsed, state.modules_limit);
+  // Free plan: anything outside the basics, CRM and the modules on trial opens as a locked preview instead of a switch
+  const free = onFreePlan(state) && Array.isArray(state.allowed);
+  const usable = new Set([...(state.plan_free || BASICS), ...locked, ...(state.allowed || [])]);
+  const planLocked = (key: string) => free && !usable.has(key);
+  const alwaysOn = (key: string) => locked.has(key) || (free && (state.free_modules || []).includes(key));
+  const picksLeft = state.trial_picks_left || 0;
+  const tryDays = state.trial?.active ? state.trial.days_left : TRIAL_DAYS; // a second pick ends with the first
 
   const toggle = async (key: string) => {
-    if (locked.has(key)) return;
-    if (!draft.includes(key) && moduleCapped) return;
+    if (alwaysOn(key) || planLocked(key)) return;
     setDraft(await switchModule(key, draft));
   };
 
@@ -71,16 +75,6 @@ function Modules() {
     toast.success('Modules saved', { detail: 'The menu now shows only the modules that are on.' });
   };
 
-  const startTrial = async () => {
-    setBusy(true);
-    setError('');
-    const { data, error: e } = await getSupabase().schema('public').rpc('start_trial', { p_tenant: tenant });
-    setBusy(false);
-    if (e) { setError(e.message); return; }
-    setModuleState(tenant, data as ModuleState);
-    toast.success('Your 15-day free trial has started', { detail: 'Switch on any module you want to try.' });
-  };
-
   return (
     <div className="stack">
       <div className="page-head">
@@ -92,18 +86,12 @@ function Modules() {
       </div>
 
       {error && <ErrorNotice message={error} />}
-      <PlanLimitNote plan={state.plan} used={draftUsed} limit={state.modules_limit} thing="modules (not counting the always-on basics)" />
-      {state.plan === 'free' && state.trial?.active && (
-        <p className="notice" role="status"><strong>Free trial:</strong> {state.trial.days_left} day{state.trial.days_left === 1 ? '' : 's'} left. Switch on any module until then. When it ends, the module you had before the trial stays free and the rest lock (nothing is deleted).</p>
-      )}
-      {state.plan === 'free' && !state.trial && manager && (
+      {free && (
         <p className="notice" role="status">
-          <strong>Try every module free for 15 days.</strong> No card needed. When the trial ends you keep one module free and the rest lock until you upgrade.{' '}
-          <button type="button" className="button small primary always" disabled={busy} onClick={startTrial}>{busy ? 'Starting…' : 'Start free trial'}</button>
+          <strong>Free plan:</strong> CRM is free for good.{' '}
+          {picksLeft > 0 ? `Choose ${picksLeft} more module${picksLeft === 1 ? '' : 's'} to try free for ${tryDays} day${tryDays === 1 ? '' : 's'}.` : 'You’ve chosen your trial modules.'}{' '}
+          Open any locked module to see it and {picksLeft > 0 ? 'try it' : 'ask us for a trial'}. <a href={UPGRADE_HREF}>Upgrade</a> to use them all.
         </p>
-      )}
-      {state.plan === 'free' && state.trial && !state.trial.active && (state.plan_locked || []).length > 0 && (
-        <p className="notice" role="status"><strong>Your free trial has ended.</strong> Switch your current module off and another on to change which one is free, or upgrade to keep them all.</p>
       )}
 
       {state.mode === 'all' && (
@@ -119,7 +107,7 @@ function Modules() {
           <p className="muted">{state.recommended.length} modules from the {state.pack?.replace(/_/g, ' ')} pack, including the basics every company gets.</p>
           {manager && (
             <div className="actions">
-              <button type="button" className="button" disabled={busy || same(draft, state.recommended)} onClick={() => setDraft(state.recommended || draft)}>Use the recommendation</button>
+              <button type="button" className="button" disabled={busy || same(draft, state.recommended)} onClick={() => setDraft((state.recommended || draft).filter((k) => !planLocked(k)))}>Use the recommendation</button>
             </div>
           )}
         </section>
@@ -133,11 +121,18 @@ function Modules() {
           <div className="module-picker">
             {g.items.map((p) => {
               const on = draft.includes(p.key);
-              const capped = !on && moduleCapped;
-              const hint = locked.has(p.key) ? 'Always on' : capped ? 'Free plan is full' : recommended.has(p.key) && !BASICS.has(p.key) ? 'Recommended' : '';
+              if (planLocked(p.key)) {
+                return (
+                  <Link key={p.key} className="module-locked" href={p.path} title={doesOf(p.key)}>
+                    <Icon name="lock" size={14} />{p.name}
+                    <span className="badge">{(state.requested || []).includes(p.key) ? 'Requested' : picksLeft > 0 ? 'Try free' : 'Ask for a trial'}</span>
+                  </Link>
+                );
+              }
+              const hint = alwaysOn(p.key) ? 'Always on' : recommended.has(p.key) && !BASICS.has(p.key) ? 'Recommended' : '';
               return (
-                <label key={p.key} className={on ? 'is-on' : ''} title={capped ? 'Free plan: upgrade to turn on more modules' : doesOf(p.key)}>
-                  <input type="checkbox" role="switch" checked={on} disabled={!manager || busy || locked.has(p.key) || capped} onChange={() => toggle(p.key)} />
+                <label key={p.key} className={on ? 'is-on' : ''} title={doesOf(p.key)}>
+                  <input type="checkbox" role="switch" checked={on} disabled={!manager || busy || alwaysOn(p.key)} onChange={() => toggle(p.key)} />
                   {p.name}
                   {hint && <span className="badge">{hint}</span>}
                 </label>

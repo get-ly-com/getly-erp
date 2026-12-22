@@ -1,28 +1,24 @@
 import Link from 'next/link';
-import { ReactNode, useState } from 'react';
-import { confirmDialog } from '@/components/ConfirmDialog';
+import { FormEvent, ReactNode, useState } from 'react';
+import ContactFields from '@/components/ContactFields';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import { UPGRADE_HREF } from '@/components/PlanLimitNote';
 import { getSupabase } from '@/lib/supabase';
-import { businessModulesOn, onFreePlan, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
+import { onFreePlan, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
+import { TRIAL_DAYS, byChannel, canReach, requestModules, startTrial, type Contact } from '@/lib/moduleTrial';
 import { ALL_PRODUCTS, type NavProduct } from '@/lib/nav';
 
-// Odoo-style free plan (migration 6826). A business module the free plan doesn't cover opens as
-// a greyed, read-only preview of its real screen under a panel that says how to unlock it:
-//   * room left on the plan (or a trial running) -> switch it on
-//   * trial never used -> start the 15-day trial, which switches it on
-//   * otherwise -> make it the free module instead of the current one, or upgrade
+// Free plan (migration 8780). A business module the plan doesn't cover opens as a greyed, read-only
+// preview of its real screen under a panel that says how to unlock it:
+//   * on the plan or on trial, just switched off -> switch it on
+//   * a trial pick left -> try it free for 15 days
+//   * otherwise -> ask ErpJoy for a trial (a lead on ErpJoy's CRM), or upgrade
 // Nothing is deleted when a module locks; unlocking it brings everything back.
 
 const nameOf = (key: string) => ALL_PRODUCTS.find((p) => p.key === key)?.name || key;
 const listNames = (keys: string[]) => keys.map(nameOf).join(', ');
-
-async function setModules(tenantId: string, on: string[]): Promise<ModuleState> {
-  const { data, error } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: tenantId, p_on: on });
-  if (error) throw error;
-  return data as ModuleState;
-}
+const days = (n: number) => `${n} day${n === 1 ? '' : 's'}`;
 
 export default function LockedModule({ tenantId, role, product, state, children }: {
   tenantId: string;
@@ -31,16 +27,20 @@ export default function LockedModule({ tenantId, role, product, state, children 
   state: ModuleState;
   children: ReactNode;
 }) {
+  const saved = state.contact || null;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [editing, setEditing] = useState(!saved);
+  const [contact, setContact] = useState<Contact>({ channel: saved?.channel || 'whatsapp', phone: saved?.phone || '' });
   const manager = role === 'owner' || role === 'admin';
-  const name = product.name;
-  const trial = state.trial || null;
-  const trialActive = Boolean(trial?.active);
-  // Only a company whose trial actually ran out is told so; one over the cap without a trial is offered one
-  const ended = Boolean(trial && !trial.active) && (state.plan_locked || []).includes(product.key);
-  const current = businessModulesOn(state);
-  const roomLeft = state.modules_limit == null || current.length < state.modules_limit;
+  const { key, name } = product;
+  const allowed = (state.allowed || []).includes(key);
+  const picksLeft = state.trial_picks_left || 0;
+  // A second pick ends on the same day as the first
+  const tryDays = picksLeft > 0 && state.trial?.active ? state.trial.days_left : TRIAL_DAYS;
+  const ended = (state.trial_modules || []).some((m) => m.key === key && !m.active);
+  const requested = (state.requested || []).includes(key);
+  const asking = manager && !allowed && !requested && picksLeft === 0;
 
   const run = async (fn: () => Promise<ModuleState>) => {
     setBusy(true);
@@ -49,42 +49,26 @@ export default function LockedModule({ tenantId, role, product, state, children 
     setBusy(false);
   };
 
-  const switchOn = () => run(() => setModules(tenantId, [...state.modules, product.key]));
-
-  const startTrial = () => run(async () => {
-    const { data, error: e } = await getSupabase().schema('public').rpc('start_trial', { p_tenant: tenantId });
+  const switchOn = () => run(async () => {
+    const { data, error: e } = await getSupabase().schema('core').rpc('set_modules', { p_tenant: tenantId, p_on: [...state.modules, key] });
     if (e) throw e;
-    const after = data as ModuleState;
-    return setModules(tenantId, [...after.modules, product.key]);
+    return data as ModuleState;
   });
-
-  const swap = async () => {
-    const ok = await confirmDialog(
-      `Make ${name} your free module? ${listNames(current)} will lock. Nothing is deleted, and upgrading unlocks everything again.`,
-      { confirmLabel: `Use ${name}` }
-    );
-    if (!ok) return;
-    await run(() => setModules(tenantId, [...state.modules.filter((k) => !current.includes(k)), product.key]));
+  const ask = (event: FormEvent) => {
+    event.preventDefault();
+    run(() => requestModules(tenantId, [key], editing ? contact : undefined));
   };
 
-  const title = ended ? `${name} is locked: your free trial has ended`
-    : trialActive ? `${name} is included in your free trial`
+  const title = allowed ? `${name} is switched off`
+    : requested ? `We’ve got your request for ${name}`
+    : ended ? `${name} is locked: your free trial has ended`
     : `${name} is locked on the free plan`;
 
   const line = !manager ? `Ask an owner or admin of your company to unlock ${name}.`
-    : ended ? `Everything you entered in ${name} is kept. Upgrade to unlock it${current.length ? `, or make it your free module instead of ${listNames(current)}` : ''}.`
-    : trialActive ? `${trial!.days_left} day${trial!.days_left === 1 ? '' : 's'} left in your trial. Switch ${name} on to use it now.`
-    : roomLeft ? `Your free plan has room for one more business module. Switch ${name} on to use it.`
-    : !trial ? `The free plan includes ${state.modules_limit ?? 1} business module${state.modules_limit === 1 ? '' : 's'}${current.length ? ` (${listNames(current)})` : ''}. Try every module free for 15 days, no card needed.`
-    : `You’ve used your free trial. Upgrade to unlock ${name}, or make it your free module instead of ${listNames(current)}.`;
-
-  const actions: { label: string; onClick?: () => void; href?: string; primary?: boolean }[] = [];
-  if (manager) {
-    if (trialActive || roomLeft) actions.push({ label: busy ? 'Switching on…' : `Switch on ${name}`, onClick: switchOn, primary: true });
-    else if (!trial) actions.push({ label: busy ? 'Starting your trial…' : 'Start 15-day free trial', onClick: startTrial, primary: true });
-    if (!trialActive && !roomLeft && current.length) actions.push({ label: `Make ${name} my free module`, onClick: swap });
-    actions.push({ label: 'Upgrade', href: UPGRADE_HREF, primary: !actions.some((a) => a.primary) });
-  }
+    : allowed ? `${name} is included for you. Switch it on to use it.`
+    : requested ? `We’ll contact you ${byChannel(saved?.channel)} to set up your trial. Don’t want to wait? Upgrade to unlock every module.`
+    : picksLeft > 0 ? `Try ${name} free for ${days(tryDays)}, no card needed. You can choose ${picksLeft} module${picksLeft === 1 ? '' : 's'} to try, and a choice can’t be swapped later.`
+    : `${ended ? `Everything you entered in ${name} is kept. ` : ''}Ask us for a free trial of ${name} and we’ll contact you to set it up, or upgrade to unlock every module.`;
 
   return (
     <div className="locked-module">
@@ -94,12 +78,20 @@ export default function LockedModule({ tenantId, role, product, state, children 
           <h2>{title}</h2>
           <p className="muted">{line}</p>
           {error && <ErrorNotice message={error} />}
-          <div className="locked-actions">
-            {actions.map((a) => a.href
-              ? <a key={a.label} className={`button ${a.primary ? 'primary' : 'ghost'} always`} href={a.href}>{a.label}</a>
-              : <button key={a.label} type="button" className={`button ${a.primary ? 'primary' : 'ghost'} always`} disabled={busy} onClick={a.onClick}>{a.label}</button>)}
-            {!manager && <Link className="button ghost always" href="/dashboard/today">Back to Today</Link>}
-          </div>
+          <form className="locked-ask" onSubmit={ask}>
+            {asking && (editing
+              ? <ContactFields value={contact} onChange={setContact} disabled={busy} />
+              : <p>We’ll contact you {byChannel(saved?.channel)}{saved?.channel !== 'email' && saved?.phone ? ` at ${saved.phone}` : ''}. <button type="button" className="link" onClick={() => setEditing(true)}>Change</button></p>)}
+            <div className="locked-actions">
+              {manager && allowed && <button type="button" className="button primary always" disabled={busy} onClick={switchOn}>{busy ? 'Switching on…' : `Switch on ${name}`}</button>}
+              {manager && !allowed && !requested && picksLeft > 0 && (
+                <button type="button" className="button primary always" disabled={busy} onClick={() => run(() => startTrial(tenantId, [key]))}>{busy ? 'Starting…' : `Try ${name} free for ${days(tryDays)}`}</button>
+              )}
+              {asking && <button type="submit" className="button primary always" disabled={busy || (editing && !canReach(contact))}>{busy ? 'Sending…' : `Ask for a trial of ${name}`}</button>}
+              {manager && !allowed && <a className={`button ${requested ? 'primary' : 'ghost'} always`} href={UPGRADE_HREF}>Upgrade</a>}
+              {!manager && <Link className="button ghost always" href="/dashboard/today">Back to Today</Link>}
+            </div>
+          </form>
         </div>
       </section>
       <p className="locked-caption muted">Preview of {name}: what you’ll get when it’s unlocked.</p>
@@ -108,27 +100,27 @@ export default function LockedModule({ tenantId, role, product, state, children 
   );
 }
 
-// Thin bar on every page of a free company that is on a trial, or whose trial ended with modules locked
+// Thin bar on every page of a free company with modules on trial, or whose trial ended with modules locked
 export function TrialBanner({ tenantId }: { tenantId: string }) {
   const state = useModuleState(tenantId);
-  if (!state || !onFreePlan(state) || !state.trial) return null;
-  const locked = state.plan_locked || [];
-  if (state.trial.active) {
-    const days = state.trial.days_left;
+  if (!state || !onFreePlan(state)) return null;
+  const mods = state.trial_modules || [];
+  const active = mods.filter((m) => m.active);
+  const ended = mods.filter((m) => !m.active).map((m) => m.key);
+  if (active.length) {
     return (
       <div className="trial-bar" role="status">
         <Icon name="clock" size={16} />
-        <span><strong>Free trial:</strong> {days} day{days === 1 ? '' : 's'} left. Every module is unlocked until then.</span>
+        <span><strong>Free trial:</strong> {active.map((m) => `${nameOf(m.key)}, ${days(m.days_left)} left`).join('; ')}. {listNames(state.free_modules || [])} stays free.</span>
         <a className="button small primary always" href={UPGRADE_HREF}>Upgrade</a>
       </div>
     );
   }
-  if (!locked.length) return null;
+  if (!ended.length) return null;
   return (
     <div className="trial-bar ended" role="status">
       <Icon name="lock" size={16} />
-      <span><strong>Your free trial has ended.</strong> {listNames(locked)} {locked.length === 1 ? 'is' : 'are'} locked; your data is kept.</span>
-      <Link className="button small ghost always" href="/dashboard/setup/modules">Choose your free module</Link>
+      <span><strong>Your free trial has ended.</strong> {listNames(ended)} {ended.length === 1 ? 'is' : 'are'} locked; your data is kept. {listNames(state.free_modules || [])} stays free.</span>
       <a className="button small primary always" href={UPGRADE_HREF}>Upgrade</a>
     </div>
   );
