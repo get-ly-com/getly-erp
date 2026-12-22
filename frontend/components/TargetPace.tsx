@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney } from '@/lib/format';
@@ -68,7 +69,7 @@ export default function TargetPace({ tenant }: { tenant: string }) {
         </table>
       </div>
       <p className="muted" style={{ margin: 0 }}>
-        Sales are deals won this month plus till, shop and van sales the person made. Office invoices have no salesperson and are not counted.
+        Sales are deals won this month plus till, shop and van sales the person made. Office invoices are not counted here. For money paid and still owed on invoices, see <Link href="/dashboard/crm/sales-targets">Sales targets</Link>.
       </p>
     </section>
   );
