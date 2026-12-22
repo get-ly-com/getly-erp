@@ -13,6 +13,7 @@ import {
 import { Banner, Section, errorText } from '@/components/admin/AdminKit';
 import { AreaField, SelectField, TextField, focusFirst } from '@/components/admin/FormFields';
 import CompanyPicker from './CompanyPicker';
+import FlagStopRule from './FlagStopRule';
 
 const ROLLOUT_PILL: Record<Rollout, string> = { off: 'draft', cohort: 'partial', percent: 'partial', all: 'paid' };
 
@@ -49,7 +50,7 @@ export default function FlagsPanel() {
       <ErrorNotice message={error} onRetry={load} />
       <Section title="Feature releases"
         line={`Switch a new feature on for one company first, then early access (${data.early_access_members} ${data.early_access_members === 1 ? 'company' : 'companies'}), then a share, then everyone. Every change is recorded.`}>
-        <Banner>A switch here only does something once the feature's own code checks it. No screen in ErpJoy checks one yet.</Banner>
+        <Banner>A switch only does something for features built to check it. A new screen does that by being wrapped in Feature with the same key.</Banner>
         <div><button type="button" className="small primary" onClick={() => setEditing('new')}>New feature</button></div>
         {data.flags.length === 0 ? (
           <EmptyState compact icon="settings" title="No features listed yet"
@@ -136,6 +137,7 @@ function FlagDetailPanel({ flag, onChanged }: { flag: Flag; onChanged: () => voi
       <ErrorNotice message={error} />
       <p className="muted" style={{ margin: 0 }}>{ROLLOUT_HELP[flag.rollout]} If the check cannot run, the feature is {flag.fallback ? 'on' : 'off'}.</p>
       {flag.rollout === 'off' && detail.overrides.some((o) => o.enabled) && <Banner tone="warn">This feature is off for everyone, so companies switched on below do not have it until you change who gets it.</Banner>}
+      <FlagStopRule flagKey={flag.key} />
       <strong>Companies switched one by one</strong>
       {detail.overrides.length === 0 ? <span className="muted">None. The general rule decides for every company.</span> : (
         <ul style={{ margin: 0, paddingLeft: 18 }}>

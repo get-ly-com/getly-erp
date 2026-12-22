@@ -111,7 +111,24 @@ export function limitFormProblems(perMinute: string, writesPerMinute: string): R
   return Object.keys(out).length ? out : null;
 }
 
+// Automatic stop (migration 8950): what the app counted in the last 24 hours, and when a release was stopped
+export type FlagStop = { at: string; rollout: Rollout; percent: number; people: number; failed: number; companies: number; message: string | null };
+export type FlagHealth = { stop_percent: number | null; stop_people: number; people: number; failed: number; stops: FlagStop[] };
+
+export const healthLine = (h: FlagHealth): string => h.people === 0 ? 'Nobody has opened it in the last 24 hours.'
+  : `${h.people} ${h.people === 1 ? 'person' : 'people'} opened it in the last 24 hours, ${h.failed || 'none'} had an error.`;
+export const stopRuleLine = (h: FlagHealth): string => h.stop_percent == null ? 'It does not stop by itself.'
+  : `Stops by itself when ${h.stop_percent}% of at least ${h.stop_people} people have an error, in two or more companies.`;
+export function stopProblems(percent: string, people: string): Record<string, string> | null {
+  const e: Record<string, string> = {};
+  if (percent.trim() && !(/^\d{1,3}$/.test(percent.trim()) && Number(percent) >= 1 && Number(percent) <= 100)) e.percent = 'Enter 1 to 100, or leave it blank to turn this off.';
+  if (!/^\d{1,4}$/.test(people.trim()) || Number(people) < 3 || Number(people) > 1000) e.people = 'Enter 3 to 1,000.';
+  return Object.keys(e).length ? e : null;
+}
+
 export const featuresApi = {
+  health: () => call<Record<string, FlagHealth>>('platform_flag_health'),
+  saveStop: (key: string, percent: number | null, people: number) => call('platform_flag_stop_save', { p_key: key, p_percent: percent, p_people: people }),
   list: () => call<FlagList>('platform_flags'),
   detail: (key: string) => call<FlagDetail>('platform_flag_detail', { p_key: key }),
   save: (f: FlagForm) => call<{ key: string; created: boolean; reach: FlagReach }>('platform_flag_save', flagParams(f)),
