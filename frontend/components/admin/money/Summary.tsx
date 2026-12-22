@@ -21,7 +21,7 @@ export default function Summary({ env, onOpenContracts }: { env: Env; onOpenCont
   const load = useCallback(() => {
     const mine = ++seq.current;
     setError('');
-    return revenueApi.screen(env)
+    return revenueApi.summary(env)
       .then((r) => { if (mine === seq.current) setD(r); })
       .catch((err) => { if (mine === seq.current) setError(err.message); });
   }, [env]);
