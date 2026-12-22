@@ -6,7 +6,7 @@ import EmptyState from '@/components/EmptyState';
 import Skeleton from '@/components/Skeleton';
 import { ALL_PRODUCTS, productFor } from '@/lib/nav';
 import { getSupabase } from '@/lib/supabase';
-import { GuestAccess, timeLeft } from '@/lib/tempAccess';
+import { GuestAccess, Over, overFrom, timeLeft } from '@/lib/tempAccess';
 import s from '@/styles/tempAccess.module.css';
 
 // The frame around the app for someone on a temporary access link: only the areas they were given, the time left and
@@ -17,15 +17,15 @@ const SOON_MS = 10 * 60000;
 export default function GuestShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [me, setMe] = useState<GuestAccess | null>(null);
-  // 'again': the link is still on, but this sign-in isn't (a new PIN does that)
-  const [over, setOver] = useState<'' | 'ended' | 'again'>('');
+  // 'again': the link is still on, but this sign-in isn't (a new PIN does that). 'lost': signed out, reason unknown
+  const [over, setOver] = useState<Over>('');
   // The visitor's clock can be wrong, so time is counted from the server's
   const [skew, setSkew] = useState(0);
   const [now, setNow] = useState(() => Date.now());
 
   const check = useCallback(async () => {
     const { data, error } = await getSupabase().schema('public').rpc('temp_access_me');
-    if (error) { if (error.code === 'PT403' || error.code === 'PGRST301') setOver(error.details === 'signed_out' ? 'again' : 'ended'); return; }   // anything else is a hiccup: keep the page
+    if (error) { const why = overFrom(error); if (why) setOver((was) => was || why); return; }
     if (!data || data.problem) { setOver('ended'); return; }
     setMe(data as GuestAccess);
     setSkew(new Date(data.now).getTime() - Date.now());
@@ -55,6 +55,9 @@ export default function GuestShell({ children }: { children: ReactNode }) {
 
   if (over === 'again') {
     return <div className="auth"><div className="card auth-card"><h1>Open your link again</h1><p className="muted">The company changed something about your access, such as its PIN.</p></div></div>;
+  }
+  if (over === 'lost') {
+    return <div className="auth"><div className="card auth-card"><h1>You’re signed out</h1><p className="muted">Your access has ended or changed. Open your link again to check.</p></div></div>;
   }
   if (ended) {
     return <div className="auth"><div className="card auth-card"><h1>Access ended</h1><p className="muted">Your temporary access has finished. Ask the person who sent you the link if you need more time.</p></div></div>;
