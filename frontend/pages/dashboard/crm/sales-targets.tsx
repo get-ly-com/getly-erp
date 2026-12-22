@@ -252,8 +252,8 @@ function NeedsSalesperson({ data, onChanged }: { data: YearData; onChanged: () =
     if (!person) return;
     setBusy(id);
     try {
-      const saved = await api.put(`/api/accounting/invoices/${id}`, { salesperson_id: person });
-      if (saved?.salesperson_id !== person) throw new Error('The salesperson was not saved. Try again in a few minutes.');
+      const saved = await rpc<string>('crm', 'set_invoice_salesperson', { p_invoice: id, p_person: person });
+      if (saved !== person) throw new Error('The salesperson was not saved. Try again in a few minutes.');
       toast.success('Salesperson saved');
       await onChanged();
     } catch (err: any) {
