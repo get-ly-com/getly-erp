@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { lookup } from 'dns/promises';
 import { isIP } from 'net';
-import { RouteError, limit, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
+import { RouteError, limit, noGuests, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
 
 // GET /api/discuss/unfurl?url=... -> { title, description, image, site }
 // Link previews for Team chat. Signed-in people only, a few a minute each.
@@ -83,6 +83,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     if (req.method !== 'GET') throw new RouteError('Use GET', 405);
     const token = tokenOf(req);
+    noGuests(token);
     if (!token) throw new RouteError('Sign in first', 401);
     const { data, error } = await userClient(token).auth.getUser(token);
     if (error || !data?.user) throw new RouteError('Sign in first', 401);

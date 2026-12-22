@@ -1,19 +1,42 @@
 import { useCallback, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import SecurityNav from '@/components/SecurityNav';
 import Skeleton from '@/components/Skeleton';
+import TempAccessLinks from '@/components/TempAccessLinks';
 import { PageHead } from '@/components/AccountingKit';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
-// Temporary access (core.elevations): a viewer or accountant asks for accountant or admin rights for a set time,
+// Two kinds of temporary access. Links for guests (migration 8810): someone without an account, made by an owner or admin.
+// Higher rights for members (core.elevations): a viewer or accountant asks for accountant or admin rights for a set time,
 // an owner or admin approves, the person switches it on, and it ends by itself (timer every 5 minutes, 8763).
 export default function TemporaryAccess() {
-  return <AppShell><TemporaryAccessApp /></AppShell>;
+  return <AppShell><TemporaryAccessPage /></AppShell>;
+}
+
+function TemporaryAccessPage() {
+  const manager = useAccount()?.isManager;
+  const [tab, setTab] = useState<'links' | 'members'>('links');
+  const shown = manager ? tab : 'members';
+  return (
+    <div className="stack">
+      <PageHead title="Temporary access" line={shown === 'links'
+        ? 'Let someone in for a set time without giving them an account or a password. It ends by itself.'
+        : 'Ask for accountant or admin rights for a set time. An owner or admin approves, and the rights end by themselves.'} />
+      <SecurityNav />
+      {manager && (
+        <div className="tabs" role="tablist" aria-label="Kind of temporary access">
+          <button role="tab" aria-selected={tab === 'links'} className={tab === 'links' ? 'active' : ''} onClick={() => setTab('links')}>Links for guests</button>
+          <button role="tab" aria-selected={tab === 'members'} className={tab === 'members' ? 'active' : ''} onClick={() => setTab('members')}>Higher rights for members</button>
+        </div>
+      )}
+      {shown === 'links' ? <TempAccessLinks /> : <TemporaryAccessApp />}
+    </div>
+  );
 }
 
 type Elevation = {
@@ -66,18 +89,11 @@ function TemporaryAccessApp() {
     } catch (err: any) { toast.error('That did not work', { detail: err.message }); }
   });
 
-  const head = (
-    <>
-      <PageHead title="Temporary access" line="Ask for accountant or admin rights for a set time. An owner or admin approves, and the rights end by themselves." />
-      <SecurityNav />
-    </>
-  );
-  if (error && !data) return <div className="stack">{head}<ErrorNotice title="Temporary access didn't load" message={error} onRetry={load} /></div>;
-  if (!data) return <div className="stack">{head}<Skeleton height={220} /></div>;
+  if (error && !data) return <ErrorNotice title="Temporary access didn't load" message={error} onRetry={load} />;
+  if (!data) return <Skeleton height={220} />;
 
   return (
     <div className="stack">
-      {head}
       {!data.enabled && <p className="card muted">Your company has switched off temporary access requests.</p>}
       {data.enabled && <AskForm data={data} busy={busy} onAsk={(role, minutes, reason) =>
         act('Request sent', () => rpc('core', 'elevation_request', { p_to_role: role, p_minutes: minutes, p_reason: reason }))} />}

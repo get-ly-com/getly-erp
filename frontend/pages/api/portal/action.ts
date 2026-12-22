@@ -3,7 +3,7 @@ import { noStore, portalSession, sameOrigin, serverRpc } from '@/lib/serverRpc';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// Changes a portal user can make: raise a support request, answer a quote (customers),
+// Changes a portal user can make: raise a support request, send a secure message, answer a quote (customers),
 // confirm an order, send a delivery notice or update their details (suppliers)
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   noStore(res);
@@ -20,6 +20,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   let result;
   if (body.action === 'ticket') {
     result = await serverRpc('portal_raise_ticket', { p_session: session, p_subject: text(body.subject, 200), p_description: text(body.description, 4000) });
+  } else if (body.action === 'secure') {
+    // A secure message the browser already encrypted; the database settles who gets it and applies the company's rules
+    result = await serverRpc('portal_secure_send', {
+      p_session: session,
+      p_data: {
+        ciphertext: text(body.ciphertext, 70001), iv: text(body.iv, 40), salt: text(body.salt, 40), proof: text(body.proof, 60), password_proof: text(body.password_proof, 60), link_key: text(body.link_key, 60),
+        has_password: body.has_password === true, recipient: text(body.recipient, 40), reference: text(body.reference, 200), ticket: text(body.ticket, 9),
+        ...(typeof body.days === 'string' ? { days: text(body.days, 5) } : {}),
+        ...(typeof body.burn === 'boolean' ? { burn: body.burn } : {})
+      }
+    });
   } else if (body.action === 'vendor') {
     result = await serverRpc('portal_update_vendor', {
       p_session: session,

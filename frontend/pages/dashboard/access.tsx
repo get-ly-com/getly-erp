@@ -592,7 +592,8 @@ function ControlsTab({ data, run, busy }: Ctx) {
             </div>
             <p className="muted">
               Owners are never blocked by the address list or work hours, so a wrong setting can always be fixed. Addresses can be
-              single (203.0.113.7) or ranges (203.0.113.0/24).
+              single (203.0.113.7) or ranges (203.0.113.0/24). To block addresses or people, or change lockouts, open{' '}
+              <a href="/dashboard/security/signin-protection">Sign-in protection</a>.
             </p>
             <div className={a.pills}>
               Two-step sign-in for:

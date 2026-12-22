@@ -22,6 +22,13 @@ export const subOf = (token: string) => {
   try { return JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).sub || ''; } catch { return ''; }
 };
 
+// For routes that only ask for a sign-in and cost money or reach other sites: not for temporary access links (migration 8810)
+export const noGuests = (token: string) => {
+  let guest = false;
+  try { guest = Boolean(JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).app_metadata?.temp_access); } catch { /* not a token: refused later */ }
+  if (guest) throw new RouteError('Your temporary access doesn’t include this', 403);
+};
+
 export function userClient(token: string): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
