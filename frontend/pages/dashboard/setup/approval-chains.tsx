@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { FormEvent, Fragment, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
-import IntegrationsNav, { IntegrationsLoading, dateTime } from '@/components/IntegrationsNav';
+import { dateTime } from '@/components/IntegrationsNav';
+import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { rpc } from '@/lib/db';
@@ -93,7 +95,7 @@ function ApprovalChains() {
     try { await rpc('core', 'ac8390_cancel', { p_request: r.id }); toast.success('Request cancelled'); await load(); } catch (e: any) { setError(e.message); }
   });
 
-  if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <IntegrationsLoading />}</div>;
+  if (!data) return <div className="stack">{error ? <ErrorNotice message={error} onRetry={load} /> : <div role="status" aria-label="Loading approval chains"><SkeletonTable rows={4} columns={4} /></div>}</div>;
 
   const manager = data.role === 'owner' || data.role === 'admin';
   const active = data.chains.filter((c) => c.is_active);
@@ -133,12 +135,12 @@ function ApprovalChains() {
 
   return (
     <div className="stack">
-      <IntegrationsNav />
       <div className="page-head">
         <div><h1>Approval chains</h1><p className="muted">Send something for sign-off through set steps. Each step has a time limit; if it runs out, the request is escalated.</p></div>
         <div className="row-actions">
           {!ask && active.length > 0 && data.role !== 'viewer' && <button type="button" className="primary" onClick={() => setAsk({ chain: active[0].id, title: '', reference: '', amount: '' })}>Ask for approval</button>}
           {manager && !draft && <button type="button" className="ghost" onClick={() => setDraft(NEW)}>New chain</button>}
+          <Link href="/dashboard/setup" className="button ghost">Back to setup</Link>
         </div>
       </div>
       <ErrorNotice message={error} />
