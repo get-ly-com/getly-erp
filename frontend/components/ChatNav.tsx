@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Inbox', path: '/dashboard/chat' },
   { name: 'Tickets', path: '/dashboard/chat/tickets' },
+  { name: 'Secure messages', path: '/dashboard/chat/secure' },
   { name: 'Email', path: '/dashboard/chat/email' },
   { name: 'Answers', path: '/dashboard/chat/answers' },
   { name: 'Help centre', path: '/dashboard/chat/help' },
