@@ -3,6 +3,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { DragEvent, FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import { CandidateLink, useCandidateSettings } from '@/components/CandidateEmails';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
 import HrNav from '@/components/HrNav';
@@ -263,6 +264,7 @@ function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove, o
     }
   };
 
+  const { settings: candidate } = useCandidateSettings();
   const { busy, run } = useSubmit();
   const addNote = (event: FormEvent) => {
     event.preventDefault();
@@ -288,8 +290,8 @@ function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove, o
   const offerStatus = (offer: any, status: string) => run(async () => {
     try {
       await rpc('hr', 'set_offer_status', { p_offer: offer.id, p_status: status });
-      toast.success(status === 'accepted' ? 'Offer accepted' : status === 'sent' ? 'Marked as sent' : `Offer ${status}`,
-        { detail: status === 'accepted' ? 'Hire them to add them to People.' : undefined });
+      toast.success(status === 'accepted' ? 'Offer accepted' : status === 'sent' ? (candidate?.emails_on ? 'Offer sent' : 'Marked as sent') : `Offer ${status}`,
+        { detail: status === 'accepted' ? 'Hire them to add them to People.' : status === 'sent' && candidate?.emails_on ? 'Their history below shows whether the email went out.' : undefined });
       await changed();
     } catch (err: any) {
       toast.error('That did not go through', { detail: err.message });
@@ -318,6 +320,7 @@ function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove, o
               {person.phone && <div><span>Phone</span><span>{person.phone}</span></div>}
               <div><span>Came from</span><span>{person.source === 'careers' ? 'Careers page' : person.source === 'referral' ? 'Referral' : 'Added by the team'}</span></div>
               {(person.cv_path || person.cv_url) && <div><span>CV</span><span><button className="small" onClick={openCv}>{person.cv_name || 'Open CV'}</button></span></div>}
+              {manager && candidate && <CandidateLink applicantId={person.id} />}
             </div>
             {person.cover_note && <blockquote className={s.letter} style={{ maxHeight: 200 }}>{person.cover_note}</blockquote>}
             {person.rejected_reason && <p className="muted small">Reason: {person.rejected_reason}</p>}
@@ -391,7 +394,7 @@ function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove, o
                     </div>
                     <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
                       <button className="small always" onClick={() => setLetter(offer)}>Read letter</button>
-                      {offer.status === 'draft' && <button className="small" disabled={busy} onClick={() => offerStatus(offer, 'sent')}>Mark as sent</button>}
+                      {offer.status === 'draft' && (!candidate?.emails_on || person.stage === 'offer') && <button className="small" disabled={busy} onClick={() => offerStatus(offer, 'sent')}>{candidate?.emails_on ? 'Send to candidate' : 'Mark as sent'}</button>}
                       {['draft', 'sent'].includes(offer.status) && <button className="small" disabled={busy} onClick={() => offerStatus(offer, 'accepted')}>Accepted</button>}
                       {['draft', 'sent'].includes(offer.status) && <button className="small ghost" disabled={busy} onClick={() => offerStatus(offer, 'declined')}>Declined</button>}
                     </div>
@@ -419,9 +422,9 @@ function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove, o
         )}
       </Drawer>
 
-      {detail && form === 'interview' && <InterviewForm applicantId={person.id} onClose={() => setForm(null)} onSaved={changed} />}
+      {detail && form === 'interview' && <InterviewForm applicantId={person.id} emailsOn={candidate?.emails_on} onClose={() => setForm(null)} onSaved={changed} />}
       {detail && form === 'score' && <ScorecardForm applicantId={person.id} interviews={detail.interviews} mine={mine} onClose={() => setForm(null)} onSaved={changed} />}
-      {detail && form === 'offer' && <OfferForm applicantId={person.id} templates={templates} onClose={() => setForm(null)} onSaved={changed} />}
+      {detail && form === 'offer' && <OfferForm applicantId={person.id} emailsOn={!!candidate?.emails_on} templates={templates} onClose={() => setForm(null)} onSaved={changed} />}
       {detail && form === 'hire' && (
         <HireForm detail={detail} onClose={() => setForm(null)} onSaved={async (result) => {
           setForm(null);

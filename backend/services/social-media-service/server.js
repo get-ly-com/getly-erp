@@ -15,9 +15,12 @@ const supabaseFor = (authorization) =>
   });
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const PLATFORMS = ['x', 'linkedin', 'facebook', 'instagram'];
+const PLATFORMS = ['x', 'linkedin', 'facebook', 'instagram', 'tiktok', 'youtube', 'pinterest', 'bluesky', 'mastodon', 'telegram', 'discord', 'slack'];
 const STATUSES = ['draft', 'needs_approval', 'approved', 'scheduled', 'posted'];
-const LIMITS = { x: 280, linkedin: 3000, facebook: 63206, instagram: 2200 };
+const LIMITS = {
+  x: 280, linkedin: 3000, facebook: 63206, instagram: 2200, tiktok: 2200, youtube: 5000, pinterest: 500,
+  bluesky: 300, mastodon: 500, telegram: 4096, discord: 2000, slack: 3000
+};
 
 const social = (req) => req.db.schema('social');
 const POST_FIELDS = '*, targets:post_targets(id, account_id, platform, body, posted_at, post_url, posted_by, '

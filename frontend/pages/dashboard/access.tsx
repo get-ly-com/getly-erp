@@ -819,7 +819,7 @@ function TeamsTab({ data, run, busy }: Ctx) {
 }
 
 // ------------------------------------------------------------------ Agents: API keys used by integrations and AI agents
-const API_RESOURCES = ['contacts', 'invoices', 'items', 'deals', 'leads'];
+const API_RESOURCES = ['contacts', 'invoices', 'items', 'deals', 'leads', 'bookings'];
 
 function AgentsTab({ run, busy }: Ctx) {
   const [keys, setKeys] = useState<any[] | null>(null);
