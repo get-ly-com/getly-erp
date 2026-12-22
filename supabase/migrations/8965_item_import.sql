@@ -51,4 +51,14 @@ end $$;
 
 revoke all on function inventory.import_item(uuid, jsonb) from public, anon;
 grant execute on function inventory.import_item(uuid, jsonb) to authenticated;
+
+-- The import screen is free, but adding items belongs to Inventory: the free plan's locks (9180) cover these too
+do $$ begin
+  if to_regclass('sysadmin.module_calls') is not null then
+    insert into sysadmin.module_calls (schema_name, name, kind, modules)
+      select 'inventory', n, 'f', array['inventory'] from unnest(array['import_item', 'item_photos', 'item_photo_list', 'set_item_photos']) n
+      on conflict (schema_name, name, kind) do update set modules = excluded.modules;
+  end if;
+end $$;
+
 notify pgrst, 'reload schema';
