@@ -29,6 +29,8 @@ LOCKED = ('hr.save_employee hr.delete_employee hr.set_probation hr.add_document 
           'hr.decide_expense hr.pay_expenses hr.cancel_expense hr.void_expense hr.save_settings '
           'scheduler.save_service scheduler.delete_service scheduler.create_booking scheduler.create_repeat_bookings scheduler.cancel_booking '
           'scheduler.cancel_repeats scheduler.save_settings inventory.adjust_stock inventory.set_item_cost '
+          # the item import, which shares the free import screen
+          'inventory.import_item inventory.save_category inventory.categories_overview inventory.save_location '
           'procure.save_quote procure.delete_quote procure.save_settings commerce.save_settings').split()
 
 
