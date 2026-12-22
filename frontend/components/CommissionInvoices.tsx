@@ -13,9 +13,9 @@ export type InvoiceSetting = { now: Basis; since: string | null; next: { basis: 
 
 const SHORT: Record<Basis, string> = { off: 'Invoices earn no commission', paid: 'Invoices earn commission as they are paid', sent: 'Invoices earn commission when they are sent' };
 const CHOICES: { value: Basis; label: string; help: string }[] = [
-  { value: 'paid', label: 'When the customer pays', help: 'Each payment earns its share. A refund takes its share back.' },
-  { value: 'sent', label: 'When the invoice is sent', help: 'The whole invoice earns on its date, even if it is not paid yet. A later refund or write-off is taken off the next statement.' },
-  { value: 'off', label: 'Never', help: 'Only shop, till, van, booking and field job sales earn.' }
+  { value: 'paid', label: 'When the customer pays', help: 'Each payment earns its share, and a refund takes its share back. Van sales and field jobs wait for payment too.' },
+  { value: 'sent', label: 'When the invoice is sent', help: 'The whole invoice earns on its date, even if it is not paid yet. A later refund or write-off is taken off the next statement. Van sales and field jobs earn on their invoice date.' },
+  { value: 'off', label: 'Never', help: 'Only shop, till, van, booking and field job sales earn. Van sales and field jobs earn on their invoice date.' }
 ];
 
 export default function CommissionInvoices({ setting, onSaved }: { setting: InvoiceSetting; onSaved: () => Promise<void> }) {
@@ -70,7 +70,7 @@ function Form({ setting, onClose, onSaved }: { setting: InvoiceSetting; onClose:
         </fieldset>
         <label>For invoices dated from<input required type="date" min={earliest || undefined} value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         {earliest && <p className="muted small">Commission is locked in up to the day before {formatDate(earliest)}, so this can start then at the earliest.</p>}
-        <p className="muted small">Amounts are before tax. An invoice made from a till order, van sale, booking or field job is left out here, because that sale already earns commission.</p>
+        <p className="muted small">Amounts are before tax. Foreign-currency invoices are converted to your own currency. An invoice made from a till order, van sale, booking or field job never pays its salesperson as well: the person who made that sale earns it.</p>
         <ErrorNotice message={error} />
         <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>

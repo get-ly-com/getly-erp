@@ -1,5 +1,6 @@
 -- Undo 8905. Run it in one transaction that stops at the first error: the checks come first and nothing may run past them.
 -- Rules that need a target share, or cover invoices, did not exist before; they are switched off, not turned into always-on rules.
+-- Van sales and field jobs then earn on their invoice date again: ones invoiced in a period already locked in, but not paid yet, need adding by hand.
 -- Undoing it while commission waits in a pay run, or a balance is open, would lose track of who has been paid.
 do $$ begin
   if exists (select 1 from hr.commission_statements where pay_run_id is not null and status = 'payable') then
@@ -220,7 +221,13 @@ $$;
 drop trigger if exists commissions_follow_pay_run on hr.pay_runs;
 drop function if exists hr.commissions_follow_pay_run(), hr.commission_pay_run(uuid, uuid[], date), hr.save_commission_invoices(uuid, text, date),
   hr.commission_outlook(uuid, uuid), hr.commission_open_from(uuid), hr.commission_invoice_sales(uuid, date, date), hr.commission_catch_up(uuid, date, date),
-  hr.commission_rate(uuid, uuid, text, uuid, uuid, numeric), hr.commission_target_pct(uuid, uuid, date);
+  hr.commission_rate(uuid, uuid, text, uuid, uuid, numeric), hr.commission_target_pct(uuid, uuid, date),
+  hr.commission_sale_key(text, text, text), hr.commission_basis(uuid, date);
+do $$ begin
+  if to_regclass('sysadmin.module_calls') is not null then
+    delete from sysadmin.module_calls where schema_name = 'hr' and name in ('save_commission_invoices', 'commission_pay_run');
+  end if;
+end $$;
 update hr.commission_rules set active = false where min_target_pct is not null or applies_to = 'invoices';
 update hr.commission_rules set applies_to = 'all' where applies_to = 'invoices';
 alter table hr.commission_rules drop constraint if exists commission_rules_applies_to_check;

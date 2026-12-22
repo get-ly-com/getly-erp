@@ -182,6 +182,8 @@ function RuleForm({ rule, data, onClose, onDone }: { rule: any; data: any; onClo
   });
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+  // A database without 8905 would drop the target share and save the rule as one that always applies
+  const extended = Boolean(data.invoices);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     run(async () => {
@@ -204,7 +206,7 @@ function RuleForm({ rule, data, onClose, onDone }: { rule: any; data: any; onClo
         </label>
         <label>Covers
           <select value={form.applies_to} onChange={(e) => setForm({ ...form, applies_to: e.target.value })}>
-            {Object.entries(COVERS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            {Object.entries(COVERS).filter(([k]) => extended || k !== 'invoices').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </label>
         {form.applies_to === 'item' && (
@@ -224,10 +226,12 @@ function RuleForm({ rule, data, onClose, onDone }: { rule: any; data: any; onClo
           </label>
         )}
         <label>Rate (%)<input required type="number" min="0" max="100" step="0.01" value={form.rate_pct} onChange={(e) => setForm({ ...form, rate_pct: e.target.value })} /></label>
-        <label>Only from this share of the sales target (%)
-          <input type="number" min="1" max="1000" step="0.01" placeholder="Always" value={form.min_target_pct} onChange={(e) => setForm({ ...form, min_target_pct: e.target.value })} />
-        </label>
-        <p className="muted small">Leave it empty to apply always. With 100, the rate starts once paid and forecast sales reach the month's target in CRM &gt; Sales targets, and covers that whole month.</p>
+        {extended && <>
+          <label>Only from this share of the sales target (%)
+            <input type="number" min="1" max="1000" step="0.01" placeholder="Always" value={form.min_target_pct} onChange={(e) => setForm({ ...form, min_target_pct: e.target.value })} />
+          </label>
+          <p className="muted small">Leave it empty to apply always. With 100, the rate starts once paid and forecast sales reach the month's target in CRM &gt; Sales targets, and covers that whole month.</p>
+        </>}
         {form.applies_to === 'invoices' && data.invoices?.now === 'off' && <p className="muted small">Invoices do not earn commission yet. Turn that on at the top of the page.</p>}
         <label className="check"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> On</label>
         {error && <p className="error">{error}</p>}

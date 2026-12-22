@@ -15,6 +15,7 @@ end $$;
 do $$
 declare
   t uuid; boss uuid; rep uuid; viewer uuid; outsider uuid; cust uuid; bank uuid; rate uuid; v_line jsonb; r jsonb; n int;
+  item1 uuid; van uuid; tech uuid; vline jsonb;
   a uuid; b uuid; c uuid; d uuid; q uuid; tier uuid; base uuid; st uuid; st2 uuid; emp uuid; run uuid;
   m0 date := date_trunc('month', current_date)::date; mend date := (date_trunc('month', current_date) + interval '1 month - 1 day')::date;
 begin
@@ -270,12 +271,82 @@ begin
   perform pg_temp.refused(format('select hr.approve_commissions(%L, %L, %L, null)', t, '2021-06-09', '2021-06-30'), '%Pick whole months%');
   raise notice 'PASS harder cases';
 
+  perform pg_temp.act_as(rep);
+  assert (hr.commission_report(t, m0, mend)::jsonb->'staff'->0->>'target_pct')::numeric = 84, 'sees own share';
+  perform pg_temp.act_as(boss);
+
+  -- Van sales and field jobs wait for the money too, but only on invoices dated in a "paid" period. 2022, away from the rest.
+  delete from crm.targets where tenant_id = t;
+  delete from hr.commission_rules where tenant_id = t;
+  perform hr.save_commission_rule(t, null, '{"applies_to":"all","rate_pct":"2"}');
+  insert into inventory.items (tenant_id, name, sku) values (t, 'T8905 filter', 'T8905') returning id into item1;
+  perform hr.save_commission_rule(t, null, jsonb_build_object('applies_to', 'item', 'item_id', item1, 'rate_pct', '10'));
+  select id into van from inventory.vans where tenant_id = t and name = 'T8905';
+  select location_id into q from inventory.vans where id = van;
+  perform inventory.move_stock_at(t, item1, q, 5, 50, 'Test stock', null, null, null);
+  select id into tech from field.technicians where tenant_id = t and user_id = viewer;
+  delete from hr.commission_invoice_basis where tenant_id = t;
+  insert into hr.commission_invoice_basis (tenant_id, from_date, basis) values (t, '2022-01-01', 'sent'), (t, '2022-02-01', 'paid'), (t, '2022-08-01', 'off');
+  vline := jsonb_build_array(jsonb_build_object('description', 'Filter', 'quantity', 2, 'unit_price', 100, 'tax_rate_id', rate, 'item_id', item1, 'location_id', q),
+                             jsonb_build_object('description', 'Hose', 'quantity', 1, 'unit_price', 800, 'tax_rate_id', rate));
+  -- "sent" and "off": on the invoice date, as before; a foreign currency is converted
+  insert into accounting.invoices (tenant_id, customer_id, line_items, invoice_date) values (t, cust, vline, '2022-01-10') returning id into d;
+  update accounting.invoices set status = 'sent' where id = d;
+  insert into inventory.van_sales (tenant_id, number, van_id, invoice_id, rep_user_id) values (t, 990010, van, d, boss);
+  assert (select count(*) = 2 and sum(sale) = 1000 and sum(commission) = 36 and min(source) = 'Van sale' from hr.commission_lines(t, '2022-01-01', '2022-01-31')), 'sent: van earns unpaid';
+  update accounting.invoices set invoice_date = '2022-08-10', currency = 'XAF', exchange_rate = 2 where id = d;
+  assert (select sum(sale) = 2000 and sum(commission) = 72 and min(source) = 'Van sale' from hr.commission_lines(t, '2022-08-01', '2022-08-31')), 'off: van earns unpaid, converted';
+  -- "paid": nothing until the money is there, then each product at its own rate, converted
+  update accounting.invoices set invoice_date = '2022-02-10' where id = d;
+  assert not exists (select 1 from hr.commission_lines(t, '2022-02-01', '2022-07-31')), 'paid: unpaid van sale earns nothing';
+  perform accounting.record_payment(t, d, null, bank, '2022-02-20', 550, null, 2);
+  assert (select count(*) = 2 and sum(sale) = 1000 and sum(commission) = 36 and min(source) = 'Van sale payment' and min(kind) = 'products'
+            from hr.commission_lines(t, '2022-02-01', '2022-02-28')), 'half paid earns half';
+  perform hr.approve_commissions(t, '2022-02-01', '2022-02-28', array[boss]);
+  assert not exists (select 1 from hr.commission_catch_up(t, '2022-03-01', '2022-03-31')  x where x.user_id = boss and x.ref = (select invoice_number from accounting.invoices where id = d)), 'nothing to put right';
+  -- A refund takes each product back at the rate it earned, even after the rule changed
+  update hr.commission_rules set rate_pct = 1 where tenant_id = t and item_id = item1;
+  perform accounting.create_refund(t, d, '2022-03-10', 550, bank, 'Refund', 2);
+  assert (select count(*) = 2 and sum(sale) = -1000 and sum(commission) = -36 and min(source) = 'Van sale refund' from hr.commission_lines(t, '2022-03-01', '2022-03-31')), 'refund per product';
+  update hr.commission_rules set rate_pct = 10 where tenant_id = t and item_id = item1;
+  -- A payment that turns out not to be there is taken back once
+  update accounting.payments set voided_at = now() where invoice_id = d;
+  assert (select count(*) = 2 and sum(sale) = -1000 and sum(commission) = -36 and min(source) = 'Van sale correction'
+            from hr.commission_catch_up(t, '2022-04-01', '2022-04-30') x where x.user_id = boss and x.source like 'Van sale%'), 'voided payment taken back per product';
+  update accounting.payments set voided_at = null where invoice_id = d;
+  -- What is locked in later at another rate leaves that refund as it was
+  perform hr.approve_commissions(t, '2022-03-01', '2022-03-31', array[boss]);
+  update hr.commission_rules set rate_pct = 1 where tenant_id = t and item_id = item1;
+  perform accounting.record_payment(t, d, null, bank, '2022-04-20', 550, null, 2);
+  perform hr.approve_commissions(t, '2022-04-01', '2022-04-30', array[boss]);
+  assert (select sum(commission) = 18 from hr.commission_lines(t, '2022-04-01', '2022-04-30') l where l.user_id = boss), 'April at the new rate';
+  assert (select sum(commission) = -36 from hr.commission_lines(t, '2022-03-01', '2022-03-31') l where l.user_id = boss), 'March refund unchanged';
+  update hr.commission_rules set rate_pct = 10 where tenant_id = t and item_id = item1;
+  -- A field job the same way, for its technician, and its invoice pays nobody else
+  insert into accounting.invoices (tenant_id, customer_id, line_items, invoice_date, salesperson_id, currency, exchange_rate) values (t, cust, v_line, '2022-05-10', rep, 'XAF', 3) returning id into d;
+  update accounting.invoices set status = 'sent' where id = d;
+  insert into field.jobs (tenant_id, number, title, customer_name, technician_id, status, invoice_id) values (t, 990011, 'Boiler', 'Walk-in', tech, 'completed', d);
+  assert not exists (select 1 from hr.commission_lines(t, '2022-05-01', '2022-05-31')), 'unpaid job earns nothing';
+  perform accounting.record_payment(t, d, null, bank, '2022-05-20', 1100, null, 3);
+  assert (select count(*) = 1 and sum(sale) = 3000 and sum(commission) = 60 and min(source) = 'Field job payment' and min(kind) = 'field' and bool_and(l.user_id = viewer)
+            from hr.commission_lines(t, '2022-05-01', '2022-05-31') l), 'paid job, converted, technician only';
+  -- Another technician after locking in: taken back from the first, given to the second
+  perform hr.approve_commissions(t, '2022-05-01', '2022-05-31', array[viewer]);
+  perform hr.approve_commissions(t, '2022-04-01', '2022-04-30', array[viewer]);
+  insert into field.technicians (tenant_id, user_id, display_name) values (t, rep, 'Second') returning id into q;
+  update field.jobs set technician_id = q where tenant_id = t and number = 990011;
+  assert (select sum(sale) = -3000 and sum(commission) = -60 from hr.commission_catch_up(t, '2022-06-01', '2022-06-30') x where x.user_id = viewer and x.source = 'Field job correction'), 'taken back from the first';
+  assert (select sum(commission) = 60 from hr.commission_lines(t, '2022-05-01', '2022-05-31') l where l.user_id = rep), 'given to the second';
+  update accounting.invoices set invoice_date = '2022-08-20' where id = d;
+  assert (select count(*) = 1 and sum(sale) = 3000 and min(source) = 'Field job' from hr.commission_lines(t, '2022-08-20', '2022-08-31')), 'off: job on its invoice date, converted';
+  insert into hr.commission_invoice_basis (tenant_id, from_date, basis) values (t, m0, 'sent');
+  raise notice 'PASS van and field sales wait for payment';
+
   -- 9 Who can do what
   perform pg_temp.act_as(rep);
   set local role authenticated;
   r := hr.commission_report(t, m0, mend)::jsonb;
   assert not (r->>'is_manager')::boolean and not (r->>'can_pay')::boolean and jsonb_array_length(r->'staff') = 1 and jsonb_array_length(r->'rules') = 0, 'own only';
-  assert (r->'staff'->0->>'target_pct')::numeric = 84, 'sees own share: ' || (r->'staff'->0->>'target_pct');
   perform pg_temp.refused(format('select * from hr.commission_catch_up(%L, %L, %L)', t, m0, mend), '%permission denied%');
   assert hr.commission_outlook(t) is not null and hr.commission_outlook(t, boss) is null, 'own outlook only';
   perform pg_temp.refused(format('select hr.save_commission_invoices(%L, %L, %L)', t, 'off', mend + 1), 'Only owners%');
@@ -284,6 +355,7 @@ begin
   perform pg_temp.refused(format('select * from hr.commission_invoice_sales(%L, %L, %L)', t, m0, mend), '%permission denied%');
   perform pg_temp.refused(format('select hr.commission_target_pct(%L, %L, %L)', t, rep, m0), '%permission denied%');
   perform pg_temp.refused('select * from hr.commission_invoice_basis', '%permission denied%');
+  perform pg_temp.refused(format('select hr.commission_basis(%L, %L)', t, m0), '%permission denied%');
   perform pg_temp.act_as(outsider);
   perform pg_temp.refused(format('select hr.commission_outlook(%L)', t), '%not in this company%');
   perform pg_temp.refused(format('select hr.save_commission_invoices(%L, %L, %L)', t, 'off', mend + 1), 'Only owners%');

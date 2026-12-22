@@ -6,6 +6,8 @@
 --    company's pay changes by applying this file. Two ways to earn:
 --      paid  each payment earns when it arrives; a refund takes its share back on the day of the refund
 --      sent  the whole invoice earns on its date, less anything credited, refunded or written off since
+--    Van sales and field jobs keep earning on their invoice date, except on invoices dated in a "paid" period: then they wait for
+--    the money as well, for the rep or technician. Foreign-currency van and field invoices are now converted before the rate.
 --    Each invoice keeps the way that was in force on its own date, so changing over never pays one invoice twice.
 --    Left out, because another commission line already pays someone for the same sale: orders rung up by a person, van sales,
 --    completed field jobs and bookings.
@@ -68,41 +70,75 @@ returns table (rate_pct numeric) language sql stable as $$
    limit 1
 $$;
 
--- What each invoice earns on. 'month' is the month whose target it counts towards.
+-- Which way an invoice of this date earns: off, paid or sent
+create or replace function hr.commission_basis(p_tenant uuid, p_date date)
+returns text language sql stable security definer set search_path to '' as $$
+  select coalesce((select b.basis from hr.commission_invoice_basis b
+                    where b.tenant_id = p_tenant and b.from_date <= p_date order by b.from_date desc limit 1), 'off')
+$$;
+
+-- What each invoice earns on, in the company's own currency and before tax. 'month' is the month whose target it counts towards.
+-- Van sales and field jobs are here only when they wait for payment; otherwise they earn on the invoice date in commission_lines.
 create or replace function hr.commission_invoice_sales(p_tenant uuid, p_from date, p_to date)
-returns table (user_id uuid, source text, ref text, happened_on date, customer text, value numeric, month date)
+returns table (user_id uuid, source text, ref text, happened_on date, item text, value numeric, month date, kind text, item_id uuid)
 language sql stable security definer set search_path to '' as $$
-  with inv as (
-    select i.id, i.salesperson_id, i.invoice_number, i.invoice_date, i.customer_name, i.amount, i.amount_credited, b.basis,
-           coalesce(i.subtotal * i.exchange_rate / nullif(i.amount, 0), 0) as net_rate
+  with inv as materialized (
+    select i.id, i.salesperson_id, i.invoice_number, i.invoice_date, i.customer_name, i.amount, i.line_items,
+           i.subtotal * i.exchange_rate as net, i.exchange_rate, hr.commission_basis(p_tenant, i.invoice_date) as basis
       from accounting.invoices i
-     cross join lateral (select x.basis from hr.commission_invoice_basis x
-                          where x.tenant_id = p_tenant and x.from_date <= i.invoice_date order by x.from_date desc limit 1) b
-     where i.tenant_id = p_tenant and i.salesperson_id is not null and i.status in ('sent', 'partial', 'paid') and b.basis <> 'off'
+     where i.tenant_id = p_tenant and i.status in ('sent', 'partial', 'paid')
+       and i.invoice_date >= (select min(b.from_date) from hr.commission_invoice_basis b where b.tenant_id = p_tenant)
+  ), earns as (
+    -- share: what one unit of the invoice total is worth to this person
+    select i.salesperson_id as uid, 'Invoice' as src, i.invoice_number as ref, i.customer_name as item, 'invoices' as kind, null::uuid as item_id,
+           i.id, i.basis, i.invoice_date, i.amount, coalesce(i.net / nullif(i.amount, 0), 0) as share
+      from inv i
+     where i.salesperson_id is not null and i.basis <> 'off'
        and not exists (select 1 from commerce.orders o where o.tenant_id = p_tenant and o.invoice_id = i.id and o.created_by is not null)
        and not exists (select 1 from inventory.van_sales v where v.tenant_id = p_tenant and v.invoice_id = i.id and v.rep_user_id is not null)
        and not exists (select 1 from field.jobs j join field.technicians t on t.id = j.technician_id
                         where j.tenant_id = p_tenant and j.invoice_id = i.id and j.status = 'completed' and t.user_id is not null)
        and not exists (select 1 from scheduler.bookings k join scheduler.staff s on s.tenant_id = k.tenant_id and s.user_id = k.staff_id
                         where k.tenant_id = p_tenant and i.id in (k.invoice_id, k.deposit_invoice_id))
+    union all
+    select v.rep_user_id, 'Van sale', i.invoice_number, l->>'description', 'products', nullif(l->>'item_id', '')::uuid,
+           i.id, i.basis, i.invoice_date, i.amount,
+           coalesce((l->>'quantity')::numeric * (l->>'unit_price')::numeric * i.exchange_rate / nullif(i.amount, 0), 0)
+      from inv i join inventory.van_sales v on v.invoice_id = i.id and v.tenant_id = p_tenant
+     cross join lateral jsonb_array_elements(i.line_items) l
+     where i.basis = 'paid' and v.rep_user_id is not null and (l->>'unit_price')::numeric > 0
+    union all
+    select t.user_id, 'Field job', field.label(j.number), j.title, 'field', null, i.id, i.basis, i.invoice_date, i.amount,
+           coalesce(i.net / nullif(i.amount, 0), 0)
+      from inv i join field.jobs j on j.invoice_id = i.id and j.tenant_id = p_tenant join field.technicians t on t.id = j.technician_id
+     where i.basis = 'paid' and j.status = 'completed' and t.user_id is not null
   )
-  select i.salesperson_id, 'Invoice payment', i.invoice_number, p.payment_date, i.customer_name, round(p.amount * i.net_rate, 2),
-         date_trunc('month', i.invoice_date)::date
-    from inv i join accounting.payments p on p.invoice_id = i.id
-   where i.basis = 'paid' and p.voided_at is null and not p.is_write_off and p.payment_date between p_from and p_to
+  select e.uid, e.src || ' payment', e.ref, p.payment_date, e.item, round(p.amount * e.share, 2), date_trunc('month', e.invoice_date)::date, e.kind, e.item_id
+    from earns e join accounting.payments p on p.invoice_id = e.id
+   where e.basis = 'paid' and p.voided_at is null and not p.is_write_off and p.payment_date between p_from and p_to
   union all
-  select i.salesperson_id, 'Refund', i.invoice_number, c.credit_date, i.customer_name, -round(c.amount * i.net_rate, 2),
-         date_trunc('month', i.invoice_date)::date
-    from inv i join accounting.credit_notes c on c.invoice_id = i.id
-   where i.basis = 'paid' and c.voided_at is null and c.refund_account_id is not null and c.credit_date between p_from and p_to
+  select e.uid, case e.src when 'Invoice' then 'Refund' else e.src || ' refund' end, e.ref, c.credit_date, e.item, -round(c.amount * e.share, 2),
+         date_trunc('month', e.invoice_date)::date, e.kind, e.item_id
+    from earns e join accounting.credit_notes c on c.invoice_id = e.id
+   where e.basis = 'paid' and c.voided_at is null and c.refund_account_id is not null and c.credit_date between p_from and p_to
   union all
-  select i.salesperson_id, 'Invoice', i.invoice_number, i.invoice_date, i.customer_name,
-         round(greatest(i.amount
-           - coalesce((select sum(c.amount) from accounting.credit_notes c where c.invoice_id = i.id and c.voided_at is null), 0)
-           - coalesce((select sum(p.amount) from accounting.payments p where p.invoice_id = i.id and p.voided_at is null and p.is_write_off), 0),
-           0) * i.net_rate, 2),
-         date_trunc('month', i.invoice_date)::date
-    from inv i where i.basis = 'sent' and i.invoice_date between p_from and p_to
+  select e.uid, e.src, e.ref, e.invoice_date, e.item,
+         round(greatest(e.amount
+           - coalesce((select sum(c.amount) from accounting.credit_notes c where c.invoice_id = e.id and c.voided_at is null), 0)
+           - coalesce((select sum(p.amount) from accounting.payments p where p.invoice_id = e.id and p.voided_at is null and p.is_write_off), 0),
+           0) * e.share, 2),
+         date_trunc('month', e.invoice_date)::date, e.kind, e.item_id
+    from earns e where e.basis = 'sent' and e.invoice_date between p_from and p_to
+$$;
+
+-- Which sale a statement line belongs to, so what was paid on it can be compared with what it is worth now. A van sale is kept
+-- per product, as each product can have its own rate. Null for lines that are never put right later.
+-- No "set search_path" on purpose: it is folded into the queries that call it.
+create or replace function hr.commission_sale_key(p_source text, p_ref text, p_item text)
+returns text language sql immutable as $$
+  select case when p_source in ('Invoice', 'Invoice payment', 'Refund', 'Correction') then 'Invoice|' || p_ref
+              when p_source in ('Van sale payment', 'Van sale refund', 'Van sale correction') then 'Van sale|' || p_ref || '|' || coalesce(p_item, '')
+              when p_source in ('Field job payment', 'Field job refund', 'Field job correction') then 'Field job|' || p_ref end
 $$;
 
 -- As before (919), plus invoices and target shares
@@ -117,11 +153,12 @@ language sql stable security definer set search_path to '' as $$
       AND o.paid_at::date BETWEEN p_from AND p_to
     UNION ALL
     SELECT vs.rep_user_id, 'Van sale', inv.invoice_number, inv.invoice_date, nullif(l->>'item_id', '')::uuid, NULL, l->>'description', 'products',
-      round((l->>'quantity')::numeric * (l->>'unit_price')::numeric, 2), date_trunc('month', inv.invoice_date)::date
+      round((l->>'quantity')::numeric * (l->>'unit_price')::numeric * inv.exchange_rate, 2), date_trunc('month', inv.invoice_date)::date
     FROM inventory.van_sales vs JOIN accounting.invoices inv ON inv.id = vs.invoice_id
     CROSS JOIN LATERAL jsonb_array_elements(inv.line_items) l
     WHERE vs.tenant_id = p_tenant AND inv.status IN ('sent','partial','paid') AND vs.rep_user_id IS NOT NULL
       AND inv.invoice_date BETWEEN p_from AND p_to AND (l->>'unit_price')::numeric > 0
+      AND hr.commission_basis(p_tenant, inv.invoice_date) <> 'paid'
     UNION ALL
     SELECT st.user_id, 'Booking', to_char(b.starts_at, 'DD Mon HH24:MI'), b.starts_at::date, NULL, b.service_id, sv.name, 'services', coalesce(sv.price, 0),
       date_trunc('month', b.starts_at)::date
@@ -135,12 +172,13 @@ language sql stable security definer set search_path to '' as $$
     UNION ALL
     -- 919: completed field jobs, once invoiced, credited to the job's technician on the invoice subtotal before tax
     SELECT tc.user_id, 'Field job', field.label(j.number), inv.invoice_date, NULL, NULL, j.title, 'field',
-      round(coalesce(inv.subtotal, inv.amount - coalesce(inv.tax_amount, 0), 0), 2), date_trunc('month', inv.invoice_date)::date
+      round(inv.subtotal * inv.exchange_rate, 2), date_trunc('month', inv.invoice_date)::date
     FROM field.jobs j JOIN field.technicians tc ON tc.id = j.technician_id JOIN accounting.invoices inv ON inv.id = j.invoice_id
     WHERE j.tenant_id = p_tenant AND j.status = 'completed' AND tc.user_id IS NOT NULL
       AND inv.tenant_id = p_tenant AND inv.status IN ('sent','partial','paid') AND inv.invoice_date BETWEEN p_from AND p_to
+      AND hr.commission_basis(p_tenant, inv.invoice_date) <> 'paid'
     UNION ALL
-    SELECT i.user_id, i.source, i.ref, i.happened_on, NULL, NULL, i.customer, 'invoices', i.value, i.month
+    SELECT i.user_id, i.source, i.ref, i.happened_on, i.item_id, NULL, i.item, i.kind, i.value, i.month
     FROM hr.commission_invoice_sales(p_tenant, p_from, p_to) i
   ), reached AS MATERIALIZED (
     -- Only worked out when some rule asks for it
@@ -158,8 +196,9 @@ language sql stable security definer set search_path to '' as $$
   LEFT JOIN LATERAL (
     SELECT sum((e->>'commission')::numeric) * 100 / sum((e->>'sale')::numeric) rate
     FROM hr.commission_statements cs CROSS JOIN LATERAL jsonb_array_elements(cs.lines) e
-    WHERE cs.tenant_id = p_tenant AND cs.user_id = s.uid AND s.d NOT BETWEEN cs.period_from AND cs.period_to
-      AND e->>'ref' = s.ref AND e->>'source' IN ('Invoice', 'Invoice payment', 'Correction') AND (e->>'sale')::numeric > 0) k ON s.src = 'Refund'
+    WHERE cs.tenant_id = p_tenant AND cs.user_id = s.uid AND cs.period_to < s.d
+      AND hr.commission_sale_key(e->>'source', e->>'ref', e->>'item') = hr.commission_sale_key(s.src, s.ref, s.label)
+      AND (e->>'sale')::numeric > 0) k ON s.src IN ('Refund', 'Van sale refund', 'Field job refund')
   WHERE s.value <> 0;
 $$;
 
@@ -177,27 +216,31 @@ language sql stable security definer set search_path to '' as $$
                           and case when (x.period_from, x.period_to) = (p_from, p_to) then x.status = 'paid' or x.pay_run_id is not null
                                    else x.period_from <= p_to and x.period_to >= p_from end)
   ), settled as (
-    select o.user_id, e->>'ref' ref, max(e->>'item') item, sum((e->>'sale')::numeric) sale, 
+    select o.user_id, x.key, max(e->>'ref') ref, max(e->>'item') item, sum((e->>'sale')::numeric) sale,
            sum((e->>'commission')::numeric) filter (where (e->>'sale')::numeric > 0) * 100
              / sum((e->>'sale')::numeric) filter (where (e->>'sale')::numeric > 0) locked_rate -- of what was earned, not of what is left
       from others o cross join lateral jsonb_array_elements(o.lines) e
-     where e->>'source' in ('Invoice', 'Invoice payment', 'Refund', 'Correction') group by 1, 2
+     cross join lateral (select hr.commission_sale_key(e->>'source', e->>'ref', e->>'item') as key) x
+     where x.key is not null group by 1, 2
   ), due as (
-    select i.user_id, i.ref, max(i.customer) item, sum(i.value) sale, max(i.month) as month
+    select i.user_id, hr.commission_sale_key(i.source, i.ref, i.item) as key, max(i.ref) ref, max(i.item) item, sum(i.value) sale, max(i.month) as month,
+           max(i.item_id::text)::uuid item_id
       from hr.commission_invoice_sales(p_tenant,
              (select min(o.period_from) from others o),
              (select max(o.period_to) from others o)) i
      where exists (select 1 from others o where o.user_id = i.user_id and i.happened_on between o.period_from and o.period_to)
      group by 1, 2
   ), diff as (
-    select coalesce(d.user_id, s.user_id) user_id, coalesce(d.ref, s.ref) ref, coalesce(d.item, s.item) item, d.month,
+    select coalesce(d.user_id, s.user_id) user_id, coalesce(d.ref, s.ref) ref, coalesce(d.item, s.item) item, d.month, d.item_id,
+           split_part(coalesce(d.key, s.key), '|', 1) family,
            coalesce(d.sale, 0) - coalesce(s.sale, 0) sale, s.locked_rate
-      from due d full join settled s on s.user_id = d.user_id and s.ref = d.ref
+      from due d full join settled s on s.user_id = d.user_id and s.key = d.key
   )
-  -- At the rate it was locked in with; an invoice that is new to the person takes today's rule
-  select d.user_id, 'Correction', d.ref, p_from, d.item, 'invoices', d.sale, round(r.rate, 2), round(d.sale * coalesce(r.rate, 0) / 100, 2)
-    from diff d cross join lateral (select coalesce(d.locked_rate,
-           (select c.rate_pct from hr.commission_rate(p_tenant, d.user_id, 'invoices', null, null, hr.commission_target_pct(p_tenant, d.user_id, d.month)) c)) rate) r
+  -- At the rate it was locked in with; a sale that is new to the person takes today's rule
+  select d.user_id, case d.family when 'Invoice' then 'Correction' else d.family || ' correction' end, d.ref, p_from, d.item, f.kind, d.sale, round(r.rate, 2), round(d.sale * coalesce(r.rate, 0) / 100, 2)
+    from diff d cross join lateral (select case d.family when 'Van sale' then 'products' when 'Field job' then 'field' else 'invoices' end as kind) f
+   cross join lateral (select coalesce(d.locked_rate,
+           (select c.rate_pct from hr.commission_rate(p_tenant, d.user_id, f.kind, d.item_id, null, hr.commission_target_pct(p_tenant, d.user_id, d.month)) c)) rate) r
    where d.sale <> 0
   union all
   select o.user_id, 'Carried over', null, p_from, 'From an earlier statement', 'carried', 0, null, sum(o.carried)
@@ -486,7 +529,7 @@ language sql stable security definer set search_path to '' as $$
            row_number() over (partition by s.id, e->>'source', coalesce(e->>'ref', ''), coalesce(e->>'item', ''), e->>'date'
                               order by coalesce((e->>'sale')::numeric, 0), coalesce((e->>'commission')::numeric, 0)) rn
       from st s cross join lateral jsonb_array_elements(s.lines) e
-     where e->>'source' not in ('Correction', 'Carried over', 'Carried to next statement')
+     where e->>'source' not in ('Correction', 'Van sale correction', 'Field job correction', 'Carried over', 'Carried to next statement')
   ), sc as (
     select s.id sid, s.user_id, s.status, c.source, c.ref, c.item, c.d, c.sale, c.commission, c.rn
       from st s join cur c on c.user_id = s.user_id and c.d between s.period_from and s.period_to
@@ -506,7 +549,7 @@ language sql stable security definer set search_path to '' as $$
   select p.sid, p.user_id, p.status, p.bucket, p.paid_c, p.now_c, p.d, p.source, p.ref, p.item, p.sale_then, p.sale_now
     from paired p where p.bucket <> 'same'
      -- What changed on an invoice is put right on the next statement; only a changed rate is worth showing
-     and (p.source not in ('Invoice', 'Invoice payment', 'Refund') or (p.bucket = 'rate' and p.sale_then = p.sale_now))
+     and (hr.commission_sale_key(p.source, p.ref, p.item) is null or (p.bucket = 'rate' and p.sale_then = p.sale_now))
   union all
   -- earned in a closed month and on no statement of that person
   select null::uuid, c.user_id, null, 'never', 0, c.commission, c.d, c.source, c.ref, c.item, null, c.sale
@@ -544,8 +587,18 @@ end $$;
 -- Grants ----------------------------------------------------------------------------------------------------------------
 
 revoke all on function hr.commission_target_pct(uuid, uuid, date), hr.commission_rate(uuid, uuid, text, uuid, uuid, numeric),
-  hr.commission_invoice_sales(uuid, date, date), hr.commission_catch_up(uuid, date, date), hr.commission_open_from(uuid), hr.commissions_follow_pay_run(),
+  hr.commission_basis(uuid, date), hr.commission_sale_key(text, text, text), hr.commission_invoice_sales(uuid, date, date), hr.commission_catch_up(uuid, date, date), hr.commission_open_from(uuid), hr.commissions_follow_pay_run(),
   hr.commission_outlook(uuid, uuid), hr.save_commission_invoices(uuid, text, date), hr.commission_pay_run(uuid, uuid[], date)
   from public, anon, authenticated;
 grant execute on function hr.commission_outlook(uuid, uuid), hr.save_commission_invoices(uuid, text, date),
   hr.commission_pay_run(uuid, uuid[], date) to authenticated;
+
+-- The free plan's module locks (9180) work from a list of names
+do $$ begin
+  if to_regclass('sysadmin.module_calls') is not null then
+    insert into sysadmin.module_calls (schema_name, name, kind, modules)
+    select 'hr', n.name, 'f', c.modules from sysadmin.module_calls c cross join (values ('save_commission_invoices'), ('commission_pay_run')) n(name)
+     where c.schema_name = 'hr' and c.name = 'save_commission_rule' and c.kind = 'f'
+    on conflict (schema_name, name, kind) do update set modules = excluded.modules;
+  end if;
+end $$;
