@@ -3,15 +3,28 @@ import assert from 'node:assert/strict';
 import { nothingToSay, renderMorning, writeNote, whatsappText, type MorningData } from '../lib/morning';
 
 const base: MorningData = {
-  company: 'Acme', name: 'Sam', date: '2026-12-22', currency: 'GBP', tenant: 't', user: 'u',
-  cash: [], owed: [], owed_total: 0, overdue_total: 0, proposals: [], tasks: []
+  company: 'Acme',
+  name: 'Sam',
+  date: '2026-12-22',
+  currency: 'GBP',
+  tenant: 't',
+  user: 'u',
+  cash: [],
+  owed: [],
+  owed_total: 0,
+  overdue_total: 0,
+  proposals: [],
+  tasks: [],
 };
 const personal: MorningData = { ...base, scope: 'personal', shifts: [], approvals: [], failed: [] };
 const site = 'https://app.example.test';
 const approval = { title: 'Ann wants 2 days off', detail: 'Holiday', link: '/saas/hr/leave', since: null };
 const late = { title: 'Fix the till', due_date: '2026-12-20', priority: 'high', overdue: true };
 const shift = { start: '09:00', end: '17:00', role: 'Baker', location: 'Main shop' };
-const make = async (d: MorningData) => { const { text } = await writeNote(d); return { note: text, ...renderMorning(d, text, {}, site) }; };
+const make = async (d: MorningData) => {
+  const { text } = await writeNote(d);
+  return { note: text, ...renderMorning(d, text, {}, site) };
+};
 
 test('a personal email has the shift, approvals and tasks, and no company money', async () => {
   const mail = await make({ ...personal, shifts: [shift], approvals: [approval], tasks: [late] });
@@ -19,7 +32,8 @@ test('a personal email has the shift, approvals and tasks, and no company money'
   assert.match(mail.text, /Ann wants 2 days off/);
   assert.match(mail.text, /Fix the till/);
   assert.ok(mail.html.includes(`${site}/saas/hr/leave`));
-  for (const body of [mail.html, mail.text, mail.note]) assert.doesNotMatch(body, /cash|shortfall|owes? you|customers owe|yes or no/i);
+  for (const body of [mail.html, mail.text, mail.note])
+    assert.doesNotMatch(body, /cash|shortfall|owes? you|customers owe|yes or no/i);
   assert.equal(mail.subject, 'Acme: 1 to approve, 1 task, shift at 09:00');
 });
 
@@ -39,7 +53,13 @@ test('a part that could not be read is said out loud and is never skipped', asyn
 });
 
 test('names and links from the company are made safe', async () => {
-  const mail = await make({ ...personal, approvals: [{ ...approval, title: '<img src=x>', link: 'https://evil.test' }, { ...approval, link: '//evil.test' }] });
+  const mail = await make({
+    ...personal,
+    approvals: [
+      { ...approval, title: '<img src=x>', link: 'https://evil.test' },
+      { ...approval, link: '//evil.test' },
+    ],
+  });
   assert.ok(!mail.html.includes('<img'));
   assert.ok(!mail.html.includes('evil.test'));
   assert.ok(!mail.text.includes('evil.test'));
@@ -60,12 +80,18 @@ test('before the database change the email is exactly the company one', async ()
 });
 
 test('long lists are cut and say how many are left', async () => {
-  const mail = await make({ ...personal, approvals: Array.from({ length: 13 }, (_, i) => ({ ...approval, title: `Request ${i + 1}` })) });
+  const mail = await make({
+    ...personal,
+    approvals: Array.from({ length: 13 }, (_, i) => ({ ...approval, title: `Request ${i + 1}` })),
+  });
   assert.match(mail.text, /Request 10\b/);
   assert.doesNotMatch(mail.text, /Request 11/);
   assert.match(mail.text, /3 more on Today/);
 });
 
 test('the WhatsApp text sends staff to Today', () => {
-  assert.match(whatsappText({ ...personal, approvals: [approval] }, 'Hi', site), /1 waiting for you: https:\/\/app\.example\.test\/dashboard\/today/);
+  assert.match(
+    whatsappText({ ...personal, approvals: [approval] }, 'Hi', site),
+    /1 waiting for you: https:\/\/app\.example\.test\/dashboard\/today/,
+  );
 });

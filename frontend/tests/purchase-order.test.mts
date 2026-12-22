@@ -1,8 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { isMissingFunction, lineAmount, netPrice, orderTotals, parseTags, toFormLine, toSavedLine } from '../lib/purchaseOrder.ts';
+import {
+  isMissingFunction,
+  lineAmount,
+  netPrice,
+  orderTotals,
+  parseTags,
+  toFormLine,
+  toSavedLine,
+} from '../lib/purchaseOrder.ts';
 
-const line = (extra = {}) => ({ description: 'Paper', account_id: 'a', quantity: '10', unit_price: '20', tax_rate_id: '', ...extra });
+const line = (extra = {}) => ({
+  description: 'Paper',
+  account_id: 'a',
+  quantity: '10',
+  unit_price: '20',
+  tax_rate_id: '',
+  ...extra,
+});
 const rates = [{ id: 'vat', rate: 20 }];
 
 test('a discount lowers the net price and the line amount', () => {
@@ -12,12 +27,21 @@ test('a discount lowers the net price and the line amount', () => {
 });
 
 test('totals split goods, discount, shipping and tax', () => {
-  const lines = [line({ discount_pct: 10, tax_rate_id: 'vat' }), line({ kind: 'shipping', quantity: '5', unit_price: '15', tax_rate_id: 'vat' })];
+  const lines = [
+    line({ discount_pct: 10, tax_rate_id: 'vat' }),
+    line({ kind: 'shipping', quantity: '5', unit_price: '15', tax_rate_id: 'vat' }),
+  ];
   assert.deepEqual(orderTotals(lines, rates), { goods: 200, discount: 20, shipping: 15, tax: 39, total: 234 });
 });
 
 test('an empty order totals zero', () => {
-  assert.deepEqual(orderTotals([line({ quantity: '', unit_price: '' })], rates), { goods: 0, discount: 0, shipping: 0, tax: 0, total: 0 });
+  assert.deepEqual(orderTotals([line({ quantity: '', unit_price: '' })], rates), {
+    goods: 0,
+    discount: 0,
+    shipping: 0,
+    tax: 0,
+    total: 0,
+  });
 });
 
 test('half cents round up the way the database rounds them', () => {
@@ -41,7 +65,12 @@ test('tags are trimmed and used once', () => {
 });
 
 test('only a missing database function switches the new fields off', () => {
-  assert.equal(isMissingFunction(new Error('Could not find the function accounting.order_form_options(p_tenant) in the schema cache')), true);
+  assert.equal(
+    isMissingFunction(
+      new Error('Could not find the function accounting.order_form_options(p_tenant) in the schema cache'),
+    ),
+    true,
+  );
   assert.equal(isMissingFunction(new Error('Not found')), false);
   assert.equal(isMissingFunction(new Error('Could not query the database for the schema cache. Retrying.')), false);
 });
