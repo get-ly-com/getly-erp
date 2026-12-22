@@ -6,11 +6,11 @@ import Skeleton from '@/components/Skeleton';
 import SocialNav from '@/components/SocialNav';
 import { socialApi } from '@/lib/socialApi';
 
-// Where Facebook, LinkedIn and X send people back after they sign in. The code goes to
+// Where Facebook, LinkedIn, X, TikTok, Google (YouTube) and Pinterest send people back after they sign in. The code goes to
 // /api/social/oauth/finish, which swaps it for tokens and stores them in Vault.
 // Register this page's address as the redirect URL in each developer app.
 
-const NAMES: Record<string, string> = { meta: 'Facebook and Instagram', linkedin: 'LinkedIn', x: 'X' };
+const NAMES: Record<string, string> = { meta: 'Facebook and Instagram', linkedin: 'LinkedIn', x: 'X', tiktok: 'TikTok', google: 'YouTube', pinterest: 'Pinterest' };
 
 export default function SocialConnected() {
   return <AppShell><Connected /></AppShell>;

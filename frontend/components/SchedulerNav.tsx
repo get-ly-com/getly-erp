@@ -18,6 +18,7 @@ export const SECTIONS = [
   { name: 'Follow-up', path: '/dashboard/scheduler/follow-up' },
   { name: 'Reports', path: '/dashboard/scheduler/reports' },
   { name: 'Hours', path: '/dashboard/scheduler/hours' },
+  { name: 'Calendars', path: '/dashboard/scheduler/calendars' },
   { name: 'Clinical', path: '/dashboard/scheduler/clinical' },
   { name: 'Insurance', path: '/dashboard/scheduler/insurance' },
   { name: 'Funeral cases', path: '/dashboard/scheduler/funeral' },

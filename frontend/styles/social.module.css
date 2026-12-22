@@ -13,6 +13,14 @@
 .linkedin { --brand: #0a66c2; }
 .facebook { --brand: #1877f2; }
 .instagram { --brand: #d62976; background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
+.tiktok { --brand: #111318; box-shadow: inset 0 0 0 1px #25f4ee; }
+.youtube { --brand: #d40000; }
+.pinterest { --brand: #bd081c; }
+.bluesky { --brand: #0560d6; }
+.mastodon { --brand: #563acc; }
+.telegram { --brand: #1a7fb5; }
+.discord { --brand: #4752c4; }
+.slack { --brand: #611f69; }
 :global(:root[data-theme="dark"]) .x { --brand: #2a2d36; box-shadow: inset 0 0 0 1px var(--border-strong); }
 .marks { display: inline-flex; gap: 3px; align-items: center; }
 
@@ -129,3 +137,16 @@
   .filterRow [role="radio"] { min-height: 44px; }
   .itemActions :global(button), .itemActions :global(.button), .itemActions select { min-height: 44px; }
 }
+
+/* Follow-ups, previews and dragging */
+.day.dropHere { outline: 2px solid var(--accent); outline-offset: -2px; }
+.card[draggable="true"] { cursor: grab; }
+.followups { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+.followups li { border-left: 2px solid var(--border-strong); padding-left: var(--s-3); }
+.followups p { margin: var(--s-1) 0; }
+.previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-3); }
+.preview { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); min-width: 0; }
+.preview header { display: flex; gap: var(--s-2); align-items: center; }
+.preview p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-sm); max-height: 220px; overflow: auto; }
+.preview img { width: 100%; max-height: 180px; object-fit: cover; border-radius: var(--r-sm); }
+.linkCard { border: 1px solid var(--border); border-radius: var(--r-sm); padding: var(--s-2) var(--s-3); font-size: var(--text-sm); color: var(--text-2); background: var(--surface); }

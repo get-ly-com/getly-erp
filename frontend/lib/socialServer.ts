@@ -2,7 +2,8 @@
 // the automations server key (lib/serverKeys), so the browser can never reach the tokens they return.
 import type { NextApiRequest } from 'next';
 import { createClient } from '@supabase/supabase-js';
-import { Conn, NetError, refreshIfNeeded } from './socialNetworks';
+import { NetError } from './socialNetworks';
+import { type AnyConn, refreshIfNeeded } from './socialDispatch';
 import { sameSecret, serverKey } from './waServer';
 import { wakeKey } from './serverKeys';
 
@@ -30,7 +31,7 @@ export function fromScheduler(req: NextApiRequest) {
 
 // Refreshes the sign-in when it is about to run out and saves the new tokens.
 // Throws NetError (reconnect) when the account has to be connected again.
-export async function freshConn<T extends Conn & { account: string }>(srv: Srv, c: T): Promise<T> {
+export async function freshConn<T extends AnyConn & { account: string }>(srv: Srv, c: T): Promise<T> {
   try {
     const next = await refreshIfNeeded(c);
     if (!next) return c;

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ChangeEvent, useMemo, useRef, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import { expenseCell, ExpenseDateOrder, ExpenseNotice, RepeatChoice } from '@/components/ImportExpenses';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -12,6 +12,7 @@ import Icon from '@/components/Icon';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
 import { downloadCsv, parseCsv } from '@/lib/csv';
+import { isPlanLocked, useModuleState } from '@/lib/installedModules';
 import { buildExpense, buildLead, ExpenseAccount, expenseKey, numberRepeats, readAllPages, settledDateFormat } from '@/lib/importLists';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
@@ -37,6 +38,9 @@ const KINDS: { id: Kind; label: string; what: string }[] = [
   { id: 'items', label: 'Inventory items', what: 'items' },
   { id: 'expenses', label: 'Expenses', what: 'expenses' }
 ];
+
+// Lists that belong to a business module: not offered while the free plan locks every module that uses them
+const KIND_MODULES: Partial<Record<Kind, string[]>> = { items: ['inventory'], expenses: ['accounting', 'finance'] };
 
 // Matched by their usual column names, so they are offered for every source
 const ANY_SOURCE: Kind[] = ['leads', 'expenses'];
@@ -422,7 +426,9 @@ function ImportApp() {
   const source =SOURCES.find(({ id }) => id === sourceId) || SOURCES[0];
   const fields = FIELDS[kind];
   const presets = source.presets[kind] || {};
-  const offered = source.id === 'csv' ? KINDS : KINDS.filter(({ id }) => source.presets[id] || ANY_SOURCE.includes(id));
+  const modules = useModuleState(useAccount()?.tenantId || '');
+  const allowed = KINDS.filter(({ id }) => !KIND_MODULES[id]?.every((key) => isPlanLocked(key, modules)));
+  const offered = source.id === 'csv' ? allowed : allowed.filter(({ id }) => source.presets[id] || ANY_SOURCE.includes(id));
 
   const reset = () => {
     setFileName('');

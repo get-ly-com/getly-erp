@@ -33,6 +33,12 @@ export const RESOURCES: Resource[] = [
     name: 'deals', label: 'Deals', writable: false,
     fields: [f('id', 'uuid'), f('title'), f('value', 'number'), f('stage'), f('status', 'string', 'open, won, lost'),
       f('contact_id', 'uuid'), f('company_id', 'uuid'), f('expected_close', 'date'), f('closed_at', 'datetime'), ...stamps]
+  },
+  {
+    name: 'bookings', label: 'Bookings', writable: false,
+    fields: [f('id', 'uuid'), f('status', 'string', 'booked, cancelled'), f('starts_at', 'datetime'), f('ends_at', 'datetime'), f('service'),
+      f('staff_id', 'uuid'), f('customer_name'), f('customer_email'), f('customer_phone'), f('location_type'), f('attendance', 'string', 'attended, no_show'),
+      f('contact_id', 'uuid'), f('invoice_id', 'uuid'), f('source'), f('created_at', 'datetime')]
   }
 ];
 

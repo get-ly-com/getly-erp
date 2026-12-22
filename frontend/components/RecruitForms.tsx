@@ -220,7 +220,7 @@ export function ApplicantForm({ jobId, onClose, onSaved }: { jobId: string; onCl
   );
 }
 
-export function InterviewForm({ applicantId, onClose, onSaved }: { applicantId: string; onClose: () => void; onSaved: () => void }) {
+export function InterviewForm({ applicantId, emailsOn, onClose, onSaved }: { applicantId: string; emailsOn?: boolean; onClose: () => void; onSaved: () => void }) {
   const { members } = useHrLookups();
   const [form, setForm] = useState({ date: today(), time: '10:00', duration_minutes: '45', kind: 'video', location: '', interviewer_ids: [] as string[] });
   const [error, setError] = useState('');
@@ -269,7 +269,9 @@ export function InterviewForm({ applicantId, onClose, onSaved }: { applicantId: 
             ))}
           </div>
         </fieldset>
-        <p className="muted small">The time is in your Scheduler time zone. Interviewers can see this applicant and add a scorecard.</p>
+        <p className="muted small">The time is in your Scheduler time zone. Interviewers can see this applicant and add a scorecard.
+          {emailsOn && ' The candidate gets an email with the time and how to join.'}
+          {emailsOn !== undefined && form.kind !== 'video' && ' The candidate can see the place or phone number.'}</p>
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Book</button>
@@ -351,7 +353,7 @@ export function ScorecardForm({ applicantId, interviews, mine, onClose, onSaved 
   );
 }
 
-export function OfferForm({ applicantId, templates, onClose, onSaved }: { applicantId: string; templates: any[]; onClose: () => void; onSaved: () => void }) {
+export function OfferForm({ applicantId, templates, emailsOn, onClose, onSaved }: { applicantId: string; templates: any[]; emailsOn?: boolean; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({ template_id: '', pay_type: 'salary', pay_amount: '', start_date: '' });
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
@@ -360,7 +362,7 @@ export function OfferForm({ applicantId, templates, onClose, onSaved }: { applic
     return run(async () => {
       try {
         await rpc('hr', 'make_offer', { p_applicant: applicantId, p_data: form });
-        toast.success('Offer letter written', { detail: 'Print it or copy it into an email, then mark it as sent.' });
+        toast.success('Offer letter written', { detail: emailsOn ? 'Read it through, then choose Send to candidate.' : 'Print it or copy it into an email, then mark it as sent.' });
         onSaved();
       } catch (err: any) {
         setError(err.message);

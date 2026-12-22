@@ -4,11 +4,12 @@ import Icon from '@/components/Icon';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import MediaPicker from '@/components/MediaPicker';
 import Modal from '@/components/Modal';
 import { priceText } from '@/components/SchedulerForms';
 import SchedulerNav, { LOCATIONS } from '@/components/SchedulerNav';
 import { api } from '@/lib/api';
-import { rpc } from '@/lib/db';
+import { currentTenantId, rpc } from '@/lib/db';
 import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
@@ -20,7 +21,12 @@ export default function Services() {
   return <AppShell><ServiceList /></AppShell>;
 }
 
-const blank = { name: '', description: '', duration_minutes: '30', buffer_minutes: '0', price: '', location_type: 'in_person', location_detail: '', staff_ids: [] as string[], capacity: '1', questions: [] as any[], recall_months: '' };
+const blank = { name: '', description: '', duration_minutes: '30', buffer_minutes: '0', price: '', location_type: 'in_person', location_detail: '', staff_ids: [] as string[], capacity: '1', questions: [] as any[], recall_months: '',
+  needs_approval: false, buffer_before_minutes: '0', max_guests: '0', image_url: '' };
+
+// Saved on their own, after the service itself (migration 9100)
+const EXTRAS = ['needs_approval', 'buffer_before_minutes', 'max_guests', 'image_url'];
+const extrasOf = (row: any) => Object.fromEntries(EXTRAS.map((k) => [k, k === 'needs_approval' ? Boolean(row[k]) : String(row[k] ?? '')]));
 
 const KINDS: Record<string, string> = { text: 'Short answer', long: 'Long answer', choice: 'Pick one', yes_no: 'Yes or no' };
 
@@ -121,16 +127,16 @@ function ServiceList() {
               <tr key={row.id}>
                 <td className="wrap"><strong>{row.name}</strong>{row.description && <div className="muted">{row.description}</div>}</td>
                 <td className="num">{row.duration_minutes} min{recall[row.id] ? <div className="muted">Recall {recall[row.id]} mo</div> : null}</td>
-                <td className={`num ${s.hidePhone}`}>{row.buffer_minutes ? `${row.buffer_minutes} min` : '—'}</td>
+                <td className={`num ${s.hidePhone}`}>{row.buffer_minutes || row.buffer_before_minutes ? [row.buffer_before_minutes && `${row.buffer_before_minutes} before`, row.buffer_minutes && `${row.buffer_minutes} after`].filter(Boolean).join(', ') : '—'}</td>
                 <td className="num">{priceText(row.price)}</td>
                 <td className={s.hidePhone}>{LOCATIONS[row.location_type]}{row.location_detail ? `: ${row.location_detail}` : ''}</td>
                 <td className={`num ${s.hidePhone}`}>{row.capacity > 1 ? `Group, ${row.capacity}` : '1'}{row.questions?.length ? <div className="muted">{row.questions.length} question{row.questions.length === 1 ? '' : 's'}</div> : null}</td>
                 <td className={`wrap ${s.hidePhone}`}>{row.staff_ids.length ? row.staff_ids.map(nameOf).join(', ') : 'Anyone who takes bookings'}</td>
-                <td><span className={`badge ${row.is_active ? 'active' : 'inactive'}`}>{row.is_active ? 'Bookable' : 'Off'}</span></td>
+                <td><span className={`badge ${row.is_active ? 'active' : 'inactive'}`}>{row.is_active ? 'Bookable' : 'Off'}</span>{row.needs_approval && <div className="muted">Needs approval</div>}</td>
                 <td>
                   {data?.is_manager && (
                     <div className={`row-actions ${s.phoneTargets}`}>
-                      <button className="small" aria-label={`Edit ${row.name}`} onClick={() => setEditing({ ...row, price: row.price ?? '', duration_minutes: String(row.duration_minutes), buffer_minutes: String(row.buffer_minutes), capacity: String(row.capacity ?? 1), questions: (row.questions || []).map((q: any) => ({ ...q, options: q.options || [] })), recall_months: recall[row.id] ? String(recall[row.id]) : '' })}>Edit</button>
+                      <button className="small" aria-label={`Edit ${row.name}`} onClick={() => setEditing({ ...row, ...extrasOf(row), price: row.price ?? '', duration_minutes: String(row.duration_minutes), buffer_minutes: String(row.buffer_minutes), capacity: String(row.capacity ?? 1), questions: (row.questions || []).map((q: any) => ({ ...q, options: q.options || [] })), recall_months: recall[row.id] ? String(recall[row.id]) : '' })}>Edit</button>
                       <button className="small" disabled={busy} aria-label={`${row.is_active ? 'Turn off' : 'Turn on'} ${row.name}`} onClick={() => act(() => api.put(`/api/scheduler/services/${row.id}`, { ...row, is_active: !row.is_active }), row.is_active ? `${row.name} turned off` : `${row.name} is bookable`)}>{row.is_active ? 'Turn off' : 'Turn on'}</button>
                       <button className="small danger" disabled={busy} aria-label={`Delete ${row.name}`} onClick={async () => (await confirmDialog(`Delete ${row.name}? People will no longer be able to book it.`)) && act(() => api.delete(`/api/scheduler/services/${row.id}`), 'Service deleted')}>Delete</button>
                     </div>
@@ -140,7 +146,7 @@ function ServiceList() {
             ))}
           </tbody>
         </table>
-        <p className="muted">The buffer is free time kept after each booking, for travel or tidying up. A service with more than 1 place is a group session: several people book the same time. Only owners and admins can change services.</p>
+        <p className="muted">The buffer is free time kept before or after each booking, for getting ready, travel or tidying up. A service with more than 1 place is a group session: several people book the same time. Only owners and admins can change services.</p>
       </div>
       </>)}
 
@@ -152,7 +158,10 @@ function ServiceList() {
 function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff: any[]; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState<any>(initial);
   const [error, setError] = useState('');
-  const set = (field: string, value: any) => setForm({ ...form, [field]: value });
+  const [tenant, setTenant] = useState('');
+  useEffect(() => { currentTenantId().then((id) => setTenant(id || '')); }, []);
+  // From the latest values: a photo upload can finish after more has been typed
+  const set = (field: string, value: any) => setForm((now: any) => ({ ...now, [field]: value }));
   const toggle = (userId: string) =>
     set('staff_ids', form.staff_ids.includes(userId) ? form.staff_ids.filter((id: string) => id !== userId) : [...form.staff_ids, userId]);
 
@@ -163,9 +172,15 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
       try {
         const saved: any = form.id ? await api.put(`/api/scheduler/services/${form.id}`, form) : await api.post('/api/scheduler/services', form);
         const id = form.id || saved?.id;
+        // From here on it exists, so pressing save again after a problem changes it and doesn't add it twice
+        if (!form.id && id) { setForm((now: any) => ({ ...now, id })); onSaved(); }
         const months = form.recall_months === '' ? null : Number(form.recall_months);
         if (id && months !== (initial.recall_months === '' || initial.recall_months == null ? null : Number(initial.recall_months))) {
           await rpc('scheduler', 'service_recall_save', { p_service: id, p_months: months });
+        }
+        const extras = extrasOf(form);
+        if (id && JSON.stringify(extras) !== JSON.stringify(extrasOf(initial))) {
+          await rpc('scheduler', 'service_extras_save', { p_service: id, p_data: extras });
         }
         await onSaved();
         toast.success(form.id ? 'Service saved' : 'Service added', { detail: form.name });
@@ -182,8 +197,10 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
         <div className="form-grid">
           <label>Name<input required maxLength={100} value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label>Length (minutes)<input type="number" required min={5} max={480} value={form.duration_minutes} onChange={(e) => set('duration_minutes', e.target.value)} /></label>
-          <label>Buffer after (minutes)<input type="number" min={0} max={240} value={form.buffer_minutes} onChange={(e) => set('buffer_minutes', e.target.value)} /></label>
+          <label>Free time before (minutes)<input type="number" min={0} max={240} value={form.buffer_before_minutes} onChange={(e) => set('buffer_before_minutes', e.target.value)} /></label>
+          <label>Free time after (minutes)<input type="number" min={0} max={240} value={form.buffer_minutes} onChange={(e) => set('buffer_minutes', e.target.value)} /></label>
           <label>Places per time (1 = one-to-one)<input type="number" min={1} max={200} required value={form.capacity} onChange={(e) => set('capacity', e.target.value)} /></label>
+          <label>Extra people one booking can bring<input type="number" min={0} max={50} value={form.max_guests} onChange={(e) => set('max_guests', e.target.value)} /></label>
           <label>Price (optional)<input inputMode="decimal" placeholder="Free" value={form.price} onChange={(e) => set('price', e.target.value)} /></label>
           <label>Recall after (months, optional)
             <input type="number" min={1} max={60} placeholder="No recall" value={form.recall_months ?? ''} onChange={(e) => set('recall_months', e.target.value)} />
@@ -199,10 +216,19 @@ function ServiceForm({ initial, staff, onClose, onSaved }: { initial: any; staff
             </label>
           )}
         </div>
-        {form.location_type === 'video' && <p className="muted">Each booking gets its own Jitsi Meet link. Calls run on Jitsi Meet, a free video service.</p>}
+        {form.location_type === 'video' && <p className="muted">{Number(form.capacity) > 1 ? 'The group shares one video room.' : 'Each booking gets its own link: Zoom, Meet or Teams if you set that up under Calendars, or else a free Jitsi Meet room.'}</p>}
         {form.location_type === 'phone' && <p className="muted">Visitors must leave a phone number.</p>}
         <label style={{ marginTop: 12 }}>Description<textarea rows={2} maxLength={1000} value={form.description || ''} onChange={(e) => set('description', e.target.value)} /></label>
         {Number(form.capacity) > 1 && <p className="muted">Group session: up to {form.capacity} people can book the same time with the same person.{form.location_type === 'video' ? ' They all share one video room.' : ''}</p>}
+        <label className="check" style={{ marginTop: 12 }}>
+          <input type="checkbox" checked={form.needs_approval} onChange={(e) => set('needs_approval', e.target.checked)} /> We approve online bookings first (the time is held while you decide)
+        </label>
+        {tenant && (
+          <div style={{ marginTop: 12 }}>
+            <div className="stat-label">Photo on the booking page (optional)</div>
+            <MediaPicker tenantId={tenant} folder="booking" max={1} value={form.image_url ? [form.image_url] : []} onChange={(urls) => set('image_url', urls[0] || '')} />
+          </div>
+        )}
         <QuestionEditor questions={form.questions} onChange={(questions) => set('questions', questions)} />
         <div style={{ marginTop: 12 }}>
           <div className="stat-label">Who offers it (none ticked means anyone who takes bookings)</div>
