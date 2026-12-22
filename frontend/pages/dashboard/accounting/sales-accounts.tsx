@@ -17,7 +17,11 @@ type Category = { id: string; name: string; parent_id?: string | null };
 const keyOf = (row: Pick<Row, 'kind' | 'category_id'>) => row.category_id || row.kind;
 
 export default function SalesAccounts() {
-  return <AppShell><SalesAccountsApp /></AppShell>;
+  return (
+    <AppShell>
+      <SalesAccountsApp />
+    </AppShell>
+  );
 }
 
 function SalesAccountsApp() {
@@ -34,7 +38,7 @@ function SalesAccountsApp() {
       const [chart, cats, saved] = await Promise.all([
         api.get('/api/accounting/accounts'),
         rows<Category>('inventory', 'categories', (q) => q.order('name')),
-        rows<Row>('accounting', 'sales_accounts')
+        rows<Row>('accounting', 'sales_accounts'),
       ]);
       setAccounts(chart);
       setCategories(cats);
@@ -44,28 +48,48 @@ function SalesAccountsApp() {
       setError(err.message);
     }
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
-  const save = () => run(async () => {
-    const kinds: Record<string, Row['kind']> = { no_product: 'no_product', discount: 'discount' };
-    const list: Row[] = Object.entries(chosen || {}).filter(([, account]) => account)
-      .map(([key, account_id]) => ({ kind: kinds[key] || 'category', category_id: kinds[key] ? null : key, account_id }));
-    try {
-      await rpc('accounting', 'save_sales_accounts', { p_rows: list });
-      setSaveError('');
-      await load();
-      toast.success('Sales accounts saved', { detail: 'Invoices you send from now on use them.' });
-    } catch (err: any) {
-      setSaveError(err.message);
-    }
-  });
+  const save = () =>
+    run(async () => {
+      const kinds: Record<string, Row['kind']> = { no_product: 'no_product', discount: 'discount' };
+      const list: Row[] = Object.entries(chosen || {})
+        .filter(([, account]) => account)
+        .map(([key, account_id]) => ({
+          kind: kinds[key] || 'category',
+          category_id: kinds[key] ? null : key,
+          account_id,
+        }));
+      try {
+        await rpc('accounting', 'save_sales_accounts', { p_rows: list });
+        setSaveError('');
+        await load();
+        toast.success('Sales accounts saved', { detail: 'Invoices you send from now on use them.' });
+      } catch (err: any) {
+        setSaveError(err.message);
+      }
+    });
 
-  const income = flattenAccounts(accounts.filter((a) => a.type === 'revenue' && (a.is_active || Object.values(chosen || {}).includes(a.id))));
+  const income = flattenAccounts(
+    accounts.filter((a) => a.type === 'revenue' && (a.is_active || Object.values(chosen || {}).includes(a.id))),
+  );
   const usual = accounts.find((a) => a.code === '4000');
   const picker = (key: string, label: string, unset: string) => (
-    <select aria-label={`Income account for ${label}`} disabled={!isManager || busy} value={chosen?.[key] || ''} onChange={(e) => setChosen({ ...chosen, [key]: e.target.value })}>
+    <select
+      aria-label={`Income account for ${label}`}
+      disabled={!isManager || busy}
+      value={chosen?.[key] || ''}
+      onChange={(e) => setChosen({ ...chosen, [key]: e.target.value })}
+    >
       <option value="">{unset}</option>
-      {income.map(({ account, depth }) => <option key={account.id} value={account.id}>{`${'\u00a0\u00a0'.repeat(depth)}${account.code} ${account.name}${account.is_active ? '' : ' (switched off, not used)'}`}</option>)}
+      {income.map(({ account, depth }) => (
+        <option
+          key={account.id}
+          value={account.id}
+        >{`${'\u00a0\u00a0'.repeat(depth)}${account.code} ${account.name}${account.is_active ? '' : ' (switched off, not used)'}`}</option>
+      ))}
     </select>
   );
   const usualName = usual ? `${usual.code} ${usual.name}` : 'the usual sales account';
@@ -75,18 +99,42 @@ function SalesAccountsApp() {
   return (
     <div className="stack">
       <AccountingNav />
-      <PageHead title="Sales accounts" line="Choose which income account each kind of sale goes to, so your profit and loss shows what sells.">
-        {isManager && <button className="primary" disabled={busy || !chosen} onClick={save}>Save</button>}
+      <PageHead
+        title="Sales accounts"
+        line="Choose which income account each kind of sale goes to, so your profit and loss shows what sells."
+      >
+        {isManager && (
+          <button className="primary" disabled={busy || !chosen} onClick={save}>
+            Save
+          </button>
+        )}
       </PageHead>
       <ErrorNotice title="This page didn’t load" message={error} onRetry={load} />
       <ErrorNotice title="Not saved" message={saveError} />
-      {!chosen ? !error && <SkeletonTable rows={6} columns={2} /> : (
+      {!chosen ? (
+        !error && <SkeletonTable rows={6} columns={2} />
+      ) : (
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Kind of sale</th><th>Income account</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Kind of sale</th>
+                <th>Income account</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>Lines with no product<div className="muted small">Services and anything typed in by hand</div></td><td>{picker('no_product', 'lines with no product', usualName)}</td></tr>
-              <tr><td>Discount lines<div className="muted small">Lines below zero</div></td><td>{picker('discount', 'discount lines', 'Taken off the sale itself')}</td></tr>
+              <tr>
+                <td>
+                  Lines with no product<div className="muted small">Services and anything typed in by hand</div>
+                </td>
+                <td>{picker('no_product', 'lines with no product', usualName)}</td>
+              </tr>
+              <tr>
+                <td>
+                  Discount lines<div className="muted small">Lines below zero</div>
+                </td>
+                <td>{picker('discount', 'discount lines', 'Taken off the sale itself')}</td>
+              </tr>
               {tree.map(({ account: category, depth }) => (
                 <tr key={category.id}>
                   <td style={depth ? { paddingLeft: 12 + depth * 20 } : undefined}>{category.name}</td>
@@ -95,8 +143,15 @@ function SalesAccountsApp() {
               ))}
             </tbody>
           </table>
-          {categories.length === 0 && <p className="muted">You have no product categories yet. Add them in Inventory to send each one to its own account.</p>}
-          <p className="muted">Invoices already sent keep the accounts they were posted to. Credit notes follow their invoice. Need another income account? Add it in the <Link href="/dashboard/accounting/accounts">chart of accounts</Link>.</p>
+          {categories.length === 0 && (
+            <p className="muted">
+              You have no product categories yet. Add them in Inventory to send each one to its own account.
+            </p>
+          )}
+          <p className="muted">
+            Invoices already sent keep the accounts they were posted to. Credit notes follow their invoice. Need another
+            income account? Add it in the <Link href="/dashboard/accounting/accounts">chart of accounts</Link>.
+          </p>
           {!isManager && <p className="muted">Only owners and admins can change these.</p>}
         </div>
       )}
