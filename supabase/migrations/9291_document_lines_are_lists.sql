@@ -1,9 +1,9 @@
--- 9290 Quote and proforma lines are always a list.
+-- 9291 Quote and proforma lines are always a list.
 --
 -- Test data loaded straight into the tables in November 2026 saved '{}' as the lines. That crashed the quote and proforma pages,
 -- and everything that reads lines (customer's quote link, signing, invoicing). The app itself has always saved a list.
 -- Repairs only the empty '{}' rows; anything else that isn't a list stops the migration, so nothing is lost.
--- Rollback: supabase/rollback/9290_document_lines_are_lists_down.sql
+-- Rollback: supabase/rollback/9291_document_lines_are_lists_down.sql
 
 set local lock_timeout = '5s';
 
