@@ -8,7 +8,7 @@ import { rpc } from '@/lib/db';
 // Values live in core.record_field_values. If none are set up, nothing renders and save does nothing.
 // CRM leads, contacts, companies and deals use their own custom fields (components/CustomFields.tsx).
 
-export type RecordEntity = 'customer' | 'vendor' | 'item' | 'employee' | 'location' | 'receipt';
+export type RecordEntity = 'customer' | 'vendor' | 'item' | 'employee' | 'location' | 'receipt' | 'purchase_order';
 
 export type RecordField = { id: string; label: string; kind: 'text' | 'number' | 'date' | 'yes_no' | 'choice'; choices: string[]; required: boolean; help?: string | null };
 
