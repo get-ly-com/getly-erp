@@ -118,7 +118,7 @@ export function ReviewForm({ booking, onSend }: { booking: any; onSend: (rating:
     <form onSubmit={submit} className="stack" style={{ gap: 10 }}>
       <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
         <legend style={{ fontWeight: 650, padding: 0, marginBottom: 6 }}>How was it?</legend>
-        <div className="row-actions">
+        <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
           {[1, 2, 3, 4, 5].map((n) => (
             <button key={n} type="button" aria-pressed={rating === n} aria-label={`${n} star${n === 1 ? '' : 's'}`}
               style={{ fontSize: 22, lineHeight: 1, padding: '8px 10px', minWidth: 44 }} onClick={() => { setRating(n); setSaved(false); }}>

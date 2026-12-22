@@ -329,7 +329,7 @@ export default function BookingPage() {
                         <div className={p.times}>
                           {byDay[picked].map((row) => (
                             <button type="button" className={p.time} key={row.start} onClick={() => setSlot(row)}>
-                              {row.time}{mineText(row.start, row.date) ? <small>{mineText(row.start, row.date)} your time</small> : null}{row.seats_left ? <small>{placesText(row.seats_left)}</small> : null}
+                              {row.time}{mineText(row.start, row.date) ? <small>{mineText(row.start, row.date)} for you</small> : null}{row.seats_left ? <small>{placesText(row.seats_left)}</small> : null}
                             </button>
                           ))}
                         </div>

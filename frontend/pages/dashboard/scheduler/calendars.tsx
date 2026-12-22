@@ -7,7 +7,6 @@ import ErrorNotice from '@/components/ErrorNotice';
 import SchedulerNav from '@/components/SchedulerNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import SummaryStrip from '@/components/ui/SummaryStrip';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 
@@ -99,11 +98,6 @@ function CalendarsApp() {
         <h1>Calendars and video</h1>
         <p className="muted">Connect your own Google or Outlook calendar: your busy times block booking slots and bookings show up in your calendar, with the video link.</p>
       </div>
-      <SummaryStrip loading={!data} items={[
-        { key: 'Connected calendars', label: 'Connected calendars', value: conns.filter((c) => c.status === 'active').length },
-        { key: 'Need attention', label: 'Need attention', value: conns.filter((c) => c.status === 'error').length, tone: conns.some((c) => c.status === 'error') ? 'warn' : undefined },
-        { key: 'Busy times blocking slots', label: 'Busy times blocking slots', value: conns.reduce((n, c) => n + (c.busy_count || 0), 0) }
-      ]} />
       <ErrorNotice message={error} onRetry={load} />
 
       <section className="card">
