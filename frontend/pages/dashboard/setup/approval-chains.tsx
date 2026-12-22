@@ -23,7 +23,7 @@ type LogRow = { request_id: string; step: number; action: string; note: string |
 type Overview = { role: string; chains: Chain[]; requests: Req[]; log: LogRow[] };
 type Draft = { id: string | null; name: string; applies_to: string; min_amount: number; steps: Step[]; escalate_role: string; is_active: boolean };
 
-const ROLES = ['owner', 'admin', 'accountant', 'member'];
+const ROLES = ['owner', 'admin', 'accountant'];
 const NEW: Draft = { id: null, name: '', applies_to: '', min_amount: 0, steps: [{ role: 'admin', sla_hours: 24 }], escalate_role: 'owner', is_active: true };
 const ACTION: Record<string, string> = { started: 'asked', approved: 'approved', rejected: 'turned down', escalated: 'escalated', cancelled: 'cancelled' };
 
