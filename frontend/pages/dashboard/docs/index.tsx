@@ -19,6 +19,8 @@ import useSubmit from '@/lib/useSubmit';
 import d from '@/styles/docs.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
+const GB = 1024 ** 3;
+
 export default function Documents() {
   return <AppShell><DocumentsApp /></AppShell>;
 }
@@ -46,6 +48,7 @@ function DocumentsApp() {
   const [found, setFound] = useState<Doc[] | null>(null);
   const [tick, setTick] = useState(0);
   const [counts, setCounts] = useState<{ requests: number | null; signing: number | null }>({ requests: null, signing: null });
+  const [space, setSpace] = useState<{ used: number; limit: number } | null>(null);
   const [people, setPeople] = useState<Map<string, string>>(new Map());
   const [error, setError] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
@@ -93,6 +96,7 @@ function DocumentsApp() {
     loadWorkspaces();
     rpc<any[]>('docs', 'members').then((list) => setPeople(new Map(list.map((m) => [m.id, m.is_me ? 'You' : m.email])))).catch(() => undefined);
     rpc<any[]>('docs', 'requests_list').then((list) => setCounts((c) => ({ ...c, requests: list.filter((r) => r.status === 'open').length }))).catch(() => undefined);
+    rpc<{ used: number; limit: number }>('docs', 'space_status').then(setSpace).catch(() => undefined);
     rpc<any[]>('docs', 'sign_list').then((list) => setCounts((c) => ({ ...c, signing: list.filter((r) => r.status === 'sent').length }))).catch(() => undefined);
   }, []);
 
@@ -193,6 +197,7 @@ function DocumentsApp() {
           <Stat label="Changed this week" value={docs ? recent : '·'} note={`In ${workspace?.name || 'this workspace'}`} />
           <Stat label="Files asked for" value={counts.requests ?? '·'} tone={counts.requests ? 'warn' : undefined} note={counts.requests ? 'Requests still waiting: chase them' : 'Nothing waiting'} href="/dashboard/docs/requests" />
           <Stat label="Out for signing" value={counts.signing ?? '·'} tone={counts.signing ? 'warn' : undefined} note={counts.signing ? 'Not signed yet' : 'Nothing waiting'} href="/dashboard/docs/sign" />
+          {space && <Stat label="Space used" value={`${(space.used / GB).toFixed(1)} GB`} tone={space.used > space.limit * 0.9 ? 'warn' : undefined} note={`of ${Number((space.limit / GB).toFixed(1))} GB`} />}
         </div>
       )}
 

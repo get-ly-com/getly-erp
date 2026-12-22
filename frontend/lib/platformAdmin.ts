@@ -11,6 +11,8 @@ export const PLATFORM_SECTIONS = [
   { name: 'Company lifecycle', path: '/dashboard/platform/lifecycle' },
   { name: 'Space and setup', path: '/dashboard/platform/setup' },
   { name: 'Features', path: '/dashboard/platform/features' },
+  { name: 'Marketplace', path: '/dashboard/platform/marketplace' },
+  { name: 'Company API', path: '/dashboard/platform/company-api' },
   { name: 'Practice copies', path: '/dashboard/platform/sandboxes' },
   { name: 'Distribution', path: '/dashboard/platform/distribution' },
   { name: 'Screen audit', path: '/dashboard/platform/screen-audit' },

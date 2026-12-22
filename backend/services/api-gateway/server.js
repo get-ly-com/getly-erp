@@ -9,6 +9,7 @@ const { createClient } = require('@supabase/supabase-js');
 const crypto = require('crypto');
 const http = require('http');
 const { guestOf, guestRefusal } = require('./temp-access');
+const { originChecker } = require('./own-address');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,7 +23,9 @@ app.set('trust proxy', 1);
 
 // Middleware
 app.use(helmet());
-app.use(cors({ origin: allowedOrigins, allowedHeaders: ['Authorization', 'Content-Type', 'X-Company', 'Idempotency-Key'], exposedHeaders: ['Idempotent-Replayed'] }));
+// Our own sites, and companies' own proven addresses (migration 8960)
+const originAllowed = originChecker(allowedOrigins, { url: process.env.SUPABASE_URL, key: process.env.SUPABASE_ANON_KEY });
+app.use(cors({ origin: (origin, done) => originAllowed(origin).then((ok) => done(null, ok), () => done(null, false)), allowedHeaders: ['Authorization', 'Content-Type', 'X-Company', 'Idempotency-Key'], exposedHeaders: ['Idempotent-Replayed'] }));
 // Secret links (incoming webhooks, calendar feeds, visitors' booking links) must never reach the logs
 const SECRET_PATHS = /^(\/api\/hooks\/in\/|\/api\/book\/feed\/|\/api\/book\/cancel\/|\/api\/pay\/)[^/?]+/;
 // WhatsApp's verify handshake carries the verify token in the query, so the whole address is hidden
@@ -865,10 +868,10 @@ app.post('/api/book/:key', bookingLimit, express.json({ limit: '16kb' }), async 
   });
 
   // Stripe sends the customer back to the pay page, so only one of our own sites may ask
-  app.post('/api/pay/:token', payStartLimit, (req, res) => {
+  app.post('/api/pay/:token', payStartLimit, async (req, res) => {
     if (!PAY_TOKEN.test(req.params.token)) return res.status(404).json({ error: 'This payment link is not available' });
     const origin = req.headers.origin;
-    if (!origin || !allowedOrigins.includes(origin)) {
+    if (!origin || !(await originAllowed(origin))) {
       return res.status(400).json({ error: 'Open the payment link again and try once more' });
     }
     forward(res, req.params.token, { method: 'POST', headers: { 'X-Pay-Origin': origin } });

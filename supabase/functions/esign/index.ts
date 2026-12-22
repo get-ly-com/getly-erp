@@ -17,18 +17,14 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'npm
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 const BUCKET = 'docs-files';
-const ORIGINS = ['https://app.erpjoy.com', 'https://erpjoy.com', 'https://app.get-ly.com', 'http://localhost:3000', 'http://localhost:3100'];
-
-function cors(req: Request) {
-  const origin = req.headers.get('origin') || '';
-  return {
-    'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0],
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
-    'Vary': 'Origin'
-  };
-}
-const json = (req: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json' } });
+// Signing links open on app.erpjoy.com and on companies' own addresses (migration 8960). Every call carries its own secret
+// token in the body and nothing is read from cookies, so another site gains nothing by calling this.
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info'
+};
+const json = (req: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
 // The real client address: Supabase's edge puts it in x-forwarded-for (first entry)
 const clientIp = (req: Request) => (req.headers.get('x-forwarded-for') || req.headers.get('cf-connecting-ip') || '').split(',')[0].trim().slice(0, 64) || null;
@@ -153,7 +149,7 @@ async function finalize(requestId: string) {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) });
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json(req, { error: 'Use POST' }, 405);
   let body: any;
   try { body = await req.json(); } catch { return json(req, { error: 'Send JSON' }, 400); }
@@ -180,7 +176,7 @@ Deno.serve(async (req) => {
       const ok = !!file.sha256 && await sha256Hex(bytes) === file.sha256;
       await rpc('sign_download_log', { p_token: token, p_ok: ok, p_ip: clientIp(req), p_agent: clientAgent(req) });
       if (!ok) return json(req, { error: 'This file no longer matches the copy that was signed, so it can’t be downloaded. Ask the sender about it.' }, 409);
-      return new Response(bytes, { headers: { ...cors(req), 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="signed.pdf"', 'Cache-Control': 'no-store' } });
+      return new Response(bytes, { headers: { ...CORS, 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="signed.pdf"', 'Cache-Control': 'no-store' } });
     }
     if (body.action === 'open') {
       const copy = await rpc<any>('sign_download_info', { p_token: token });

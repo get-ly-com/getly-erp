@@ -3,6 +3,7 @@ import { BrandLockup } from '@/components/BrandMark';
 import { afterSignIn } from '@/lib/landing';
 import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
+import { companyHere } from '@/lib/appDomain';
 import { isLeakedPassword, LEAKED_PASSWORD_MESSAGE } from '@/lib/leakedPassword';
 
 type Mode = 'signin' | 'signup' | 'reset';
@@ -54,6 +55,9 @@ export default function Login() {
     if (router.query.elsewhere === '1') setNotice('You were signed out here because you signed in on another device. Your company allows one sign-in at a time.');
   }, [router.query.elsewhere]);
   const [busy, setBusy] = useState(false);
+  // On a company's own address (migration 8960), say whose ErpJoy this is
+  const [company, setCompany] = useState('');
+  useEffect(() => { companyHere(window.location.host).then(setCompany); }, []);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -146,6 +150,7 @@ export default function Login() {
     <div className="auth">
       <BrandLockup href="https://erpjoy.com" className="login-brand" size={34} />
       <h1>{TITLES[mode]}</h1>
+      {company && <p className="muted">for {company}</p>}
       <form onSubmit={submit}>
         <label>
           Email
