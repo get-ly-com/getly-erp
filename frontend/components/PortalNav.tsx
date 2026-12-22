@@ -5,8 +5,7 @@ export const SECTIONS = [
   { name: 'Overview', path: '/dashboard/portal' },
   { name: 'Help articles', path: '/dashboard/portal/help' },
   { name: 'Customer questions', path: '/dashboard/portal/questions' },
-  { name: 'Feedback', path: '/dashboard/portal/feedback' },
-  { name: 'Look and welcome', path: '/dashboard/portal/look' }
+  { name: 'Feedback', path: '/dashboard/portal/feedback' }
 ];
 
 export default function PortalNav() {

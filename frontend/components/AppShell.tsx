@@ -20,6 +20,7 @@ import { useFocusModules } from '@/lib/companyProfile';
 import { industryCatalog, useIndustry, wordsOf, type CatalogIndustry } from '@/lib/industry';
 import { industryPack } from '@/lib/packs';
 import { explainModuleFor } from '@/lib/explain';
+import { isAppPage, useCompanyLinks } from '@/lib/companyLinks';
 import { canSee, useAllowedModules } from '@/lib/navAccess';
 import { isProductOn, isProductPlanLocked, useModuleState } from '@/lib/installedModules';
 import ModuleGate from '@/components/ModuleOff';
@@ -349,6 +350,11 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   const topGroup = { ...topGroupAll, items: topGroupAll.items.filter(shows) };
   const restGroups = restAll.map((g) => ({ ...g, items: g.items.filter(shows) }));
   const adminLinks = NAV_ADMIN.filter(shows);
+  // The company's own links (Setup > Company links); an ErpJoy page shows only if this person can open its module
+  const companyLinks = useCompanyLinks(me.tenant.id, me.user.email).filter(({ url }) => {
+    const owner = isAppPage(url) ? productFor(url.split('?')[0]) : undefined;
+    return !owner || shows(owner);
+  });
   const focusList = chosen.length
     ? chosen.map((key) => restGroups.flatMap((g) => g.items).find((p) => p.key === key)).filter((p): p is NavProduct => !!p)
     : [];
@@ -429,6 +435,22 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
                 </button>
               </li>
             </ul>
+          </div>
+        )}
+        {companyLinks.length > 0 && (
+          <div className="side-group" key="company-links">
+            <div className="side-group-label">Company links</div>
+            <ul>{companyLinks.map((l) => {
+              const inside = <><Icon name={l.icon} /><span className="side-label">{l.name}</span></>;
+              return (
+                <li key={l.id}>
+                  {isAppPage(l.url) && !l.new_tab
+                    ? <Link href={l.url} className="side-link" data-tip={l.name} onClick={onNavigate}>{inside}</Link>
+                    : <a href={l.url} className="side-link" data-tip={l.name} onClick={onNavigate}
+                        {...(l.new_tab ? { target: '_blank', rel: 'noopener noreferrer' } : { rel: 'noreferrer' })}>{inside}{l.new_tab && <span className="sr-only"> (opens a new tab)</span>}</a>}
+                </li>
+              );
+            })}</ul>
           </div>
         )}
         {moreOpen && <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} shows={shows} />}
