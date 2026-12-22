@@ -44,6 +44,7 @@ async function post(body: Record<string, unknown>) {
   return result;
 }
 
+const LOOK_WAIT = 2000;
 const SUPPLIER_TABS = ['Overview', 'Orders', 'Deliveries', 'Requests for quotes', 'Bills', 'Payments', 'Your details'] as const;
 
 const invoiceBadge = (i: Invoice) => (i.status === 'paid' ? ['paid', 'Paid'] : i.overdue ? ['overdue', 'Overdue'] : i.status === 'partial' ? ['partial', 'Part paid'] : ['sent', 'Open']);
@@ -59,12 +60,13 @@ export default function PortalHome() {
 
   const load = useCallback(async () => {
     try {
-      // Asked together, so the page is drawn once in the company's look; without one it keeps the standard look
-      const [response, saved] = await Promise.all([fetch('/api/portal/session', { cache: 'no-store' }), get<PortalLook>('look').catch(() => null)]);
+      // Asked together, so the page is drawn once in the company's look; without one it keeps the standard look.
+      // A slow look never holds the portal up: it is put on when it arrives
+      const dressed = get<PortalLook>('look').then(setLook, () => undefined);
+      const [response] = await Promise.all([fetch('/api/portal/session', { cache: 'no-store' }), Promise.race([dressed, new Promise((done) => setTimeout(done, LOOK_WAIT))])]);
       const result = await response.json().catch(() => null);
       if (response.status === 401) { setSignedOut(true); return; }
       if (!response.ok) throw new Error(result?.error || 'Something went wrong. Please try again.');
-      setLook(saved);
       setMe(result);
     } catch (err: any) { setError(err.message); }
   }, []);

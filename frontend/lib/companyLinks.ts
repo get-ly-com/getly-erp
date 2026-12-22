@@ -25,7 +25,8 @@ export const isAppPage = (url: string) => url.startsWith('/');
 // in this app becomes just the page
 export const tidyUrl = (place: Place, typed: string, origin = '') => {
   const url = typed.trim();
-  if (place === 'staff' && origin && url.startsWith(`${origin}/dashboard`)) return url.slice(origin.length);
+  const page = origin && url.startsWith(`${origin}/`) ? url.slice(origin.length) : '';
+  if (place === 'staff' && PAGE.test(page)) return page;
   return /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#:]|$)/i.test(url) ? `https://${url}` : url;
 };
 
@@ -37,7 +38,9 @@ export const linksApi = {
 };
 
 // The menu is drawn again on every page, so the links are kept between pages, for this person in this company only
-let kept: { key: string; links: MenuLink[] } | null = null;
+// and asked for again after a few minutes, so a link taken away doesn't stay in an open tab all day
+const KEEP_FOR = 5 * 60_000;
+let kept: { key: string; links: MenuLink[]; at: number } | null = null;
 const CHANGED = 'erpjoy:company-links';
 export const latestCompanyLinks = (): MenuLink[] => kept?.links || [];
 export const companyLinksChanged = () => { kept = null; window.dispatchEvent(new Event(CHANGED)); };
@@ -48,14 +51,18 @@ export function useCompanyLinks(tenantId: string, person: string): MenuLink[] {
   useEffect(() => {
     let live = true;
     const load = () => {
-      if (kept?.key === key) { setLinks(kept.links); return; }
-      kept = null;
-      setLinks([]);
+      if (kept?.key === key) {
+        setLinks(kept.links);
+        if (Date.now() - kept.at < KEEP_FOR) return;
+      } else {
+        kept = null;
+        setLinks([]);
+      }
       // Without an answer the menu simply has no links
       getSupabase().schema('public').rpc('company_links_mine', { p_tenant: tenantId }).then(({ data, error }) => {
         if (!live || error || !Array.isArray(data)) return;
         const safe = (data as MenuLink[]).filter((link) => linkUrlOk('staff', link.url));
-        kept = { key, links: safe };
+        kept = { key, links: safe, at: Date.now() };
         setLinks(safe);
       }, () => undefined);
     };

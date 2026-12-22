@@ -229,8 +229,30 @@ begin
     big_buttons = excluded.big_buttons, font_px = excluded.font_px, updated_by = excluded.updated_by, updated_at = now();
 
   perform marketing.portal_settings_row(p_tenant);
-  update marketing.portal_settings set welcome = v_welcome, updated_at = now() where tenant_id = p_tenant and welcome is distinct from v_welcome;
+  -- Left alone unless it was sent, so saving a colour never undoes a welcome someone else just changed
+  if p ? 'welcome' then
+    update marketing.portal_settings set welcome = v_welcome, updated_at = now() where tenant_id = p_tenant and welcome is distinct from v_welcome;
+  end if;
 end $$;
+
+-- The phone part of the portal score: only what the portal really does. Its menu scrolls sideways, and it always fits a phone.
+create or replace function crm.cp_phone_checks(p_tenant uuid)
+returns jsonb language plpgsql stable security definer set search_path to '' as $$
+declare s jsonb := crm.cp_settings_get(p_tenant);
+begin
+  return jsonb_build_array(
+    jsonb_build_object('check', 'Big, thumb-sized buttons', 'ok', (s ->> 'big_buttons')::boolean, 'why', 'Small buttons are hard to hit with a thumb.'),
+    jsonb_build_object('check', 'Text of 14px or more', 'ok', (s ->> 'font_px')::int >= 14, 'why', 'Text is ' || (s ->> 'font_px') || 'px; under 14px is hard to read.'));
+end $$;
+
+-- The score had five checks written into it; now it counts the ones there are
+do $do$
+declare d text := pg_get_functiondef('crm.cp_report'::regproc);
+begin
+  d := replace(replace(d, $x$'got', v_ok * 4,$x$, $x$'got', round(20.0 * v_ok / jsonb_array_length(v_checks)),$x$), $x$' of 5 phone checks pass.'$x$, $x$' of ' || jsonb_array_length(v_checks) || ' phone checks pass.'$x$);
+  if position($x$'got', round(20.0 * v_ok / jsonb_array_length(v_checks)),$x$ in d) = 0 or position($x$' of ' || jsonb_array_length(v_checks) || ' phone checks pass.'$x$ in d) = 0 then raise exception 'crm.cp_report is not the version this expects'; end if;
+  execute d;
+end $do$;
 
 -- What the portal shows the person signed in to it. brand_color and menu are null until the company saves a look, and the
 -- portal then keeps its standard look. The menu, welcome rules and links are for customers; suppliers get the look only.

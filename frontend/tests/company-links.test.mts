@@ -21,6 +21,7 @@ test('customers never get a link to a staff page', () => {
 test('typed addresses are tidied', () => {
   assert.equal(tidyUrl('staff', ' bank.com/login '), 'https://bank.com/login');
   assert.equal(tidyUrl('staff', 'https://app.test/dashboard/crm', 'https://app.test'), '/dashboard/crm');
+  assert.equal(tidyUrl('staff', 'https://app.test/dashboard/crm#notes', 'https://app.test'), 'https://app.test/dashboard/crm#notes');
   assert.equal(tidyUrl('customer', 'https://app.test/dashboard/crm', 'https://app.test'), 'https://app.test/dashboard/crm');
   assert.equal(tidyUrl('staff', 'javascript:alert(1)'), 'javascript:alert(1)');
 });

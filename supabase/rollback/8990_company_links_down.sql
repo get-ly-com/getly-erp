@@ -44,6 +44,32 @@ begin
     show_community = excluded.show_community, show_feedback = excluded.show_feedback, phone_layout = excluded.phone_layout,
     big_buttons = excluded.big_buttons, font_px = excluded.font_px, updated_by = excluded.updated_by, updated_at = now();
 end $$;
+create or replace function crm.cp_phone_checks(p_tenant uuid)
+returns jsonb language plpgsql stable security definer set search_path to '' as $$
+declare s jsonb := crm.cp_settings_get(p_tenant);
+begin
+  return jsonb_build_array(
+    jsonb_build_object('check', 'Phone layout switched on', 'ok', (s->>'phone_layout')::boolean,
+      'why', 'Without it, customers on phones see the desktop page and have to pinch and zoom.'),
+    jsonb_build_object('check', 'Big tap targets', 'ok', (s->>'big_buttons')::boolean,
+      'why', 'Buttons at least 44px tall are easy to hit with a thumb.'),
+    jsonb_build_object('check', 'Short menu (6 items or fewer)', 'ok', jsonb_array_length(s->'menu') <= 6,
+      'why', 'Menu has ' || jsonb_array_length(s->'menu') || ' items; more than 6 does not fit on a phone screen.'),
+    jsonb_build_object('check', 'Readable text (15px or more)', 'ok', (s->>'font_px')::int >= 15,
+      'why', 'Text is ' || (s->>'font_px') || 'px; below 15px is hard to read on a phone.'),
+    jsonb_build_object('check', 'Light logo (under 200 KB)', 'ok', coalesce((s->>'logo_kb')::int, 0) < 200,
+      'why', 'A heavy logo slows the page on mobile data. Size given: ' || coalesce(s->>'logo_kb', 'none') || ' KB.'));
+end $$;
+
+-- The score counts five checks again
+do $do$
+declare d text := pg_get_functiondef('crm.cp_report'::regproc);
+begin
+  d := replace(replace(d, $x$'got', round(20.0 * v_ok / jsonb_array_length(v_checks)),$x$, $x$'got', v_ok * 4,$x$), $x$' of ' || jsonb_array_length(v_checks) || ' phone checks pass.'$x$, $x$' of 5 phone checks pass.'$x$);
+  if position($x$'got', v_ok * 4,$x$ in d) = 0 or position($x$' of 5 phone checks pass.'$x$ in d) = 0 then raise exception 'crm.cp_report is not the version this expects'; end if;
+  execute d;
+end $do$;
+
 alter table crm.cp_settings alter column menu set default array['Orders', 'Invoices', 'Help', 'Questions', 'Feedback'];
 drop function if exists crm.cp_tabs(), core.links_manager(uuid), core.links_role(uuid), core.link_ids(jsonb), core.link_url_ok(text, text);
 -- The cp_ table rules keep the sign-in check: it is the stricter version.

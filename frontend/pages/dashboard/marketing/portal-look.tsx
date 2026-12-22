@@ -33,6 +33,7 @@ export default function PortalLook() {
 
 function Look() {
   const [s, setS] = useState<Settings | null>(null);
+  const [savedWelcome, setSavedWelcome] = useState('');
   const [rules, setRules] = useState<Rule[]>([]);
   const account = useAccount();
   const [error, setError] = useState('');
@@ -44,10 +45,12 @@ function Look() {
   const load = useCallback(async () => {
     try {
       const [st, rl] = await Promise.all([rpc<Settings>('crm', 'cp_settings_get'), rpc<Rule[]>('crm', 'cp_rules_list')]);
-      setS(st); setRules(rl); setError('');
+      setS(st); setSavedWelcome(st.welcome); setRules(rl); setError('');
     } catch (err: any) { setError(err.message); }
   }, []);
   useEffect(() => { load(); }, [load]);
+  // Only the rules, so changes to the look that aren't saved yet stay on the form
+  const loadRules = () => rpc<Rule[]>('crm', 'cp_rules_list').then(setRules, (err) => toast.error('Couldn’t refresh the rules', { detail: err.message }));
 
   const head = (
     <div className="page-head"><div>
@@ -59,7 +62,9 @@ function Look() {
   if (!s) return <div className="stack"><MarketingNav />{head}<SkeletonText lines={8} /></div>;
 
   const save = () => run(async () => {
-    try { await rpc('crm', 'cp_settings_save', { p: s }); toast.success('Portal look saved'); load(); }
+    // The welcome is sent only if it was changed here: it can also be changed in Customer portal
+    const { welcome, ...look } = s;
+    try { await rpc('crm', 'cp_settings_save', { p: welcome === savedWelcome ? look : s }); toast.success('Portal look saved'); load(); }
     catch (err: any) { toast.error('Couldn’t save the portal look', { detail: err.message }); }
   });
 
@@ -69,7 +74,7 @@ function Look() {
       try {
         await rpc('crm', 'cp_rule_save', { p_id: null, p_name: rule.name, p_kind: rule.kind, p_value: rule.value || null,
           p_message: rule.message, p_article: null, p_priority: rule.priority, p_active: true });
-        toast.success('Welcome rule added'); setRule(BLANK_RULE); load();
+        toast.success('Welcome rule added'); setRule(BLANK_RULE); loadRules();
       } catch (err: any) { toast.error('Couldn’t add the rule', { detail: err.message }); }
     });
   };
@@ -78,14 +83,14 @@ function Look() {
     try {
       await rpc('crm', 'cp_rule_save', { p_id: r.id, p_name: r.name, p_kind: r.match_kind, p_value: r.match_value,
         p_message: r.message, p_article: r.article_id, p_priority: r.priority, p_active: !r.active });
-      load();
+      loadRules();
     } catch (err: any) { toast.error('Couldn’t change the rule', { detail: err.message }); }
   });
 
   const del = async (r: Rule) => {
     if (!(await confirmDialog(`Delete the rule “${r.name}”?`))) return;
     run(async () => {
-      try { await rpc('crm', 'cp_rule_delete', { p_id: r.id }); toast.success('Rule deleted'); load(); }
+      try { await rpc('crm', 'cp_rule_delete', { p_id: r.id }); toast.success('Rule deleted'); loadRules(); }
       catch (err: any) { toast.error('Couldn’t delete the rule', { detail: err.message }); }
     });
   };
@@ -117,7 +122,7 @@ function Look() {
         <label>Logo web address (https)<input value={s.logo_url || ''} maxLength={500} onChange={(e) => set('logo_url', e.target.value || null)} /></label>
         <label>Standard welcome<input value={s.welcome} maxLength={500} onChange={(e) => set('welcome', e.target.value)} />
           <span className="muted small">The same note as in Customer portal. Suppliers see it too.</span></label>
-        <label>Text size (px)<input type="number" min={12} max={24} value={s.font_px} onChange={(e) => set('font_px', Number(e.target.value))} /></label>
+        <label>Text size (px)<input type="number" min={12} max={24} value={s.font_px} onChange={(e) => set('font_px', Math.round(Number(e.target.value)))} /></label>
         <label className="row" style={{ gap: 8 }}>
           <input type="checkbox" checked={s.big_buttons} onChange={(e) => set('big_buttons', e.target.checked)} />Big, thumb-sized buttons
         </label>
@@ -192,7 +197,7 @@ function Look() {
         </div>
         {preview && (
           <div className="card">
-            <strong>{preview.message}</strong>
+            <strong>{preview.message || 'Your invoices, statement and payments.'}</strong>
             {preview.article && <div className="small">Suggested article: {preview.article}</div>}
             <div className="muted small">Why? {preview.why}</div>
           </div>

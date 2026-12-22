@@ -82,6 +82,8 @@ select t.no('anon links', format('select company_links_mine(%L)', t.i(1)), '%per
 set role authenticated;
 select t.me(10), t.ok('defaults', (crm.cp_settings_get(t.i(1)) ->> 'saved') = 'false' and jsonb_array_length(crm.cp_settings_get(t.i(1)) -> 'menu') = 7);
 select crm.cp_settings_save(t.i(1), '{"brand_color":"#aa0000","logo_url":"https://x.example.com/l.png","menu":["Invoices","Help"],"welcome":" Hello there ","font_px":16,"big_buttons":true}');
+select crm.cp_settings_save(t.i(1), '{"brand_color":"#aa0000","logo_url":"https://x.example.com/l.png","menu":["Invoices","Help"],"font_px":16,"big_buttons":true}');
+select t.ok('welcome kept when not sent', (crm.cp_settings_get(t.i(1)) ->> 'welcome') = 'Hello there');
 select t.no('made-up tab', format('select crm.cp_settings_save(%L, ''{"brand_color":"#aa0000","menu":["Questions"]}'')', t.i(1)), 'The menu has a tab%');
 select t.no('tab twice', format('select crm.cp_settings_save(%L, ''{"brand_color":"#aa0000","menu":["Help","Help"]}'')', t.i(1)), 'The menu has a tab%');
 select t.no('bad colour', format('select crm.cp_settings_save(%L, ''{"brand_color":"red;x","menu":[]}'')', t.i(1)), 'Choose a main colour');
