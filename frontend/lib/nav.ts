@@ -74,7 +74,7 @@ const P = {
   scheduler: { key: 'scheduler', name: 'Scheduler', path: '/dashboard/scheduler', icon: 'scheduler', key2: 's', sections: SCHEDULER, words: 'bookings calendar appointments' },
   meetings: { key: 'meetings', name: 'Meetings', path: '/dashboard/video', icon: 'meetings', key2: 'm', sections: MEETINGS, words: 'video calls' },
   analytics: { key: 'analytics', name: 'Analytics', path: '/dashboard/analytics', icon: 'analytics', key2: 'n', sections: ANALYTICS, words: 'numbers reports insights' },
-  integrations: { key: 'integrations', name: 'Integrations', path: '/dashboard/integrations', icon: 'integrations', key2: 'x', sections: INTEGRATIONS, words: 'api webhooks keys connect' },
+  integrations: { key: 'integrations', name: 'Integrations', path: '/dashboard/integrations', icon: 'integrations', key2: 'x', sections: INTEGRATIONS, words: 'api webhooks keys connect mcp claude chatgpt cursor ai tools' },
   developer_api: { key: 'developer_api', name: 'Developer API', path: '/dashboard/api', icon: 'integrations', words: 'api keys usage billing pay as you go developers metered charges spend limit' },
   import: { key: 'import', name: 'Import', path: '/dashboard/import', icon: 'import', words: 'csv upload spreadsheet' },
   shop: { key: 'shop', name: 'Shop', path: '/dashboard/shop', icon: 'shop', key2: 'z', sections: SHOP, words: 'ecommerce online store storefront pos point of sale register till checkout orders cash drawer loyalty' },

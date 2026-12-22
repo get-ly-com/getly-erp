@@ -57,7 +57,10 @@ const nextConfig = {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
     // The public shop address: get-ly.com/store/<name> passes on to /store/<name> here, which is the same page as /shop/<name>
     const store = [{ source: '/store/:slug', destination: '/shop/:slug' }, { source: '/store/:slug/:rest*', destination: '/shop/:slug/:rest*' }];
-    return { beforeFiles: store, afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
+    // AI tools look here to learn how to sign in to /api/mcp (lib/mcp/site.ts). Some add the server's path at the end.
+    const mcp = [['oauth-protected-resource', 'resource'], ['oauth-authorization-server', 'server']].flatMap(([file, about]) =>
+      ['', '/api/mcp'].map((end) => ({ source: `/.well-known/${file}${end}`, destination: `/api/oauth/metadata?about=${about}` })));
+    return { beforeFiles: [...store, ...mcp], afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
   },
   async headers() {
     return [
