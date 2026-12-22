@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextFetchEvent, NextRequest, NextResponse } from 'next/server';
+import { shieldCheck } from '@/lib/shieldProxy';
 
 // Routing by host:
 //  * api.get-ly.com shows the developer portal at its root. Every /api/... path on that host still reaches the gateway.
@@ -6,6 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
 //    shop.brand.com/ -> /shop/<slug>, /p/<product> -> /shop/<slug>/p/<product>, /c/<collection> -> /shop/<slug>/c/<collection>.
 //  * Trailing slashes: get-ly.com (a static site that adds them) passes /store/... on to this app, so shop paths with
 //    a trailing slash are served as they are; everything else is redirected to the address without it, as before.
+//  * Visitor blocking (migration 8800) is checked first: see lib/shieldProxy.ts.
 
 const APP_HOSTS = /^(app\.erpjoy\.com|api\.erpjoy\.com|erpjoy\.com|www\.erpjoy\.com|app\.get-ly\.com|api\.get-ly\.com|get-ly\.com|www\.get-ly\.com|localhost|127\.0\.0\.1|[a-z0-9-]+\.vercel\.app)(:\d+)?$/i;
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -34,13 +36,18 @@ async function shopForHost(host: string): Promise<string | null> {
   return slug;
 }
 
-export async function proxy(req: NextRequest) {
+export async function proxy(req: NextRequest, event: NextFetchEvent) {
+  const defer = (work: Promise<unknown>) => event.waitUntil(work);
   const host = (req.headers.get('x-forwarded-host') || req.headers.get('host') || '').toLowerCase().split(',')[0].trim();
   const { pathname } = req.nextUrl;
 
   if (!APP_HOSTS.test(host) && host) {
-    if (pathname.startsWith('/_next') || pathname.startsWith('/api/') || pathname.startsWith('/shop/') || /\.[a-z0-9]{2,5}$/i.test(pathname)) return NextResponse.next();
+    if (pathname.startsWith('/_next') || pathname.startsWith('/api/') || pathname.startsWith('/shop/') || /\.[a-z0-9]{2,5}$/i.test(pathname)) {
+      return (await shieldCheck(req, defer)) || NextResponse.next();
+    }
     const slug = await shopForHost(host.replace(/:\d+$/, ''));
+    const blocked = await shieldCheck(req, defer, slug);
+    if (blocked) return blocked;
     const url = req.nextUrl.clone();
     if (!slug) {
       url.pathname = '/404';
@@ -50,6 +57,9 @@ export async function proxy(req: NextRequest) {
     url.pathname = `/shop/${slug}${rest}`;
     return NextResponse.rewrite(url);
   }
+
+  const blocked = await shieldCheck(req, defer);
+  if (blocked) return blocked;
 
   if (pathname.length > 1 && pathname.endsWith('/')) {
     // Build a plain URL: a cloned nextUrl keeps the trailing slash when skipTrailingSlashRedirect is on
