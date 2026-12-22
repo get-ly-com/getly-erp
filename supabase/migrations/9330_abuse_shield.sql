@@ -270,7 +270,7 @@ begin
   return jsonb_build_object(
     'settings', (select to_jsonb(s) - 'id' - 'updated_by' from platform.shield_settings s),
     'totals', (select jsonb_build_object('sent', coalesce(sum(d.sent + d.auto), 0), 'held', coalesce(sum(d.held), 0),
-      'paused', (select count(*) from platform.shield_companies c where c.paused and platform.env_of(c.tenant_id) = p_env)) from platform.mail_days d where d.day = current_date and platform.env_of(d.tenant_id) = p_env),
+      'paused', (select count(*) from platform.shield_companies c where c.paused and c.tenant_id is distinct from core.sales_desk() and platform.env_of(c.tenant_id) = p_env)) from platform.mail_days d where d.day = current_date and platform.env_of(d.tenant_id) = p_env),
     'companies', coalesce((select jsonb_agg(r.j order by r.paused desc, r.score desc, r.sent desc) from (
       select coalesce(c.paused, false) as paused, coalesce(c.score, 0) as score, coalesce(d.sent, 0) as sent, jsonb_build_object(
         'id', t.id, 'name', t.name, 'plan', sysadmin.tenant_plan(t.id), 'created_at', t.created_at, 'paused', coalesce(c.paused, false), 'why', c.why, 'note', c.note,
