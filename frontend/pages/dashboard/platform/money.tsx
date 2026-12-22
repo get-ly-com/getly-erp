@@ -1,0 +1,44 @@
+import { useState } from 'react';
+import { EnvTabs, Tabs } from '@/components/admin/AdminKit';
+import { PlatformPage } from '@/components/admin/PlatformGate';
+import ContractHistory from '@/components/admin/money/ContractHistory';
+import Contracts from '@/components/admin/money/Contracts';
+import CostEntry from '@/components/admin/money/CostEntry';
+import CustomerCosts from '@/components/admin/money/CustomerCosts';
+import Movements from '@/components/admin/money/Movements';
+import Summary from '@/components/admin/money/Summary';
+import useTab from '@/components/admin/useTab';
+import type { Env } from '@/lib/platformAdmin';
+
+const TABS = [
+  ['summary', 'Summary'], ['contracts', 'Contracts'], ['changes', 'Changes'], ['customer-costs', 'Cost per customer'],
+  ['costs', 'Our costs'], ['price-history', 'Price history']
+] as const;
+type Tab = typeof TABS[number][0];
+const KEYS = TABS.map(([key]) => key);
+const BY_ENV: Tab[] = ['summary', 'changes', 'customer-costs'];
+
+export default function PlatformMoneyPage() {
+  return (
+    <PlatformPage title="Money" line="What ErpJoy earns and spends, from signed contracts and costs you enter. Numbers that need more data say so instead of guessing.">
+      <Money />
+    </PlatformPage>
+  );
+}
+
+function Money() {
+  const [tab, setTab] = useTab<Tab>(KEYS);
+  const [env, setEnv] = useState<Env>('live');
+  return (
+    <div className="stack">
+      <Tabs label="Money sections" tabs={TABS} value={tab} onChange={setTab} />
+      {BY_ENV.includes(tab) && <EnvTabs env={env} onChange={setEnv} />}
+      {tab === 'summary' && <Summary env={env} onOpenContracts={() => setTab('contracts')} />}
+      {tab === 'contracts' && <Contracts />}
+      {tab === 'changes' && <Movements env={env} onOpenContracts={() => setTab('contracts')} />}
+      {tab === 'customer-costs' && <CustomerCosts env={env} onEnterCosts={() => setTab('costs')} />}
+      {tab === 'costs' && <CostEntry />}
+      {tab === 'price-history' && <ContractHistory />}
+    </div>
+  );
+}
