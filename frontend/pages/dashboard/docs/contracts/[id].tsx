@@ -3,6 +3,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import BrandedDocument, { useDocumentBranding } from '@/components/BrandedDocument';
 import DocsNav from '@/components/DocsNav';
 import Modal from '@/components/Modal';
 import { SkeletonText } from '@/components/Skeleton';
@@ -61,6 +62,7 @@ function ContractApp() {
   const [note, setNote] = useState('');
   const [showVersion, setShowVersion] = useState<number | null>(null);
   const [tick, setTick] = useState(0);
+  const brand = useDocumentBranding();
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -153,7 +155,7 @@ function ContractApp() {
             <button className="danger" onClick={() => setDialog('end')}>End contract</button>
           </>}
           {canEdit && c.status === 'expired' && c.end_date && <button disabled={busy} onClick={() => status('renew', {}, 'Renewed')}>Renew</button>}
-          <button className="always" onClick={() => window.print()}>Print or save as PDF</button>
+          <button className="always" disabled={editing || !c.body} title={editing ? 'Save or cancel your changes first' : undefined} onClick={() => window.print()}>Print or save as PDF</button>
         </div>
       </div>
 
@@ -220,22 +222,26 @@ function ContractApp() {
         </section>
       </div>
 
-      <section className="card">
-        <div className={`${r.between} no-print`}>
+      {editing || !c.body ? (
+        <section className="card no-print">
           <h3 className={r.title}>The contract <span className="muted small">Version {c.version}</span></h3>
-        </div>
-        {editing ? (
-          <div className={r.stack}>
+          {editing ? <div className={r.stack}>
             <textarea className={r.editor} value={body} onChange={(e) => setBody(e.target.value)} aria-label="Contract text" />
             <div className={r.row}>
               <input aria-label="What changed in this version" style={{ flex: 1, minWidth: 0 }} maxLength={500} placeholder="What changed? (kept with the version)" value={versionNote} onChange={(e) => setVersionNote(e.target.value)} />
               <button className="primary" disabled={busy} aria-busy={busy} onClick={saveText}>{busy ? 'Saving…' : 'Save new version'}</button>
               <button onClick={() => setEditing(false)}>Cancel</button>
             </div>
-          </div>
-        ) : c.body ? <ContractRedline contractId={c.id} title={c.title} body={c.body} status={c.status} canEdit={canEdit} refresh={tick} onChange={changed} fallback={<Paper text={c.body} />} />
-          : <p className="muted">No text yet. Edit the text to write it.</p>}
-      </section>
+          </div> : <p className="muted">No text yet. Edit the text to write it.</p>}
+        </section>
+      ) : (
+        <BrandedDocument kind="contract" brand={brand} fallbackName={data.company} number={contractLabel(c.number)}
+          meta={[['Starts', c.start_date ? day(c.start_date) : null], ['Ends', c.end_date ? day(c.end_date) : null], ['Version', String(c.version)]]}
+          parties={[{ label: 'With', lines: [c.counterparty, party && party !== c.counterparty ? party : null] }]}
+          coverTitle={c.title} preparedFor={c.counterparty} coverDetails={[contractLabel(c.number), c.start_date ? day(c.start_date) : ''].filter(Boolean).join('  ·  ')}>
+          <ContractRedline contractId={c.id} title={c.title} body={c.body} status={c.status} canEdit={canEdit} refresh={tick} onChange={changed} fallback={<Paper text={c.body} />} />
+        </BrandedDocument>
+      )}
 
       {c.body ? <ContractPlaybookReview contractId={c.id} version={c.version} status={c.status} canEdit={canEdit} refresh={tick} onChange={changed} />
         : c.template_id && <ClauseCheck contractId={c.id} version={c.version} />}

@@ -1,15 +1,16 @@
 import { CSSProperties, ReactNode, useEffect, useState } from 'react';
+import DocumentCoverPage, { type CoverOptions } from '@/components/DocumentCovers';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/document.module.css';
 
-// One letterhead for every printed document: invoice, quote, purchase order, receipt and payslip.
-// The company sets it up at /dashboard/setup/documents (accounting.document_branding, migration 870).
+// One letterhead for every printed document: invoice, credit note, quote, contract, purchase order, receipt and payslip.
+// The company sets it up at /dashboard/setup/documents (accounting.document_branding, migrations 870 and 9220).
 // "Print or save as PDF" uses the browser's own PDF printer: the page CSS sets A4 (or Letter), hides the app around
 // the document and keeps colours, so the saved PDF has real, selectable text and needs no extra library.
 
-export type DocKind = 'invoice' | 'quote' | 'purchase_order' | 'receipt' | 'payslip' | 'stock';
-export type DocOptions = { title: string; show_logo: boolean; show_tax_number: boolean; show_bank: boolean; show_terms: boolean; note: string };
+export type DocKind = 'invoice' | 'credit_note' | 'quote' | 'contract' | 'purchase_order' | 'receipt' | 'payslip' | 'stock';
+export type DocOptions = { title: string; show_logo: boolean; show_tax_number: boolean; show_bank: boolean; show_terms: boolean; note: string } & CoverOptions;
 export type Branding = {
   saved: boolean;
   company: string;
@@ -33,15 +34,23 @@ export type Branding = {
 
 export const DOC_KINDS: { value: DocKind; label: string }[] = [
   { value: 'invoice', label: 'Invoice' },
+  { value: 'credit_note', label: 'Credit note' },
   { value: 'quote', label: 'Quote' },
+  { value: 'contract', label: 'Contract' },
   { value: 'purchase_order', label: 'Purchase order' },
   { value: 'receipt', label: 'Receipt' },
   { value: 'payslip', label: 'Payslip' }
 ];
 
+// Documents that can have a cover and a closing page
+export const COVER_KINDS: DocKind[] = ['quote', 'contract'];
+const NO_COVERS = { cover: false, cover_title: '', cover_text: '', closing: false, closing_title: '', closing_text: '' };
+
 export const DEFAULT_OPTIONS: Record<DocKind, DocOptions> = {
   invoice: { title: 'Invoice', show_logo: true, show_tax_number: true, show_bank: true, show_terms: true, note: '' },
-  quote: { title: 'Quote', show_logo: true, show_tax_number: true, show_bank: false, show_terms: true, note: '' },
+  credit_note: { title: 'Credit note', show_logo: true, show_tax_number: true, show_bank: false, show_terms: false, note: '' },
+  quote: { title: 'Quote', show_logo: true, show_tax_number: true, show_bank: false, show_terms: true, note: '', ...NO_COVERS },
+  contract: { title: 'Contract', show_logo: true, show_tax_number: true, show_bank: false, show_terms: false, note: '', ...NO_COVERS },
   purchase_order: { title: 'Purchase order', show_logo: true, show_tax_number: true, show_bank: false, show_terms: true, note: '' },
   receipt: { title: 'Payment receipt', show_logo: true, show_tax_number: true, show_bank: false, show_terms: false, note: '' },
   payslip: { title: 'Payslip', show_logo: true, show_tax_number: false, show_bank: false, show_terms: false, note: '' },
@@ -73,6 +82,8 @@ export function useDocumentBranding(): Branding | null {
 
 const optionsFor = (brand: Branding | null, kind: DocKind): DocOptions => ({ ...DEFAULT_OPTIONS[kind], ...(brand?.options?.[kind] || {}) });
 
+const contactLine = (brand: Branding | null) => [brand?.phone, brand?.email, brand?.website].filter(Boolean).join('  ·  ');
+
 // Sets the paper size and margins for printing. Rendered once per document page.
 export function DocumentPrintStyle({ paper }: { paper?: string }) {
   const size = paper === 'Letter' ? 'letter' : 'A4';
@@ -84,7 +95,7 @@ export function DocumentSeller({ brand, kind, fallbackName, compact }: { brand: 
   const opt = optionsFor(brand, kind);
   const name = brand?.legal_name || fallbackName || '';
   const logo = opt.show_logo ? logoUrl(brand?.logo_path) : '';
-  const contact = [brand?.phone, brand?.email, brand?.website].filter(Boolean).join('  ·  ');
+  const contact = contactLine(brand);
   return (
     <div className={`${s.seller} ${compact ? s.compact : ''}`}>
       {logo && <img className={s.logo} src={logo} alt={`${name} logo`} />}
@@ -122,8 +133,9 @@ export function DocumentFooter({ brand, kind, extra, className }: { brand: Brand
 
 export type Party = { label: string; lines: ReactNode[] };
 
-// The whole document: letterhead and title, parties, the page's own body, then the footer
-export default function BrandedDocument({ kind, brand, fallbackName, title, number, status, meta, parties, extra, children, className }: {
+// The whole document: letterhead and title, parties, the page's own body, then the footer.
+// Quotes and contracts also print their cover and closing pages; coverTitle and coverDetails fill in the cover.
+export default function BrandedDocument({ kind, brand, fallbackName, title, number, status, meta, parties, extra, children, className, coverTitle, coverDetails, preparedFor, showCovers }: {
   kind: DocKind;
   brand: Branding | null;
   fallbackName?: string;
@@ -135,10 +147,21 @@ export default function BrandedDocument({ kind, brand, fallbackName, title, numb
   extra?: ReactNode;
   children: ReactNode;
   className?: string;
+  coverTitle?: string;
+  coverDetails?: string;
+  preparedFor?: string | null;
+  showCovers?: boolean;
 }) {
   const opt = optionsFor(brand, kind);
   const accent = brand?.accent_color || '#1f2937';
+  const coverPage = (part: 'cover' | 'closing') => COVER_KINDS.includes(kind) && (
+    <DocumentCoverPage part={part} options={opt} accent={accent} paper={brand?.paper} onScreen={showCovers}
+      company={brand?.legal_name || fallbackName || ''} logo={opt.show_logo ? logoUrl(brand?.logo_path) : ''} contact={contactLine(brand)}
+      title={coverTitle || title || opt.title} preparedFor={preparedFor} details={coverDetails} />
+  );
   return (
+    <>
+    {coverPage('cover')}
     <article className={`card ${s.doc} ${className || ''}`} style={{ '--doc-accent': accent } as CSSProperties} aria-label={title || opt.title}>
       <DocumentPrintStyle paper={brand?.paper} />
       <header className={s.head}>
@@ -168,5 +191,7 @@ export default function BrandedDocument({ kind, brand, fallbackName, title, numb
       <div className={s.body}>{children}</div>
       <DocumentFooter brand={brand} kind={kind} extra={extra} />
     </article>
+    {coverPage('closing')}
+    </>
   );
 }
