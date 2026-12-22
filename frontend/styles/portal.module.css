@@ -75,6 +75,25 @@
 .lines { width: 100%; border-collapse: collapse; }
 .fields { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
 .fields label { display: grid; gap: 6px; font-size: var(--text-sm); }
+.words { white-space: pre-line; overflow-wrap: anywhere; }
+.articleTitle { margin: 0; font-size: var(--text-xl); letter-spacing: -0.02em; }
+.search { display: flex; gap: 8px; }
+.search input { flex: 1; min-width: 0; }
+.topic { margin: 0 0 4px; font-size: var(--text-sm); color: var(--muted); font-weight: 550; }
+.articles { list-style: none; margin: 0; padding: 0; }
+.articles .asLink { border: 0; background: none; box-shadow: none; padding: 6px 0; min-height: 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-align: left; white-space: normal; font-weight: 500; }
+.bigButtons .articles .asLink { min-height: 44px; }
+.vote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--border); padding-top: var(--s-3); }
+.vote button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+.item { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--border); }
+.item:first-of-type { border-top: 0; padding-top: 0; }
+.item summary { cursor: pointer; font-weight: 550; }
+.answer { margin-top: 6px; padding: 10px 12px; background: var(--sunken); border-radius: var(--r-md); }
+.stars { display: flex; align-items: center; gap: 2px; border: 0; margin: 0; padding: 0; }
+.stars legend { font-size: var(--text-sm); padding: 0; margin-bottom: 4px; }
+.fields .stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; font-size: 28px; line-height: 1; color: var(--border-strong, var(--border)); cursor: pointer; border-radius: var(--r-md); }
+.fields .stars .starOn { color: var(--accent); }
+.stars label:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
 .signin { display: grid; gap: 14px; padding: 28px; }
 .signin h1 { font-size: var(--text-2xl); margin: 0; letter-spacing: -0.025em; }
 .signin p { margin: 0; color: var(--muted); }

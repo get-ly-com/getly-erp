@@ -128,7 +128,7 @@ function Look() {
         </label>
         <div role="group" aria-labelledby="menu-title">
           <h3 id="menu-title">Customer menu</h3>
-          <p className="muted small">Overview always comes first. Leaving a tab out hides it from the menu; it doesn’t lock the records.</p>
+          <p className="muted small">Overview always comes first. Leaving a tab out hides it from the menu; it doesn’t lock the records. Without Questions or Feedback, customers can’t send any.</p>
           <ul className={c.tabs}>
             {[...s.menu, ...PORTAL_TABS.filter((t) => !s.menu.includes(t))].map((t) => {
               const at = s.menu.indexOf(t);

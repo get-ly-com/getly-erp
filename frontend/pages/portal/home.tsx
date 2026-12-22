@@ -15,6 +15,7 @@ import { okToLeave, Unsaved } from '@/components/SecureCompose';
 import PortalSheets, { PortalSheet } from '@/components/portal/PortalSheets';
 import PortalLogo from '@/components/portal/PortalLogo';
 import { PortalLook, customerTabs, lookStyle, portalLinks } from '@/lib/portalLook';
+import { Feedback, HelpArticles, Questions } from '@/components/portal/PortalHelp';
 import SupplierDeliveries from '@/components/portal/SupplierDeliveries';
 
 // The portal itself. Everything comes from /api/portal/*, which reads the httpOnly session
@@ -83,6 +84,8 @@ export default function PortalHome() {
   // Leaving the tab with an unsent message or an uncopied link asks first
   const unsaved = useRef<Unsaved>('');
   const openTab = async (next: string) => { if (await okToLeave(unsaved.current)) setTab(next); };
+  // Counted for the company's report; a failure is nothing the customer needs to know about
+  useEffect(() => { if (me?.kind === 'customer' && !me.preview) post({ action: 'visit' }).catch(() => undefined); }, [me?.kind, me?.preview]);
   const personKind = me?.kind;
   useEffect(() => { if (personKind) loadSecure(); }, [personKind, loadSecure]);
 
@@ -150,7 +153,7 @@ export default function PortalHome() {
               : tab === 'Spreadsheets' && sheets.length ? <PortalSheets sheets={sheets} open={(id) => get('sheet', { id })} onError={onError} />
               : me.kind === 'customer' && tab === 'Onboarding'
               ? <div className="stack">{onboarding.map((plan, i) => <OnboardingCustomerView key={i} plan={plan} />)}</div>
-              : me.kind === 'customer' ? <Customer me={me} tab={tab} setTab={setTab} secure={secure} onSecure={loadSecure} onError={onError} /> : <Supplier me={me} tab={tab} onError={onError} />}
+              : me.kind === 'customer' ? <Customer me={me} tab={tab} setTab={setTab} articles={chosenTabs.includes('Help')} secure={secure} onSecure={loadSecure} onError={onError} /> : <Supplier me={me} tab={tab} onError={onError} />}
           </>
         )}
       </main>
@@ -183,9 +186,12 @@ function InvoiceTable({ rows, compact }: { rows: Invoice[]; compact?: boolean })
   );
 }
 
-function Customer({ me, tab, setTab, secure, onSecure, onError }: { me: Me; tab: string; setTab: (t: string) => void; secure: PortalSecureInfo | null; onSecure: () => void; onError: (e: any) => void }) {
+function Customer({ me, tab, setTab, articles, secure, onSecure, onError }: { me: Me; tab: string; setTab: (t: string) => void; articles: boolean; secure: PortalSecureInfo | null; onSecure: () => void; onError: (e: any) => void }) {
   const [invoices, setInvoices] = useState<Invoice[] | null>(null);
   useEffect(() => { get<Invoice[]>('invoices').then(setInvoices, onError); }, []);
+
+  if (tab === 'Questions') return <Questions company={me.company} get={get} post={post} onError={onError} />;
+  if (tab === 'Feedback') return <Feedback company={me.company} get={get} post={post} onError={onError} />;
 
   if (!me.has_account && tab !== 'Help') {
     return <div className="card"><EmptyState icon="invoice" title="No account to show yet" line={`${me.company} hasn’t linked an account to your sign-in. You can still ask for help.`}
@@ -217,7 +223,12 @@ function Customer({ me, tab, setTab, secure, onSecure, onError }: { me: Me; tab:
   if (tab === 'Bookings') return <Bookings onError={onError} />;
   if (tab === 'Statement') return <Statement onError={onError} />;
   if (tab === 'Payments') return <Payments onError={onError} />;
-  return <Help me={me} secure={secure} onSecure={onSecure} onError={onError} />;
+  return (
+    <>
+      {articles && <HelpArticles company={me.company} get={get} post={post} onError={onError} />}
+      <Help me={me} secure={secure} onSecure={onSecure} onError={onError} />
+    </>
+  );
 }
 
 const nice = (s: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ') : '-');

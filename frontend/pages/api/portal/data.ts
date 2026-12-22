@@ -39,7 +39,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const id = String(req.query.id || '');
     if (!UUID.test(id)) return res.status(404).json({ error: 'Spreadsheet not found' });
     result = await serverRpc('portal_sheet', { p_session: session, p_id: id });
-  } else if (what === 'onboarding') result = await serverRpc('portal_onboarding', { p_session: session });
+  } else if (what === 'help') result = await serverRpc('portal_help', { p_session: session, p_search: String(req.query.q || '').slice(0, 100) || null });
+  else if (what === 'help_article') {
+    const id = String(req.query.id || '');
+    if (!UUID.test(id)) return res.status(404).json({ error: 'This article is no longer here' });
+    result = await serverRpc('portal_help_article', { p_session: session, p_id: id });
+  } else if (what === 'questions') result = await serverRpc('portal_questions', { p_session: session });
+  else if (what === 'feedback') result = await serverRpc('portal_feedback', { p_session: session });
+  else if (what === 'onboarding') result = await serverRpc('portal_onboarding', { p_session: session });
   else return res.status(404).json({ error: 'Not found' });
 
   if (!result.ok) {

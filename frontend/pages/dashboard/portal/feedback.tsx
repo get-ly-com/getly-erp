@@ -45,14 +45,14 @@ function Feedback() {
   const mark = (it: Item, status: Item['status']) => run(async () => {
     try {
       await rpc('crm', 'cp_feedback_update', { p_id: it.id, p_status: status, p_reply: replies[it.id] || null });
-      toast.success(`Marked ${STATUS_LABEL[status].toLowerCase()}`); load();
+      toast.success(`Marked ${STATUS_LABEL[status].toLowerCase()}`); setReplies({ ...replies, [it.id]: '' }); load();
     } catch (err: any) { toast.error('Couldn’t update the feedback', { detail: err.message }); }
   });
 
   const head = (
     <div className="page-head"><div>
       <h1>Customer feedback</h1>
-      <p className="muted">Ratings and comments customers leave in the portal. The lowest rated areas come first.</p>
+      <p className="muted">Ratings and comments customers leave in the portal. The lowest rated areas come first. A reply shows in the customer’s portal and they get an email about it.</p>
     </div></div>
   );
   if (error) return <div className="stack"><PortalNav />{head}<ErrorNotice title="Feedback didn’t load" message={error} onRetry={load} /></div>;
