@@ -13,6 +13,7 @@ import { isAppPage, latestCompanyLinks } from '@/lib/companyLinks';
 import { fitsIndustry, isProductOn, latestModules } from '@/lib/installedModules';
 import { ThemePref, setThemePref } from '@/lib/theme';
 import { isMac, store, trapTab, useReturnFocus, useScrollLock } from '@/lib/ui';
+import { w } from '@/lib/words/live';
 
 // Ctrl+K or Cmd+K anywhere in the app. Jump to any page, run a quick action, or find a
 // record. Other code can open it with openPalette(), optionally with text already typed.
@@ -346,7 +347,7 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
   const items = useMemo<Item[]>(() => {
     const text = query.trim();
     const actions: Item[] = [
-      ...QUICK_ACTIONS.map((action) => ({ id: action.id, group: 'Quick actions', title: action.title, icon: action.icon, keys: action.keys, path: action.path })),
+      ...QUICK_ACTIONS.map((action) => ({ id: action.id, group: 'Quick actions', title: w(action.title), icon: action.icon, keys: action.keys, path: action.path })),
       { id: 'ask', group: 'Quick actions', title: 'Ask the assistant', icon: 'assistant', path: '/dashboard/assistant' },
       { id: 'shortcuts', group: 'Quick actions', title: 'Keyboard shortcuts', icon: 'keyboard', keys: ['?'], run: onShortcuts },
       ...THEME_ACTIONS.map(({ pref, title, icon }) => ({ id: `theme:${pref}`, group: 'Quick actions', title, icon, run: () => setThemePref(pref) }))
@@ -354,7 +355,7 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
     // pages of switched-off modules stay out of search
     const mods = latestModules();
     const reachable = (path: string) => { const owner = productFor(path.split('?')[0]); return !owner || (isProductOn(owner, mods) && fitsIndustry(owner, mods)); };
-    const pages: Item[] = PAGE_INDEX.filter((page) => reachable(page.path)).map((page) => ({ id: page.id, group: 'Go to', title: page.title, hint: page.hint === 'App' ? undefined : page.hint, icon: page.icon, path: page.path, words: page.words } as Item & { words: string }));
+    const pages: Item[] = PAGE_INDEX.filter((page) => reachable(page.path)).map((page) => ({ id: page.id, group: 'Go to', title: w(page.title), hint: page.hint === 'App' ? undefined : w(page.hint), icon: page.icon, path: page.path, words: `${page.words} ${page.title}` } as Item & { words: string }));
 
     const links: Item[] = latestCompanyLinks()
       .filter(({ url }) => !isAppPage(url) || reachable(url))

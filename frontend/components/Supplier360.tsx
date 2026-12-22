@@ -24,7 +24,7 @@ type Data = {
   timeline: { at: string; kind: string; label: string; href: string }[];
 };
 
-const NO_DATA = <span className="muted">Not enough data</span>;
+const NoData = () => <span className="muted">Not enough data</span>;
 const KIND: Record<string, string> = { order: 'Order', delivery: 'Delivery', bill: 'Bill', payment: 'Payment', return: 'Return', quote: 'Quote', blanket: 'Blanket order', risk: 'Risk' };
 
 function Section({ title, href, linkLabel, children }: { title: string; href?: string; linkLabel?: string; children: ReactNode }) {
@@ -75,13 +75,13 @@ export default function Supplier360({ vendorId, fallback = null }: { vendorId: s
       <Section title="Scorecard, last 12 months" href="/dashboard/inventory/supplier-performance" linkLabel="Supplier performance">
         {!sc ? <p className="muted small">This supplier is inactive, so it has no scorecard.</p> : (
           <>
-            <Row label="Score">{sc.score == null ? NO_DATA : <ScoreBadge score={Number(sc.score)} />}</Row>
-            <Row label="On time">{sc.on_time_pct == null ? NO_DATA : `${pct(sc.on_time_pct)} (${sc.on_time_deliveries} of ${sc.timed_deliveries})`}</Row>
-            <Row label="Returns">{sc.return_pct == null ? NO_DATA : `${pct(sc.return_pct)} of ${qty(sc.received)} units`}</Row>
-            <Row label="Price vs earlier orders">{sc.price_variance_pct == null ? NO_DATA
+            <Row label="Score">{sc.score == null ? <NoData /> : <ScoreBadge score={Number(sc.score)} />}</Row>
+            <Row label="On time">{sc.on_time_pct == null ? <NoData /> : `${pct(sc.on_time_pct)} (${sc.on_time_deliveries} of ${sc.timed_deliveries})`}</Row>
+            <Row label="Returns">{sc.return_pct == null ? <NoData /> : `${pct(sc.return_pct)} of ${qty(sc.received)} units`}</Row>
+            <Row label="Price vs earlier orders">{sc.price_variance_pct == null ? <NoData />
               : <span className={Number(sc.price_variance_pct) > 0 ? ops.bad : ops.ok}>{Number(sc.price_variance_pct) > 0 ? '+' : ''}{pct(sc.price_variance_pct, 2)}</span>}</Row>
             <Row label="Lead time">{sc.lead_days ? `${sc.lead_days} days agreed` : 'Not set'}{sc.observed_lead_days != null && `, ${qty(sc.observed_lead_days)} in practice`}</Row>
-            <Row label="Quotes won">{sc.quotes ? `${sc.quotes_won} of ${sc.quotes}` : NO_DATA}</Row>
+            <Row label="Quotes won">{sc.quotes ? `${sc.quotes_won} of ${sc.quotes}` : <NoData />}</Row>
             {sc.not_enough_data && <p className="muted small" style={{ margin: 0 }}>Not enough data yet for: {sc.not_enough_data}.</p>}
           </>
         )}
@@ -92,7 +92,7 @@ export default function Supplier360({ vendorId, fallback = null }: { vendorId: s
           <Row label="Open bills">{m.open_bills ? `${money(m.open_amount, cur)} on ${m.open_bills}` : 'None'}</Row>
           <Row label="Overdue">{m.overdue_bills ? <span className={ops.bad}>{money(m.overdue_amount, cur)} on {m.overdue_bills}</span> : 'None'}</Row>
           <Row label="Paid, last 12 months">{m.payments_12m ? `${money(m.paid_12m, cur)} in ${m.payments_12m} payments` : 'Nothing paid'}</Row>
-          <Row label="Average days we take to pay">{m.avg_days_to_pay == null ? NO_DATA
+          <Row label="Average days we take to pay">{m.avg_days_to_pay == null ? <NoData />
             : `${qty(m.avg_days_to_pay)} days (${m.bills_settled_12m} bills${m.paid_after_due ? `, ${m.paid_after_due} after the due date` : ''})`}</Row>
           {m.early_pay ? (
             <Row label={<Link href="/dashboard/accounting/early-pay-discounts">Early-pay discount</Link>}>
@@ -134,7 +134,7 @@ export default function Supplier360({ vendorId, fallback = null }: { vendorId: s
       </Section>
 
       <Section title="Items bought, last 12 months">
-        {data.items.length === 0 ? NO_DATA : (
+        {data.items.length === 0 ? <NoData /> : (
           <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
             {data.items.map((it: any) => (
               <li key={it.item_id}>
