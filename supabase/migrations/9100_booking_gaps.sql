@@ -663,9 +663,13 @@ ALTER TABLE scheduler.bookings DROP CONSTRAINT bookings_video_url_check,
 ALTER TABLE scheduler.video_settings DROP CONSTRAINT video_settings_custom_link_check,
   ADD CONSTRAINT video_settings_custom_link_check CHECK (length(custom_link) BETWEEN 12 AND 1003 AND custom_link ~ '^https://[^\s]+$');
 SELECT pg_temp.patch_fn('scheduler.booking_srv_set_external(text,uuid,text,text,text)', 'p_video_url !~ ''^https://[^\s]{4,995}$''',
-  '(p_video_url !~ ''^https://[^\s]+$'' OR length(p_video_url) NOT BETWEEN 12 AND 1003)');
+  '(p_video_url !~ ''^https://[^\s]+$'' OR length(p_video_url) NOT BETWEEN 12 AND 1003)')
+  -- the undo keeps this fix, so it may already be there
+  WHERE strpos(pg_get_functiondef('scheduler.booking_srv_set_external(text,uuid,text,text,text)'::regprocedure), '{4,995}') > 0;
 SELECT pg_temp.patch_fn('scheduler.video_settings_save(uuid,jsonb)', 'v_link !~ ''^https://[^\s]{4,995}$''',
-  '(v_link !~ ''^https://[^\s]+$'' OR length(v_link) NOT BETWEEN 12 AND 1003)');
+  '(v_link !~ ''^https://[^\s]+$'' OR length(v_link) NOT BETWEEN 12 AND 1003)')
+  -- the undo keeps this fix, so it may already be there
+  WHERE strpos(pg_get_functiondef('scheduler.video_settings_save(uuid,jsonb)'::regprocedure), '{4,995}') > 0;
 -- 2. A company that never picked a time zone gets its country's (scheduler.tz), but free times still used the raw
 --    setting, UTC. Opening hours of 9 to 5 were offered as 9 to 5 UTC and confirmed in local time.
 SELECT pg_temp.patch_fn('scheduler.free_slots(uuid,uuid,uuid,date,date,boolean,uuid)', 'zone := coalesce(s.time_zone, ''UTC'');', 'zone := scheduler.tz(p_tenant);');
@@ -685,5 +689,14 @@ ALTER TABLE core.attachments DROP CONSTRAINT attachments_record_type_check,
 -- ------------------------------------------------------------------ API keys can be limited to bookings (the gateway now lists them)
 SELECT pg_temp.patch_fn('public.access_api_key_update(uuid,uuid,text[],timestamptz,boolean)', '''deals'', ''leads'')', '''deals'', ''leads'', ''bookings'')'),
   pg_temp.patch_fn('public.access_api_key_update(uuid,uuid,text[],timestamptz,boolean)', 'items, deals and leads', 'items, deals, leads and bookings');
+
+-- ------------------------------------------------------------------ the free plan's module locks (9180) cover the new screens' calls too
+DO $$ BEGIN
+  IF to_regclass('sysadmin.module_calls') IS NULL THEN RETURN; END IF;
+  INSERT INTO sysadmin.module_calls (schema_name, name, kind, modules)
+    SELECT 'scheduler', n, 'f', '{scheduler}' FROM unnest('{decide_booking,booking_task,booking_lead,bookings_export,stats_more,service_extras_save,staff_photo_save,
+      video_settings_save,video_settings_get,calendar_connections_list,calendar_connection_set,calendar_disconnect,calendar_app_save,calendar_app_remove}'::text[]) n
+    ON CONFLICT (schema_name, name, kind) DO NOTHING;
+END $$;
 
 NOTIFY pgrst, 'reload schema';

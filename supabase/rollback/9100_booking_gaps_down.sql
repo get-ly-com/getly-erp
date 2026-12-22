@@ -162,4 +162,9 @@ END $$;
 ALTER TABLE core.attachments DROP CONSTRAINT attachments_record_type_check,
   ADD CONSTRAINT attachments_record_type_check CHECK (record_type = ANY ('{customer,vendor,deal,quote,purchase_order,item,bill,invoice}'::text[]));
 
+DO $$ BEGIN
+  IF to_regclass('sysadmin.module_calls') IS NULL THEN RETURN; END IF;
+  DELETE FROM sysadmin.module_calls WHERE schema_name = 'scheduler' AND kind = 'f' AND modules = '{scheduler}' AND name = ANY ('{decide_booking,booking_task,booking_lead,bookings_export,stats_more,service_extras_save,staff_photo_save,video_settings_save,video_settings_get,calendar_connections_list,calendar_connection_set,calendar_disconnect,calendar_app_save,calendar_app_remove}'::text[]);
+END $$;
+
 NOTIFY pgrst, 'reload schema';
