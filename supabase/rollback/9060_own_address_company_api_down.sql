@@ -1,4 +1,4 @@
--- Undo 8960. Companies made with the API stay; what the API knew about them goes. Open owner invitations are removed.
+-- Undo 9060. Companies made with the API stay; what the API knew about them goes. Open owner invitations are removed.
 -- platform_set_tenant_plan stays closed to signed-out callers: that was never needed.
 begin;
 drop trigger if exists app_domain_guard on commerce.shop_domains;

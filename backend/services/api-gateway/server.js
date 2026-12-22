@@ -23,7 +23,7 @@ app.set('trust proxy', 1);
 
 // Middleware
 app.use(helmet());
-// Our own sites, and companies' own proven addresses (migration 8960)
+// Our own sites, and companies' own proven addresses (migration 9060)
 const originAllowed = originChecker(allowedOrigins, { url: process.env.SUPABASE_URL, key: process.env.SUPABASE_ANON_KEY });
 // Unknown origins are counted before they can cause a lookup; the limit below never sees browser pre-checks
 app.use(rateLimit({ windowMs: 60 * 1000, limit: 2400, legacyHeaders: false, skip: (req) => !req.headers.origin || allowedOrigins.includes(req.headers.origin) }));

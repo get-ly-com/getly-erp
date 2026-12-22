@@ -5,7 +5,7 @@ import { APP_HOSTS } from '@/lib/appHosts';
 //  * api.get-ly.com shows the developer portal at its root. Every /api/... path on that host still reaches the gateway.
 //  * A company's own shop domain (commerce.shop_domains, migration 1505) serves its online shop at the root:
 //    shop.brand.com/ -> /shop/<slug>, /p/<product> -> /shop/<slug>/p/<product>, /c/<collection> -> /shop/<slug>/c/<collection>.
-//  * A company's own address for the app (core.app_domains, migration 8960) works exactly like app.erpjoy.com.
+//  * A company's own address for the app (core.app_domains, migration 9060) works exactly like app.erpjoy.com.
 //  * Trailing slashes: get-ly.com (a static site that adds them) passes /store/... on to this app, so shop paths with
 //    a trailing slash are served as they are; everything else is redirected to the address without it, as before.
 

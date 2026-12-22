@@ -1,4 +1,4 @@
--- Undo 8930. Requests, signatures and history stay. The wider lists of event, record and signature kinds stay too,
+-- Undo 9030. Requests, signatures and history stay. The wider lists of event, record and signature kinds stay too,
 -- because rows may already use them. People who get a copy, reminder settings and page text are removed.
 -- The esign Edge Function and the app must go back to their earlier versions first.
 begin;

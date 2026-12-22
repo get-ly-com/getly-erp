@@ -4,7 +4,7 @@ import { SIGN_IN_AT_ERPJOY, leaveOwnAddress } from '@/lib/appDomain';
 import { APP_HOSTS } from '@/lib/appHosts';
 import { getSupabase } from '@/lib/supabase';
 
-// On a company's own address (migration 8960): every sign-in, however it happened, is checked before it is kept.
+// On a company's own address (migration 9060): every sign-in, however it happened, is checked before it is kept.
 // Does nothing on ErpJoy's own addresses or on online shops.
 export default function OwnAddressGuard() {
   const { pathname } = useRouter();

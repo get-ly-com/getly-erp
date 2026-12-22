@@ -1,4 +1,4 @@
--- Undo 8950. What instructions already changed stays as it is.
+-- Undo 9050. What instructions already changed stays as it is.
 begin;
 drop trigger feature_signals_reset on platform.feature_flags;
 drop function public.platform_flag_stop_save(text, integer, integer), public.platform_flag_health(), public.feature_report(uuid, text, boolean, text);

@@ -1,4 +1,4 @@
--- Undo 8940. Setup already copied into a company stays there; limits go back to 5 GB for everyone.
+-- Undo 9040. Setup already copied into a company stays there; limits go back to 5 GB for everyone.
 begin;
 do $patch$
 declare
@@ -7,7 +7,7 @@ declare
     RAISE EXCEPTION 'Your company has used its 5 GB of file space. Move old files to Trash and empty it, or contact support.';
   END IF;$t$);
 begin
-  if v_new = v_def then raise exception 'docs.upload_start is not the version 8940 made'; end if;
+  if v_new = v_def then raise exception 'docs.upload_start is not the version 9040 made'; end if;
   execute v_new;
 end $patch$;
 drop function core.setup_offer_decide(uuid, uuid, boolean), core.setup_offers(uuid);

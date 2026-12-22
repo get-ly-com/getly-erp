@@ -111,7 +111,7 @@ export function limitFormProblems(perMinute: string, writesPerMinute: string): R
   return Object.keys(out).length ? out : null;
 }
 
-// Automatic stop (migration 8950): what the app counted in the last 24 hours, and when a release was stopped
+// Automatic stop (migration 9050): what the app counted in the last 24 hours, and when a release was stopped
 export type FlagStop = { at: string; rollout: Rollout; percent: number; people: number; failed: number; companies: number; message: string | null };
 export type FlagHealth = { stop_percent: number | null; stop_people: number; people: number; failed: number; stops: FlagStop[] };
 

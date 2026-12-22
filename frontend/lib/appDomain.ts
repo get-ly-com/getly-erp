@@ -2,7 +2,7 @@ import { APP_HOSTS } from './appHosts';
 import { currentTenantId, rpc } from './db';
 import { getSupabase } from './supabase';
 
-// A company's own web address for ErpJoy (migration 8960). Two records at the domain's DNS: one points the address here,
+// A company's own web address for ErpJoy (migration 9060). Two records at the domain's DNS: one points the address here,
 // one proves the company controls the domain. The server looks them up; the browser cannot say an address is proven.
 export type AppDomain = {
   domain: string | null; status?: 'pending' | 'live' | 'problem'; detail?: string | null;

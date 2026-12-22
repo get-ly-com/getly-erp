@@ -1,4 +1,4 @@
--- Behaviour test for 8950. Run on a local copy only; everything is rolled back.
+-- Behaviour test for 9050. Run on a local copy only; everything is rolled back.
 \set ON_ERROR_STOP on
 begin;
 set local client_min_messages = warning;

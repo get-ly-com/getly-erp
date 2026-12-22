@@ -1,5 +1,5 @@
 // Which websites may call the gateway from a browser: our own list, plus addresses a company has proven it owns
-// (core.app_domains, migration 8960). Answers are kept for a minute so a page view is not a database call each time.
+// (core.app_domains, migration 9060). Answers are kept for a minute so a page view is not a database call each time.
 const KEEP_MS = 60 * 1000;
 const MAX_KEPT = 5000;
 const MAX_ASKING = 20;   // made-up addresses must not tie up the database

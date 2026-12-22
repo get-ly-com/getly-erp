@@ -17,7 +17,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'npm
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 const BUCKET = 'docs-files';
-// Signing links open on app.erpjoy.com and on companies' own addresses (migration 8960). Every call carries its own secret
+// Signing links open on app.erpjoy.com and on companies' own addresses (migration 9060). Every call carries its own secret
 // token in the body and nothing is read from cookies, so another site gains nothing by calling this.
 const CORS = {
   'Access-Control-Allow-Origin': '*',

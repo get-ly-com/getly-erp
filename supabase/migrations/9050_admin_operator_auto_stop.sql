@@ -1,4 +1,4 @@
--- 8950: typed instructions for platform admins, and features that stop themselves.
+-- 9050: typed instructions for platform admins, and features that stop themselves.
 --   Instructions   a fixed list of actions, each on companies picked by country, trade, plan or name. First a preview
 --                  that changes nothing, then one approval of exactly what was shown, then an undo for 30 days.
 --                  A company that changed in between is left alone, both when approving and when undoing.

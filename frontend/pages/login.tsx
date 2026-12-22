@@ -58,7 +58,7 @@ export default function Login() {
     if (router.query.here === '1') setNotice('Sign in here. Your account also reaches other companies, so it can’t be used at one company’s own address.');
   }, [router.query.here]);
   const [busy, setBusy] = useState(false);
-  // On a company's own address (migration 8960), say whose ErpJoy this is
+  // On a company's own address (migration 9060), say whose ErpJoy this is
   const [company, setCompany] = useState('');
   useEffect(() => { companyHere(window.location.host).then(setCompany); }, []);
 

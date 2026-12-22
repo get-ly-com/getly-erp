@@ -1,6 +1,6 @@
 import { rpc } from './db';
 
-// Keys that let another system create and manage companies (migration 8960). A key only reaches companies it made.
+// Keys that let another system create and manage companies (migration 9060). A key only reaches companies it made.
 const call = <T = any>(name: string, params: Record<string, unknown> = {}) => rpc<T>('public', name, params, false);
 
 export type Scope = 'read' | 'create' | 'plan' | 'status' | 'space';

@@ -3,7 +3,7 @@ import { reportFeature, useFeature } from '@/lib/features';
 
 // Wrap a new screen or part of one: <Feature flag="docs.new_box">…</Feature>
 // It shows only for companies that have the feature. If it crashes, the person sees a short message instead of a blank
-// page, and the crash is counted; enough of them switch the feature off (migration 8950).
+// page, and the crash is counted; enough of them switch the feature off (migration 9050).
 export default function Feature({ flag, otherwise = null, children }: { flag: string; otherwise?: ReactNode; children: ReactNode }) {
   const on = useFeature(flag);
   if (on === null) return null;

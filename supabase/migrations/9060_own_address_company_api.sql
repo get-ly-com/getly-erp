@@ -1,4 +1,4 @@
--- 8960: a company's own web address for the app, and an API that creates and manages companies.
+-- 9060: a company's own web address for the app, and an API that creates and manages companies.
 --   Own address   app.brand.com opens ErpJoy. Two DNS records: one points it here, one (a secret text) proves the company
 --                 controls the domain. Only the server can say a domain is proven, never the browser.
 --   Company API   keys made by platform admins. A key can only see and change companies it created itself.

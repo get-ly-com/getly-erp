@@ -1,4 +1,4 @@
--- 8940: for platform admins: what each company really earns us, file space limits that can be changed,
+-- 9040: for platform admins: what each company really earns us, file space limits that can be changed,
 -- and copying one company's setup into another.
 --   Profit   what a company pays, less AI, messages, file space and its share of common costs. A cost nobody has
 --            entered is reported as missing, never counted as zero.
