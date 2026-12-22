@@ -17,6 +17,16 @@ from lxml import etree
 DS = "http://www.w3.org/2000/09/xmldsig#"
 
 
+def canonical(element):
+    """Canonical XML 1.0 of one element, namespaces it inherits included.
+
+    The element is parsed again as its own document first: lxml 6.1 with libxml2 2.11 adds a wrong xmlns=""
+    to the children when it canonicalises an element that is still inside a larger document.
+    """
+    alone = etree.fromstring(etree.tostring(element, with_tail=False))
+    return etree.tostring(alone, method="c14n", exclusive=False, with_comments=False)
+
+
 def check_signature(doc, element_name):
     root = doc.getroot()
     sig = root.find(".//{%s}Signature" % DS)
@@ -32,7 +42,7 @@ def check_signature(doc, element_name):
         return "no-target"
     alg = sig.find(".//{%s}DigestMethod" % DS).get("Algorithm")
     h = hashlib.sha256 if alg.endswith("sha256") else hashlib.sha1
-    canon = etree.tostring(target, method="c14n", exclusive=False, with_comments=False)
+    canon = canonical(target)
     digest = base64.b64encode(h(canon).digest()).decode()
     if digest != sig.find(".//{%s}DigestValue" % DS).text:
         return "digest"
@@ -41,7 +51,7 @@ def check_signature(doc, element_name):
     from cryptography.hazmat.primitives.asymmetric import padding
 
     si = sig.find("{%s}SignedInfo" % DS)
-    si_canon = etree.tostring(si, method="c14n", exclusive=False, with_comments=False)
+    si_canon = canonical(si)
     cert = x509.load_der_x509_certificate(base64.b64decode(sig.find(".//{%s}X509Certificate" % DS).text))
     value = base64.b64decode(sig.find("{%s}SignatureValue" % DS).text)
     sig_alg = si.find("{%s}SignatureMethod" % DS).get("Algorithm")

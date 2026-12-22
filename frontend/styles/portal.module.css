@@ -58,13 +58,18 @@
 .bar .grow { flex: 1; min-width: 0; }
 .bar strong { display: block; font-size: var(--text-md); }
 .bar span { color: var(--muted); font-size: var(--text-xs); }
-.body { max-width: 980px; margin: 0 auto; padding: 24px 20px 56px; display: grid; gap: var(--s-4); }
+.body { max-width: 980px; margin: 0 auto; padding: 24px 20px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 .preview { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 8px 16px; background: var(--warn-soft); color: var(--text); font-size: var(--text-sm); text-align: center; }
 .hello h1 { font-size: var(--text-2xl); letter-spacing: -0.025em; margin: 0 0 4px; }
 .hello p { margin: 0; color: var(--muted); }
 .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--border); }
 .tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; box-shadow: none; padding: 10px 12px; min-height: 0; color: var(--text-2); font-weight: 550; white-space: nowrap; }
 .tabs button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--text); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--text-sm); }
+.links a { display: inline-flex; align-items: center; gap: 6px; }
+.logoImage { height: 34px; max-width: 160px; object-fit: contain; }
+.logoLetter { width: 34px; height: 34px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--accent); color: var(--accent-text); font-weight: 700; }
+.bigButtons button, .bigButtons :global(.button), .bigButtons .links a { min-height: 44px; }
 .owed { display: grid; gap: 2px; }
 .owed strong { font-size: clamp(28px, 6vw, 40px); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .lines { width: 100%; border-collapse: collapse; }

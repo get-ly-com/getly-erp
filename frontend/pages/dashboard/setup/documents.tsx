@@ -1,9 +1,10 @@
-// Setup > Documents: the letterhead on every invoice, quote, purchase order, receipt and payslip.
-// accounting.document_branding / save_document_branding / reset_document_branding (migration 870).
+// Setup > Documents: the letterhead on every invoice, credit note, quote, contract, purchase order, receipt and payslip,
+// and the cover and closing pages of quotes and contracts.
+// accounting.document_branding / save_document_branding / reset_document_branding (migrations 870 and 9220).
 // Logos go to the public doc-logos bucket at <tenant>/<random>.<ext>; only owners and admins can upload.
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
-import BrandedDocument, { Branding, DEFAULT_OPTIONS, DOC_KINDS, DocKind, DocOptions, clearBrandingCache, logoUrl } from '@/components/BrandedDocument';
+import BrandedDocument, { Branding, COVER_KINDS, DEFAULT_OPTIONS, DOC_KINDS, DocKind, DocOptions, clearBrandingCache, logoUrl } from '@/components/BrandedDocument';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -80,7 +81,9 @@ function DocumentsApp() {
         if (saved?.logo_path && saved.logo_path !== next.logo_path) removeLogo(saved.logo_path);
         clearBrandingCache();
         setSaved(next); setDraft(next); setDirty(false);
-        toast.success('Documents updated', { detail: 'Invoices, quotes, purchase orders, receipts and payslips now print with this letterhead.' });
+        // Before migration 9220 the database keeps the letterhead but not the newer documents and pages
+        if (!next.options?.contract) toast.info('Letterhead saved, but not every setting', { detail: 'Credit note, contract, cover and closing page settings can’t be saved yet.' });
+        else toast.success('Documents updated', { detail: 'Everything you print now uses this letterhead.' });
       } catch (err: any) {
         setError(err.message);
       }
@@ -124,7 +127,7 @@ function DocumentsApp() {
       <div className="page-head">
         <div>
           <h1>Documents</h1>
-          <p className="muted">The letterhead on your invoices, quotes, purchase orders, receipts and payslips. Print any of them, or choose Save as PDF in the print window for an A4 PDF.</p>
+          <p className="muted">The letterhead on your invoices, credit notes, quotes, contracts, purchase orders, receipts and payslips. Print any of them, or choose Save as PDF in the print window for an A4 PDF.</p>
         </div>
         {canEdit && (
           <div className="row-actions">
@@ -209,6 +212,7 @@ function DocumentsApp() {
             <label>Note on every {DOC_KINDS.find((k) => k.value === kind)?.label.toLowerCase()}
               <textarea rows={2} maxLength={400} value={opt.note} disabled={!canEdit} onChange={(e) => setOpt('note', e.target.value)} />
             </label>
+            {COVER_KINDS.includes(kind) && <CoverFields kind={kind} options={opt} disabled={!canEdit} onChange={setOpt} />}
           </section>
         </form>
 
@@ -221,6 +225,30 @@ function DocumentsApp() {
         </section>
       </div>
     </div>
+  );
+}
+
+// The page before and the page after a quote or contract
+function CoverFields({ kind, options, disabled, onChange }: { kind: DocKind; options: DocOptions; disabled: boolean; onChange: (field: keyof DocOptions, value: any) => void }) {
+  const noun = kind === 'quote' ? 'quote' : 'contract';
+  const page = (part: 'cover' | 'closing', label: string, heading: string, text: string) => (
+    <div className="stack" style={{ gap: 8 }}>
+      <label className="check"><input type="checkbox" checked={Boolean(options[part])} disabled={disabled} onChange={(e) => onChange(part, e.target.checked)} /> {label}</label>
+      {options[part] && (
+        <>
+          <label>Heading<input maxLength={80} placeholder={heading} value={options[`${part}_title`] || ''} disabled={disabled} onChange={(e) => onChange(`${part}_title`, e.target.value)} /></label>
+          <label>Text<textarea rows={4} maxLength={1500} placeholder={text} value={options[`${part}_text`] || ''} disabled={disabled} onChange={(e) => onChange(`${part}_text`, e.target.value)} /></label>
+        </>
+      )}
+    </div>
+  );
+  return (
+    <>
+      <h3 style={{ margin: 0 }}>Cover and closing pages</h3>
+      <p className="muted small" style={{ margin: 0 }}>Printed with every {noun} and added to the PDF when you send it for signature. The cover also shows the customer, number and date.</p>
+      {page('cover', `Start every ${noun} with a cover page`, kind === 'quote' ? 'Quote' : 'The contract’s own title', 'For example: a short introduction to your company')}
+      {page('closing', `End every ${noun} with a closing page`, 'Thank you', 'For example: what happens next and who to call')}
+    </>
   );
 }
 
@@ -276,12 +304,34 @@ function Preview({ brand, kind }: { brand: Branding; kind: DocKind }) {
       </BrandedDocument>
     );
   }
+  if (kind === 'contract') {
+    return (
+      <BrandedDocument kind="contract" brand={brand} number="C-0014" meta={[['Starts', formatDate(today())]]} showCovers
+        parties={[{ label: 'With', lines: ['Gulf Retail Trading'] }]} coverTitle="Cleaning services agreement" preparedFor="Gulf Retail Trading" coverDetails={`C-0014  ·  ${formatDate(today())}`}>
+        <p style={{ margin: 0 }}>1. Services. The supplier provides the services described in Schedule 1.</p>
+        <p style={{ margin: 0 }}>2. Payment. The customer pays each invoice within 30 days.</p>
+      </BrandedDocument>
+    );
+  }
+  if (kind === 'credit_note') {
+    return (
+      <BrandedDocument kind="credit_note" brand={brand} number="CN-0004" meta={[['Date', formatDate(today())], ['Invoice', 'INV-0012']]}
+        parties={[{ label: 'Credit to', lines: ['Gulf Retail Trading', 'Tax number 100987654300003'] }]}>
+        <p style={{ margin: 0 }}>Site visit cancelled</p>
+        <div className="document-totals">
+          <div><span>Subtotal</span><span>{money(600, cur)}</span></div>
+          <div><span>Tax</span><span>{money(30, cur)}</span></div>
+          <div className="due"><span>Total credit</span><span>{money(630, cur)}</span></div>
+        </div>
+      </BrandedDocument>
+    );
+  }
   const party = kind === 'purchase_order'
     ? { label: 'Supplier', lines: ['Cedar Furniture LLC', 'Industrial Area 3, Sharjah', 'orders@cedar.example'] }
     : { label: kind === 'quote' ? 'For' : 'Bill to', lines: ['Gulf Retail Trading', 'Office 4, Al Wasl Road, Dubai', 'accounts@gulfretail.example'] };
   const number = kind === 'invoice' ? 'INV-0012' : kind === 'quote' ? 'QUO-0031' : 'PO-0108';
   return (
-    <BrandedDocument kind={kind} brand={brand} number={number} parties={[party]}
+    <BrandedDocument kind={kind} brand={brand} number={number} parties={[party]} showCovers preparedFor={party.lines[0]} coverDetails={`${number}  ·  ${formatDate(today())}`}
       meta={[['Date', formatDate(today())], [kind === 'invoice' ? 'Due' : kind === 'quote' ? 'Valid until' : 'Deliver by', formatDate(today())]]}>
       {table}
     </BrandedDocument>

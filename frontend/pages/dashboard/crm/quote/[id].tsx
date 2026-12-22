@@ -130,11 +130,13 @@ function QuoteApp() {
 
           <QuoteSubscription quoteId={quote.id} status={quote.status} />
           <QuotePricing quote={quote} onChanged={load} />
-          <QuoteMargin key={quote.updated_at} quoteId={quote.id} />
+          {/* Our cost and profit: never on the customer's copy */}
+          <div className="no-print"><QuoteMargin key={quote.updated_at} quoteId={quote.id} /></div>
 
           <BrandedDocument kind="quote" brand={brand} fallbackName={company} number={quote.quote_number}
             meta={[['Date', formatDate(quote.issue_date)], ['Valid until', quote.valid_until ? formatDate(quote.valid_until) : null]]}
-            parties={[{ label: 'For', lines: [quote.company?.name, quote.contact?.name, quote.contact?.email] }]}>
+            parties={[{ label: 'For', lines: [quote.company?.name, quote.contact?.name, quote.contact?.email] }]}
+            preparedFor={quote.company?.name || quote.contact?.name} coverDetails={`${quote.quote_number}  ·  ${formatDate(quote.issue_date)}`}>
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Description</th><th className="num">Quantity</th><th className="num">Price</th><th className="num">Discount</th><th className="num">Amount</th></tr></thead>

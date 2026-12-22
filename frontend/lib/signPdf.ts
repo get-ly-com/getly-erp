@@ -1,4 +1,5 @@
 import type { PDFDocument, PDFFont, PDFPage } from 'pdf-lib';
+import type { CoverOptions } from '@/components/DocumentCovers';
 import { LINE_HEIGHT, MAX_PAGES, type PageText, type Prep, listMark, wrapText } from '@/lib/signLayout';
 
 // Makes the PDF people sign, in the browser: from pictures, from an invoice, quote or contract, and with the text and
@@ -211,7 +212,8 @@ export type RecordSource = {
 };
 export type Letterhead = {
   company?: string; legal_name?: string; address?: string | null; tax_label?: string; tax_number?: string | null; email?: string | null; phone?: string | null;
-  payment_terms?: string | null; footer_note?: string | null; paper?: string;
+  payment_terms?: string | null; footer_note?: string | null; paper?: string; website?: string | null; accent_color?: string;
+  options?: Partial<Record<RecordSource['type'], CoverOptions>>;
 } | null;
 
 const amount = (value: unknown, currency: string | null | undefined) => {
@@ -286,12 +288,41 @@ async function priceTable(w: Writer, source: RecordSource) {
   await total('Total', source.total, true);
 }
 
+const accentInk = (hex: string | undefined): [number, number, number] => {
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || '');
+  return m ? [parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255] : INK;
+};
+
+// The cover or closing page set up at Setup > Documents (migration 9220), on a page of its own
+async function coverPage(w: Writer, source: RecordSource, brand: Letterhead, part: 'cover' | 'closing') {
+  const set = brand?.options?.[source.type];
+  const isCover = part === 'cover';
+  const height = w.y;
+  await w.text(brand?.legal_name || brand?.company || '', { size: 15, bold: true });
+  w.y = Math.min(w.y - 20, height * 0.66);
+  const own = source.type === 'contract' ? source.title : source.type === 'quote' ? 'Quote' : 'Invoice';
+  await w.text((isCover ? set?.cover_title || own : set?.closing_title) || 'Thank you', { size: 26, bold: true }, accentInk(brand?.accent_color));
+  if (isCover) {
+    w.gap(6);
+    if (source.customer) await w.text(`Prepared for ${source.customer}`, { size: 13, bold: true });
+    const details = [source.type === 'contract' ? '' : String(source.number), longDate(source.date)].filter(Boolean).join('   ·   ');
+    if (details) await w.text(details, { size: 10 }, GREY);
+  }
+  const text = isCover ? set?.cover_text : set?.closing_text;
+  if (text) { w.gap(14); await w.text(text, { size: 11 }); }
+  const contact = [brand?.phone, brand?.email, brand?.website].filter(Boolean).join('   ·   ');
+  if (contact) { w.gap(18); await w.text(contact, { size: 9 }, GREY); }
+}
+
 export async function recordToPdf(source: RecordSource, brand: Letterhead): Promise<{ bytes: Uint8Array; signPage: number; signY: number }> {
   const { PDFDocument } = await lib();
   const pdf = await PDFDocument.create();
   pdf.setTitle(source.title);
   const size = brand?.paper === 'Letter' ? LETTER : A4;
-  const w = new Writer(pdf, new Pen(pdf), size);
+  const pen = new Pen(pdf);
+  const covers = source.type === 'invoice' ? undefined : brand?.options?.[source.type];
+  if (covers?.cover) await coverPage(new Writer(pdf, pen, size), source, brand, 'cover');
+  const w = new Writer(pdf, pen, size);
   await w.text(brand?.legal_name || brand?.company || '', { size: 15, bold: true });
   for (const line of [brand?.address, brand?.tax_number ? `${brand.tax_label || 'Tax number'}: ${brand.tax_number}` : '', [brand?.email, brand?.phone].filter(Boolean).join('  ')]) {
     if (line) await w.text(line, { size: 9 }, GREY);
@@ -313,7 +344,9 @@ export async function recordToPdf(source: RecordSource, brand: Letterhead): Prom
   w.gap(24);
   w.room(110);
   await w.text('Signature', { size: 9 }, GREY);
-  return { bytes: await pdf.save(), signPage: pdf.getPageCount(), signY: (size[1] - w.y + 4) / size[1] };
+  const signPage = pdf.getPageCount(), signY = (size[1] - w.y + 4) / size[1];
+  if (covers?.closing) await coverPage(new Writer(pdf, pen, size), source, brand, 'closing');
+  return { bytes: await pdf.save(), signPage, signY };
 }
 
 export async function sha256Hex(bytes: ArrayBuffer | Uint8Array): Promise<string> {

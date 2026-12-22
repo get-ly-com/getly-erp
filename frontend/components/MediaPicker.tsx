@@ -1,5 +1,6 @@
 import { DragEvent, useRef, useState } from 'react';
 import { toast } from '@/components/Toast';
+import { shrinkImage } from '@/lib/shrinkImage';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/shop.module.css';
 
@@ -8,17 +9,22 @@ import s from '@/styles/shop.module.css';
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
 const MAX_MB = 8;
 
-export default function MediaPicker({ tenantId, value, onChange, max = 9, folder = 'products', alts, onAlt }: {
+export default function MediaPicker({ tenantId, value, onChange, max = 9, folder = 'products', shrink, alts, onAlt }: {
   tenantId: string;
   value: string[];
   onChange: (urls: string[]) => void;
   max?: number;
   folder?: string;
+  // Make big photos smaller before they are sent
+  shrink?: boolean;
   // Alt text per photo link (migration 1513). When onAlt is given, each photo gets an "Alt text" box.
   alts?: Record<string, string>;
   onAlt?: (url: string, text: string) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  // The photos as they are now: some may be removed or added while an upload is still going
+  const latest = useRef(value);
+  latest.current = value;
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(0);
   const [drag, setDrag] = useState<number | null>(null);
@@ -29,8 +35,9 @@ export default function MediaPicker({ tenantId, value, onChange, max = 9, folder
     if (!list.length) { toast.error(`Up to ${max} ${max === 1 ? 'photo' : 'photos'}`); return; }
     const added: string[] = [];
     setBusy(list.length);
-    for (const file of list) {
-      if (!TYPES.includes(file.type)) { toast.error('Use a JPG, PNG, WebP, GIF or AVIF image', { detail: file.name }); continue; }
+    for (const picked of list) {
+      if (!TYPES.includes(picked.type)) { toast.error('Use a JPG, PNG, WebP, GIF or AVIF image', { detail: picked.name }); continue; }
+      const file = shrink ? await shrinkImage(picked) : picked;
       if (file.size > MAX_MB * 1024 * 1024) { toast.error(`Keep photos under ${MAX_MB} MB`, { detail: file.name }); continue; }
       const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'jpg';
       const path = `${tenantId}/${folder}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
@@ -40,7 +47,7 @@ export default function MediaPicker({ tenantId, value, onChange, max = 9, folder
       added.push(store.getPublicUrl(path).data.publicUrl);
     }
     setBusy(0);
-    if (added.length) onChange(max === 1 ? added.slice(0, 1) : [...value, ...added].slice(0, max));
+    if (added.length) onChange(max === 1 ? added.slice(0, 1) : [...latest.current, ...added].slice(0, max));
   };
 
   const drop = (e: DragEvent) => {

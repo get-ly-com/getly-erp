@@ -28,3 +28,7 @@ supabase/.temp/
 *.local.md
 .env.production
 .env.*.local
+
+# Claude Code: personal settings and session worktrees (shared settings and skills are committed)
+.claude/settings.local.json
+.claude/worktrees/
