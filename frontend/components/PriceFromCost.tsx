@@ -104,7 +104,7 @@ export default function PriceItems({ ids, controls, onClose, onDone }: { ids: st
       {noCost > 0 && <p className="muted">{plural(noCost, 'item')} with no cost {noCost === 1 ? 'keeps its' : 'keep their'} price.</p>}
       <div className="form-actions">
         <button type="button" className="primary" disabled={busy || changing.length === 0 || Boolean(error)} aria-busy={busy || undefined} onClick={apply}>
-          {busy ? 'Saving…' : changing.length ? `Change ${plural(changing.length, 'price')}` : rows ? 'Nothing to change' : 'Working out prices…'}</button>
+          {busy ? 'Saving…' : changing.length ? `Change ${plural(changing.length, 'price')}` : rule.rate === '' ? 'Enter a rate' : rows || error ? 'Nothing to change' : 'Working out prices…'}</button>
         <button type="button" onClick={onClose}>Cancel</button>
       </div>
     </Modal>
