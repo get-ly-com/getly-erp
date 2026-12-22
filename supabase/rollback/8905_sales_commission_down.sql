@@ -20,6 +20,7 @@ CREATE OR REPLACE FUNCTION hr.approve_commissions(p_tenant uuid, p_from date, p_
 AS $function$
 DECLARE made int := 0; rec record;
 BEGIN
+  /*genome-track*/ BEGIN PERFORM platform.track('hr.approve_commissions', p_tenant); EXCEPTION WHEN OTHERS THEN NULL; END; /*genome-track-end*/
   PERFORM accounting.require_manager(p_tenant);
   IF p_from IS NULL OR p_to IS NULL OR p_to < p_from THEN RAISE EXCEPTION 'Pick a period'; END IF;
   FOR rec IN
@@ -139,6 +140,7 @@ CREATE OR REPLACE FUNCTION hr.mark_commission_paid(p_tenant uuid, p_statement uu
  SET search_path TO ''
 AS $function$
 BEGIN
+  /*genome-track*/ BEGIN PERFORM platform.track('hr.mark_commission_paid', p_tenant); EXCEPTION WHEN OTHERS THEN NULL; END; /*genome-track-end*/
   PERFORM accounting.require_manager(p_tenant);
   UPDATE hr.commission_statements SET status = 'paid', paid_on = coalesce(p_paid_on, current_date), paid_by = auth.uid()
     WHERE id = p_statement AND tenant_id = p_tenant AND status = 'payable';
@@ -155,6 +157,7 @@ AS $function$
 DECLARE out_id uuid; who uuid := nullif(p_data->>'user_id', '')::uuid; kind text := p_data->>'applies_to';
   itm uuid := nullif(p_data->>'item_id', '')::uuid; svc uuid := nullif(p_data->>'service_id', '')::uuid;
 BEGIN
+  /*genome-track*/ BEGIN PERFORM platform.track('hr.save_commission_rule', p_tenant); EXCEPTION WHEN OTHERS THEN NULL; END; /*genome-track-end*/
   PERFORM accounting.require_manager(p_tenant);
   IF kind NOT IN ('all','products','services','item','service','field') THEN RAISE EXCEPTION 'Choose what the rule covers'; END IF;
   IF coalesce(p_data->>'rate_pct', '') !~ '^\d+(\.\d+)?$' OR (p_data->>'rate_pct')::numeric > 100 THEN RAISE EXCEPTION 'Enter a rate from 0 to 100%%'; END IF;
