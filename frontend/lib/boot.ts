@@ -3,6 +3,7 @@ import { api, setBaseCurrency } from './api';
 import { seedFieldRules } from './fieldRules';
 import { seedSetup } from './setup';
 import { getSupabase } from './supabase';
+import { guestSession } from './tempAccess';
 
 // Everything the shell needs to open, in one call straight to the database (core.boot,
 // migration 159): who is signed in, their companies and role, the base currency, their access
@@ -28,6 +29,14 @@ const viaGateway = async (asked: string): Promise<BootMe> => {
 };
 
 export const boot = async (asked: string): Promise<BootMe> => {
+  // On a temporary access link: a short answer without the company's alerts and setup (migration 8810)
+  if (await guestSession()) {
+    const { data: g, error: e } = await getSupabase().schema('public').rpc('temp_access_boot');
+    if (e) throw Object.assign(new Error(e.message), { status: e.code === 'PGRST301' ? 401 : 403 });
+    if (g.base_currency) setBaseCurrency(g.base_currency);
+    seedFieldRules(g.tenant.id, []);
+    return { user: g.user, tenant: g.tenant, tenants: g.tenants };
+  }
   const { data, error } = await getSupabase().schema('core').rpc('boot', { p_tenant: asked || null });
   if (error) {
     // Signed out on the database side: the same as the gateway's 401

@@ -37,7 +37,7 @@ export default function RepScoreboard() {
       <h2 id="rep-scoreboard-title" style={{ marginTop: 0 }}><NewTag />How each salesperson is doing</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Deals won in the last {b.window_days} days by the person who owns them, with this month&apos;s wins against each person&apos;s own
-        target. Set targets on the <Link href="/dashboard/crm/forecast">Forecast page</Link>.
+        target. Set targets on the <Link href="/dashboard/crm/sales-targets?tab=set">Sales targets page</Link>.
       </p>
       <p className="small">
         <b>{money(t.revenue)}</b> won · <b>{t.won_deals}</b> won, <b>{t.lost_deals}</b> lost · <b>{money(t.open_value)}</b> open pipeline ·{' '}

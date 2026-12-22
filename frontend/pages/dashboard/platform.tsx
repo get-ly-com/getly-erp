@@ -4,6 +4,7 @@ import AppShell from '@/components/AppShell';
 import PlatformHelpAdmin from '@/components/PlatformHelpAdmin';
 import PlatformStatusAdmin from '@/components/PlatformStatusAdmin';
 import PlatformGuardAdmin from '@/components/PlatformGuardAdmin';
+import PlatformTempAccess from '@/components/PlatformTempAccess';
 import PlatformUpgrades from '@/components/PlatformUpgrades';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -21,7 +22,7 @@ export default function Platform() {
   return <AppShell><PlatformApp /></AppShell>;
 }
 
-const TABS = [['overview', 'Overview'], ['users', 'Users'], ['companies', 'Companies'], ['upgrades', 'Upgrades'], ['admins', 'Platform admins'], ['help', 'Help articles'], ['status', 'Status page'], ['guard', 'Guard'], ['audit', 'Audit log']] as const;
+const TABS = [['overview', 'Overview'], ['users', 'Users'], ['companies', 'Companies'], ['upgrades', 'Upgrades'], ['temporary', 'Temporary access'], ['admins', 'Platform admins'], ['help', 'Help articles'], ['status', 'Status page'], ['guard', 'Guard'], ['audit', 'Audit log']] as const;
 type Tab = typeof TABS[number][0];
 
 function PlatformApp() {
@@ -59,6 +60,7 @@ function PlatformApp() {
       {tab === 'users' && <UsersTab />}
       {tab === 'companies' && <CompaniesTab />}
       {tab === 'upgrades' && <PlatformUpgrades />}
+      {tab === 'temporary' && <PlatformTempAccess />}
       {tab === 'admins' && <AdminsTab />}
       {tab === 'help' && <PlatformHelpAdmin />}
       {tab === 'status' && <PlatformStatusAdmin />}
