@@ -1,4 +1,4 @@
--- Undo 9180: puts back the request check from 8810 and the assistant-link check from 9071
+-- Undo 9180 (roll the app back first: Sales targets uses crm.set_invoice_salesperson): puts back the request check from 8810 and the assistant-link check from 9071
 create or replace function temp_access.check_request()
 returns void language plpgsql as $function$
 declare c text := pg_catalog.current_setting('request.jwt.claims', true); v_app pg_catalog.jsonb;
@@ -13,6 +13,7 @@ declare d text := pg_get_functiondef('mcp.allow(uuid, mcp.tools, jsonb)'::regpro
 begin
   execute replace(d, E'\n  if t.kind = ''write'' and t.gate is not null then perform mcp.plan_need(p_tenant, t.gate); end if;', '');
 end $patch$;
+drop function if exists crm.set_invoice_salesperson(uuid, uuid, uuid);
 drop function if exists mcp.plan_need(uuid, text);
 drop function if exists temp_access.plan_verdict(text, text);
 drop table if exists sysadmin.module_calls;

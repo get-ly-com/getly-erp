@@ -12,18 +12,21 @@ begin
     if p_sql is not null then execute p_sql; end if;
     if current_setting('transaction_read_only') = 'on' then v := 'ok, look only'; end if;
     raise exception using errcode = 'ZZ001', message = v;
-  exception when sqlstate 'ZZ001' then v := sqlerrm; when others then v := sqlstate || ' ' || left(sqlerrm, 90); end;
+  exception when sqlstate 'ZZ001' then v := sqlerrm; when others then v := case sqlstate when 'PT403' then 'REFUSED' else sqlstate || ' ' || left(sqlerrm, 90) end; end;
   reset role; perform set_config('search_path', '', true);
   return v;
 end $$;
 do $t$
 declare a uuid := gen_random_uuid(); t uuid; o jsonb := '{}'; n int; x record; t0 timestamptz; bad int := 0; v text;
-  ins text; proj text;
+  ins text; cu uuid; inv uuid;
 begin
   insert into auth.users (id,email,email_confirmed_at,aud,role) values (a,'ann@rehearsal-9180.example',now(),'authenticated','authenticated');
   perform pg_temp.act(a);
   t := (public.create_tenant('Rehearsal 9180')).id;
   ins := format('insert into inventory.items (tenant_id, sku, name) values (%L, gen_random_uuid()::text, ''Bolt'')', t);
+  insert into accounting.customers (tenant_id, name) values (t, 'Buyer') returning id into cu;
+  insert into accounting.invoices (tenant_id, customer_id, invoice_number, invoice_date, status, line_items, amount, currency)
+  values (t, cu, 'R-1', current_date, 'draft', '[{"description":"Work","quantity":1,"unit_price":10}]', 10, 'GBP') returning id into inv;
   o := o || jsonb_build_object('calls', (select count(*) from sysadmin.module_calls),
    '1 free: add stock item', pg_temp.req(a,'POST','inventory','/items',ins),
    '1b encoded name', pg_temp.req(a,'POST','inventory','/item%73',ins),
@@ -35,8 +38,14 @@ begin
    '6 free: CRM onboarding', pg_temp.req(a,'POST','projects','/rpc/onboarding_save',null),
    '7 free: CRM inbox reply', pg_temp.req(a,'POST','chat','/rpc/email_reply',null),
    '8 free: customer', pg_temp.req(a,'POST','accounting','/customers',format('insert into accounting.customers (tenant_id, name) values (%L, ''Cust'')',t)),
+   '9a free: add employee', pg_temp.req(a,'POST','hr','/rpc/save_employee',null),
+   '9b free: CRM quote', pg_temp.req(a,'POST','crm','/rpc/save_quote',null),
+   '9c free: ESG preview', pg_temp.req(a,'POST','grc','/rpc/esg_report',format('select grc.esg_report(%L, 2026)',t)),
+   '9d free: solvency preview', pg_temp.req(a,'POST','accounting','/rpc/solvency_report',null),
+   '9e free: change an invoice', pg_temp.req(a,'POST','accounting','/invoices',null),
+   '9f free: credit a salesperson', pg_temp.req(a,'POST','crm','/rpc/set_invoice_salesperson',format('select crm.set_invoice_salesperson(%L,%L,%L)',t,inv,a)),
    '9 free: ask for a trial', pg_temp.req(a,'POST','public','/rpc/request_modules',format('select public.request_modules(%L,''{hr}'',''email'',null,''Ann'')',t)));
-  begin perform mcp.plan_need(t,'projects.create'); v:='NOT REFUSED'; exception when others then v:=sqlerrm; end; o := o || jsonb_build_object('10 AI link: project', v);
+  begin perform mcp.plan_need(t,'projects.create'); v:='NOT REFUSED'; exception when others then v:=left(sqlerrm,32); end; o := o || jsonb_build_object('10 AI link: project', v);
   begin perform mcp.plan_need(t,'crm.create'); v:='ok'; exception when others then v:=sqlerrm; end; o := o || jsonb_build_object('11 AI link: lead', v);
   perform pg_temp.act(a); perform public.start_trial(t,'{inventory,projects}');
   o := o || jsonb_build_object('12 trial: add stock item', pg_temp.req(a,'POST','inventory','/items',ins), '13 trial of stock, not HR', pg_temp.req(a,'POST','hr','/rpc/create_pay_run',null));

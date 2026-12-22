@@ -19,7 +19,17 @@ TIDY = ('commerce.overview commerce.list_orders commerce.get_order commerce.inst
         'scheduler.hosp_results_list scheduler.hosp_stay_get scheduler.hosp_theatre_list marketing.behavior_overview projects.court_dates_list '
         'billing.retries_list hr.kudos_overview hr.loans_overview hr.overtime_overview hr.offboarding_get hr.sg_alerts_list procure.putaway_board '
         'accounting.deposits_overview accounting.fa_overview accounting.insurance_overview accounting.teller_overview accounting.get_proforma '
-        'accounting.proforma_overview accounting.list_books accounting.sale_plans_overview accounting.sod_overview accounting.coll_chase_list').split()
+        'accounting.proforma_overview accounting.list_books accounting.sale_plans_overview accounting.sod_overview accounting.coll_chase_list '
+        # these add their own default settings the first time they are read
+        'accounting.capital_report accounting.ecl_report accounting.ifrs17_report accounting.solvency_report accounting.bank_compliance_overview '
+        'accounting.pack_plan grc.esg_report marketing.portal_overview field.booking_setup hr.year_end_list revenue.books_list').split()
+# Only the module's own server uses these, but a free screen shares a file or a function name with them, which would leave them open
+LOCKED = ('hr.save_employee hr.delete_employee hr.set_probation hr.add_document hr.add_task hr.delete_task hr.set_task_done hr.start_checklist '
+          'hr.save_attendance hr.delete_attendance hr.approve_attendance hr.set_kiosk_pin hr.decide_leave hr.cancel_leave hr.submit_expense '
+          'hr.decide_expense hr.pay_expenses hr.cancel_expense hr.void_expense hr.save_settings '
+          'scheduler.save_service scheduler.delete_service scheduler.create_booking scheduler.create_repeat_bookings scheduler.cancel_booking '
+          'scheduler.cancel_repeats scheduler.save_settings inventory.adjust_stock inventory.set_item_cost '
+          'procure.save_quote procure.delete_quote procure.save_settings commerce.save_settings').split()
 
 
 
@@ -131,7 +141,7 @@ def server_users(routes, fns, tables, campaigns):
     """A name inside a server route belongs to the screens that call the route; elsewhere in the file, to every screen that writes through the service"""
     for f, src in SOURCES.items():
         rel = f[len(ROOT):]
-        if not rel.startswith('backend/services/') or 'test' in rel:
+        if not rel.startswith('backend/services/') or re.search(r'/tests?/|__tests__|\.test\.', rel):
             continue
         svc = rel.split('/')[2]
         top = SERVICE_PATH.get(svc, svc.replace('-service', ''))
@@ -184,6 +194,8 @@ def main():
             who = set((fns if kind == 'f' else tables).get(name, ())) - {OWNER_OF_SERVICE}
             stats[schema, kind, 'all'] += 1
             full = f'{schema}.{name}'
+            if kind == 'f' and full in LOCKED:
+                who = set()  # the schema's owner decides
             if OPEN in who or full in TIDY or full in SHARED or (kind == 't' and full in campaigns) or not (who or schema in OWNER):
                 if kind == 't':
                     left_open.append(full)
