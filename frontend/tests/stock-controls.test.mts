@@ -8,6 +8,10 @@ test('markup adds to cost and margin is a share of the price', () => {
   assert.equal(priceFromCost(2, 'margin', 50, 'none'), 4);
 });
 
+test('halves of a cent round up, as in the database', () => {
+  for (const [cost, rate, price] of [[3.25, 30, 4.23], [12.45, 30, 16.19], [1.45, 50, 2.18], [0.0115, 30, 0.01]]) assert.equal(priceFromCost(cost, 'markup', rate, 'none'), price);
+});
+
 test('rounding goes up and leaves a price that already fits', () => {
   assert.equal(priceFromCost(2.01, 'markup', 0, '1'), 3);
   assert.equal(priceFromCost(3, 'markup', 0, '1'), 3);

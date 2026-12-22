@@ -5,6 +5,9 @@
 --   Nothing changes on its own: someone previews the new prices and applies them. Items with no cost are skipped.
 -- Needs 8960. Rollback: supabase/rollback/8962_inventory_details_down.sql
 
+-- Give up rather than hold up everyone's stock changes behind a long wait; run it again if it does
+set local lock_timeout = '5s';
+
 create or replace function pg_temp.patch(p_fn regprocedure, p_find text, p_new text) returns void language plpgsql as $$
 declare d text := pg_get_functiondef(p_fn); n int;
 begin

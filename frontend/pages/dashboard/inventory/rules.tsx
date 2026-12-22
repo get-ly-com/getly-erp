@@ -100,8 +100,8 @@ function RulesForm({ initial, onSaved }: { initial: StockControls; onSaved: () =
               <span className="muted small">One person's changes to the same item on the same day are added together</span></label>}
           </div>
           {form.adjust_approval !== 'off' && check('managers_too', 'Owners and admins need someone else to approve theirs too')}
-          {check('approve_counts', 'Only owners and admins can apply a stock count')}
-          {form.adjust_approval !== 'off' && !form.approve_counts && <p className="muted small">Without this, staff can still change stock through a stock count. Opening stock on a new item is never held.</p>}
+          {form.adjust_approval === 'off' ? check('approve_counts', 'Only owners and admins can apply a stock count')
+            : <p className="muted small">Stock counts are then applied by an owner or admin too. Opening stock on a new item isn't held, but it is listed in Stock changes.</p>}
           {check('sign_approvals', 'Ask for a signature when approving a stock change or a transfer')}
         </Section>
         <Section title="Document numbers" line="The letters in front of each number. Numbers carry on from where they are. Entries already in the history and the books keep their old letters.">

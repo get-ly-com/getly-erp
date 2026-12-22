@@ -43,11 +43,11 @@ begin
   perform inventory.adjust_stock(t, it2, 50, 'Opening', 4, true, main);
   perform pg_temp.act_as(staff);
   perform inventory.adjust_stock(t, it, -1, 'Broken', null, false, main);
-  assert (select count(*) from inventory.stock_changes where tenant_id = t and status = 'applied') = 1, 'opening stock is not a change; the breakage is';
+  assert (select count(*) from inventory.stock_changes where tenant_id = t and status = 'applied') = 3, 'opening stock and the breakage are both written down';
   r := inventory.request_stock_change(t, it, -1, 'Broken again', null, main);
   assert r->>'status' = 'applied', 'no approval needed by default';
   assert (select quantity from inventory.items where id = it) = 98, 'stock 98';
-  assert (select count(*) from inventory.stock_changes where tenant_id = t) = 2, 'request is not written twice';
+  assert (select count(*) from inventory.stock_changes where tenant_id = t) = 4, 'request is not written twice';
   perform pg_temp.refused(format('select inventory.save_control_settings(%L, ''{"adjust_approval":"all"}'')', t), '%');
 
   -- 2 Everything needs approval
@@ -76,7 +76,7 @@ begin
   perform pg_temp.refused(format('select inventory.stock_change_approve(%L, %L, null, ''Pat Lee'', ''data:text/html;base64,AAAA'')', t, id1), 'That signature%');
   perform inventory.stock_change_approve(t, id1, 'OK', 'Pat Lee', sig);
   assert (select quantity from inventory.items where id = it) = 93, 'approved change is applied once';
-  assert (select count(*) from inventory.stock_changes where tenant_id = t) = 3, 'approval adds no extra row';
+  assert (select count(*) from inventory.stock_changes where tenant_id = t) = 5, 'approval adds no extra row';
   perform pg_temp.refused(format('select inventory.stock_change_approve(%L, %L, null, ''Pat Lee'', %L)', t, id1, sig), '%already approved');
   assert inventory.stock_document(t, 'stock_change', id1)->'signature'->>'name' = 'Pat Lee', 'signature on the document';
   -- Reject and withdraw
@@ -230,12 +230,52 @@ begin
   perform pg_temp.refused(format('select inventory.set_prices_from_cost(%L, array[%L]::uuid[], ''margin'', 100, ''none'')', t, it), 'A margin%');
   perform pg_temp.refused(format('select inventory.set_prices_from_cost(%L, array[%L]::uuid[], null, 10, ''none'')', t, it), 'Choose from%');
 
+  -- 11b From the review. A tiny typed cost can't slip under the limit
+  perform inventory.save_control_settings(t, '{"adjust_approval":"over","adjust_limit":100,"approve_counts":false,"managers_too":false,"sign_approvals":false}');
+  insert into inventory.items (tenant_id, sku, name, price) values (t, 'T6', 'Pump', 90) returning id into it2;
+  perform inventory.adjust_stock(t, it2, 100, 'Opening', 50, true, main);
+  perform pg_temp.act_as(staff);
+  assert inventory.request_stock_change(t, it2, 5000, 'x', 0.001, main)->>'status' = 'pending', 'valued at no less than the real cost';
+  assert inventory.request_stock_change(t, nocost, 5, 'x', 0.00001, main)->>'status' = 'pending', 'no known cost waits, whatever is typed';
+  -- Counts follow the approval rule even with their own switch off
+  perform inventory.start_count(t, main, null, null);
+  select id into id2 from inventory.counts where tenant_id = t and status = 'open' limit 1;
+  perform pg_temp.refused(format('select inventory.apply_count(%L, %L)', t, id2), 'An owner or admin applies%');
+  -- Someone limited to Second: system-made movements at Main still work, a lot at Main is off limits, a blank place means Main
+  perform pg_temp.act_as(boss);
+  perform inventory.save_control_settings(t, '{"adjust_approval":"off"}');
+  perform inventory.set_location_staff(t, staff, array[second]);
+  select id into f from inventory.lots where tenant_id = t and item_id = lotitem and quantity > 0 limit 1;
+  perform pg_temp.act_as(staff);
+  perform inventory.move_stock_at(t, it2, null, 1, 50, 'Order refunded', null, null, null);
+  perform inventory.move_stock_at(t, it2, main, -1, -50, 'Billed on B-1', null, null, null);
+  perform pg_temp.refused(format('select inventory.request_stock_change(%L, %L, -1, ''x'', null, %L, %L)', t, lotitem, second, f), 'You''re not assigned to %');
+  perform pg_temp.refused(format('select inventory.request_stock_change(%L, %L, -1, ''x'')', t, it2), 'You''re not assigned to %');
+  perform pg_temp.refused(format('select inventory.start_count(%L, %L, null, null)', t, main), 'You''re not assigned to %');
+  update inventory.count_lines set counted = expected where count_id = id2;
+  perform pg_temp.refused(format('select inventory.apply_count(%L, %L)', t, id2), 'You''re not assigned to %');
+  perform pg_temp.act_as(boss);
+  perform inventory.set_location_staff(t, staff, '{}');
+  -- A typed reason that looks like a transfer still counts as stock in
+  select (v->>'came')::int into n from jsonb_array_elements(inventory.movement_summary(t, current_date, current_date)->'items') v where v->>'item_id' = it2::text;
+  perform inventory.request_stock_change(t, it2, 1, 'Transfer back', 50, main);
+  assert (select (v->>'came')::int from jsonb_array_elements(inventory.movement_summary(t, current_date, current_date)->'items') v where v->>'item_id' = it2::text) = n + 1, 'not hidden by its reason';
+  -- A drop shipment emails the customer too
+  update accounting.customers set email = 'drop@example.com' where id = cust;
+  update revenue.orders set line_items = jsonb_build_array(jsonb_build_object('description', 'Pump', 'quantity', 2, 'unit_price', 90)) where id = ord;
+  insert into inventory.drop_ships (tenant_id, number, source, revenue_order_id, vendor_id, status, currency, ship_to_name, ship_to_address)
+    values (t, 1, 'revenue', ord, vend, 'sent', 'USD', 'Buyer Ltd', '1 Road') returning id into f;
+  insert into inventory.drop_ship_lines (tenant_id, drop_ship_id, order_line, po_line, description, po_description, quantity, unit_cost) values (t, f, 1, 1, 'Pump', 'Pump', 2, 50);
+  perform inventory.drop_ship_ship(t, f, '{"carrier":"DHL","tracking_number":"DS1"}');
+  assert (select count(*) from marketing.sends where tenant_id = t and address = 'drop@example.com' and text_body like '%2 x Pump%DS1%') = 1, 'drop shipment emailed with its lines';
+
   -- 12 Signed-in people can't reach the tables or the inner functions, only the screens' functions
   set local role authenticated;
   perform pg_temp.refused('select * from inventory.stock_changes', 'permission denied%');
   perform pg_temp.refused('select * from inventory.approval_signatures', 'permission denied%');
   perform pg_temp.refused(format('select inventory.delivery_email_queue(%L)', del), 'permission denied%');
   perform pg_temp.refused(format('select inventory.save_signature(%L, ''transfer'', %L, ''Pat Lee'', %L)', t, tr, sig), 'permission denied%');
+  perform pg_temp.refused(format('select inventory.doc_ref(%L, ''GR'', 1)', t), 'permission denied%');
   perform inventory.stock_changes_overview(t);
   perform inventory.movement_summary(t, current_date, current_date);
   set local role anon;

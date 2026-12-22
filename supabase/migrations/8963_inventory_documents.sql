@@ -9,6 +9,9 @@
 --   A failure is written down and never stops the delivery.
 -- Needs 8960 to 8962. Rollback: supabase/rollback/8963_inventory_documents_down.sql
 
+-- Give up rather than hold up everyone's stock changes behind a long wait; run it again if it does
+set local lock_timeout = '5s';
+
 create or replace function inventory.movement_summary(p_tenant uuid, p_from date, p_to date, p_location uuid default null, p_category uuid default null) returns jsonb
 language plpgsql stable security definer set search_path to '' as $$
 begin
@@ -19,7 +22,7 @@ begin
   return (
     with moves as (
       select m.item_id, m.change, m.cost, m.created_at >= p_from as inside,
-        p_location is null and (m.transfer_id is not null or (m.reason like 'Transfer %' and m.reason not like '%: lost in transit')) as internal
+        p_location is null and (m.transfer_id is not null or (m.cost = 0 and m.reason like 'Transfer %' and m.reason not like '%: lost in transit')) as internal
       from inventory.movements m
       where m.tenant_id = p_tenant and m.created_at < p_to + 1 and (p_location is null or m.location_id = p_location)
     ), sums as (
@@ -180,21 +183,41 @@ begin
   return 'queued';
 end $$;
 
+create or replace function inventory.delivery_email_try(p_delivery uuid) returns void
+language plpgsql security definer set search_path to '' as $$
+begin
+  if p_delivery is null then return; end if;
+  perform inventory.delivery_email_queue(p_delivery);
+exception when others then
+  -- The goods have gone: note the failed email and carry on
+  raise warning 'Delivery email for % not queued: %', p_delivery, sqlerrm;
+  insert into inventory.delivery_emails (delivery_id, tenant_id, status, detail)
+    select d.id, d.tenant_id, 'failed', left(sqlerrm, 300) from revenue.deliveries d where d.id = p_delivery on conflict do nothing;
+end $$;
+
 create or replace function inventory.on_delivery_out() returns trigger
 language plpgsql security definer set search_path to '' as $$
 begin
-  begin
-    perform inventory.delivery_email_queue(new.id);
-  exception when others then
-    -- The goods have gone: note the failed email and carry on
-    raise warning 'Delivery email for % not queued: %', new.id, sqlerrm;
-    insert into inventory.delivery_emails (delivery_id, tenant_id, status, detail) values (new.id, new.tenant_id, 'failed', left(sqlerrm, 300)) on conflict do nothing;
-  end;
+  perform inventory.delivery_email_try(new.id);
   return null;
 end $$;
 drop trigger if exists zz_delivery_email on revenue.deliveries;
 create trigger zz_delivery_email after update of status on revenue.deliveries for each row
   when (new.status = 'delivered' and old.status is distinct from 'delivered') execute function inventory.on_delivery_out();
+
+-- Drop-shipped notes are saved as already delivered, so they are emailed once their lines are in
+create or replace function pg_temp.patch(p_fn regprocedure, p_find text, p_new text) returns void language plpgsql as $$
+declare d text := pg_get_functiondef(p_fn); n int;
+begin
+  if position(p_new in d) > 0 then return; end if;
+  n := (length(d) - length(replace(d, p_find, ''))) / length(p_find);
+  if n <> 1 then raise exception '%: expected the text once, found it % times: %', p_fn, n, left(p_find, 80); end if;
+  execute replace(d, p_find, p_new);
+end $$;
+select pg_temp.patch('inventory.drop_ship_ship(uuid,uuid,jsonb)'::regprocedure,
+$a$  RETURN json_build_object('status', 'shipped', 'delivery_id', v_dn$a$,
+$b$  PERFORM inventory.delivery_email_try(v_dn);
+  RETURN json_build_object('status', 'shipped', 'delivery_id', v_dn$b$);
 
 -- What the delivery list adds to each note: signed or not, and what happened to the email
 create or replace function inventory.delivery_extras(p_tenant uuid) returns jsonb
@@ -207,7 +230,7 @@ begin
       from inventory.delivery_emails where tenant_id = p_tenant));
 end $$;
 
-revoke all on function inventory.place_lines(uuid), inventory.delivery_email_queue(uuid), inventory.on_delivery_out() from public, anon, authenticated;
+revoke all on function inventory.place_lines(uuid), inventory.delivery_email_queue(uuid), inventory.on_delivery_out(), inventory.delivery_email_try(uuid) from public, anon, authenticated;
 revoke all on function inventory.movement_summary(uuid, date, date, uuid, uuid), inventory.stock_document(uuid, text, uuid), inventory.delivery_sign(uuid, uuid, text, text),
   inventory.delivery_extras(uuid) from public, anon;
 grant execute on function inventory.movement_summary(uuid, date, date, uuid, uuid), inventory.stock_document(uuid, text, uuid), inventory.delivery_sign(uuid, uuid, text, text),

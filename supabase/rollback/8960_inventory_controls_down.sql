@@ -1,8 +1,11 @@
 -- Undo 8960. Roll back 8963, 8962, 8961 and the screens first. Stock changes still waiting for approval, signatures,
 -- the settings and who is assigned to which warehouse are lost. Stock already moved stays moved.
 create or replace function pg_temp.unpatch(p_fn regprocedure, p_find text, p_old text) returns void language plpgsql as $$
+declare d text := pg_get_functiondef(p_fn); n int;
 begin
-  execute replace(pg_get_functiondef(p_fn), p_find, p_old);
+  n := (length(d) - length(replace(d, p_find, ''))) / length(p_find);
+  if n <> 1 then raise exception '%: expected the text once, found it % times. Undo the later change first', p_fn, n; end if;
+  execute replace(d, p_find, p_old);
 end $$;
 select pg_temp.unpatch('inventory.adjust_stock(uuid,uuid,int,text,numeric,boolean,uuid)'::regprocedure,
 $a$  PERFORM inventory.stock_change_guard(p_tenant, p_item, p_change, p_unit_cost, p_reason, p_opening, p_location, NULL);
@@ -13,7 +16,8 @@ $a$  PERFORM inventory.stock_change_guard(p_tenant, lot.item_id, -p_quantity, NU
   v_reason := 'Lot ' || lot.lot_number$a$,
 $b$  v_reason := 'Lot ' || lot.lot_number$b$);
 select pg_temp.unpatch('inventory.apply_count(uuid,uuid)'::regprocedure,
-$a$  IF auth.uid() IS NOT NULL AND (inventory.controls(p_tenant)).approve_counts AND NOT inventory.is_stock_manager(p_tenant) THEN
+$a$  -- A count can set any quantity, so once changes need approval, counts do too
+  IF auth.uid() IS NOT NULL AND ((inventory.controls(p_tenant)).approve_counts OR (inventory.controls(p_tenant)).adjust_approval <> 'off') AND NOT inventory.is_stock_manager(p_tenant) THEN
     RAISE EXCEPTION 'An owner or admin applies stock counts in this company. Save it and ask them to check it.';
   END IF;
   SELECT * INTO place FROM inventory.locations WHERE id = sheet.location_id;$a$,
@@ -39,8 +43,13 @@ drop trigger if exists a_staff_place on inventory.movements;
 drop trigger if exists a_staff_place on inventory.counts;
 drop trigger if exists a_staff_place on procure.receipts;
 drop trigger if exists a_staff_place on revenue.deliveries;
+drop trigger if exists a_staff_place_done on inventory.counts;
+drop trigger if exists a_staff_place_done on revenue.deliveries;
+drop trigger if exists a_staff_place_done on revenue.returns;
+drop trigger if exists a_staff_place on inventory.supplier_returns;
+drop trigger if exists a_staff_place_done on inventory.supplier_returns;
 drop trigger if exists a_signature_check on inventory.transfers;
-drop function if exists inventory.set_location_staff(uuid, uuid, uuid[]), inventory.location_staff_overview(uuid), inventory.staff_place_check(), inventory.require_place(uuid, uuid),
+drop function if exists inventory.set_location_staff(uuid, uuid, uuid[]), inventory.location_staff_overview(uuid), inventory.staff_place_check(), inventory.staff_place(uuid, uuid), inventory.require_place(uuid, uuid),
   inventory.transfer_signature_check(), inventory.transfer_approve_signed(uuid, uuid, text, text, text), inventory.my_stock_rules(uuid),
   inventory.stock_changes_overview(uuid, text), inventory.stock_change_withdraw(uuid, uuid), inventory.stock_change_reject(uuid, uuid, text),
   inventory.stock_change_approve(uuid, uuid, text, text, text), inventory.request_stock_change(uuid, uuid, int, text, numeric, uuid, uuid),

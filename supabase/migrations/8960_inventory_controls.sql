@@ -18,6 +18,9 @@
 -- Existing functions are changed by small checked edits (pg_temp.patch) so later versions of them are not overwritten.
 -- Rollback: supabase/rollback/8960_inventory_controls_down.sql
 
+-- Give up rather than hold up everyone's stock changes behind a long wait; run it again if it does
+set local lock_timeout = '5s';
+
 create or replace function pg_temp.patch(p_fn regprocedure, p_find text, p_new text) returns void language plpgsql as $$
 declare d text := pg_get_functiondef(p_fn); n int;
 begin
@@ -130,6 +133,7 @@ language plpgsql security definer set search_path to '' as $$
 declare c inventory.control_settings; k text;
 begin
   perform accounting.require_manager(p_tenant);
+  perform pg_advisory_xact_lock(hashtextextended(p_tenant::text, 8959)); -- two saves at once take turns
   if jsonb_typeof(p_data) is distinct from 'object' then raise exception 'Nothing to save'; end if;
   foreach k in array array['adjust_limit', 'price_rate'] loop
     if p_data ? k and coalesce(p_data->>k, '') !~ '^\d{1,11}(\.\d{1,4})?$' then raise exception 'Enter the amount as a number of 0 or more'; end if;
@@ -196,36 +200,40 @@ end $$;
 -- What a change is worth at cost, and whether this person needs approval for it
 create or replace function inventory.stock_change_check(p_tenant uuid, p_item uuid, p_change int, p_unit_cost numeric, out value numeric, out waits boolean)
 language plpgsql security definer set search_path to '' as $$
-declare c inventory.control_settings := inventory.controls(p_tenant); v_cost numeric; v_today numeric;
+declare c inventory.control_settings := inventory.controls(p_tenant); v_avg numeric; v_cost numeric; v_today numeric;
 begin
   -- The item is locked so two changes at the same moment can't both slip under the limit
-  select coalesce(case when p_change > 0 then p_unit_cost end, i.avg_cost, 0) into v_cost
-    from inventory.items i where i.id = p_item and i.tenant_id = p_tenant for update;
+  select coalesce(i.avg_cost, 0) into v_avg from inventory.items i where i.id = p_item and i.tenant_id = p_tenant for update;
   if not found then raise exception 'Item not found'; end if;
+  -- A typed cost can raise what the change is worth, never lower it: a tiny cost must not get it under the limit
+  v_cost := case when p_change > 0 then greatest(coalesce(p_unit_cost, 0), v_avg) else v_avg end;
   value := round(p_change * v_cost, 2);
   waits := false;
   if c.adjust_approval = 'off' or (inventory.is_stock_manager(p_tenant) and not c.managers_too) then return; end if;
   if c.adjust_approval = 'all' then waits := true; return; end if;
   select coalesce(sum(abs(s.value)), 0) into v_today from inventory.stock_changes s
     where s.item_id = p_item and s.requested_by = auth.uid() and s.status = 'applied' and s.created_at >= date_trunc('day', now());
-  waits := v_cost = 0 or abs(value) + v_today >= c.adjust_limit;
+  waits := v_avg = 0 or abs(value) + v_today >= c.adjust_limit;
 end $$;
 
 -- First line of adjust_stock and consume_lot. Only a direct call from a person counts as a manual change.
 create or replace function inventory.stock_change_guard(p_tenant uuid, p_item uuid, p_change int, p_unit_cost numeric, p_reason text,
   p_opening boolean, p_location uuid, p_lot uuid) returns void
 language plpgsql security definer set search_path to '' as $$
-declare v_ctx text; v_depth int; v_value numeric; v_waits boolean;
+declare v_ctx text; v_depth int; v_value numeric; v_waits boolean; v_opening boolean;
 begin
   if auth.uid() is null then return; end if;
   get diagnostics v_ctx = pg_context;
   select count(*) into v_depth from regexp_matches(v_ctx, '(?:^|\n)(?:PL/pgSQL|SQL) function (?!inline_code_block|pg_temp)', 'g');
   if v_depth > 2 then return; end if;
   if p_change is null or p_change = 0 then return; end if;
-  if p_opening and not exists (select 1 from inventory.movements where item_id = p_item) then return; end if;
+  if inventory.staff_place(p_tenant, p_location) is distinct from p_location and p_change < 0 then raise exception 'Choose the warehouse'; end if;
+  -- Opening stock on a new item is never held, but it is written down
+  v_opening := p_opening and not exists (select 1 from inventory.movements where item_id = p_item);
   select k.value, k.waits into v_value, v_waits from inventory.stock_change_check(p_tenant, p_item, p_change, p_unit_cost) k;
-  if v_waits then raise exception 'This stock change needs approval. Send it for approval from Adjust stock.'; end if;
-  perform inventory.record_stock_change(p_tenant, p_item, p_location, p_lot, p_change, p_unit_cost, v_value, p_reason, 'applied');
+  if v_waits and not v_opening then raise exception 'This stock change needs approval. Send it for approval from Adjust stock.'; end if;
+  perform inventory.record_stock_change(p_tenant, p_item, p_location, p_lot, p_change, p_unit_cost, v_value,
+    case when v_opening then coalesce(nullif(btrim(p_reason), ''), 'Opening stock') else p_reason end, 'applied');
 end $$;
 
 create or replace function inventory.do_stock_change(p_tenant uuid, s inventory.stock_changes) returns void
@@ -254,9 +262,11 @@ begin
   if p_lot is not null and (p_change > 0 or not exists (select 1 from inventory.lots where id = p_lot and item_id = p_item and tenant_id = p_tenant)) then
     raise exception 'Lot not found';
   end if;
+  -- A lot comes off its own shelf, whatever place was sent
+  if p_lot is not null then select location_id into p_location from inventory.lots where id = p_lot; end if;
+  p_location := inventory.staff_place(p_tenant, p_location);
   select k.value, k.waits into v_value, v_waits from inventory.stock_change_check(p_tenant, p_item, p_change, p_unit_cost) k;
   if v_waits and coalesce(btrim(p_reason), '') = '' then raise exception 'Say why, so the person approving can decide'; end if;
-  if v_waits then perform inventory.require_place(p_tenant, p_location); end if;
   s := inventory.record_stock_change(p_tenant, p_item, p_location, p_lot, p_change, case when p_change > 0 then p_unit_cost end, v_value, p_reason,
     case when v_waits then 'pending' else 'applied' end);
   if not v_waits then perform inventory.do_stock_change(p_tenant, s); end if;
@@ -322,7 +332,7 @@ begin
       from inventory.stock_changes s join inventory.items i on i.id = s.item_id
         left join inventory.locations l on l.id = s.location_id left join inventory.lots lo on lo.id = s.lot_id
       where s.tenant_id = p_tenant and (p_status is null or s.status = p_status)
-      order by s.number desc limit 300) x), '[]'::jsonb));
+      order by (s.status = 'pending') desc, s.number desc limit 300) x), '[]'::jsonb));
 end $$;
 
 -- Lets a form say beforehand whether a change will wait
@@ -379,6 +389,20 @@ begin
   raise exception 'You''re not assigned to %. Ask an owner or admin to add you.', v_name;
 end $$;
 
+-- The place a change lands in for someone limited to certain warehouses: a blank one means the main warehouse
+create or replace function inventory.staff_place(p_tenant uuid, p_location uuid) returns uuid
+language plpgsql security definer set search_path to '' as $$
+declare v_place uuid;
+begin
+  if auth.uid() is null or inventory.is_stock_manager(p_tenant)
+    or not exists (select 1 from inventory.location_staff where tenant_id = p_tenant and user_id = auth.uid()) then return p_location; end if;
+  v_place := coalesce(p_location, inventory.main_location(p_tenant));
+  perform inventory.require_place(p_tenant, v_place);
+  return v_place;
+end $$;
+
+-- Only where a person picks the place: moves between places, counts, goods in, deliveries, returns. Stock the system moves by
+-- itself (a supplier bill, a shop refund, kitchen or pharmacy use) is left alone, or the bill or refund would fail.
 create or replace function inventory.staff_place_check() returns trigger
 language plpgsql security definer set search_path to '' as $$
 begin
@@ -387,7 +411,7 @@ begin
 end $$;
 drop trigger if exists a_staff_place on inventory.movements;
 create trigger a_staff_place before insert on inventory.movements for each row
-  when (new.location_id is not null and new.change <> 0 and new.invoice_id is null and new.bill_id is null)
+  when (new.location_id is not null and new.change <> 0 and (new.transfer_id is not null or (new.cost = 0 and new.reason like 'Transfer %')))
   execute function inventory.staff_place_check();
 drop trigger if exists a_staff_place on inventory.counts;
 create trigger a_staff_place before insert on inventory.counts for each row execute function inventory.staff_place_check();
@@ -395,6 +419,20 @@ drop trigger if exists a_staff_place on procure.receipts;
 create trigger a_staff_place before insert on procure.receipts for each row execute function inventory.staff_place_check();
 drop trigger if exists a_staff_place on revenue.deliveries;
 create trigger a_staff_place before insert on revenue.deliveries for each row execute function inventory.staff_place_check();
+drop trigger if exists a_staff_place_done on inventory.counts;
+create trigger a_staff_place_done before update of status on inventory.counts for each row
+  when (new.status = 'applied' and old.status is distinct from 'applied') execute function inventory.staff_place_check();
+drop trigger if exists a_staff_place_done on revenue.deliveries;
+create trigger a_staff_place_done before update of status on revenue.deliveries for each row
+  when (new.status = 'delivered' and old.status is distinct from 'delivered') execute function inventory.staff_place_check();
+drop trigger if exists a_staff_place_done on revenue.returns;
+create trigger a_staff_place_done before update of status on revenue.returns for each row
+  when (new.status = 'received' and old.status is distinct from 'received') execute function inventory.staff_place_check();
+drop trigger if exists a_staff_place on inventory.supplier_returns;
+create trigger a_staff_place before insert on inventory.supplier_returns for each row execute function inventory.staff_place_check();
+drop trigger if exists a_staff_place_done on inventory.supplier_returns;
+create trigger a_staff_place_done before update of status on inventory.supplier_returns for each row
+  when (new.status = 'shipped' and old.status is distinct from 'shipped') execute function inventory.staff_place_check();
 
 create or replace function inventory.location_staff_overview(p_tenant uuid) returns jsonb
 language plpgsql stable security definer set search_path to '' as $$
@@ -434,7 +472,8 @@ $b$  PERFORM inventory.stock_change_guard(p_tenant, lot.item_id, -p_quantity, NU
 
 select pg_temp.patch('inventory.apply_count(uuid,uuid)'::regprocedure,
 $a$  SELECT * INTO place FROM inventory.locations WHERE id = sheet.location_id;$a$,
-$b$  IF auth.uid() IS NOT NULL AND (inventory.controls(p_tenant)).approve_counts AND NOT inventory.is_stock_manager(p_tenant) THEN
+$b$  -- A count can set any quantity, so once changes need approval, counts do too
+  IF auth.uid() IS NOT NULL AND ((inventory.controls(p_tenant)).approve_counts OR (inventory.controls(p_tenant)).adjust_approval <> 'off') AND NOT inventory.is_stock_manager(p_tenant) THEN
     RAISE EXCEPTION 'An owner or admin applies stock counts in this company. Save it and ask them to check it.';
   END IF;
   SELECT * INTO place FROM inventory.locations WHERE id = sheet.location_id;$b$);
@@ -461,7 +500,7 @@ $b$  BEGIN
 revoke all on function inventory.controls(uuid), inventory.is_stock_manager(uuid), inventory.save_signature(uuid, text, uuid, text, text),
   inventory.record_stock_change(uuid, uuid, uuid, uuid, int, numeric, numeric, text, text), inventory.stock_change_check(uuid, uuid, int, numeric),
   inventory.stock_change_guard(uuid, uuid, int, numeric, text, boolean, uuid, uuid), inventory.do_stock_change(uuid, inventory.stock_changes),
-  inventory.transfer_signature_check(), inventory.staff_place_check(), inventory.require_place(uuid, uuid) from public, anon, authenticated;
+  inventory.transfer_signature_check(), inventory.staff_place_check(), inventory.require_place(uuid, uuid), inventory.staff_place(uuid, uuid) from public, anon, authenticated;
 revoke all on function inventory.control_settings_get(uuid), inventory.save_control_settings(uuid, jsonb),
   inventory.request_stock_change(uuid, uuid, int, text, numeric, uuid, uuid), inventory.stock_change_approve(uuid, uuid, text, text, text),
   inventory.stock_change_reject(uuid, uuid, text), inventory.stock_change_withdraw(uuid, uuid), inventory.stock_changes_overview(uuid, text),

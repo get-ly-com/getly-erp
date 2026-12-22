@@ -291,10 +291,6 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
           p_data: { online: form.online, photo_url: form.photo_url, description: form.description, sort: form.sort, season: form.season,
             no_tax: form.tax === 'none', tax_rate_id: form.tax === 'none' ? null : form.tax || null }
         });
-        const change = Math.trunc(Number(stockChange) || 0);
-        if (!hasVariants && change !== 0) {
-          await rpc('inventory', 'adjust_stock', { p_item: product.item_id, p_change: change, p_reason: stockReason.trim() || (change > 0 ? 'Stock added from the shop' : 'Stock removed from the shop') });
-        }
         await rpc('commerce', 'save_product_page', {
           p_item: product.item_id,
           p_data: { slug: page.slug, seo_title: page.seo_title, seo_description: page.seo_description, images: extra }
@@ -306,6 +302,16 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
             .catch(() => toast.error('The alt text wasn’t saved', { detail: 'The rest of the product is saved. Try again in a moment.' }));
         }
         if (form.online && noAlt > 0) toast.info(`${noAlt} ${noAlt === 1 ? 'photo has' : 'photos have'} no alt text`, { detail: 'Shoppers who use a screen reader hear only the product name. Add alt text under each photo.' });
+        // Last, and on its own: the rest is saved even when this change is refused or has to wait
+        const change = Math.trunc(Number(stockChange) || 0);
+        if (!hasVariants && change !== 0) {
+          try {
+            const done = await rpc<{ status: string }>('inventory', 'request_stock_change', { p_item: product.item_id, p_change: change, p_reason: stockReason.trim() || (change > 0 ? 'Stock added from the shop' : 'Stock removed from the shop') });
+            if (done.status === 'pending') toast.info('The stock change needs approval', { detail: 'Stock stays as it is until an owner or admin approves.' });
+          } catch (err: any) {
+            toast.error('The stock change wasn’t made', { detail: `The rest of the product is saved. ${err.message}` });
+          }
+        }
         toast.success('Product saved', { detail: product.name });
         await onSaved();
         onClose();

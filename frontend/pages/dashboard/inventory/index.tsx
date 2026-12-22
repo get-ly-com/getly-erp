@@ -96,12 +96,13 @@ function InventoryApp() {
       const [itemRows, placeRows, categoryRows, supplierRows] = await Promise.all([
         api.get('/api/inventory/items'),
         api.get('/api/inventory/locations'),
-        rpc<Category[]>('inventory', 'categories_overview'),
+        // Items must still open when the categories don't: the ones already shown are kept
+        rpc<Category[]>('inventory', 'categories_overview').catch(() => null),
         api.get('/api/inventory/suppliers').catch(() => [])
       ]);
       setItems(itemRows);
       setPlaces(placeRows);
-      setCategories(categoryRows);
+      if (categoryRows) setCategories(categoryRows);
       setSuppliers(supplierRows);
       setError('');
     } catch (err: any) {
@@ -386,7 +387,7 @@ function InventoryApp() {
       </Drawer>
 
       {itemForm && (
-        <ItemForm initial={itemForm} controls={controls} tags={tags.items[itemForm.id] || []} knownTags={tags.tags.map((row) => row.name)} categories={categories} suppliers={suppliers} places={activePlaces}
+        <ItemForm initial={itemForm} controls={controls} tags={tags.loaded ? tags.items[itemForm.id] || [] : null} knownTags={tags.tags.map((row) => row.name)} categories={categories} suppliers={suppliers} places={activePlaces}
           onClose={() => setItemForm(null)} onSaved={async () => { await Promise.all([load(), tags.reload()]); toast.success(itemForm.id ? `${words.item} saved` : `${words.item} added`, { detail: itemForm.name }); }} />
       )}
       {adjusting && (
@@ -496,10 +497,11 @@ function ItemDetails({ item, places, suppliers, tags }: { item: any; places: any
 }
 
 function ItemForm({ initial, controls, tags, knownTags, categories, suppliers, places, onClose, onSaved }: {
-  initial: any; controls: StockControls | null; tags: string[]; knownTags: string[]; categories: Category[]; suppliers: any[]; places: any[]; onClose: () => void; onSaved: () => void;
+  initial: any; controls: StockControls | null; tags: string[] | null; knownTags: string[]; categories: Category[]; suppliers: any[]; places: any[]; onClose: () => void; onSaved: () => void;
 }) {
   const [form, setForm] = useState<any>(initial);
-  const [chosenTags, setChosenTags] = useState<string[]>(tags);
+  // Null until someone changes them, so tags that load late (or not at all) are never overwritten
+  const [chosenTags, setChosenTags] = useState<string[] | null>(null);
   const [error, setError] = useState('');
   const set = (field: string, value: string) => setForm({ ...form, [field]: value });
 
@@ -515,7 +517,7 @@ function ItemForm({ initial, controls, tags, knownTags, categories, suppliers, p
         const saved = form.id ? await api.put(`/api/inventory/items/${form.id}`, details) : await api.post('/api/inventory/items', { ...details, quantity, unit_cost, location_id });
         const id = form.id || saved?.id || saved?.item?.id;
         await custom.save(id).catch((err: any) => toast.error('Custom fields not saved', { detail: err.message }));
-        if (id && chosenTags.join('\n') !== tags.join('\n')) {
+        if (id && chosenTags) {
           await rpc('inventory', 'set_item_tags', { p_item: id, p_names: chosenTags }).catch((err: any) => toast.error('Tags not saved', { detail: err.message }));
         }
         await onSaved();
@@ -569,7 +571,7 @@ function ItemForm({ initial, controls, tags, knownTags, categories, suppliers, p
           </div>
           <label>Reorder level<input type="number" min="0" step="1" value={form.reorder_level} onChange={(e) => set('reorder_level', e.target.value)} /></label>
           <label>Order up to<input type="number" min="0" step="1" value={form.reorder_to} onChange={(e) => set('reorder_to', e.target.value)} /></label>
-          <TagInput value={chosenTags} known={knownTags} onChange={setChosenTags} />
+          <TagInput disabled={!tags} value={chosenTags || tags || []} known={knownTags} onChange={setChosenTags} />
         </div>
         <RecordFieldInputs custom={custom} />
         <p className="muted">

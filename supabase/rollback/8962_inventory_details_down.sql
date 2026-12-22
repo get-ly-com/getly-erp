@@ -1,8 +1,11 @@
 -- Undo 8962. Roll back 8963 and the screens first. Warehouse addresses, sub-category links, tags, and custom fields on
 -- warehouses and goods in are lost. Prices already changed stay as they are.
 create or replace function pg_temp.unpatch(p_fn regprocedure, p_find text, p_old text) returns void language plpgsql as $$
+declare d text := pg_get_functiondef(p_fn); n int;
 begin
-  execute replace(pg_get_functiondef(p_fn), p_find, p_old);
+  n := (length(d) - length(replace(d, p_find, ''))) / length(p_find);
+  if n <> 1 then raise exception '%: expected the text once, found it % times. Undo the later change first', p_fn, n; end if;
+  execute replace(d, p_find, p_old);
 end $$;
 drop function if exists inventory.set_prices_from_cost(uuid, uuid[], text, numeric, text), inventory.price_preview(uuid, uuid[], text, numeric, text),
   inventory.check_price_rule(text, numeric, text), inventory.price_from_cost(numeric, text, numeric, text), inventory.delete_tag(uuid, uuid),

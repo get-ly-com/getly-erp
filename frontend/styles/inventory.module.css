@@ -136,3 +136,6 @@
   .screen :where(table) { min-width: 0; }
 }
 @media (max-width: 900px) { .hideMd { display: none !important; } }
+/* Hidden on small screens but always printed */
+@media screen and (max-width: 640px) { .screenSm { display: none !important; } }
+@media screen and (max-width: 900px) { .screenMd { display: none !important; } }

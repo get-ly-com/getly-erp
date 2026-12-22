@@ -1,7 +1,10 @@
 -- Undo 8961. Roll back 8963 and 8962 first. Documents go back to DN- and GR-; lots and serials already made keep their numbers.
 create or replace function pg_temp.unpatch(p_fn regprocedure, p_find text, p_old text) returns void language plpgsql as $$
+declare d text := pg_get_functiondef(p_fn); n int;
 begin
-  execute replace(pg_get_functiondef(p_fn), p_find, p_old);
+  n := (length(d) - length(replace(d, p_find, ''))) / length(p_find);
+  if n <> 1 then raise exception '%: expected the text once, found it % times. Undo the later change first', p_fn, n; end if;
+  execute replace(d, p_find, p_old);
 end $$;
 select pg_temp.unpatch('procure.receive(uuid,uuid,jsonb)'::regprocedure, $a$  PERFORM inventory.auto_serials_for_receipt(p_tenant, saved);
 $a$, '');
@@ -19,3 +22,4 @@ end $$;
 drop function if exists inventory.auto_serials_for_receipt(uuid, uuid), inventory.generate_serials(uuid, uuid, uuid, int, uuid),
   inventory.fill_auto_lots(uuid, accounting.purchase_orders, jsonb), inventory.next_auto_numbers(uuid, text, int), inventory.doc_ref(uuid, text, int);
 drop table if exists inventory.auto_counters;
+drop index if exists inventory.idx_lots_tenant_number;

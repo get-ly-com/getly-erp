@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -9,7 +9,8 @@ import { useRpc } from '@/components/RetailKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
-import { api, money } from '@/lib/api';
+import { api, formatDate, money } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import { downloadCsv } from '@/lib/csv';
 import { count, monthRange } from '@/lib/format';
 import styles from '@/styles/inventory.module.css';
@@ -25,6 +26,22 @@ export default function MovementSummary() {
   return <AppShell><SummaryApp /></AppShell>;
 }
 
+// Figures are kept with the filters they were made for, so old ones never show under new dates
+function useSummary(from: string, to: string, place: string, category: string) {
+  const key = JSON.stringify({ p_from: from, p_to: to, p_location: place || null, p_category: category || null });
+  const [result, setResult] = useState<{ key: string; data: Data | null; error: string } | null>(null);
+  const latest = useRef('');
+  const reload = useCallback(async () => {
+    if (!from || !to) return;
+    const keep = (data: Data | null, error: string) => { if (latest.current === key) setResult({ key, data, error }); };
+    latest.current = key;
+    try { keep(await rpc<Data>('inventory', 'movement_summary', JSON.parse(key)), ''); } catch (err: any) { keep(null, err.message); }
+  }, [key]);
+  useEffect(() => { reload(); }, [reload]);
+  const current = result?.key === key ? result : null;
+  return { data: current?.data || null, error: current?.error || '', reload };
+}
+
 function SummaryApp() {
   const [[from, to], setDates] = useState<[string, string]>(monthRange());
   const [place, setPlace] = useState('');
@@ -33,9 +50,7 @@ function SummaryApp() {
   const [show, setShow] = useState<'moved' | 'all'>('moved');
   const [places, setPlaces] = useState<any[]>([]);
   const { data: categories } = useRpc<Category[]>('inventory', 'categories_overview');
-  const ready = Boolean(from && to);
-  const { data, error, reload } = useRpc<Data>('inventory', 'movement_summary',
-    { p_from: from, p_to: to, p_location: place || null, p_category: category || null }, !ready);
+  const { data, error, reload } = useSummary(from, to, place, category);
 
   useEffect(() => { api.get('/api/inventory/locations').then(setPlaces).catch(() => setPlaces([])); }, []);
 
@@ -45,10 +60,11 @@ function SummaryApp() {
   const rows = show === 'moved' ? moved : matching;
   const values = !place;
   const corrected = values && rows.some((row) => Number(row.value_change));
+  const categoryName = (categories || []).find((row) => row.id === category)?.path;
   const placeName = places.find((row) => row.id === place)?.name || 'All places';
   const t = data?.totals;
 
-  const download = () => downloadCsv(`stock-movement-${from}-to-${to}`, [
+  const download = () => downloadCsv(`stock-movement-${from}-to-${to}.csv`, [
     ['SKU', 'Item', 'Category', 'Unit', 'Opening', 'In', 'Out', 'Closing', ...(values ? ['Opening value', 'Value in', 'Value out', 'Cost corrections', 'Closing value'] : [])],
     ...rows.map((row) => [row.sku, row.name, row.category || '', row.unit, row.opening, row.came, row.went, row.closing,
       ...(values ? [row.opening_value || 0, row.in_value || 0, row.out_value || 0, row.value_change || 0, row.closing_value || 0] : [])])
@@ -58,6 +74,9 @@ function SummaryApp() {
     <div className={`stack ${styles.screen}`}>
       <PageHead title="Movement summary" line="What you started with, what came in, what went out and what was left, for any period." />
       <div className="no-print"><InventoryNav /></div>
+      {/* Ten columns need the wide side of the paper */}
+      <style>{'@media print { @page { size: A4 landscape; } }'}</style>
+      <p>{from && to ? `${formatDate(from)} to ${formatDate(to)}` : 'Choose both dates'} · {placeName}{categoryName ? ` · ${categoryName}` : ''}{q ? ` · matching “${search.trim()}”` : ''}</p>
       <div className={`${styles.toolbar} no-print`}>
         <label>From<input type="date" max={to || undefined} value={from} onChange={(e) => setDates([e.target.value, to])} /></label>
         <label>To<input type="date" min={from || undefined} value={to} onChange={(e) => setDates([from, e.target.value])} /></label>
@@ -106,7 +125,7 @@ function SummaryApp() {
             <div className="card table-wrap">
               <table>
                 <thead><tr><th>Item</th><th className="num">Opening</th><th className="num">In</th><th className="num">Out</th><th className="num">Closing</th>
-                  {values && <><th className={`num ${styles.hideMd}`}>Opening value</th><th className={`num ${styles.hideSm}`}>Value in</th><th className={`num ${styles.hideSm}`}>Value out</th>{corrected && <th className={`num ${styles.hideMd}`}>Cost corrections</th>}<th className="num">Closing value</th></>}</tr></thead>
+                  {values && <><th className={`num ${styles.screenMd}`}>Opening value</th><th className={`num ${styles.screenSm}`}>Value in</th><th className={`num ${styles.screenSm}`}>Value out</th>{corrected && <th className={`num ${styles.screenMd}`}>Cost corrections</th>}<th className="num">Closing value</th></>}</tr></thead>
                 <tbody>
                   {rows.map((row) => (
                     <tr key={row.item_id}>
@@ -115,8 +134,8 @@ function SummaryApp() {
                       <td className="num">{Number(row.came) ? `+${count(row.came)}` : '—'}</td>
                       <td className="num">{Number(row.went) ? `−${count(row.went)}` : '—'}</td>
                       <td className="num"><strong>{count(row.closing)}</strong></td>
-                      {values && <><td className={`num ${styles.hideMd}`}>{money(row.opening_value || 0)}</td><td className={`num ${styles.hideSm}`}>{money(row.in_value || 0)}</td>
-                        <td className={`num ${styles.hideSm}`}>{money(row.out_value || 0)}</td>{corrected && <td className={`num ${styles.hideMd}`}>{Number(row.value_change) ? money(row.value_change || 0) : '—'}</td>}<td className="num"><strong>{money(row.closing_value || 0)}</strong></td></>}
+                      {values && <><td className={`num ${styles.screenMd}`}>{money(row.opening_value || 0)}</td><td className={`num ${styles.screenSm}`}>{money(row.in_value || 0)}</td>
+                        <td className={`num ${styles.screenSm}`}>{money(row.out_value || 0)}</td>{corrected && <td className={`num ${styles.screenMd}`}>{Number(row.value_change) ? money(row.value_change || 0) : '—'}</td>}<td className="num"><strong>{money(row.closing_value || 0)}</strong></td></>}
                     </tr>
                   ))}
                 </tbody>

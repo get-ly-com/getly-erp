@@ -41,8 +41,11 @@ export const docRef = (prefix: string | undefined, number: number | string) => `
 export const priceFromCost = (cost: number, basis: PriceBasis, rate: number, round: PriceRound): number | null => {
   if (!(cost > 0) || !(rate >= 0) || (basis === 'margin' && rate >= 100)) return null;
   const exact = basis === 'margin' ? cost / (1 - rate / 100) : cost * (1 + rate / 100);
-  const x = Math.round(exact * 10000) / 10000;
+  // The tiny factor undoes binary error (3.25 + 30% is 4.225, stored as 4.22499…), so halves go up as they do in the database
+  const half = (n: number, places: number) => Math.round(n * places * (1 + 1e-12)) / places;
+  if (round === 'none') return half(exact, 100);
+  const x = half(exact, 10000);
   const up = (step: number) => Math.ceil(Math.round((x / step) * 10000) / 10000) * step;
-  const price = round === '0.05' ? up(0.05) : round === '1' ? up(1) : round === '0.99' ? Math.ceil(Math.round((x + 0.01) * 10000) / 10000) - 0.01 : x;
-  return Math.round((price + Number.EPSILON) * 100) / 100;
+  const price = round === '0.05' ? up(0.05) : round === '1' ? up(1) : Math.ceil(Math.round((x + 0.01) * 10000) / 10000) - 0.01;
+  return half(price, 100);
 };

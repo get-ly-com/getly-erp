@@ -106,7 +106,11 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
         onSaved={async () => { setAdding(false); await load(); toast.success('Lot added'); }} />}
       {tracing && <LotCustomers lot={tracing} onClose={() => setTracing(null)} />}
       {using && <TakeOut lot={using} item={item} onClose={() => setUsing(null)}
-        onSaved={async () => { setUsing(null); await load(); onChanged(); toast.success(`Taken out of lot ${using.lot_number}`); }} />}
+        onSaved={async (waiting) => {
+          setUsing(null); await load(); onChanged();
+          if (waiting) toast.success('Sent for approval', { detail: `${item.name}: the lot stays as it is until an owner or admin approves.` });
+          else toast.success(`Taken out of lot ${using.lot_number}`);
+        }} />}
     </>
   );
 }
@@ -158,7 +162,7 @@ function AddLot({ item, places, room, onClose, onSaved }: { item: any; places: a
 }
 
 // Take stock out of a lot: used, sold, damaged or thrown away when expired
-function TakeOut({ lot, item, onClose, onSaved }: { lot: Lot; item: any; onClose: () => void; onSaved: () => void }) {
+function TakeOut({ lot, item, onClose, onSaved }: { lot: Lot; item: any; onClose: () => void; onSaved: (waiting: boolean) => void }) {
   const [quantity, setQuantity] = useState(String(lot.quantity));
   const [reason, setReason] = useState(lot.days_left !== null && lot.days_left < 0 ? 'Expired, thrown away' : '');
   const [error, setError] = useState('');
@@ -169,8 +173,7 @@ function TakeOut({ lot, item, onClose, onSaved }: { lot: Lot; item: any; onClose
     run(async () => {
       try {
         const done = await rpc<{ status: string }>('inventory', 'request_stock_change', { p_item: item.id, p_change: -Number(quantity || 0), p_reason: reason || null, p_location: lot.location_id, p_lot: lot.id });
-        if (done.status === 'pending') toast.success('Sent for approval', { detail: `${item.name}: the lot stays as it is until an owner or admin approves.` });
-        onSaved();
+        onSaved(done.status === 'pending');
       } catch (err: any) {
         setError(err.message);
       }
@@ -183,7 +186,7 @@ function TakeOut({ lot, item, onClose, onSaved }: { lot: Lot; item: any; onClose
         <p className="muted small">This takes {item.name} out of stock and records it against the lot. {lot.quantity} left in this lot.</p>
         <div className="form-grid">
           <label>How many<input type="number" inputMode="numeric" min="1" max={lot.quantity} step="1" required value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
-          <label>Why<input maxLength={200} placeholder="Used, damaged, expired" value={reason} onChange={(e) => setReason(e.target.value)} /></label>
+          <label>Why<input required maxLength={200} placeholder="Used, damaged, expired" value={reason} onChange={(e) => setReason(e.target.value)} /></label>
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">

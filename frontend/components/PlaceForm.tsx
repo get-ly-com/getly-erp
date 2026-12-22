@@ -15,16 +15,19 @@ export default function PlaceForm({ place, onClose, onSaved }: { place: any; onC
   const [name, setName] = useState(place.name);
   const [details, setDetails] = useState<Details | null>(place.id ? null : blank);
   const [error, setError] = useState('');
+  const [unread, setUnread] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const custom = useRecordFields('location', place.id);
   const set = (field: keyof Details, value: string) => setDetails((old) => ({ ...(old || blank), [field]: value }));
 
   useEffect(() => {
     if (!place.id) return;
+    setUnread(false);
     inv<Record<string, Partial<Record<keyof Details, string | null>>>>('location_details').then((all) => {
       const saved = all[place.id] || {};
       setDetails(Object.fromEntries(Object.keys(blank).map((key) => [key, saved[key as keyof Details] || ''])) as Details);
-    }).catch((err) => setError(err.message));
-  }, [place.id]);
+    }).catch(() => setUnread(true));
+  }, [place.id, attempt]);
 
   const { busy, run } = useSubmit();
   const submit = (event: FormEvent) => {
@@ -69,9 +72,10 @@ export default function PlaceForm({ place, onClose, onSaved }: { place: any; onC
         </div>
         <RecordFieldInputs custom={custom} />
         <p className="muted">The address prints on delivery notes, goods received notes and transfers. Only owners and admins can add or change places.</p>
+        {unread && <ErrorNotice title="The address didn’t load" message="You can still change the name. The address stays as it was." onRetry={() => setAttempt((n) => n + 1)} />}
         <ErrorNotice message={error} />
         <div className="form-actions">
-          <button disabled={busy || !details} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
+          <button disabled={busy || (!details && !unread)} aria-busy={busy || undefined} className="primary">{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>

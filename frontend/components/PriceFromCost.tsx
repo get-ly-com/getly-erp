@@ -47,19 +47,21 @@ type Row = { id: string; name: string; sku: string; cost: number; price: number 
 // Prices for the chosen items: see every new price first, then apply
 export default function PriceItems({ ids, controls, onClose, onDone }: { ids: string[]; controls: StockControls | null; onClose: () => void; onDone: () => Promise<void> | void }) {
   const [rule, setRule] = useState<PriceRule>(ruleFrom(controls));
-  const [rows, setRows] = useState<Row[] | null>(null);
+  const [preview, setPreview] = useState<{ key: string; rows: Row[] } | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
   const params = { p_items: ids, p_basis: rule.basis, p_rate: Number(rule.rate), p_round: rule.round };
   const key = JSON.stringify(params);
+  // Only prices worked out for exactly these settings can be shown or applied
+  const rows = rule.rate !== '' && preview?.key === key ? preview.rows : null;
 
   useEffect(() => {
     let live = true;
     if (rule.rate === '') return;
     const wait = setTimeout(() => {
       rpc<Row[]>('inventory', 'price_preview', JSON.parse(key))
-        .then((got) => { if (live) { setRows(got); setError(''); } })
-        .catch((err) => { if (live) { setRows(null); setError(err.message); } });
+        .then((got) => { if (live) { setPreview({ key, rows: got }); setError(''); } })
+        .catch((err) => { if (live) { setPreview(null); setError(err.message); } });
     }, 300);
     return () => { live = false; clearTimeout(wait); };
   }, [key]);
@@ -102,7 +104,7 @@ export default function PriceItems({ ids, controls, onClose, onDone }: { ids: st
       {noCost > 0 && <p className="muted">{plural(noCost, 'item')} with no cost {noCost === 1 ? 'keeps its' : 'keep their'} price.</p>}
       <div className="form-actions">
         <button type="button" className="primary" disabled={busy || changing.length === 0 || Boolean(error)} aria-busy={busy || undefined} onClick={apply}>
-          {busy ? 'Saving…' : changing.length ? `Change ${plural(changing.length, 'price')}` : 'Nothing to change'}</button>
+          {busy ? 'Saving…' : changing.length ? `Change ${plural(changing.length, 'price')}` : rows ? 'Nothing to change' : 'Working out prices…'}</button>
         <button type="button" onClick={onClose}>Cancel</button>
       </div>
     </Modal>

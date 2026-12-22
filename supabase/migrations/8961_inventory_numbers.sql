@@ -9,6 +9,9 @@
 -- Automatic serials: units of a serial-tracked item get SN-YYMMDD-0001 when goods come in, or on request for units on hand.
 -- Needs 8960. Rollback: supabase/rollback/8961_inventory_numbers_down.sql
 
+-- Give up rather than hold up everyone's stock changes behind a long wait; run it again if it does
+set local lock_timeout = '5s';
+
 create or replace function pg_temp.patch(p_fn regprocedure, p_find text, p_new text) returns void language plpgsql as $$
 declare d text := pg_get_functiondef(p_fn); n int;
 begin
@@ -58,6 +61,7 @@ create table if not exists inventory.auto_counters (
   last_number int not null,
   primary key (tenant_id, kind, day)
 );
+create index if not exists idx_lots_tenant_number on inventory.lots (tenant_id, lot_number);
 alter table inventory.auto_counters enable row level security;
 revoke all on inventory.auto_counters from public, anon, authenticated;
 
@@ -141,9 +145,7 @@ $a$  RETURN json_build_object('id', saved, 'number',$a$,
 $b$  PERFORM inventory.auto_serials_for_receipt(p_tenant, saved);
   RETURN json_build_object('id', saved, 'number',$b$);
 
-revoke all on function inventory.doc_ref(uuid, text, int) from public, anon;
--- planning.uninvoiced_candidates runs as the person calling it
-grant execute on function inventory.doc_ref(uuid, text, int) to authenticated;
+revoke all on function inventory.doc_ref(uuid, text, int) from public, anon, authenticated;
 revoke all on function inventory.next_auto_numbers(uuid, text, int), inventory.fill_auto_lots(uuid, accounting.purchase_orders, jsonb),
   inventory.auto_serials_for_receipt(uuid, uuid) from public, anon, authenticated;
 revoke all on function inventory.generate_serials(uuid, uuid, uuid, int, uuid) from public, anon;
