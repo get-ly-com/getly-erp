@@ -32,6 +32,16 @@ const lockedMinutes = async (email: string): Promise<number | null> => {
   } catch { return null; }
 };
 
+// Password reset limit (migration 8766). Fails open.
+const resetAllowed = async (email: string): Promise<boolean> => {
+  try {
+    const r = await fetch('/api/security/reset-check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email })
+    });
+    return r.status !== 429 && (await r.json())?.allowed !== false;
+  } catch { return true; }
+};
+
 export default function Login() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>('signin');
@@ -52,6 +62,11 @@ export default function Login() {
     const origin = window.location.origin;
 
     if (mode === 'reset') {
+      if (!(await resetAllowed(email))) {
+        setError('Too many reset emails. Check your inbox and spam folder, or try again in an hour.');
+        setBusy(false);
+        return;
+      }
       const { error } = await auth.resetPasswordForEmail(email, { redirectTo: `${origin}/reset-password` });
       if (error) setError(error.message);
       else setNotice('If that email has an account, a reset link is on its way.');
