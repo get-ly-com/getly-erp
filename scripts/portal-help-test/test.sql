@@ -70,7 +70,7 @@ select t.ok('ann reads it', (marketing.portal_questions('ann') -> 'mine' -> 0 ->
 select t.ok('answered is still private', marketing.portal_questions('bob') -> 'shared' = '[]');
 set role authenticated;
 select crm.cp_question_share(t.i(1), id, true) from k where name = 'q';
-select t.ok('staff list', (j -> 0 ->> 'shared') = 'true' and (j -> 0 ->> 'from_portal') = 'true') from crm.cp_questions_list(t.i(1)) j;
+select t.ok('staff list', (j -> 0 ->> 'shared') = 'true' and (j -> 0 ->> 'emails') = 'true') from crm.cp_questions_list(t.i(1)) j;
 set role anon;
 select t.ok('bob sees it, without a name', jsonb_array_length(j -> 'shared') = 1 and j::text not like '%Ann%' and j::text not like '%Bright%') from marketing.portal_questions('bob') j;
 select t.ok('ann sees it once', jsonb_array_length(j -> 'shared') = 0 and (j -> 'mine' -> 0 ->> 'shared') = 'true') from marketing.portal_questions('ann') j;
@@ -119,9 +119,29 @@ select crm.cp_settings_save(t.i(1), '{"brand_color":"#aa0000","menu":["Questions
 select t.no('votes table', 'select * from crm.cp_article_votes', '%permission denied%');
 set role anon;
 select t.no('help off', $$select marketing.portal_help('ann')$$, 'Not found');
-select t.no('anon ' || f, 'select ' || f, '%permission denied%') from unnest(array['crm.cp_count(null, null, null)', 'crm.cp_alert_staff(null, null, null, null, null)', 'marketing.portal_note(null, null, null)',
+select t.no('anon ' || f, 'select ' || f, '%permission denied%') from unnest(array['crm.cp_count(null, null, null)', 'crm.cp_alert_staff(null, null, null, null, null)', 'marketing.portal_note(null, null, null, null)', 'marketing.portal_reach(null, null)',
   'crm.cp_answers_of(null)', 'marketing.portal_customer(null, null)', 'crm.cp_question_share(null, null, true)', 'crm.cp_questions_list(null)']) f;
 reset role;
+-- No email about a tab the customer can't open, or to someone who can't sign in
+delete from marketing.sends;
+set role authenticated;
+select crm.cp_settings_save(t.i(1), '{"brand_color":"#aa0000","menu":["Invoices"]}');
+select crm.cp_answer(t.i(1), id, 'More detail') from k where name = 'q';
+select t.ok('screen says no email', not exists (select 1 from jsonb_array_elements(crm.cp_questions_list(t.i(1))) x where (x ->> 'emails')::boolean));
+reset role; select t.ok('tab off, no email', not exists (select 1 from marketing.sends));
+delete from crm.cp_settings; update marketing.portal_users set status = 'removed' where tok = 'ann';
+select t.ok('removed person, no email', not marketing.portal_reach(t.i(50), 'Questions') and marketing.portal_reach(t.i(51), 'Questions'));
+set role authenticated; select crm.cp_settings_save(t.i(1), '{"brand_color":"#aa0000","menu":["Invoices","Questions"]}');
+select t.no('who searched is hidden from staff', 'select portal_user from crm.cp_events', '%permission denied%');
+select t.ok('the rest of it is not', has_column_privilege('crm.cp_events', 'kind', 'select') and has_column_privilege('crm.cp_events', 'at', 'select') and not has_column_privilege('crm.cp_events', 'portal_user', 'select'));
+reset role;
+-- A person with no name can still ask; blank lines are not a question
+update marketing.portal_users set name = null where tok = 'solo'; delete from crm.cp_settings;
+set role anon; select marketing.portal_question_ask('solo', E'\n Can I pay later? \n');
+select t.no('only blank lines', $$select marketing.portal_question_ask('solo', E'\n\n\n\n\n\n')$$, 'Write your question%');
+reset role; select t.ok('email stands in for the name', exists (select 1 from crm.cp_questions where asked_by = 'solo@x.test' and question = 'Can I pay later?'));
+delete from crm.cp_questions where asked_by = 'solo@x.test';
+insert into crm.cp_settings (tenant_id, menu) values (t.i(1), array['Invoices', 'Questions']);
 delete from marketing.portal_users where tok = 'ann';
 select t.ok('removing a person keeps their question', exists (select 1 from crm.cp_questions q join k on k.id = q.id and k.name = 'q' where q.portal_user is null));
 select 'all checks passed';

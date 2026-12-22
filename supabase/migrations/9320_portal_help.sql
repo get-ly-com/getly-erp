@@ -12,7 +12,9 @@
 alter table crm.cp_questions add column if not exists portal_user uuid references marketing.portal_users (id) on delete set null;
 alter table crm.cp_questions add column if not exists shared boolean not null default false;
 alter table crm.cp_feedback add column if not exists portal_user uuid references marketing.portal_users (id) on delete set null;
-alter table crm.cp_events add column if not exists portal_user uuid; -- only for the daily limits below
+alter table crm.cp_events add column if not exists portal_user uuid; -- only for the daily limits below, so staff can't read it:
+revoke select on crm.cp_events from authenticated;
+grant select (id, tenant_id, kind, detail, device, at) on crm.cp_events to authenticated;
 create index if not exists cp_questions_portal_user on crm.cp_questions (portal_user, created_at desc) where portal_user is not null;
 create index if not exists cp_feedback_portal_user on crm.cp_feedback (portal_user, created_at desc) where portal_user is not null;
 create index if not exists cp_events_portal_user on crm.cp_events (portal_user, at desc) where portal_user is not null;
@@ -28,7 +30,8 @@ create index if not exists cp_article_votes_user on crm.cp_article_votes (portal
 alter table crm.cp_article_votes enable row level security; -- no policies: only the functions below use it
 revoke all on crm.cp_article_votes from public, anon, authenticated;
 
--- Two more tabs. Nobody's saved menu changes: a company that has chosen its tabs adds these itself.
+-- Two more tabs. A company that has saved a menu without them keeps it as it is and adds them itself; a company that has
+-- never saved one shows every tab, so it gets these two as well.
 create or replace function crm.cp_tabs()
 returns text[] language sql immutable set search_path to '' as $$
   select array['Quotes', 'Orders', 'Bookings', 'Invoices', 'Statement', 'Payments', 'Help', 'Questions', 'Feedback']
@@ -48,7 +51,7 @@ begin
   end if;
   if p_write and me.w_preview then raise exception 'This is a preview, so nothing is sent or saved'; end if;
   return query select me.w_user, me.w_tenant,
-    left(me.w_name || coalesce(' (' || (select cu.name from accounting.customers cu where cu.id = me.w_customer and cu.tenant_id = me.w_tenant) || ')', ''), 120),
+    left(coalesce(nullif(btrim(me.w_name), ''), me.w_email) || coalesce(' (' || (select cu.name from accounting.customers cu where cu.id = me.w_customer and cu.tenant_id = me.w_tenant) || ')', ''), 120),
     me.w_preview;
 end $$;
 
@@ -67,14 +70,22 @@ returns void language sql volatile security definer set search_path to '' as $$
     p_title, left(p_body, 200), p_link, p_key)
 $$;
 
+-- Can this person sign in and open this tab? Only then is it worth emailing them about it.
+create or replace function marketing.portal_reach(p_user uuid, p_tab text)
+returns boolean language sql stable security definer set search_path to '' as $$
+  select exists (select 1 from marketing.portal_users u join marketing.portal_settings s on s.tenant_id = u.tenant_id and s.enabled
+    where u.id = p_user and u.status = 'active'
+      and coalesce((select p_tab = any (c.menu) from crm.cp_settings c where c.tenant_id = u.tenant_id), true))
+$$;
+
 -- An email to one portal customer. Says there is an answer, not what it is: that stays behind the sign-in.
-create or replace function marketing.portal_note(p_user uuid, p_subject text, p_line text)
+create or replace function marketing.portal_note(p_user uuid, p_tab text, p_subject text, p_line text)
 returns void language plpgsql volatile security definer set search_path to '' as $$
 declare u marketing.portal_users; v_company text; v_hello text; v_link text;
 begin
-  select * into u from marketing.portal_users where id = p_user and status = 'active';
-  if not found then return; end if;
-  select marketing.portal_url(s.key) into v_link from marketing.portal_settings s where s.tenant_id = u.tenant_id and s.enabled;
+  if not marketing.portal_reach(p_user, p_tab) then return; end if;
+  select * into u from marketing.portal_users where id = p_user;
+  select marketing.portal_url(s.key) into v_link from marketing.portal_settings s where s.tenant_id = u.tenant_id;
   if v_link is null then return; end if;
   v_company := marketing.company_name(u.tenant_id);
   v_hello := 'Hello ' || coalesce(marketing.first_name(u.name), 'there') || ',';
@@ -97,11 +108,12 @@ declare me record;
 begin
   select * into me from marketing.portal_who(p_session);
   if me.w_preview or me.w_kind <> 'customer' then return; end if;
+  perform pg_advisory_xact_lock(hashtextextended('portal_visit:' || me.w_user::text, 0));
   if exists (select 1 from crm.cp_events where portal_user = me.w_user and kind = 'visit' and at > now() - interval '1 hour') then return; end if;
   perform crm.cp_count(me.w_tenant, me.w_user, 'visit', null, case when p_device in ('phone', 'tablet') then p_device else 'desktop' end);
 end $$;
 
--- An article matches when it has every word searched for, in its title, topic or answer
+-- An article matches when it has every word searched for (the first 10), in its title, topic or answer
 create or replace function marketing.portal_help(p_session text, p_search text default null)
 returns jsonb language plpgsql volatile security definer set search_path to '' as $$
 declare me record; q text := lower(left(btrim(coalesce(p_search, '')), 100)); v jsonb;
@@ -109,8 +121,9 @@ begin
   select * into me from marketing.portal_customer(p_session, 'Help');
   v := coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'title', a.title, 'topic', a.topic) order by a.topic, a.title)
     from (select x.id, x.title, x.topic from crm.cp_articles x
+           cross join lateral (select lower(x.title || ' ' || x.topic || ' ' || x.body) as words offset 0) l
            where x.tenant_id = me.c_tenant and x.published
-             and not exists (select 1 from regexp_split_to_table(q, '\s+') w where w <> '' and position(w in lower(x.title || ' ' || x.topic || ' ' || x.body)) = 0)
+             and not exists (select 1 from unnest((regexp_split_to_array(q, '\s+'))[1:10]) w where w <> '' and position(w in l.words) = 0)
            order by x.topic, x.title limit 200) a), '[]'::jsonb);
   if q <> '' and not me.c_preview then
     perform crm.cp_count(me.c_tenant, me.c_user, case when v = '[]'::jsonb then 'search_miss' else 'search' end, q);
@@ -175,7 +188,7 @@ end $$;
 
 create or replace function marketing.portal_question_ask(p_session text, p_question text)
 returns void language plpgsql volatile security definer set search_path to '' as $$
-declare me record; v uuid; v_text text := btrim(coalesce(p_question, ''));
+declare me record; v uuid; v_text text := btrim(coalesce(p_question, ''), E' \t\r\n');
 begin
   select * into me from marketing.portal_customer(p_session, 'Questions', true);
   if length(v_text) not between 5 and 2000 then raise exception 'Write your question in 5 to 2,000 characters'; end if;
@@ -208,7 +221,7 @@ end $$;
 
 create or replace function marketing.portal_feedback_send(p_session text, p_rating int, p_area text, p_comment text)
 returns void language plpgsql volatile security definer set search_path to '' as $$
-declare me record; v uuid; v_text text := nullif(btrim(coalesce(p_comment, '')), '');
+declare me record; v uuid; v_text text := nullif(btrim(coalesce(p_comment, ''), E' \t\r\n'), '');
 begin
   select * into me from marketing.portal_customer(p_session, 'Feedback', true);
   if p_rating is null or p_rating not between 1 and 5 then raise exception 'Choose from 1 to 5 stars'; end if;
@@ -232,7 +245,8 @@ returns jsonb language plpgsql stable security definer set search_path to '' as 
 begin
   perform crm.cp_member(p_tenant);
   return coalesce((select jsonb_agg(jsonb_build_object('id', q.id, 'asked_by', q.asked_by, 'question', q.question,
-      'status', q.status, 'created_at', q.created_at, 'shared', q.shared, 'from_portal', q.portal_user is not null,
+      'status', q.status, 'created_at', q.created_at, 'shared', q.shared,
+      'emails', q.portal_user is not null and q.status <> 'hidden' and marketing.portal_reach(q.portal_user, 'Questions'),
       'waiting', q.status = 'open' and q.created_at < now() - interval '2 days'
                  and not exists (select 1 from crm.cp_answers x where x.question_id = q.id),
       'answers', coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'body', a.body, 'by_staff', a.by_staff,
@@ -254,7 +268,7 @@ begin
   values (p_tenant, p_question, btrim(p_body), coalesce(p_best, false), (select auth.uid()));
   update crm.cp_questions set status = 'answered' where id = p_question and status = 'open';
   if q.portal_user is not null and q.status <> 'hidden' then
-    perform marketing.portal_note(q.portal_user, 'has answered your question', 'We have answered the question you asked in our portal. Sign in and open Questions to read it.');
+    perform marketing.portal_note(q.portal_user, 'Questions', 'has answered your question', 'We have answered the question you asked in our portal. Sign in and open Questions to read it.');
   end if;
 end $$;
 
@@ -289,7 +303,7 @@ begin
   if not found then raise exception 'Feedback not found' using errcode = 'P0002'; end if;
   update crm.cp_feedback set status = p_status, reply = coalesce(v_reply, reply) where id = p_id;
   if f.portal_user is not null and v_reply is distinct from f.reply and v_reply is not null then
-    perform marketing.portal_note(f.portal_user, 'has replied to your feedback', 'Thank you for your feedback. We have replied to it in our portal. Sign in and open Feedback to read it.');
+    perform marketing.portal_note(f.portal_user, 'Feedback', 'has replied to your feedback', 'Thank you for your feedback. We have replied to it in our portal. Sign in and open Feedback to read it.');
   end if;
 end $$;
 
@@ -297,7 +311,7 @@ end $$;
 
 revoke all on function crm.cp_tabs(), crm.cp_areas(), crm.cp_answers_of(uuid), crm.cp_count(uuid, uuid, text, text, text),
   crm.cp_alert_staff(uuid, text, text, text, text), crm.cp_question_share(uuid, uuid, boolean),
-  marketing.portal_customer(text, text, boolean), marketing.portal_note(uuid, text, text), marketing.portal_visit(text, text),
+  marketing.portal_customer(text, text, boolean), marketing.portal_reach(uuid, text), marketing.portal_note(uuid, text, text, text), marketing.portal_visit(text, text),
   marketing.portal_help(text, text), marketing.portal_help_article(text, uuid), marketing.portal_help_vote(text, uuid, boolean),
   marketing.portal_questions(text), marketing.portal_question_ask(text, text),
   marketing.portal_feedback(text), marketing.portal_feedback_send(text, int, text, text) from public, anon, authenticated;

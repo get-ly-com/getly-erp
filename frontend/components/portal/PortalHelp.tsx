@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -45,6 +45,14 @@ export function HelpArticles({ company, get, post, onError }: Props) {
   }, [get]);
   useEffect(() => { load(); }, [load]);
 
+  // Opening or closing an article replaces the button that was pressed, so move focus to the new heading
+  const heading = useRef<HTMLHeadingElement>(null);
+  const shown = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (shown.current !== article?.id) heading.current?.focus();
+    shown.current = article?.id;
+  }, [article?.id]);
+
   const attempt = async (work: () => Promise<void>) => {
     setBusy(true);
     try { await work(); } catch (err: any) { onError(err); } finally { setBusy(false); }
@@ -71,7 +79,7 @@ export function HelpArticles({ company, get, post, onError }: Props) {
     return (
       <article className="card stack">
         <div><button type="button" className="small" onClick={() => setArticle(null)}>Back to all articles</button></div>
-        <div><h2 className={p.articleTitle}>{article.title}</h2><span className="muted small">{article.topic}</span></div>
+        <div><h2 ref={heading} tabIndex={-1} className={p.articleTitle}>{article.title}</h2><span className="muted small">{article.topic}</span></div>
         <div className={p.words}>{article.body}</div>
         <div className={p.vote}>
           <span>Did this help?</span>
@@ -86,7 +94,7 @@ export function HelpArticles({ company, get, post, onError }: Props) {
   const list = found ? found.list : all;
   return (
     <section className="card stack">
-      <h3 style={{ margin: 0 }}>Help articles</h3>
+      <h3 ref={heading} tabIndex={-1} className={p.focusHeading} style={{ margin: 0 }}>Help articles</h3>
       <form className={p.search} onSubmit={search} role="search">
         <input type="search" aria-label="Search the help articles" placeholder="e.g. returns" maxLength={100} value={words}
           onChange={(e) => { setWords(e.target.value); if (!e.target.value) setFound(null); }} />
@@ -114,7 +122,7 @@ function Answers({ list, company }: { list: Answer[]; company: string }) {
   ))}</>;
 }
 
-export function Questions({ company, get, post, onError }: Props) {
+export function Questions({ company, get, post, onError, help }: Props & { help: boolean }) {
   const [data, setData] = useState<{ mine: Mine[]; shared: Shared[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [text, setText] = useState('');
@@ -143,7 +151,7 @@ export function Questions({ company, get, post, onError }: Props) {
         <h3 style={{ marginTop: 0 }}>Ask a question</h3>
         <form onSubmit={ask} className={p.fields}>
           <label>Your question<textarea required rows={3} minLength={5} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} /></label>
-          <p className="muted small" style={{ margin: 0 }}>{company} may show your question and its answer to other customers, never your name. For anything private, use Help instead.</p>
+          <p className="muted small" style={{ margin: 0 }}>{company} may show your question and its answer to other customers, never your name. {help ? 'For anything private, use Help instead.' : 'Leave out anything private.'}</p>
           {error && <p className="error" role="alert">{error}</p>}
           <div className="form-actions"><button className="primary" disabled={busy}>Send question</button></div>
         </form>

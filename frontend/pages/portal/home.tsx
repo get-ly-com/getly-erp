@@ -190,7 +190,7 @@ function Customer({ me, tab, setTab, articles, secure, onSecure, onError }: { me
   const [invoices, setInvoices] = useState<Invoice[] | null>(null);
   useEffect(() => { get<Invoice[]>('invoices').then(setInvoices, onError); }, []);
 
-  if (tab === 'Questions') return <Questions company={me.company} get={get} post={post} onError={onError} />;
+  if (tab === 'Questions') return <Questions help={articles} company={me.company} get={get} post={post} onError={onError} />;
   if (tab === 'Feedback') return <Feedback company={me.company} get={get} post={post} onError={onError} />;
 
   if (!me.has_account && tab !== 'Help') {

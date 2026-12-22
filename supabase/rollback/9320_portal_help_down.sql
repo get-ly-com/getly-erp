@@ -1,4 +1,5 @@
 -- Undo 9320: back to 8280 and 8990. Questions, answers and feedback stay; who sent them, sharing and votes are lost.
+-- Questions and Feedback come out of every saved menu, because the portal no longer has those tabs.
 drop function if exists marketing.portal_visit(text, text), marketing.portal_help(text, text), marketing.portal_help_article(text, uuid),
   marketing.portal_help_vote(text, uuid, boolean), marketing.portal_questions(text), marketing.portal_question_ask(text, text),
   marketing.portal_feedback(text), marketing.portal_feedback_send(text, int, text, text), marketing.portal_customer(text, text, boolean),
@@ -52,14 +53,19 @@ begin
   if not found then raise exception 'Feedback not found' using errcode = 'P0002'; end if;
 end $$;
 
-drop function if exists marketing.portal_note(uuid, text, text);
+drop function if exists marketing.portal_note(uuid, text, text, text), marketing.portal_reach(uuid, text);
 create or replace function crm.cp_tabs()
 returns text[] language sql immutable set search_path to '' as $$
   select array['Quotes', 'Orders', 'Bookings', 'Invoices', 'Statement', 'Payments', 'Help']
 $$;
 alter table crm.cp_settings alter column menu set default array['Quotes', 'Orders', 'Bookings', 'Invoices', 'Statement', 'Payments', 'Help'];
 update crm.cp_settings set menu = array_remove(array_remove(menu, 'Questions'), 'Feedback') where menu && array['Questions', 'Feedback'];
+-- Take the votes back out of the totals, so nobody counts twice if 9320 is ever applied again
+update crm.cp_articles a set helpful = greatest(a.helpful - v.yes, 0), not_helpful = greatest(a.not_helpful - v.no, 0)
+  from (select article_id, count(*) filter (where helpful) yes, count(*) filter (where not helpful) no from crm.cp_article_votes group by article_id) v
+ where v.article_id = a.id;
 drop table if exists crm.cp_article_votes;
 alter table crm.cp_questions drop column if exists portal_user, drop column if exists shared;
 alter table crm.cp_feedback drop column if exists portal_user;
 alter table crm.cp_events drop column if exists portal_user;
+grant select on crm.cp_events to authenticated;

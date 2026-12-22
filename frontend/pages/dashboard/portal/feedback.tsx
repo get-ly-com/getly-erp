@@ -45,7 +45,7 @@ function Feedback() {
   const mark = (it: Item, status: Item['status']) => run(async () => {
     try {
       await rpc('crm', 'cp_feedback_update', { p_id: it.id, p_status: status, p_reply: replies[it.id] || null });
-      toast.success(`Marked ${STATUS_LABEL[status].toLowerCase()}`); setReplies({ ...replies, [it.id]: '' }); load();
+      toast.success(`Marked ${STATUS_LABEL[status].toLowerCase()}`); setReplies((r) => ({ ...r, [it.id]: '' })); load();
     } catch (err: any) { toast.error('Couldn’t update the feedback', { detail: err.message }); }
   });
 
@@ -103,7 +103,7 @@ function Feedback() {
                   <td className="stack" style={{ gap: 4 }}>
                     {it.reply && <div className="small">{it.reply}</div>}
                     <input placeholder="Reply (optional)" maxLength={2000} value={replies[it.id] || ''}
-                      onChange={(e) => setReplies({ ...replies, [it.id]: e.target.value })} />
+                      onChange={(e) => { const v = e.target.value; setReplies((r) => ({ ...r, [it.id]: v })); }} />
                     <div className="row" style={{ gap: 6 }}>
                       <button className="btn small" disabled={busy} onClick={() => mark(it, 'seen')}>Seen</button>
                       <button className="btn small" disabled={busy} onClick={() => mark(it, 'acted')}>Acted on</button>

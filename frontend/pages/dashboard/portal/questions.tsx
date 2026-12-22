@@ -16,7 +16,7 @@ import { rpc } from '@/lib/db';
 
 type Answer = { id: string; body: string; by_staff: boolean; best: boolean; created_at: string };
 type Question = { id: string; asked_by: string; question: string; status: 'open' | 'answered' | 'hidden';
-  created_at: string; waiting: boolean; shared: boolean; from_portal: boolean; answers: Answer[] };
+  created_at: string; waiting: boolean; shared: boolean; emails: boolean; answers: Answer[] };
 
 const FILTERS: { value: string; label: string }[] = [
   { value: '', label: 'All' }, { value: 'open', label: 'Open' }, { value: 'answered', label: 'Answered' }, { value: 'hidden', label: 'Hidden' }
@@ -41,24 +41,28 @@ function Questions() {
   }, [status]);
   useEffect(() => { load(); }, [load]);
 
+  // The tick is for one answer only: left on, it would make a later private answer public
+  const untick = (id: string) => setToAll((t) => ({ ...t, [id]: false }));
+
   const answer = (q: Question, best: boolean) => {
     const body = (replies[q.id] || '').trim();
     if (body.length < 2) { toast.error('Type an answer first'); return; }
+    const showAll = !!toAll[q.id] && !q.shared;
     run(async () => {
       try {
         await rpc('crm', 'cp_answer', { p_question: q.id, p_body: body, p_best: best });
-        setReplies({ ...replies, [q.id]: '' });
+        setReplies((r) => ({ ...r, [q.id]: '' }));
       } catch (err: any) { toast.error('Couldn’t post the answer', { detail: err.message }); return; }
       try {
-        if (toAll[q.id] && !q.shared) await rpc('crm', 'cp_question_share', { p_question: q.id, p_shared: true });
-        toast.success('Answer posted', q.from_portal && q.status !== 'hidden' ? { detail: `${q.asked_by} will get an email.` } : undefined);
+        if (showAll) await rpc('crm', 'cp_question_share', { p_question: q.id, p_shared: true });
+        toast.success('Answer posted', q.emails ? { detail: `${q.asked_by} will get an email.` } : undefined);
       } catch (err: any) { toast.error('The answer is posted, but not shown to all customers', { detail: err.message }); }
-      load();
+      untick(q.id); load();
     });
   };
 
   const setQ = (q: Question, s: Question['status']) => run(async () => {
-    try { await rpc('crm', 'cp_question_status', { p_question: q.id, p_status: s }); load(); }
+    try { await rpc('crm', 'cp_question_status', { p_question: q.id, p_status: s }); untick(q.id); load(); }
     catch (err: any) { toast.error('Couldn’t change the question', { detail: err.message }); }
   });
 
@@ -67,7 +71,7 @@ function Questions() {
     run(async () => {
       try {
         await rpc('crm', 'cp_question_share', { p_question: q.id, p_shared: !q.shared });
-        toast.success(q.shared ? 'Now private again' : 'Now shown to all customers'); load();
+        toast.success(q.shared ? 'Now private again' : 'Now shown to all customers'); untick(q.id); load();
       } catch (err: any) { toast.error('Couldn’t change who sees it', { detail: err.message }); }
     });
   };
@@ -133,15 +137,16 @@ function Questions() {
             ))}
             <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
               <textarea rows={2} style={{ flex: 1, minWidth: 240 }} placeholder="Write an answer" maxLength={5000}
-                value={replies[q.id] || ''} onChange={(e) => setReplies({ ...replies, [q.id]: e.target.value })} />
+                value={replies[q.id] || ''} onChange={(e) => { const v = e.target.value; setReplies((r) => ({ ...r, [q.id]: v })); }} />
               <button className="btn" disabled={busy} onClick={() => answer(q, false)}>Answer</button>
               <button className="btn primary" disabled={busy} onClick={() => answer(q, true)}>Answer as best</button>
               {!q.shared && q.status !== 'hidden' && (
                 <label className="row small" style={{ gap: 6, flexBasis: '100%' }}>
-                  <input type="checkbox" checked={!!toAll[q.id]} onChange={(e) => setToAll({ ...toAll, [q.id]: e.target.checked })} />
-                  Also show the question and answer to all customers, without the name
+                  <input type="checkbox" checked={!!toAll[q.id]} onChange={(e) => { const on = e.target.checked; setToAll((t) => ({ ...t, [q.id]: on })); }} />
+                  Also show the question and all its answers to every customer, without the name. Check nothing in them is private.
                 </label>
               )}
+              {q.shared && <p className="small" style={{ margin: 0, flexBasis: '100%' }}>Every customer will see this answer.</p>}
             </div>
           </article>
         ))}
