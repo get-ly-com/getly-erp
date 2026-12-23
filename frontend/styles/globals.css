@@ -599,9 +599,9 @@ th.num { text-align: right; }
 /* Viewers are blocked by the database. This just hides buttons they can't use. */
 .read-only button.primary:not(.always), .read-only .row-actions button, .read-only td button { display: none; }
 /* HR: buttons viewers may use on their own time and claims */
-/* Admin panel, a role that may only look: buttons go, except the ones that just show something */
-.look-only button:not([role], [aria-expanded], .look) { display: none; }
 .read-only td button.always, .read-only .row-actions button.always { display: inline-flex; }
+/* Admin panel, a role that may only look: buttons go, except the ones that just show something */
+.look-only button:not([role], [aria-expanded], [aria-pressed], .always, .look) { display: none; }
 
 /* 6. Product specific classes ---------------------------------------------- */
 /* CRM pipeline board */

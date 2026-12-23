@@ -16,6 +16,12 @@ export function safeNext(value: unknown): string | null {
   return text;
 }
 
+// Where a new account goes: company set-up, except for someone invited to ErpJoy's own admin team, who needs no company
+export function signUpLanding(next: unknown, audit: boolean): string {
+  if (safeNext(next) === '/admin-invite') return '/admin-invite';
+  return audit ? '/start?audit=1' : '/start';
+}
+
 export async function landingFor(next?: unknown): Promise<string> {
   const wanted = safeNext(next);
   if (wanted) return wanted;

@@ -180,7 +180,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
         if (!account.tenant) {
           clearCached();
           // ErpJoy's own staff may have no company. The admin page checks them itself.
-          if (router.pathname.startsWith('/dashboard/platform') && (await getSupabase().rpc('platform_admin_me')).data === true) return setStaffOnly(true);
+          if (router.pathname.startsWith('/dashboard/platform')) {
+            const { data: staff, error: unsure } = await getSupabase().rpc('platform_admin_me');
+            if (unsure) throw unsure;
+            if (staff === true) return setStaffOnly(true);
+          }
           return router.replace('/start');
         }
         rememberCompany(account.tenant.id);

@@ -1,3 +1,4 @@
+import { OwnerOnly } from '@/components/admin/RoleArea';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import HelpMarkdown from '@/components/HelpMarkdown';
 import PlatformHelpFeedback from '@/components/PlatformHelpFeedback';
@@ -126,7 +127,7 @@ export default function PlatformHelpAdmin() {
 
       {!edit && <PlatformHelpFeedback onWrite={(title) => setEdit({ ...BLANK, title: title.charAt(0).toUpperCase() + title.slice(1) })} />}
 
-      <form className="card" onSubmit={saveLink}>
+      <OwnerOnly><form className="card" onSubmit={saveLink}>
         <div className={a.section}>
           <h2>Contact support link</h2>
           <p className="muted" style={{ margin: 0 }}>
@@ -140,7 +141,7 @@ export default function PlatformHelpAdmin() {
             <button className="primary" disabled={busy}>Save link</button>
           </div>
         </div>
-      </form>
+      </form></OwnerOnly>
     </div>
   );
 }

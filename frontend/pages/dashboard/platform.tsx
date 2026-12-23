@@ -13,7 +13,7 @@ import PlatformTempAccess from '@/components/PlatformTempAccess';
 import PlatformUpgrades from '@/components/PlatformUpgrades';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { type Needs, maySee } from '@/lib/adminTeam';
+import { type Needs, mayChange, maySee } from '@/lib/adminTeam';
 import { formatDate } from '@/lib/api';
 import { getSupabase } from '@/lib/supabase';
 import { PlatformUser, platformApi } from '@/lib/platform';
@@ -86,6 +86,7 @@ function OverviewTab() {
   useEffect(() => { platformApi.overview().then(setD).catch((err) => toast.error(err.message)); }, []);
   const [t, setT] = useState<any[] | null>(null);
   useEffect(() => { platformApi.traction().then((r: any) => setT(r || [])).catch(() => setT([])); }, []);
+  const me = useMyRole();
   if (!d) return <Skeleton width="100%" height={140} />;
   const max = Math.max(1, ...d.signups.map((s: any) => s.n));
   return (
@@ -126,7 +127,7 @@ function OverviewTab() {
           </div>
         </div>
       </div>
-      <DemoSignIns />
+      {mayChange(me, 'companies') && <DemoSignIns />}
     </div>
   );
 }
@@ -154,8 +155,8 @@ function DemoSignIns() {
         <li><strong>demo-employee@get-ly.test</strong>: employee on the Customer desk role</li>
       </ul>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        <button className="small" onClick={() => open('customer')}>Open customer portal</button>
-        <button className="small" onClick={() => open('supplier')}>Open supplier portal</button>
+        <button className="small look" onClick={() => open('customer')}>Open customer portal</button>
+        <button className="small look" onClick={() => open('supplier')}>Open supplier portal</button>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 import { type MyInvite, ROLES, teamApi } from '@/lib/adminTeam';
@@ -51,7 +52,7 @@ export default function AdminInvite() {
       <h1>ErpJoy admin team</h1>
       {invite === undefined && !error && <p className="muted" role="status">One moment…</p>}
       {invite === null && (
-        <p className="muted">There is no open invitation for {email}. If you were invited with another address, sign out and sign in with that one. Invitations end after 3 days.</p>
+        <p className="muted">There is no open invitation for {email}. If you were invited with another address, sign out and sign in with that one. Invitations end after 3 days. Already accepted? <Link href="/dashboard/platform">Open the admin panel</Link>.</p>
       )}
       {invite && (
         <>

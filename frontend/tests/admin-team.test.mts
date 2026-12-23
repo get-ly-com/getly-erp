@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { INVITE_ROLES, type MyRole, OWNER, ROLES, codeProblem, emailProblem, mayChange, maySee } from '../lib/adminTeam.ts';
+import { signUpLanding } from '../lib/landing.ts';
 import { PLATFORM_SECTIONS } from '../lib/platformAdmin.ts';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -60,6 +61,19 @@ for (const [name, page] of Object.entries(PAGES)) {
     }
   });
 }
+
+test('the help and status tabs only ask for what support covers, apart from the owner\u2019s support link', () => {
+  for (const call of callsIn(['lib/help.ts'])) {
+    if (call === 'platform_help_settings_save') assert.ok(!actions.has(call));
+    else assert.ok(['help', 'status', 'overview'].includes(actions.get(call)?.area || ''), call);
+  }
+});
+
+test('someone invited who signs up goes back to the invitation, everyone else to company set-up', () => {
+  assert.equal(signUpLanding('/admin-invite', false), '/admin-invite');
+  assert.equal(signUpLanding('/dashboard/today', false), '/start');
+  assert.equal(signUpLanding('//evil.example/admin-invite', true), '/start?audit=1');
+});
 
 test('the most dangerous pages are for owners', () => {
   const owners = PLATFORM_SECTIONS.filter((s) => s.needs === 'owner').map((s) => s.path.split('/').pop());

@@ -54,7 +54,7 @@ export default function TempAccessActivity({ link, areas, load, onClose }: {
                 </li>
               ))}
             </ul>
-            {more && <button type="button" className="ghost small" onClick={() => fetchRows(rows[rows.length - 1].id)}>Show older</button>}
+            {more && <button type="button" className="ghost small look" onClick={() => fetchRows(rows[rows.length - 1].id)}>Show older</button>}
           </div>
         )}
       </div>
