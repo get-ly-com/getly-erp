@@ -149,6 +149,7 @@ function TodayPage() {
       </div>
       </>
       )}
+      <p className="muted small"><Link href="/dashboard/morning">Get your work by email each morning</Link></p>
     </div>
   );
 }

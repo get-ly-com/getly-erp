@@ -6,7 +6,7 @@ import useSubmit from '@/lib/useSubmit';
 // "Delete my account" (Google Play and the App Store require it inside the app).
 // Nothing is deleted here: we email a one-time link to the signed-in account's address. Confirming it files a
 // deletion request with ErpJoy (migration 1010), which is carried out within 30 days. Same flow as
-// https://get-ly.com/delete-account/ for people who can't sign in.
+// https://app.erpjoy.com/delete-account for people who can't sign in.
 export default function DeleteAccountCard() {
   const [asking, setAsking] = useState(false);
   const [sentTo, setSentTo] = useState('');
@@ -30,7 +30,7 @@ export default function DeleteAccountCard() {
         Ask ErpJoy to delete your sign-in and personal data. We email you a link to confirm first, then do it within 30 days.
         If you are the only owner of a company, we will ask whether to hand it over or close it.
         Records the law makes us keep, such as invoices, may stay for as long as tax rules require.{' '}
-        <a href="https://get-ly.com/privacy/#delete" target="_blank" rel="noreferrer">How deletion works</a>
+        <a href="https://erpjoy.com/privacy/#delete" target="_blank" rel="noreferrer">How deletion works</a>
       </p>
       {sentTo ? (
         <p style={{ margin: 0 }} role="status"><strong>Email sent to {sentTo}.</strong> Open the link in it within 24 hours to confirm. Didn’t get it? Check spam, or try again in a few minutes.</p>

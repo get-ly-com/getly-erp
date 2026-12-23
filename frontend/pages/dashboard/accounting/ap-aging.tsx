@@ -12,6 +12,7 @@ import { money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { rpc } from '@/lib/db';
 import Drawer from '@/components/Drawer';
+import AgedDetail from '@/components/AgedDetail';
 import PayablesAgeingShift from '@/components/PayablesAgeingShift';
 import k from '@/styles/accounting.module.css';
 
@@ -290,6 +291,8 @@ function APAgingApp() {
               <dd>{selectedSupplier.invoice_count}</dd>
             </div>
           </dl>
+          <h3>Unpaid bills</h3>
+          <AgedDetail key={selectedSupplier.vendor_id} payable party={selectedSupplier.vendor_id} compact />
         </Drawer>
       )}
     </div>

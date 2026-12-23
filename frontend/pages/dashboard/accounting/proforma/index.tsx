@@ -11,6 +11,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { documentLines } from '@/lib/documentLines';
 import { INCOTERMS, PF_PILL, PF_STATUS, PF_TERMS, SHIPPING, lineNet, lineTax } from '@/lib/proforma';
 import useSubmit from '@/lib/useSubmit';
 
@@ -85,7 +86,7 @@ function ProformaApp() {
     incoterm: pf.incoterm || '', incoterm_place: pf.incoterm_place || '', country_of_origin: pf.country_of_origin || '',
     port_of_loading: pf.port_of_loading || '', port_of_discharge: pf.port_of_discharge || '', shipping_method: pf.shipping_method || '',
     bank_details: pf.bank_details || '', notes: pf.notes || '',
-    line_items: (pf.line_items || []).map((l: any) => ({
+    line_items: documentLines(pf.line_items).map((l: any) => ({
       item_id: l.item_id || '', description: l.description || '', quantity: asText(l.quantity), unit_price: asText(l.unit_price),
       discount: asText(l.discount ?? 0), tax_rate_id: l.tax_rate_id || '', hs_code: l.hs_code || '', origin: l.origin || ''
     }))

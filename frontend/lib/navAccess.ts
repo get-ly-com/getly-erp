@@ -19,7 +19,7 @@ const PERM_MODULES: Record<string, string[]> = {
   subscriptions: ['subscriptions'], team: ['team'], travel: ['travel', 'spend'], workforce: ['workforce'],
   // menu items that got their own permission module in migration 478
   pos: ['pos'], contracts: ['contracts'], sustainability: ['sustainability'], meetings: ['meetings'],
-  marketplace: ['marketplace'], school: ['school'], industries: ['records'],
+  marketplace: ['marketplace'], school: ['school'], property: ['crm'], industries: ['records'],
   // admin pages ride on the module they manage (Security stays: it is everyone's own two-factor set-up)
   import: ['integrations'], countries: ['accounting', 'tax']
 };

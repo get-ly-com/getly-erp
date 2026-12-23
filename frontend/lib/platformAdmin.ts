@@ -18,6 +18,7 @@ export const PLATFORM_SECTIONS = [
   { name: 'Screen audit', path: '/dashboard/platform/screen-audit' },
   { name: 'Books check', path: '/dashboard/platform/books-check' },
   { name: 'File scanner', path: '/dashboard/platform/file-scanner' },
+  { name: 'Abuse Shield', path: '/dashboard/platform/abuse-shield' },
   { name: 'Visitor blocking', path: '/dashboard/platform/visitor-blocking' },
   { name: 'SSO setup', path: '/dashboard/platform/sso-setup' }
 ];

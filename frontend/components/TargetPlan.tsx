@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ReactNode, useEffect, useState } from 'react';
+import CommissionOutlook from '@/components/CommissionOutlook';
 import ErrorNotice from '@/components/ErrorNotice';
 import Skeleton from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
@@ -90,6 +91,7 @@ export default function TargetPlan({ user, card }: { user?: string; card?: boole
       {plan.gap > 0 && plan.close.length + plan.send.length > 0 && (
         <p style={{ margin: '12px 0 0' }}><b>Close these deals and send these drafts, and the month ends at {Math.floor(plan.pct_if_done)}% of target.</b></p>
       )}
+      <CommissionOutlook user={user} />
     </>
   );
 

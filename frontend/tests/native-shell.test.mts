@@ -31,7 +31,7 @@ g.document = {
 };
 g.URL.createObjectURL = () => 'blob:test';
 g.URL.revokeObjectURL = () => undefined;
-g.location = { origin: 'https://api.get-ly.com', assign() {} };
+g.location = { origin: 'https://app.erpjoy.com', assign() {} };
 
 const native = await import('../lib/native.ts');
 
@@ -42,12 +42,16 @@ test('getly:// and https links become page paths; others are refused', () => {
   // Old /saas addresses open the /dashboard page directly (works offline, no redirect needed)
   assert.equal(native.linkToPath('getly://saas/sales/invoices?id=5'), '/dashboard/sales/invoices?id=5');
   assert.equal(native.linkToPath('getly:///saas/today'), '/dashboard/today');
-  assert.equal(native.linkToPath('https://api.get-ly.com/saas'), '/dashboard/today');
-  assert.equal(native.linkToPath('https://api.get-ly.com/saasy/x'), '/saasy/x');
+  assert.equal(native.linkToPath('https://app.erpjoy.com/saas'), '/dashboard/today');
+  assert.equal(native.linkToPath('https://app.erpjoy.com/saasy/x'), '/saasy/x');
+  assert.equal(native.linkToPath('https://app.erpjoy.com/portal/abc#top'), '/portal/abc#top');
+  assert.equal(native.linkToPath('https://app.erpjoy.com/dashboard/hr/scan#t=abc'), '/dashboard/hr/scan#t=abc');
+  // A notification from before the move from get-ly.com still opens the same page
   assert.equal(native.linkToPath('https://api.get-ly.com/portal/abc#top'), '/portal/abc#top');
   assert.equal(native.linkToPath('https://get-ly.com/pricing'), '/pricing');
   assert.equal(native.linkToPath('https://evil.example/saas/today'), null);
-  assert.equal(native.linkToPath('http://api.get-ly.com/saas/today'), null);
+  assert.equal(native.linkToPath('http://app.erpjoy.com/saas/today'), null);
+  assert.equal(native.linkToPath('https://app.erpjoy.com.evil.example/dashboard/today'), null);
   assert.equal(native.linkToPath('javascript:alert(1)'), null);
   assert.equal(native.linkToPath('not a url'), null);
 });
@@ -78,8 +82,8 @@ test('browser: saveFile downloads through a link', async () => {
 });
 
 test('browser: shareLink copies when there is no share sheet', async () => {
-  assert.equal(await native.shareLink('https://api.get-ly.com/pay/x'), 'copied');
-  assert.equal(copied, 'https://api.get-ly.com/pay/x');
+  assert.equal(await native.shareLink('https://app.erpjoy.com/pay/x'), 'copied');
+  assert.equal(copied, 'https://app.erpjoy.com/pay/x');
 });
 
 test('browser: takePhoto opens a file picker that asks for the camera, null when closed', async () => {
@@ -159,7 +163,7 @@ test('app: shell opens launch links, tapped links and notification taps', async 
   const went: string[] = [];
   const stop = native.startNativeShell((p) => went.push(p));
   await new Promise((r) => setTimeout(r, 5));
-  events.get('App.appUrlOpen')!({ url: 'https://api.get-ly.com/saas/today' });
+  events.get('App.appUrlOpen')!({ url: 'https://app.erpjoy.com/saas/today' });
   events.get('App.appUrlOpen')!({ url: 'https://evil.example/x' });
   events.get('PushNotifications.pushNotificationActionPerformed')!({ notification: { data: { link: '/saas/approvals' } } });
   assert.deepEqual(went, ['/dashboard/field/my-jobs', '/dashboard/today', '/dashboard/approvals']);

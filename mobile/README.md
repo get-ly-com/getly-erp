@@ -1,7 +1,7 @@
 # Get-ly phone app (Android and iOS)
 
 A native shell, built with [Capacitor 8](https://capacitorjs.com), around the live Get-ly web app at
-https://api.get-ly.com. It is the same product, not a second app: every screen comes from the website,
+https://app.erpjoy.com. It is the same product, not a second app: every screen comes from the website,
 so a website deploy updates the phone app too. The shell adds what a browser tab can't do well on a
 phone: a home-screen app from the store or an APK, opening with no signal, the camera, the share
 sheet for files, native notifications and links that open the right page.
@@ -10,8 +10,8 @@ sheet for files, native notifications and links that open the right page.
 |---|---|
 | App id | `com.getly.app` |
 | Name | Get-ly |
-| Opens | `https://api.get-ly.com/dashboard/today` |
-| Link scheme | `getly://dashboard/...` (any page), and `https://api.get-ly.com/dashboard/…`, `/portal/…`, `/pay/…` once the founder publishes the link files below. Old `/saas/…` links still open the matching `/dashboard/…` page |
+| Opens | `https://app.erpjoy.com/dashboard/today` |
+| Link scheme | `getly://dashboard/...` (any page), and `https://app.erpjoy.com/dashboard/…`, `/portal/…`, `/pay/…` once the founder publishes the link files below. Old `/saas/…` links still open the matching `/dashboard/…` page |
 | Android | 7.0 (API 24) and later, built against API 36 |
 | iOS | 15 and later (Capacitor 8 minimum) |
 
@@ -33,7 +33,7 @@ Android-only with no camera/share/file plugins.
 
 Service workers in the web view: Android's WebView runs them as Chrome does (Capacitor routes the
 worker's requests through its bridge). On iOS they run only for "app-bound domains", which is why
-`Info.plist` lists `api.get-ly.com` and `get-ly.com` under `WKAppBoundDomains` and the config sets
+`Info.plist` lists `app.erpjoy.com` under `WKAppBoundDomains` and the config sets
 `limitsNavigationsToAppBoundDomains`.
 
 ## Phone features the website can use
@@ -56,6 +56,23 @@ can call it without checking where they run. It uses the bridge the shell inject
 `startNativeShell` is started from `pages/_app.tsx` only when `window.Capacitor` exists. Existing
 `<input type="file">` uploads already work in the app (Capacitor opens the camera or file picker).
 Tests: `cd frontend && node --import ./tests/_alias.mjs tests/native-shell.test.mts`.
+
+## Location
+
+Pages use the browser's own `navigator.geolocation`; no plugin is needed. On Android, Capacitor's web view turns it on and
+shows the system prompt because the manifest has `ACCESS_COARSE_LOCATION` and `ACCESS_FINE_LOCATION`. On iOS the web view
+asks because `Info.plist` has `NSLocationWhenInUseUsageDescription`; iOS may ask a second time for the website itself.
+It works only while the app is open, and no background permission may be added. A website deploy can't add this permission:
+phones need a new build from the store, with a higher `versionCode` (Android) and `CURRENT_PROJECT_VERSION` (iOS). Until
+then `/dashboard/hr/scan` tells people on an older app to update it or use their phone's browser.
+
+## Address
+
+The app opened `https://api.get-ly.com` until December 2026. That address now answers 404, so builds made before the move can't
+load ErpJoy at all and have to be replaced by a new build; a website deploy can't fix them. The address is set in
+`capacitor.config.json`, `www/index.html`, `WKAppBoundDomains` in `Info.plist`, the https links in `AndroidManifest.xml` and
+`LIVE_HOSTS` in `frontend/lib/native.ts`. Change them together. Any other site opens in the phone's browser, so company
+single sign-on, which goes through another site, does not finish inside the app.
 
 ## Project layout
 
@@ -129,12 +146,12 @@ Ionic Appflow):
    - Team: the founder's Apple Developer team. Bundle identifier: `com.getly.app`.
    - **+ Capability → Push Notifications**.
    - **+ Capability → Background Modes**, tick **Remote notifications** (already in `Info.plist`).
-   - **+ Capability → Associated Domains**, add `applinks:api.get-ly.com` (for https links).
+   - **+ Capability → Associated Domains**, add `applinks:app.erpjoy.com` (for https links).
 4. Pick a simulator or a plugged-in iPhone and press **Run** to test.
 5. For the App Store: **Product → Archive**, then **Distribute App → App Store Connect → Upload**.
    Then finish the listing in App Store Connect and send it to TestFlight or review.
 
-Camera and photo permission wording is already in `Info.plist`, as is "no non-exempt encryption"
+Camera, photo and location permission wording is already in `Info.plist`, as is "no non-exempt encryption"
 (standard HTTPS only), which skips the export-compliance question.
 
 ## Notifications: what is done and what is left
@@ -162,7 +179,7 @@ Until then the app works fully; it just doesn't receive notifications while clos
 Claude did not and must not create any of these accounts or keys.
 
 ### Both stores
-- [ ] **Privacy policy page** at a public URL. https://get-ly.com/privacy currently returns 404. It
+- [ ] **Privacy policy page** at a public URL. https://erpjoy.com/privacy currently returns 404. It
       must name the data collected (account, business records, photos you upload, device push
       token, crash data if added) and how to delete an account.
 - [ ] **Account deletion**: both stores require a way to ask for account deletion inside the app and
@@ -182,12 +199,12 @@ Claude did not and must not create any of these accounts or keys.
       Turn on Play App Signing.
 - [ ] App links: copy the **app signing key SHA-256** from Play Console (Setup → App signing) into
       `store/assetlinks.json.template`, and publish it as
-      `https://api.get-ly.com/.well-known/assetlinks.json`. Then https Get-ly links open the app.
+      `https://app.erpjoy.com/.well-known/assetlinks.json`. Then https Get-ly links open the app.
 - [ ] **Data safety form** answers (from what the app actually does):
       - Data collected: name, email, phone (account); business data the user types (financial info:
         invoices, payments, payroll); photos (receipts and job photos the user chooses to upload);
-        device or other IDs (push token); approximate location only if a field-service feature uses
-        it (check before submitting).
+        device or other IDs (push token); approximate and precise location. Exact location answers for
+        both stores: [store/PRIVACY-FORMS.md](store/PRIVACY-FORMS.md).
       - Data shared with third parties: no selling; processors only (Supabase hosting, Vercel, email
         and payment providers each company connects itself).
       - Encrypted in transit: yes (HTTPS only, no cleartext).
@@ -204,9 +221,9 @@ Claude did not and must not create any of these accounts or keys.
 - [ ] APNs key (.p8) for push (Certificates, Identifiers & Profiles → Keys).
 - [ ] Universal links: put the Team ID into `store/apple-app-site-association.template` and publish it
       (no file extension, `application/json`) at
-      `https://api.get-ly.com/.well-known/apple-app-site-association`.
+      `https://app.erpjoy.com/.well-known/apple-app-site-association`.
 - [ ] **App Privacy "nutrition label"**: same data as the Play data-safety list; "Data linked to you":
-      contact info, financial info, photos, identifiers; "Used to track you": none.
+      contact info, financial info, photos, identifiers, location; "Used to track you": none.
 - [ ] Review risk: Apple guideline 4.2 rejects apps that are "just a website". Point reviewers to
       what the app adds: works with no signal, camera receipts and job photos, native share for
       PDFs and payment files, notifications. Having native push live before submitting helps.

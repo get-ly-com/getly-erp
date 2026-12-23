@@ -4,13 +4,11 @@
   "webDir": "www",
   "backgroundColor": "#f7f7f9",
   "server": {
-    "url": "https://api.get-ly.com/dashboard/today",
+    "url": "https://app.erpjoy.com/dashboard/today",
     "errorPath": "index.html",
     "androidScheme": "https",
     "allowNavigation": [
-      "api.get-ly.com",
-      "get-ly.com",
-      "www.get-ly.com"
+      "app.erpjoy.com"
     ]
   },
   "android": {

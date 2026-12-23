@@ -68,7 +68,8 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'VERI*FACTU (Spain)', path: '/dashboard/accounting/verifactu' },
       { name: 'myDATA (Greece)', path: '/dashboard/accounting/mydata' },
       { name: 'DIAN (Colombia)', path: '/dashboard/accounting/dian' },
-      { name: 'Currencies', path: '/dashboard/accounting/currencies' }
+      { name: 'Currencies', path: '/dashboard/accounting/currencies' },
+      { name: 'Sales accounts', path: '/dashboard/accounting/sales-accounts' }
     ]
   },
   {

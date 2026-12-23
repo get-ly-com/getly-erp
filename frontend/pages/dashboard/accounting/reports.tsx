@@ -7,8 +7,11 @@ import {
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import { downloadCsv } from '@/components/ShopViews';
+import AgedDetail from '@/components/AgedDetail';
 import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
 import { api, formatDate, today } from '@/lib/api';
+import { TreeAccount, costOfSalesCodes, treeRows } from '@/lib/accountTree';
 import { Compare, Preset, comparisonDate, comparisonRange, mergeRows, presetRange } from '@/lib/reportPeriods';
 
 const REPORTS = [
@@ -43,6 +46,8 @@ function ReportsApp() {
   const [attempt, setAttempt] = useState(0);
   const [compare, setCompare] = useState<Compare>('none');
   const [prior, setPrior] = useState<{ path: string; data: any } | null>(null);
+  const [accounts, setAccounts] = useState<TreeAccount[]>([]);
+  const [detail, setDetail] = useState(false);
 
   const report = REPORTS.find(({ id }) => id === reportId)!;
   const query = report.dates === 'range' ? `?from=${from}&to=${to}` : report.dates === 'single' ? `?as_of=${asOf}` : '';
@@ -68,6 +73,11 @@ function ReportsApp() {
 
   useEffect(() => {
     api.get('/api/me').then((me) => setCompany(me.tenant.name)).catch((err) => setError(err.message));
+  }, []);
+
+  // Only for showing sub-accounts under their parent; without it the reports list accounts one by one
+  useEffect(() => {
+    api.get('/api/accounting/accounts').then(setAccounts).catch(() => setAccounts([]));
   }, []);
 
   useEffect(() => {
@@ -170,6 +180,13 @@ function ReportsApp() {
         </div>
       )}
 
+      {reportId.startsWith('aged') && (
+        <div className="report-filters no-print">
+          <Segmented label="How much to show" value={detail ? 'each' : 'totals'} onChange={(value) => setDetail(value === 'each')}
+            options={[{ value: 'totals', label: reportId === 'aged/payable' ? 'By vendor' : 'By customer' }, { value: 'each', label: reportId === 'aged/payable' ? 'Each bill' : 'Each invoice' }]} />
+        </div>
+      )}
+
       <ErrorNotice title="This report didn’t load" message={error} onRetry={() => setAttempt((n) => n + 1)} />
 
       {reportId === 'balance-sheet' && data && !data.balanced && (
@@ -201,12 +218,16 @@ function ReportsApp() {
           </div>
         ) : (
           <div data-report>
+            <Chart.Provider value={accounts}>
             <DrillPeriod.Provider value={cashBasis ? null : report.dates === 'range' ? { from, to } : { to: asOf }}>
             {reportId === 'profit-and-loss' && <ProfitAndLoss data={data} before={before} />}
             {reportId === 'balance-sheet' && <BalanceSheet data={data} before={before} />}
             {reportId === 'cash-flow' && <CashFlow data={data} before={before} />}
             </DrillPeriod.Provider>
-            {reportId.startsWith('aged') && <Aged data={data} payable={reportId === 'aged/payable'} />}
+            </Chart.Provider>
+            {reportId.startsWith('aged') && (detail
+              ? <AgedDetail key={reportId} payable={reportId === 'aged/payable'} />
+              : <Aged data={data} payable={reportId === 'aged/payable'} />)}
             {reportId === 'tax' && <TaxSummary data={data} />}
             {reportId === 'cost-centers' && <ByCostCenter rows={data} />}
           </div>
@@ -220,6 +241,7 @@ function ReportsApp() {
 // Off (null) for cash-basis reports, where the accrual ledger would not tie out.
 type Period = { from?: string; to?: string } | null;
 const DrillPeriod = createContext<Period>(null);
+const Chart = createContext<TreeAccount[]>([]);
 const ledgerLink = (row: any, period: Period) => {
   if (!row.account_id || !period) return undefined;
   const q = new URLSearchParams({ account: row.account_id });
@@ -235,26 +257,27 @@ const columnsFor = (before: any) => (before ? ['', 'This period', 'Compared', 'C
 
 function AccountRows({ rows, previous, empty }: { rows: any[]; previous?: any[]; empty?: string }) {
   const period = useContext(DrillPeriod);
+  const accounts = useContext(Chart);
   const shown = previous ? mergeRows(rows, previous) : rows;
   if (!shown.length) return <StatementEmpty text={empty || 'Nothing in this period'} span={previous ? 4 : 2} />;
   return (
     <>
-      {shown.map((row) => (
-        <StatementLine key={row.code || row.name} code={row.account_id ? row.code : undefined} label={row.name} href={ledgerLink(row, period)}
-          values={cells(previous, row.amount, row.previous)} />
-      ))}
+      {treeRows(shown, accounts).map(({ kind, depth, row }) => (kind === 'total' ? (
+        <StatementTotal key={`total-${depth}-${row.name}`} depth={depth} label={row.name} values={cells(previous, row.amount, row.previous)} />
+      ) : (
+        <StatementLine key={`${row.code || ''}-${row.name}`} depth={depth} code={row.account_id ? row.code : undefined} label={row.name}
+          href={kind === 'line' ? ledgerLink(row, period) : undefined} values={kind === 'line' ? cells(previous, row.amount, row.previous) : []} />
+      )))}
     </>
   );
 }
 
-// Matches the accounts the database counts in gross profit
-const COST_OF_SALES = ['5000', '5100'];
-
 function ProfitAndLoss({ data, before }: { data: any; before: any }) {
   const hasCostOfSales = Number(data.cost_of_sales) !== 0 || Number(before?.cost_of_sales || 0) !== 0;
   const span = before ? 4 : 2;
+  const costCodes = costOfSalesCodes(useContext(Chart));
   const pick = (source: any, costOfSales: boolean) =>
-    source?.expenses.filter(({ code }: any) => COST_OF_SALES.includes(code) === costOfSales);
+    source?.expenses.filter(({ code }: any) => costCodes.has(code) === costOfSales);
   const total = (label: string, field: string, grand?: boolean) => (
     <StatementTotal grand={grand} label={label} values={cells(before, data[field], before?.[field])} />
   );

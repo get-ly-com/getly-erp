@@ -21,7 +21,7 @@ export type Ctx = {
 type Input = Record<string, string>;
 
 const TIMEOUT = 15000;
-const UA = 'ErpJoy Discovery (+https://get-ly.com)';
+const UA = 'ErpJoy Discovery (+https://erpjoy.com)';
 
 // fetch with a timeout, logged. Only fixed provider hosts reach this helper.
 async function call(ctx: Ctx, provider: string, url: string, init: RequestInit = {}, timeout = TIMEOUT): Promise<any> {
