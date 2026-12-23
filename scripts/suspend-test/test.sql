@@ -10,7 +10,7 @@ create function pg_temp.st(n int) returns text language sql as $$ select l.state
 create function pg_temp.sus(n int, a boolean, r text default 'late') returns void language sql as $$ select public.platform_set_company_active(pg_temp.t(n), a, r) $$;
 create function pg_temp.api(n int, s text) returns int language sql as $$ select (platform.api_company_update(row('00000000-0000-0000-0000-0000000000c1', 'Key', array['status'], null)::platform.api_clients, pg_temp.t(n), jsonb_build_object('status', s)) ->> 'status')::int $$;
 create function pg_temp.bykey(n int) returns boolean language plpgsql as $$ begin return (select suspended_by_key from platform.api_companies where tenant_id = pg_temp.t(n)); end $$;
-insert into public.tenants (id, name) select pg_temp.t(n), 'Co ' || n from generate_series(1, 12) n;
+insert into public.tenants (id, name) select pg_temp.t(n), 'Co ' || n from generate_series(1, 20) n;
 
 -- companies tab
 select pg_temp.act(9);
@@ -29,7 +29,7 @@ insert into platform.company_lifecycle (tenant_id, state) values (pg_temp.t(3), 
 select pg_temp.sus(3, true);
 select pg_temp.ok(pg_temp.st(3) = 'past_due+', 'Reactivate does not wipe an overdue payment');
 insert into platform.company_lifecycle (tenant_id, state) values (pg_temp.t(4), 'deleted'); update public.tenants set is_active = false where id = pg_temp.t(4);
-select pg_temp.fails($$select pg_temp.sus(4, true)$$, 'cannot move from Closed', 'a closed company cannot be reactivated');
+select pg_temp.fails($$select pg_temp.sus(4, true)$$, 'being closed or is closed', 'a closed company cannot be reactivated');
 select pg_temp.sus(4, false);
 select pg_temp.ok(pg_temp.st(4) = 'deleted-', 'suspending a closed company leaves it closed');
 insert into platform.company_lifecycle (tenant_id, state) values (pg_temp.t(5), 'active'); update public.tenants set is_active = false where id = pg_temp.t(5);
@@ -45,7 +45,26 @@ select pg_temp.fails($$select pg_temp.sus(7, false)$$, 'Not found', 'someone who
 select pg_temp.act(9, 'aal1');
 select pg_temp.fails($$select pg_temp.sus(7, false)$$, 'Two-factor', 'an admin without two-step sign-in is refused');
 
+select pg_temp.act(9);
+insert into platform.company_lifecycle (tenant_id, state, next_step_at) values (pg_temp.t(13), 'trial', '2027-03-01'), (pg_temp.t(14), 'past_due', '2027-03-02'), (pg_temp.t(15), 'export_window', '2027-03-03');
+select pg_temp.sus(13, false), pg_temp.sus(14, false);
+select pg_temp.ok((select bool_and(state = 'suspended' and next_step_at is null) from platform.company_lifecycle where tenant_id in (pg_temp.t(13), pg_temp.t(14))), 'a suspension stays until someone ends it: no countdown to closing');
+select pg_temp.sus(13, true), pg_temp.sus(14, true);
+select pg_temp.ok(pg_temp.st(13) = 'trial+' and (select next_step_at = '2027-03-01' and resume_state is null from platform.company_lifecycle where tenant_id = pg_temp.t(13)), 'a trial comes back with its own end date');
+select pg_temp.ok(pg_temp.st(14) = 'past_due+' and pg_temp.locked(14) and (select next_step_at = '2027-03-02' from platform.company_lifecycle where tenant_id = pg_temp.t(14)), 'an overdue payment comes back too');
+select pg_temp.fails($$select pg_temp.sus(15, true)$$, 'being closed or is closed', 'one click cannot cancel a closing');
+
 -- the partner's key
+insert into platform.api_companies (tenant_id) select pg_temp.t(n) from generate_series(16, 17) n;
+select pg_temp.api(16, 'suspended'), pg_temp.api(17, 'suspended');
+select pg_temp.act(9);
+select public.platform_lifecycle_set(pg_temp.t(16), 'export_window', 'closing');
+select public.platform_lifecycle_set(pg_temp.t(16), 'suspended', 'fraud, keep locked');
+select pg_temp.sus(17, false, 'fraud');
+select pg_temp.ok((select reason = 'fraud' from platform.company_lifecycle where tenant_id = pg_temp.t(17)), 'the newer reason is kept');
+select set_config('request.jwt.claims', '', true);
+select pg_temp.ok(pg_temp.api(16, 'active') = 409 and pg_temp.api(17, 'active') = 409, 'a key cannot reopen what ErpJoy then locked itself');
+select pg_temp.ok(pg_temp.locked(16) and pg_temp.locked(17), 'and both stay locked');
 select set_config('request.jwt.claims', '', true);
 insert into platform.api_companies (tenant_id) select pg_temp.t(n) from generate_series(8, 12) n;
 select pg_temp.ok(pg_temp.api(8, 'suspended') = 200, 'key asks suspended: answer 200');

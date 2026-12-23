@@ -39,9 +39,8 @@ export const platformApi = {
   signOutUser: (user: string) => call('platform_sign_out_user', { p_user: user }),
   // The reset email goes from the browser to the person's own inbox; this writes it in the admin audit log
   noteReset: (user: string) => call('platform_note_password_reset', { p_user: user }),
-  // Through the company lifecycle, because that is what the permission check reads. Marking the company alone locks nothing.
-  suspendCompany: (tenant: string, reason: string) => call('platform_lifecycle_set', { p_tenant: tenant, p_state: 'suspended', p_reason: reason.trim() }),
-  reactivateCompany: (tenant: string) => call('platform_lifecycle_set', { p_tenant: tenant, p_state: 'active', p_reason: 'Reactivated on the Companies tab' }),
+  // Locks through the company lifecycle from migration 9440 on; reactivating returns a trial or an overdue payment as it was
+  setCompanyActive: (tenant: string, active: boolean, reason?: string) => call('platform_set_company_active', { p_tenant: tenant, p_active: active, p_reason: reason?.trim() || null }),
   setMemberRole: (tenant: string, user: string, role: string) => call('platform_set_member_role', { p_tenant: tenant, p_user: user, p_role: role }),
   removeMember: (tenant: string, user: string) => call('platform_remove_member', { p_tenant: tenant, p_user: user }),
   addAdmin: (email: string) => call('platform_add_admin', { p_email: email }),
