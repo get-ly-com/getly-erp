@@ -1,4 +1,5 @@
 import { isProjectsPath, projectsRequest } from './projectsApi';
+import { errorsBelongTo, reportServerAnswer } from './errorReport';
 import { getSupabase } from './supabase';
 
 // In the browser, API calls go to this same site (next.config.js passes /api on to the gateway)
@@ -25,11 +26,13 @@ const savedCompany = () => {
 
 // Read once per page load, so a tab keeps its company when another tab switches
 let company = typeof window === 'undefined' ? '' : savedCompany();
+errorsBelongTo(company);
 
 export const savedCompanyId = () => company;
 
 export const rememberCompany = (id: string) => {
   company = id;
+  errorsBelongTo(id);
   try {
     window.localStorage.setItem(COMPANY_KEY, id);
   } catch {
@@ -100,6 +103,7 @@ const request = async (method: string, path: string, body?: unknown): Promise<an
 
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
+    reportServerAnswer(method, path, response.status);
     throw new ApiError(payload?.error || 'Something went wrong. Please try again.', response.status);
   }
   // A CRM save can set off automation, so timelines and alerts check again

@@ -82,7 +82,7 @@ export const EVENTS = [
   { name: 'social.posted', when: 'A social post is posted on every account', fields: 'id, title, campaign, tags, link_url, scheduled_at, posted_at, targets' }
 ];
 
-export const apiBase = () => `${process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.get-ly.com'}/api/v1`;
+export const apiBase = () => `${process.env.NEXT_PUBLIC_API_BASE_URL || 'https://app.erpjoy.com'}/api/v1`;
 
 const schemaOf = (fields: Field[]) => ({
   type: 'object',

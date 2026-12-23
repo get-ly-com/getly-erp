@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Skeleton from '@/components/Skeleton';
 import s from '@/styles/meetingRoom.module.css';
 
-// Public guest page for a Getly meeting: get-ly.com/meet/<code>. Outside the app shell, no account,
+// Public guest page for a Getly meeting: app.erpjoy.com/meet/<code>. Outside the app shell, no account,
 // nothing to download. The guest types their name on the check-in screen; the token route checks the
 // code with the database (it learns only the room name) and signs a short-lived guest token.
 // It must not touch sign-in or the company choice.

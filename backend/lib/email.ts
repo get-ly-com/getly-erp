@@ -30,7 +30,7 @@ export interface EmailOptions {
 export async function sendEmail(options: EmailOptions): Promise<boolean> {
   try {
     const result = await transporter.sendMail({
-      from: process.env.SMTP_FROM || 'one@get-ly.com',
+      from: process.env.SMTP_FROM || 'support@erpjoy.com',
       ...options,
     });
 
@@ -132,9 +132,9 @@ export function getWelcomeEmailTemplate(email: string, signupLink: string): Emai
       <p>Reply to this email anytime. We read every message.</p>
 
       <p style="margin-top: 40px; color: #999; font-size: 12px;">
-        Sent by Get-ly AI • one@get-ly.com<br>
-        <a href="https://get-ly.com/privacy" style="color: #4287f5; text-decoration: none;">Privacy Policy</a> •
-        <a href="https://get-ly.com/terms" style="color: #4287f5; text-decoration: none;">Terms</a>
+        Sent by ErpJoy • support@erpjoy.com<br>
+        <a href="https://erpjoy.com/privacy" style="color: #4287f5; text-decoration: none;">Privacy Policy</a> •
+        <a href="https://erpjoy.com/terms" style="color: #4287f5; text-decoration: none;">Terms</a>
       </p>
     </div>
   </div>
@@ -160,7 +160,7 @@ Your AI co-founder works while you sleep.
 Questions? Reply to this email.
 
 Get-ly AI Team
-one@get-ly.com
+support@erpjoy.com
     `,
   };
 }
@@ -201,10 +201,10 @@ export function getFollowupEmailTemplate(email: string, featureName: string): Em
 
       <p>No setup. No configuration. It just works.</p>
 
-      <p>Start building: https://app.get-ly.com</p>
+      <p>Start building: https://app.erpjoy.com</p>
 
       <p style="color: #999; font-size: 12px; margin-top: 40px;">
-        Get-ly AI • one@get-ly.com
+        ErpJoy • support@erpjoy.com
       </p>
     </div>
   </div>
@@ -241,7 +241,7 @@ export function getUrgencyEmailTemplate(email: string): EmailOptions {
       <p>Only 1,247 free spots remaining for founders who launch this month.</p>
 
       <center style="margin: 30px 0;">
-        <a href="https://app.get-ly.com/signup" class="cta-button">Claim Your Spot Now</a>
+        <a href="https://app.erpjoy.com/login?mode=signup" class="cta-button">Claim Your Spot Now</a>
       </center>
 
       <p style="color: #666;">After these spots fill, new signups go on a 30-day waitlist.</p>

@@ -178,8 +178,8 @@ export default function MobileHome() {
                   <div className={s.itemActions}>
                     {canHere ? (
                       <>
-                        <button className="small" onClick={() => decide(item, 'rejected')}>Decline</button>
-                        <button className="primary small" onClick={() => decide(item, 'approved')}><Icon name="check" size={14} /> Approve</button>
+                        <button className="small always" onClick={() => decide(item, 'rejected')}>Decline</button>
+                        <button className="primary small always" onClick={() => decide(item, 'approved')}><Icon name="check" size={14} /> Approve</button>
                       </>
                     ) : online ? <Link className="button small" href={item.link || '/dashboard/today'}>Open</Link> : <span className="muted small">Needs signal</span>}
                   </div>
@@ -188,7 +188,7 @@ export default function MobileHome() {
             })}
           </ul>
         )}
-        <p className="muted small">Leave and expense claims can be decided with no signal; they are applied in the order you made them. If someone else decided first, you’ll be told who.</p>
+        <p className="muted small">Decisions made with no signal are sent when you’re back online, in the order you made them. If someone else decided first, you’ll be told who.</p>
       </div>
     );
   }

@@ -81,7 +81,7 @@ function TodayPage() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => setNow(new Date()), []);
 
-  const feed = useSource<Feed>('/api/analytics/assistant/actions');
+  const allFeed = useSource<Feed>('/api/analytics/assistant/actions');
   const dashboard = useSource<any>(`/api/analytics/dashboard?from=${from}&to=${to}`);
   const leads = useSource<any>('/api/crm/leads/summary');
   const quotes = useSource<any[]>('/api/crm/quotes');
@@ -90,6 +90,10 @@ function TodayPage() {
   const setup = useSetup(tenant || undefined);
   const marks = useMarks(tenant);
   const inbox = useInbox(tenant);
+  // Leave you decide is listed under approvals, so the to-do feed doesn't repeat it
+  const leaveInApprovals = !!inbox.data?.items?.some((item: Approval) => item.kind === 'leave');
+  const feed = useMemo(() => (leaveInApprovals && allFeed.data
+    ? { ...allFeed, data: { ...allFeed.data, actions: allFeed.data.actions?.filter((action) => action.kind !== 'leave') } } : allFeed), [allFeed, leaveInApprovals]);
   const [focus, setFocus] = useState(false);
   useEffect(() => { if (tenant) setFocus(store.get<boolean>(focusKey(tenant), false)); }, [tenant]);
   const toggleFocus = () => { const next = !focus; setFocus(next); store.set(focusKey(tenant), next); };
@@ -575,6 +579,7 @@ function ApprovalRow({ item, marks }: { item: Approval; marks: Marks }) {
 
 // One place for every decision waiting on you, from every app
 function Approvals({ inbox, marks }: { inbox: Inbox; marks: Marks }) {
+  const account = useAccount();
   if (inbox.state === 'error') {
     return (
       <section className="card todo" aria-labelledby="approvals-title">
@@ -593,7 +598,7 @@ function Approvals({ inbox, marks }: { inbox: Inbox; marks: Marks }) {
       <div className="section-head">
         <div>
           <h2 id="approvals-title">Waiting for your approval</h2>
-          <p className="muted">Leave, expenses, bills, orders and timesheets from every app, oldest first.</p>
+          <p className="muted">{account?.canEdit === false ? 'Leave, overtime and shift requests from your team, oldest first.' : 'Leave, expenses, bills, orders and timesheets from every app, oldest first.'}</p>
         </div>
         {shown.length > 0 && <span className="count-pill">{shown.length}</span>}
       </div>

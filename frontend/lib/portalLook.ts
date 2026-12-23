@@ -4,7 +4,7 @@ import { type MenuLink, linkUrlOk } from './companyLinks';
 // The customer portal's look (Marketing > Portal look, migration 8990). Until a company saves one, brand_color, menu and
 // the rest are null and the portal keeps its standard look.
 
-export const PORTAL_TABS = ['Quotes', 'Orders', 'Bookings', 'Invoices', 'Statement', 'Payments', 'Help'] as const;
+export const PORTAL_TABS = ['Quotes', 'Orders', 'Bookings', 'Invoices', 'Statement', 'Payments', 'Help', 'Questions', 'Feedback'] as const;
 export const BASE_FONT = 14;
 
 export type PortalLook = {
@@ -48,3 +48,9 @@ export const lookStyle = (look: Pick<PortalLook, 'brand_color' | 'font_px'> | nu
 };
 
 export const portalLinks = (look: PortalLook | null): MenuLink[] => (look?.links || []).filter((link) => linkUrlOk('customer', link.url));
+
+// For the portal report: phone, tablet or desktop, from what the browser says it is
+export const deviceOf = (agent: string | undefined): 'phone' | 'tablet' | 'desktop' => {
+  if (/iPad|Tablet|Android(?!.*Mobile)/i.test(agent || '')) return 'tablet';
+  return /Mobi|iPhone|Android/i.test(agent || '') ? 'phone' : 'desktop';
+};

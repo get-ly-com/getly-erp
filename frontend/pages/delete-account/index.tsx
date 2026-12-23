@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { FormEvent, useState } from 'react';
 
-// "Delete my account" for people who can't sign in (same flow as https://get-ly.com/delete-account/ and
+// "Delete my account" for people who can't sign in (same flow as
 // Settings > Delete my account). We email a link to confirm; nothing is deleted until it is used.
 export default function RequestAccountDeletion() {
   const [email, setEmail] = useState('');
@@ -35,7 +35,7 @@ export default function RequestAccountDeletion() {
             <label style={{ display: 'grid', gap: 4 }}>Email<input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
             {state === 'error' && <p role="alert" style={{ margin: 0, color: 'var(--danger)' }}>{message}</p>}
             <div><button className="danger primary" disabled={state === 'busy'}>{state === 'busy' ? 'Sending…' : 'Email me the link'}</button></div>
-            <p className="muted" style={{ margin: 0 }}>Signed in? You can also do this from Team and settings. <a href="https://get-ly.com/privacy/#delete">How deletion works</a></p>
+            <p className="muted" style={{ margin: 0 }}>Signed in? You can also do this from Team and settings. <a href="https://erpjoy.com/privacy/#delete">How deletion works</a></p>
           </form>
         )}
       </div>

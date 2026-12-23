@@ -5,8 +5,11 @@ import Router, { useRouter } from 'next/router';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { watchInstallPrompt } from '@/components/InstallAppButton';
 import { ConfirmProvider } from '@/components/ConfirmDialog';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import OwnAddressGuard from '@/components/OwnAddressGuard';
 import { ToastProvider } from '@/components/Toast';
+import { watchErrors } from '@/lib/errorReport';
+import { wantsOfflineCache } from '@/lib/offlineCache';
 import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
 import { savedCompanyId } from '@/lib/api';
@@ -19,6 +22,7 @@ const sans = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap
 
 // Before the first page draws, so it opens in the company's own words
 if (typeof window !== 'undefined') {
+  watchErrors();
   startWords(savedCompanyId(), window.location.pathname);
   Router.events.on('beforeHistoryChange', (url: string) => enterPage(url));
 }
@@ -54,7 +58,7 @@ function RouteProgress() {
   return <div className={`route-progress is-${state}`} aria-hidden="true" />;
 }
 
-export default function App({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps, router }: AppProps) {
   // New wording was just published here, or arrived for the first time on this device: draw the page again
   // (drawn again, not started again: anything typed into a form stays)
   useSyncExternalStore(onWords, wordsVersion, () => 0);
@@ -66,8 +70,7 @@ export default function App({ Component, pageProps }: AppProps) {
     // Inside the ErpJoy phone app: links, back button, notification taps and file saving
     if ((window as any).Capacitor) import('@/lib/native').then((m) => m.startNativeShell((path) => { Router.push(path); }));
     // Only the live site gets the offline cache; in development it would hide code changes
-    // Not on public shop pages: they also run on get-ly.com/store and on companies' own domains, which aren't the app
-    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator && !/^\/(shop|store)\//.test(window.location.pathname) && /(^|\.)get-ly\.com$|vercel\.app$/.test(window.location.hostname) && window.location.hostname !== 'get-ly.com') {
+    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator && wantsOfflineCache(window.location.hostname, window.location.pathname)) {
       navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
     }
   }, []);
@@ -83,7 +86,9 @@ export default function App({ Component, pageProps }: AppProps) {
       `}</style>
       <RouteProgress />
       <OwnAddressGuard />
-      <Component {...pageProps} />
+      <ErrorBoundary page={router.asPath}>
+        <Component {...pageProps} />
+      </ErrorBoundary>
       <ToastProvider />
       <ConfirmProvider />
     </>

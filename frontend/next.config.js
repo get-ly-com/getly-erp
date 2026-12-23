@@ -7,7 +7,7 @@
 // 'unsafe-inline' stays because most pages are prerendered, so there is no per-request nonce.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdn.plaid.com https://cdn.leantech.me https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/ https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com",
+  "script-src 'self' 'unsafe-inline' https://cdn.plaid.com https://cdn.leantech.me https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/ https://js.stripe.com https://challenges.cloudflare.com https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
@@ -32,12 +32,14 @@ const nextConfig = {
   // Marks ErpJoy's own wording in company screens, so a company can change it (scripts/words, Setup > Words and language)
   turbopack: { rules: { '*.tsx': { condition: { all: [{ not: 'foreign' }, { path: /(^|[\\/])(components|pages[\\/]dashboard)[\\/]/ }] }, loaders: [require.resolve('./scripts/words/loader.js')] } } },
   webpack: (config) => { config.module.rules.push({ test: /\.tsx$/, exclude: /node_modules/, enforce: 'pre', use: [require.resolve('./scripts/words/loader.js')] }); return config; },
-  // proxy.ts handles trailing slashes, so get-ly.com/store/... (which adds them) can pass shop pages on to this app
+  // proxy.ts handles trailing slashes, so erpjoy.com/store/... (which adds them) can pass shop pages on to this app
   skipTrailingSlashRedirect: true,
   env: {
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000',
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    // Which release an error was seen in. Only the live app has one, so previews and local copies report nothing.
+    NEXT_PUBLIC_RELEASE: process.env.ERROR_RELEASE || (process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 9) || process.env.VERCEL_DEPLOYMENT_ID || 'live' : ''),
   },
   // The browser calls /api/... on this same site and Vercel passes it on to the gateway.
   // One host for the browser means no cross-site requests, and people whose network can't
@@ -60,7 +62,7 @@ const nextConfig = {
   },
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
-    // The public shop address: get-ly.com/store/<name> passes on to /store/<name> here, which is the same page as /shop/<name>
+    // The public shop address: erpjoy.com/store/<name> passes on to /store/<name> here, which is the same page as /shop/<name>
     const store = [{ source: '/store/:slug', destination: '/shop/:slug' }, { source: '/store/:slug/:rest*', destination: '/shop/:slug/:rest*' }];
     // AI tools look here to learn how to sign in to /api/mcp (lib/mcp/site.ts). Some add the server's path at the end.
     const mcp = [['oauth-protected-resource', 'resource'], ['oauth-authorization-server', 'server']].flatMap(([file, about]) =>

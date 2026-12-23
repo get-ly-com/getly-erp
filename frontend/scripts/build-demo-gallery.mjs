@@ -1,4 +1,4 @@
-// Builds the get-ly.com gallery of the 100 industry demo shops: website/demo-shops/index.html (+ data.json that
+// Builds the erpjoy.com gallery of the 100 industry demo shops: website/demo-shops/index.html (+ data.json that
 // the database loads the shops from). Reuses the site's header and footer from website/pricing/index.html.
 // Run: node frontend/scripts/build-demo-gallery.mjs "<path to ALLAH KAREEM/website>"
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ const desc = 'See a ready-made Getly web shop for your industry: clothing, makeu
 let head = tpl.slice(0, tpl.indexOf('</head>'));
 head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
   .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
-  .replace(/https:\/\/get-ly\.com\/pricing\//g, 'https://get-ly.com/demo-shops/')
+  .replace(/https:\/\/erpjoy\.com\/pricing\//g, 'https://erpjoy.com/demo-shops/')
   .replace(/(property="og:title" content=")[^"]*/, `$1${esc(title)}`).replace(/(name="twitter:title" content=")[^"]*/, `$1${esc(title)}`)
   .replace(/(property="og:description" content=")[^"]*/, `$1${esc(desc)}`).replace(/(name="twitter:description" content=")[^"]*/, `$1${esc(desc)}`)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');

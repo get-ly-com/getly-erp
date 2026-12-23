@@ -38,6 +38,10 @@ export const SECTIONS = [
   { name: 'Customer portal', path: '/dashboard/marketing/portal' },
   { name: 'Portal look', path: '/dashboard/marketing/portal-look' },
   { name: 'Portal links', path: '/dashboard/marketing/portal-links' },
+  { name: 'Portal report', path: '/dashboard/portal' },
+  { name: 'Portal help articles', path: '/dashboard/portal/help' },
+  { name: 'Portal questions', path: '/dashboard/portal/questions' },
+  { name: 'Portal feedback', path: '/dashboard/portal/feedback' },
   { name: 'Settings', path: '/dashboard/marketing/settings' }
 ];
 

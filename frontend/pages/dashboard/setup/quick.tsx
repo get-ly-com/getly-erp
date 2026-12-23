@@ -11,6 +11,7 @@ import EmptyState from '@/components/EmptyState';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, rememberCompany } from '@/lib/api';
+import { createCompany as openNewCompany } from '@/lib/createCompany';
 import { saveProfile, setFocusModules } from '@/lib/companyProfile';
 import { rpc } from '@/lib/db';
 import { industryCatalog, setIndustryCache, type Catalog, type MyIndustry } from '@/lib/industry';
@@ -98,7 +99,7 @@ export default function QuickStart() {
     if (!name.trim()) return;
     setBusy(true); setError('');
     try {
-      const company = await api.post('/api/tenants', { name: name.trim() });
+      const company = await openNewCompany(name);
       rememberCompany(company.id);
       setTenant(company.id);
       toast.success(`${name.trim()} created`);

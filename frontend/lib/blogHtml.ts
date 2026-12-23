@@ -49,7 +49,7 @@ export const xml = (text: string) => (text || '').replace(/&/g, '&amp;').replace
 export function siteOrigin(req: IncomingMessage): string {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
   const proto = String(req.headers['x-forwarded-proto'] || (host.startsWith('localhost') ? 'http' : 'https')).split(',')[0].trim();
-  if (!/^[a-z0-9.-]+(:\d+)?$/i.test(host)) return 'https://api.get-ly.com';
+  if (!/^[a-z0-9.-]+(:\d+)?$/i.test(host)) return 'https://app.erpjoy.com';
   return `${proto === 'http' ? 'http' : 'https'}://${host}`;
 }
 

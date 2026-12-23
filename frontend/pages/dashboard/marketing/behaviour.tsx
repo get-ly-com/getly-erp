@@ -51,7 +51,7 @@ function BehaviourApp() {
   }, [days]);
   useEffect(() => { load(); const t = setInterval(load, 15000); return () => clearInterval(t); }, [load]);
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://app.get-ly.com';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://app.erpjoy.com';
   const snippet = data?.site_key ? `<script async src="${origin}/api/t?k=${data.site_key}"></script>` : '';
   const copy = (text: string) => navigator.clipboard.writeText(text).then(() => toast.success('Copied'), () => toast.error('Couldn’t copy'));
 

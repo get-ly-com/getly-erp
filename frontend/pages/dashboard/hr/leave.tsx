@@ -245,7 +245,7 @@ function LeaveApp() {
                     ) : (
                       <>
                         <button disabled={busy} onClick={() => decide(row, 'rejected')}>Decline</button>
-                        <button className="primary" disabled={busy} onClick={() => decide(row, 'approved')}><Icon name="check" size={15} /> Approve</button>
+                        <button className="primary always" disabled={busy} onClick={() => decide(row, 'approved')}><Icon name="check" size={15} /> Approve</button>
                       </>
                     )}
                   </div>

@@ -2,11 +2,17 @@
 // blocked visits. Every failure lets the visitor in: a database problem must never take the app down.
 import { serviceKey } from '@/lib/serverKeys';
 import type { ScopeKind } from '@/lib/shieldScope';
-import { Block, Compiled, ShieldConfig, Span, Visit, compile, readAgent, referrerHost, toSpans } from '@/lib/shield';
+import { compile, readAgent, referrerHost, toSpans } from '@/lib/shield';
+import type { Block, Compiled, ShieldConfig, Span, Visit } from '@/lib/shield';
 
 const FRESH_MS = 60_000;
 const USABLE_MS = 5 * 60_000;
-const LOAD_TIMEOUT_MS = 1500;
+// A visitor waits this long at most. The load itself goes on in the background, so a slow one still counts.
+const VISITOR_WAIT_MS = 1500;
+const LOAD_TIMEOUT_MS = 10_000;
+const RETRY_MS = 5000;
+// Made-up addresses must not pile up requests on a slow database. The platform's rules and rules already in use don't count.
+const MAX_FIRST_LOADS = 50;
 const MAX_SCOPES = 2000;
 const NETWORK_MAX_AGE_MS = 7 * 86_400_000;
 export const MAX_RANGES = 30_000;
@@ -35,7 +41,8 @@ export const shieldReady = () => process.env.SHIELD_OFF !== '1' && !!serviceKey(
 // ---------------------------------------------------------------- provider ranges, shared by every scope
 
 // Long lists, so each is loaded once per server and again only when it was refreshed. The oldest go when there are too many.
-const MAX_KEPT_RANGES = 300_000;
+// Room for the most one company can block (20 providers of MAX_RANGES), or its lists would push each other out.
+const MAX_KEPT_RANGES = 600_000;
 const ranges = new Map<string, { stamp: string; spans: Span[] }>();
 const rangesLoading = new Map<string, Promise<void>>();
 
@@ -59,26 +66,20 @@ function loadRanges(value: string, stamp: string): Promise<void> {
   return work;
 }
 
-// Waits a moment for lists this server doesn't have yet. A slow one is finished in the background, and until then
-// every other rule still works.
-async function providersOf(config: ShieldConfig, defer: Defer): Promise<Map<string, Span[]>> {
-  const wanted = Object.entries(config.networks || {});
-  const missing = wanted.filter(([value, n]) => ranges.get(value)?.stamp !== n.refreshed_at).map(([value, n]) => loadRanges(value, n.refreshed_at));
-  if (missing.length) {
-    const all = Promise.all(missing);
-    defer(all);
-    await Promise.race([all, new Promise((done) => setTimeout(done, LOAD_TIMEOUT_MS))]);
-  }
-  return new Map(wanted.flatMap(([value]) => { const r = ranges.get(value); return r ? [[value, r.spans] as [string, Span[]]] : []; }));
-}
+const missingRanges = (config: ShieldConfig) => Object.entries(config.networks || {}).filter(([value, n]) => ranges.get(value)?.stamp !== n.refreshed_at);
+
+const withRanges = (config: ShieldConfig): Compiled => compile(config, new Map(Object.keys(config.networks || {})
+  .flatMap((value) => { const r = ranges.get(value); return r ? [[value, r.spans] as [string, Span[]]] : []; })));
 
 // ---------------------------------------------------------------- rules, kept for a minute
 
-type Entry = { value: Compiled | null; at: number; loading: Promise<Compiled | null> | null };
+// at: when the rules last loaded; tried: when the last load began, or ended if it failed
+type Entry = { value: Compiled | null; at: number; tried: number; loading: Promise<void> | null };
 // Scopes with rules, and addresses known to have none, are kept apart so made-up addresses can't push real rules out
 const scopes = new Map<string, Entry>();
 const absent = new Map<string, Entry>();
 const PLATFORM = 'platform:';
+let firstLoads = 0;
 
 function keep(id: string, entry: Entry) {
   scopes.delete(id);
@@ -95,23 +96,54 @@ export async function rulesFor(kind: ScopeKind, ref: string | null, defer: Defer
   const known = scopes.get(id) || absent.get(id);
   if (known) keep(id, known);
   if (known && Date.now() - known.at < FRESH_MS) return known.value;
-  const usable = !!known && Date.now() - known.at < USABLE_MS;
-  if (known?.loading) return usable ? known.value : known.loading;
-
-  const entry: Entry = known || { value: null, at: 0, loading: null };
-  entry.loading = guardRpc<ShieldConfig | null>('guard_shield_load', { p_kind: kind, p_ref: ref }, LOAD_TIMEOUT_MS)
-    .then(async (config) => {
-      entry.value = config ? compile(config, await providersOf(config, defer)) : null;
-      refreshNetworks(config, defer);
-      return entry.value;
-    })
-    .catch((err) => { console.error('Visitor blocking rules did not load:', err?.message || err); return entry.value; })
-    .finally(() => { entry.at = Date.now(); entry.loading = null; keep(id, entry); });
-  keep(id, entry);
-  // Recent rules keep working while the new ones load; after a quiet spell the visitor waits for the current ones
-  if (!usable) return entry.loading;
-  defer(entry.loading);
+  const entry: Entry = known || { value: null, at: 0, tried: 0, loading: null };
+  // After a failed load the database gets a short pause; the last rules that did load keep working
+  if (!entry.loading && Date.now() - entry.tried < RETRY_MS) return entry.value;
+  if (!entry.loading) {
+    const counted = !entry.value && id !== PLATFORM;
+    if (counted && firstLoads >= MAX_FIRST_LOADS) return null;
+    if (counted) firstLoads++;
+    entry.tried = Date.now();
+    const work = loadInto(entry, kind, ref);
+    entry.loading = work.then(() => {
+      entry.loading = null;
+      if (counted) firstLoads--;
+      // Pushed out while it was loading, and loaded again since: the newer one stays
+      const current = scopes.get(id) || absent.get(id);
+      if (!current || current === entry) keep(id, entry);
+    });
+    keep(id, entry);
+    defer(entry.loading);
+    defer(work.then(refreshNetworks));
+  }
+  // Recent rules keep working while the new ones load; after a quiet spell the visitor waits a moment for the current
+  // ones, provider lists included
+  const wait = entry.tried + VISITOR_WAIT_MS - Date.now();
+  if (Date.now() - entry.at >= USABLE_MS && wait > 0) await Promise.race([entry.loading, new Promise((done) => setTimeout(done, wait))]);
   return entry.value;
+}
+
+// Never fails, and answers with the rules it read. A load that didn't finish is not marked as loaded, so it is tried again soon instead of counting as "no rules".
+async function loadInto(entry: Entry, kind: ScopeKind, ref: string | null): Promise<ShieldConfig | null> {
+  try {
+    const config = await guardRpc<ShieldConfig | null>('guard_shield_load', { p_kind: kind, p_ref: ref }, LOAD_TIMEOUT_MS);
+    entry.value = config && withRanges(config);
+    const missing = config ? missingRanges(config) : [];
+    if (config && missing.length) {
+      // The other rules work already; the long provider lists join them when they arrive
+      await Promise.all(missing.map(([value, n]) => loadRanges(value, n.refreshed_at)));
+      entry.value = withRanges(config);
+    }
+    // A provider list that still didn't load is tried again soon, without making visitors wait for it
+    const complete = !config || !missingRanges(config).length;
+    if (!complete) entry.tried = Date.now();
+    entry.at = Date.now() - (complete ? 0 : FRESH_MS);
+    return config;
+  } catch (err: any) {
+    entry.tried = Date.now();
+    console.error('Visitor blocking rules did not load:', err?.message || err);
+    return null;
+  }
 }
 
 // ---------------------------------------------------------------- internet providers
@@ -142,13 +174,13 @@ export async function saveNetwork(asn: number): Promise<{ holder: string; ranges
 }
 
 const refreshed = new Map<string, number>();
-function refreshNetworks(config: ShieldConfig | null, defer: Defer) {
-  for (const [value, network] of Object.entries(config?.networks || {})) {
-    const old = Date.now() - Date.parse(network.refreshed_at) > NETWORK_MAX_AGE_MS;
-    if (!old || Date.now() - (refreshed.get(value) || 0) < 3_600_000) continue;
+async function refreshNetworks(config: ShieldConfig | null): Promise<void> {
+  const due = Object.entries(config?.networks || {}).filter(([value, network]) =>
+    Date.now() - Date.parse(network.refreshed_at) > NETWORK_MAX_AGE_MS && Date.now() - (refreshed.get(value) || 0) >= 3_600_000);
+  await Promise.all(due.map(([value]) => {
     refreshed.set(value, Date.now());
-    defer(saveNetwork(Number(value.slice(2))).catch((err) => console.error('Provider ranges did not refresh:', err?.message || err)));
-  }
+    return saveNetwork(Number(value.slice(2))).catch((err) => console.error('Provider ranges did not refresh:', err?.message || err));
+  }));
 }
 
 // ---------------------------------------------------------------- who is visiting
