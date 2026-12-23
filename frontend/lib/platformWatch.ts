@@ -1,7 +1,7 @@
 import { rpc } from './db';
 import type { Env } from './platformAdmin';
 
-// Problems and the billing check (migrations 9300, 9310 and 9320). The database does the checking; here are the types,
+// Problems and the billing check (migrations 9300, 9310 and 9390). The database does the checking; here are the types,
 // small tested helpers and thin calls.
 
 // ------------------------------------------------------------------ The robot

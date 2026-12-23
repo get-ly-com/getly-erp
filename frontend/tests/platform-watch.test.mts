@@ -74,7 +74,7 @@ test('times and counts read well', () => {
 
 test('every billing problem says what to do next', () => {
   for (const kind of Object.keys(PROBLEM) as ProblemKind[]) assert.ok(FIXES[kind].length || NEXT_STEP[kind], kind);
-  const sql = readFileSync(path.join(ROOT, '../supabase/migrations/9320_billing_truth.sql'), 'utf8');
+  const sql = readFileSync(path.join(ROOT, '../supabase/migrations/9390_billing_truth.sql'), 'utf8');
   const inDatabase = [...sql.matchAll(/^\s+\('([a-z_]+)', (?:true|false),/gm)].map((m) => m[1]);
   assert.deepEqual([...inDatabase].sort(), Object.keys(PROBLEM).sort());
 });

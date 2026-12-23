@@ -1,4 +1,4 @@
--- Undo 9300. The robot's company and account go too; platform.tell_admins stays: 9310, 9320 and 9330 use it.
+-- Undo 9300. The robot's company and account go too; platform.tell_admins stays: 9310, 9390 and 9330 use it.
 delete from sysadmin.minute_batch where jobname = 'platform-robot';
 select cron.unschedule('platform-robot-tidy');
 do $$ declare v_tenant uuid; v_user uuid; begin

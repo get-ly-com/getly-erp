@@ -1,8 +1,8 @@
--- 9320: does each company's plan match what it really pays? Compares the plan with the card subscription, the signed
+-- 9390: does each company's plan match what it really pays? Compares the plan with the card subscription, the signed
 -- contract and the payments recorded in ErpJoy. It changes nothing: an admin decides. A company can be marked as free by
 -- agreement, with a reason and an end date. New serious problems in live companies are sent to the admins each morning.
 -- Limit: it uses the payments ErpJoy has recorded; it does not ask Stripe.
--- Undo: supabase/rollback/9320_billing_truth_down.sql
+-- Undo: supabase/rollback/9390_billing_truth_down.sql
 
 create table platform.billing_agreements (
   tenant_id uuid primary key references public.tenants(id) on delete cascade,
