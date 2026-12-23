@@ -144,6 +144,26 @@ try {
       const act = (await call('temp_access_activity', { p_tenant: T, p_link: j.link.id, p_changes: true }, me)).j;
       ok('the change is in the log', act.some((a) => a.kind === 'change' && a.what === 'post contacts'), act);
     })(),
+    (async () => { // 9410: the records themselves refuse a guest, whatever the function is called
+      const { j } = await make({ p_name: 'Keeper', p_areas: ['crm', 'docs', 'accounting'], p_level: 'edit', p_kind: 'staff' }); const g = await enter(j.token);
+      const id = async (q) => (await sql(q)).split('\n').pop(); const no = /can't (delete|void|approve)/;
+      const [a, b] = [await id(`insert into crm.contacts(tenant_id,name) values ('${T}','Keep A') returning id`), await id(`insert into crm.contacts(tenant_id,name) values ('${T}','Keep B') returning id`)];
+      const bulk = (tok, ids, action) => call('bulk_update', { p_tenant: T, p_entity: 'contact', p_ids: ids, p_action: action, p_value: null, p_reason: null }, tok, 'crm');
+      const del = await bulk(g.t, [a], 'delete'); ok('guest bulk delete refused', del.s === 403 && no.test(del.j.message), del);
+      const own1 = await bulk(g.t, [a], 'owner'); ok('guest bulk change still works', own1.s === 200, own1);
+      const mrg = await call('merge_contacts', { p_tenant: T, p_keep: a, p_drop: b }, g.t, 'crm'); ok('guest merge refused', mrg.s >= 400, mrg);
+      ok('both contacts still there', await id(`select count(*) from crm.contacts where id in ('${a}','${b}')`) === '2', '');
+      const ws = await id(`insert into docs.workspaces(tenant_id,name) values ('${T}','Keep') returning id`);
+      const doc = await id(`insert into docs.documents(tenant_id,workspace_id,name,mime_type,storage_path) values ('${T}','${ws}','Keep.txt','text/plain','${T}/keep') returning id`);
+      const bin = await call('document_trash', { p_tenant: T, p_document: doc }, g.t, 'docs'); ok('guest Trash refused', bin.s === 403 && no.test(bin.j.message), bin);
+      const mine = await call('document_trash', { p_tenant: T, p_document: doc }, me, 'docs'); ok('owner Trash works', mine.s < 300 && await id(`select deleted_at is not null from docs.documents where id='${doc}'`) === 't', mine);
+      const back = await call('document_restore', { p_tenant: T, p_document: doc }, g.t, 'docs'); ok('guest can take a file out of Trash', back.s < 300, back);
+      // Bills need suppliers, accounts and tax rules, so the triggers are asked directly
+      const dec = await call('decide_purchase_order', { p_tenant: T, p_order: a, p_approve: true, p_note: null }, g.t, 'accounting'); ok('guest deciding an approval refused', dec.s === 403 && no.test(dec.j.message), dec);
+      const trg = await id(`select string_agg(tgrelid::regclass || '.' || tgname, ',' order by 1) from pg_trigger where tgname in ('a0_temp_access_void','a0_temp_access_approve')`);
+      ok('voiding and approving are guarded', trg.split(',').length === 3, trg);
+      const od = await bulk(me, [a, b], 'delete'); ok('owner bulk delete works', od.s === 200 && od.j.changed === 2, od);
+    })(),
     (async () => { // what the security review found (1): share links, deletes, reading around the guard
       const all = ['projects', 'accounting', 'scheduler', 'marketing', 'docs', 'crm', 'inventory'];
       const { j } = await make({ p_name: 'Review edit', p_areas: all, p_level: 'edit' }); const g = await enter(j.token);

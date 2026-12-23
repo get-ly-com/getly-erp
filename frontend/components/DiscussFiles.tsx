@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { currentTenantId } from '@/lib/db';
 import { safeFileName } from '@/lib/people';
+import { saveFetched } from '@/lib/saveFile';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/discuss.module.css';
 
@@ -58,6 +59,7 @@ async function download(file: FileRef) {
   try {
     const { data, error } = await getSupabase().storage.from(BUCKET).createSignedUrl(file.path, 60, { download: file.name });
     if (error || !data) throw new Error(error?.message || 'File not available');
+    if (saveFetched(data.signedUrl, file.name)) return;
     window.open(data.signedUrl, '_blank', 'noopener');
   } catch (err: any) {
     toast.error('Could not open the file', { detail: err.message });

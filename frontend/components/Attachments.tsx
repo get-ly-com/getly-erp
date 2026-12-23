@@ -3,6 +3,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { safeFileName } from '@/lib/people';
+import { saveFetched } from '@/lib/saveFile';
 import { getSupabase } from '@/lib/supabase';
 import RecordComments, { COMMENT_RECORD_TYPES, CommentRecordType } from '@/components/RecordComments';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -106,6 +107,7 @@ export default function Attachments({ recordType, recordId, title = 'Files', com
       toast.error('That file could not be opened', { detail: 'Please try again.' });
       return;
     }
+    if (!tab && saveFetched(data.signedUrl, f.file_name)) return;
     if (tab) { tab.opener = null; tab.location.href = data.signedUrl; } else window.location.assign(data.signedUrl);
   };
 
