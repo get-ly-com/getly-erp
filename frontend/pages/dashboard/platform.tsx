@@ -38,7 +38,7 @@ const TABS: { key: Tab; label: string; needs: Needs; changes?: Needs; screen: ()
   { key: 'overview', label: 'Overview', needs: 'overview', screen: () => <OverviewTab /> },
   { key: 'users', label: 'Users', needs: 'companies', screen: () => <UsersTab /> },
   { key: 'companies', label: 'Companies', needs: 'companies', screen: () => <CompaniesTab /> },
-  { key: 'upgrades', label: 'Upgrades', needs: 'companies', changes: 'money', screen: () => <PlatformUpgrades /> },
+  { key: 'upgrades', label: 'Upgrades', needs: 'money', screen: () => <PlatformUpgrades /> },
   { key: 'temporary', label: 'Temporary access', needs: 'companies', changes: 'owner', screen: () => <PlatformTempAccess /> },
   { key: 'admins', label: 'Admin team', needs: 'owner', screen: () => <AdminTeam /> },
   { key: 'help', label: 'Help articles', needs: 'help', screen: () => <PlatformHelpAdmin /> },

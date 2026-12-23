@@ -35,7 +35,7 @@ select unnest(names), area, changes from (values
   ('overview', false, array['platform_overview', 'platform_traction', 'platform_failure_feed']),
   ('audit', false, array['platform_audit']),
   ('companies', false, array['platform_users', 'platform_companies', 'platform_lifecycle', 'platform_lifecycle_erasures', 'platform_lc_health',
-    'platform_lc_health_history', 'platform_lc_signals', 'platform_lc_drafts', 'platform_module_requests', 'platform_upgrade_requests',
+    'platform_lc_health_history', 'platform_lc_signals', 'platform_lc_drafts',
     'platform_deployment_requests', 'platform_support_requests', 'platform_temp_access_overview', 'platform_temp_access_activity']),
   ('companies', true, array['platform_support_request', 'platform_support_cancel', 'platform_support_begin', 'platform_sign_out_user',
     'platform_note_password_reset', 'platform_demo_portal_link']),
@@ -43,7 +43,7 @@ select unnest(names), area, changes from (values
   ('help', true, array['platform_help_save', 'platform_help_delete', 'platform_help_miss_clear']),
   ('status', false, array['platform_status_admin', 'platform_status_subscriptions']),
   ('status', true, array['platform_status_incident_save', 'platform_status_incident_delete', 'platform_status_update_delete', 'platform_status_incident_scope_set']),
-  ('money', false, array['platform_billing', 'platform_billing_overview', 'platform_billing_dunning', 'platform_billing_modules', 'platform_billing_recovery',
+  ('money', false, array['platform_module_requests', 'platform_upgrade_requests', 'platform_billing', 'platform_billing_overview', 'platform_billing_dunning', 'platform_billing_modules', 'platform_billing_recovery',
     'platform_billing_retries_due', 'platform_billing_truth', 'platform_company_profit', 'platform_contracts', 'platform_contract_versions',
     'platform_contract_modules', 'platform_cost_months', 'platform_founder', 'platform_money_movements', 'platform_unit_economics']),
   ('money', true, array['platform_billing_agree', 'platform_cash_save', 'platform_contract_save', 'platform_contract_change', 'platform_contract_modules_save',
@@ -71,6 +71,10 @@ begin
   if coalesce((select auth.jwt()) ->> 'aal', 'aal1') <> 'aal2' then
     raise exception 'Two-factor sign-in needed' using errcode = '42501';
   end if;
+  -- Signed out, removed or reset: the token would otherwise keep working until it runs out
+  if (select auth.jwt()) ? 'session_id' and not exists (select 1 from auth.sessions s where s.id::text = (select auth.jwt()) ->> 'session_id' and s.user_id = v_me) then
+    raise exception 'You were signed out. Sign in again.' using errcode = 'PT403';
+  end if;
   -- request.path is set by PostgREST for each call, never by the person. Anything but a plain function name finds nothing.
   if not sysadmin.role_may(v_role, substring(current_setting('request.path', true) from '^/rpc/([a-z0-9_]+)$')) then
     raise exception 'Your admin role doesn''t include this. Ask an owner.' using errcode = 'PT403';
@@ -88,7 +92,8 @@ begin
   return v_me;
 end $$;
 
--- A stolen, still open sign-in must not be enough to change the team
+-- A stolen, still open sign-in must not be enough to change the team. Whoever holds one could add an authenticator of
+-- their own and give a code from that, so the code must come from one that has been there for a day.
 create function sysadmin.require_new_code() returns void language plpgsql stable security definer set search_path = '' as $$
 declare v_amr jsonb := (select auth.jwt()) -> 'amr'; v_at numeric;
 begin
@@ -98,6 +103,11 @@ begin
   end if;
   if v_at is null or v_at < extract(epoch from now() - interval '10 minutes') then
     raise exception 'Enter a new two-step code first' using errcode = 'PT403', hint = 'new_code';
+  end if;
+  if not exists (select 1 from auth.sessions s join auth.mfa_factors f on f.id = s.factor_id and f.user_id = s.user_id
+                 where s.id::text = (select auth.jwt()) ->> 'session_id' and s.user_id = (select auth.uid())
+                   and f.status = 'verified' and f.created_at <= now() - interval '24 hours') then
+    raise exception 'This two-step sign-in was set up less than 24 hours ago. For safety, you can change the team only after that.' using errcode = 'PT403';
   end if;
 end $$;
 
@@ -321,6 +331,17 @@ select sysadmin.team_patch('public.market_publisher_decide', 'from sysadmin\.adm
 select sysadmin.team_patch('public.market_review_save', 'from sysadmin\.admins a where a\.user_id not in \(v_uid\)', 'and a.role = ''owner''');
 -- This one had its own check without two-step sign-in
 select sysadmin.team_patch('core.books_check_latest', '\mBEGIN\M', 'perform sysadmin.require_admin();');
+-- "On the list" alone opened these, with any role and without two steps. am_platform_admin guards the partner network,
+-- the tax tables and which server keys are set.
+select sysadmin.team_patch('public.am_platform_admin', 'FROM sysadmin\.admins WHERE user_id = auth\.uid\(\)', 'AND role = ''owner'' AND coalesce((SELECT auth.jwt()) ->> ''aal'', ''aal1'') = ''aal2''');
+select sysadmin.team_patch('planning.staff_audits_all', '\mBEGIN\M', 'PERFORM sysadmin.require_owner();');
+select sysadmin.team_patch('planning.staff_audit_funnel', '\mBEGIN\M', 'PERFORM sysadmin.require_owner();');
+select sysadmin.team_patch('public.tenant_plan_status', 'from sysadmin\.admins a where a\.user_id = auth\.uid\(\)', 'and coalesce((select auth.jwt()) ->> ''aal'', ''aal1'') = ''aal2''');
+-- Sending every visitor of the app to another page could lead owners to a copy of the sign-in page
+select sysadmin.team_patch('grc.shield_add_rules', 'perform security\.shield_scope\(p_tenant\);', 'if p_tenant is null and v_url is not null then perform sysadmin.require_owner(); end if;');
+-- What a company pays is only for roles that see money
+select sysadmin.team_patch('public.platform_lc_signals', 'to_jsonb\(r\)',
+  '- case when sysadmin.role_may((select a.role from sysadmin.admins a where a.user_id = (select auth.uid())), ''platform_contracts'') then '''' else ''monthly_usd'' end');
 -- Alerts go to the people who can act on them
 select sysadmin.team_patch('platform.tell_admins', 'join auth\.users u on u\.id = s\.user_id',
   'where s.role = ''owner'' or (p_link not like ''%tab=admins%'' and s.role = case when p_link like ''/dashboard/platform/money%'' then ''billing'' else ''technical'' end)');

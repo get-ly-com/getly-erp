@@ -16,7 +16,7 @@ export type SupportRequest = {
 };
 
 export const platformApi = {
-  isAdmin: () => call<boolean>('platform_admin_me'),
+  isOwner: () => call<boolean>('am_platform_admin'),
   // Read-only support view of one company. The company must approve first: ask, an owner or admin approves on their
   // Access page, then open the view within 24 hours. The old one-step platform_support_start always refuses now.
   supportRequest: (tenant: string, reason: string, minutes: number) => call<{ id: string; status: string }>('platform_support_request', { p_tenant: tenant, p_reason: reason, p_minutes: minutes }),

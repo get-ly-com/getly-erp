@@ -1,7 +1,8 @@
 -- Undo 9400. Before 9400 everyone on the list could do everything, so only owners stay on it.
 do $$ declare f text; v_def text; begin
   foreach f in array array['platform.env_of', 'public.companies_api', 'public.platform_api_clients', 'public.platform_file_scan_open', 'public.eng_change_approve', 'public.market_publisher_decide',
-      'public.market_review_save', 'core.books_check_latest', 'platform.tell_admins', 'guard.alert', 'planning.staff_audit_notify', 'public.security_reset_member_mfa'] loop
+      'public.market_review_save', 'core.books_check_latest', 'platform.tell_admins', 'guard.alert', 'planning.staff_audit_notify', 'public.security_reset_member_mfa',
+      'public.am_platform_admin', 'planning.staff_audits_all', 'planning.staff_audit_funnel', 'public.tenant_plan_status', 'grc.shield_add_rules', 'public.platform_lc_signals'] loop
     v_def := pg_get_functiondef(to_regproc(f));
     if strpos(v_def, '/*team*/') = 0 then raise exception 'No 9400 change found in %', f; end if;
     execute regexp_replace(v_def, ' /\*team\*/.*?/\*team-end\*/', '', 'g');
