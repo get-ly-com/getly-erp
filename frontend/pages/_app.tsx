@@ -5,8 +5,10 @@ import Router, { useRouter } from 'next/router';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { watchInstallPrompt } from '@/components/InstallAppButton';
 import { ConfirmProvider } from '@/components/ConfirmDialog';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import OwnAddressGuard from '@/components/OwnAddressGuard';
 import { ToastProvider } from '@/components/Toast';
+import { watchErrors } from '@/lib/errorReport';
 import { wantsOfflineCache } from '@/lib/offlineCache';
 import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
@@ -20,6 +22,7 @@ const sans = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap
 
 // Before the first page draws, so it opens in the company's own words
 if (typeof window !== 'undefined') {
+  watchErrors();
   startWords(savedCompanyId(), window.location.pathname);
   Router.events.on('beforeHistoryChange', (url: string) => enterPage(url));
 }
@@ -55,7 +58,7 @@ function RouteProgress() {
   return <div className={`route-progress is-${state}`} aria-hidden="true" />;
 }
 
-export default function App({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps, router }: AppProps) {
   // New wording was just published here, or arrived for the first time on this device: draw the page again
   // (drawn again, not started again: anything typed into a form stays)
   useSyncExternalStore(onWords, wordsVersion, () => 0);
@@ -83,7 +86,9 @@ export default function App({ Component, pageProps }: AppProps) {
       `}</style>
       <RouteProgress />
       <OwnAddressGuard />
-      <Component {...pageProps} />
+      <ErrorBoundary page={router.asPath}>
+        <Component {...pageProps} />
+      </ErrorBoundary>
       <ToastProvider />
       <ConfirmProvider />
     </>

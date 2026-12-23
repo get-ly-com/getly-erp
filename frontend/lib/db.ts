@@ -1,4 +1,5 @@
 import { ApiError, savedCompanyId, api } from './api';
+import { reportDatabaseAnswer } from './errorReport';
 import { applyFieldRules } from './fieldRules';
 import { getSupabase } from './supabase';
 
@@ -70,8 +71,10 @@ const reportDenied = (error: any) => {
     .catch(() => undefined);
 };
 
-const friendly = (error: any) => {
+// where: the function or table that was asked, for the error inbox
+const friendly = (error: any, where: string) => {
   const code = error?.code || '';
+  reportDatabaseAnswer(error, where);
   if (code === '42501') reportDenied(error);
   if (code === 'P0001') return new ApiError(error.message, 400);
   if (code === '42501') return new ApiError(/does not include|is blocked|blocked list/.test(String(error?.message || '')) ? error.message : 'You don’t have access to that', 403);
@@ -90,7 +93,7 @@ export async function rpcMaybe<T = any>(schema: string, name: string, params: Re
   const tenantId = withTenant ? await currentTenantId() : '';
   const args = withTenant ? { p_tenant: tenantId, ...params } : params;
   const { data, error } = await getSupabase().schema(schema).rpc(name, args);
-  if (error) throw friendly(error);
+  if (error) throw friendly(error, `${schema}.${name}`);
   if (data === null || data === undefined) return null;
   return (await applyFieldRules(schema, tenantId, data)) as T;
 }
@@ -100,7 +103,7 @@ export async function rpc<T = any>(schema: string, name: string, params: Record<
   const tenantId = withTenant ? await currentTenantId() : '';
   const args = withTenant ? { p_tenant: tenantId, ...params } : params;
   const { data, error } = await getSupabase().schema(schema).rpc(name, args);
-  if (error) throw friendly(error);
+  if (error) throw friendly(error, `${schema}.${name}`);
   return (await applyFieldRules(schema, tenantId, data ?? { success: true })) as T;
 }
 
@@ -109,6 +112,6 @@ export async function rows<T = any>(schema: string, table: string, build?: (quer
   const tenantId = await currentTenantId();
   const base = getSupabase().schema(schema).from(table).select('*').eq('tenant_id', tenantId);
   const { data, error } = await (build ? build(base) : base);
-  if (error) throw friendly(error);
+  if (error) throw friendly(error, `${schema}.${table}`);
   return (await applyFieldRules(schema, tenantId, data || [])) as T[];
 }

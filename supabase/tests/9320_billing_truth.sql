@@ -33,6 +33,7 @@ insert into platform.contracts (tenant_id, plan_name, monthly, usd_rate, currenc
 insert into platform.invoices (tenant_id, environment, status, paid_at) values (pg_temp.t(10), 'live', 'paid', now() - interval '10 days');
 insert into sysadmin.plan_charges (invoice, tenant_id, status, updated_at) values ('i1', pg_temp.t(1), 'pending', now() - interval '2 days'), ('i2', pg_temp.t(2), 'pending', now());
 set local session_replication_role = origin;
+load 'safeupdate';   -- as on live: a change with no "where" is refused when the app asks for it
 
 select pg_temp.ok(pg_temp.has(n) = p, what || ' [' || pg_temp.has(n) || ']') from (values
   (1, 'charge_stuck', 'a charge that never finished'), (2, '', 'paying and on the paid plan is fine'), (3, 'pays_but_free', 'pays but is on the free plan'), (4, 'payment_late', 'payment late'),
@@ -48,7 +49,7 @@ select pg_temp.ok((x->>'checked')::int = 11 and x->'problems'->0->>'serious' = '
 select public.platform_billing_agree(pg_temp.t(11), 'Founding partner', current_date + 30);
 select pg_temp.ok(pg_temp.has(11) = '', 'an agreement settles it');
 select pg_temp.fails(format('select public.platform_billing_agree(%L, ''Friend'', current_date - 1)', pg_temp.t(11)), 'not passed', 'refuses a past day'), pg_temp.fails(format('select public.platform_billing_agree(%L, ''x'')', pg_temp.t(11)), 'Say why', 'needs a reason');
-update platform.billing_agreements set until = current_date - 1;
+update platform.billing_agreements set until = current_date - 1 where true;
 select pg_temp.ok((select detail like 'The agreement to be free ended%' from platform.billing_truth() where tenant_id = pg_temp.t(11)), 'until it ends');
 select public.platform_billing_agree(pg_temp.t(11), '');
 select pg_temp.ok(not exists (select 1 from platform.billing_agreements) and exists (select 1 from sysadmin.audit where action = 'billing_agreement'), 'can be removed, and is written down');

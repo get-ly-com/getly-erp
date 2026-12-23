@@ -38,6 +38,8 @@ const nextConfig = {
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000',
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    // Which release an error was seen in. Only the live app has one, so previews and local copies report nothing.
+    NEXT_PUBLIC_RELEASE: process.env.ERROR_RELEASE || (process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 9) || process.env.VERCEL_DEPLOYMENT_ID || 'live' : ''),
   },
   // The browser calls /api/... on this same site and Vercel passes it on to the gateway.
   // One host for the browser means no cross-site requests, and people whose network can't

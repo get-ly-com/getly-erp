@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { EnvTabs, Tabs } from '@/components/admin/AdminKit';
 import { PlatformPage } from '@/components/admin/PlatformGate';
+import BillingCheck from '@/components/admin/money/BillingCheck';
 import ContractHistory from '@/components/admin/money/ContractHistory';
 import Contracts from '@/components/admin/money/Contracts';
 import CostEntry from '@/components/admin/money/CostEntry';
@@ -13,11 +14,11 @@ import type { Env } from '@/lib/platformAdmin';
 
 const TABS = [
   ['summary', 'Summary'], ['contracts', 'Contracts'], ['changes', 'Changes'], ['profit', 'Profit by company'], ['customer-costs', 'Cost per customer'],
-  ['costs', 'Our costs'], ['price-history', 'Price history']
+  ['costs', 'Our costs'], ['price-history', 'Price history'], ['billing-check', 'Billing check']
 ] as const;
 type Tab = typeof TABS[number][0];
 const KEYS = TABS.map(([key]) => key);
-const BY_ENV: Tab[] = ['summary', 'changes', 'profit', 'customer-costs'];
+const BY_ENV: Tab[] = ['summary', 'changes', 'profit', 'customer-costs', 'billing-check'];
 
 export default function PlatformMoneyPage() {
   return (
@@ -41,6 +42,7 @@ function Money() {
       {tab === 'customer-costs' && <CustomerCosts env={env} onEnterCosts={() => setTab('costs')} />}
       {tab === 'costs' && <CostEntry />}
       {tab === 'price-history' && <ContractHistory />}
+      {tab === 'billing-check' && <BillingCheck env={env} />}
     </div>
   );
 }

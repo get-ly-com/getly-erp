@@ -1,4 +1,5 @@
-import { Component, ReactNode, useEffect } from 'react';
+import { Component, ErrorInfo, ReactNode, useEffect } from 'react';
+import { reportCrash } from '@/lib/errorReport';
 import { reportFeature, useFeature } from '@/lib/features';
 
 // Wrap a new screen or part of one: <Feature flag="docs.new_box">…</Feature>
@@ -19,7 +20,7 @@ function Watched({ flag, children }: { flag: string; children: ReactNode }) {
 class Catch extends Component<{ flag: string; children: ReactNode }, { broke: boolean }> {
   state = { broke: false };
   static getDerivedStateFromError() { return { broke: true }; }
-  componentDidCatch(error: Error) { reportFeature(this.props.flag, true, error); }
+  componentDidCatch(error: Error, info: ErrorInfo) { reportFeature(this.props.flag, true, error); reportCrash(error, info.componentStack); }
   render() {
     if (!this.state.broke) return this.props.children;
     return <p role="alert" className="card" style={{ margin: 0 }}>This part isn’t working right now. We’ve been told, and nothing you saved is lost.</p>;

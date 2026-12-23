@@ -5,7 +5,7 @@ import useSubmit from '@/lib/useSubmit';
 
 // A small labelled form in a dialog, used instead of window.prompt on the platform admin screens:
 // the field has a visible label, problems show next to it, and Cancel never runs the action.
-export type AskField = { key: string; label: string; initial?: string; type?: 'text' | 'number'; placeholder?: string; help?: string; required?: boolean; min?: number; max?: number };
+export type AskField = { key: string; label: string; initial?: string; type?: 'text' | 'number' | 'date'; placeholder?: string; help?: string; required?: boolean; min?: number | string; max?: number };
 
 export default function PlatformAskModal({ title, line, fields, confirm, danger, validate, onSubmit, onClose }: {
   title: string;

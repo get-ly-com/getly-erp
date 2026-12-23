@@ -16,6 +16,7 @@ export const PLATFORM_SECTIONS = [
   { name: 'Practice copies', path: '/dashboard/platform/sandboxes' },
   { name: 'Distribution', path: '/dashboard/platform/distribution' },
   { name: 'Screen audit', path: '/dashboard/platform/screen-audit' },
+  { name: 'Problems', path: '/dashboard/platform/problems' },
   { name: 'Books check', path: '/dashboard/platform/books-check' },
   { name: 'File scanner', path: '/dashboard/platform/file-scanner' },
   { name: 'Abuse Shield', path: '/dashboard/platform/abuse-shield' },

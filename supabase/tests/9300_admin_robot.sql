@@ -21,13 +21,14 @@ insert into sysadmin.admins values ('00000000-0000-0000-0000-000000000009');
 insert into public.tenants (id, name) values (:A, 'Desk');
 insert into public.tenant_members (tenant_id, user_id, role) values (:A, '00000000-0000-0000-0000-000000000009', 'owner');
 set local session_replication_role = origin;
-delete from net._http_response; delete from vault.secrets where name = 'platform_robot_password';
+load 'safeupdate';   -- as on live: a change with no "where" is refused when the app asks for it
+delete from net._http_response where true; delete from vault.secrets where name = 'platform_robot_password';
 -- Answers the last request of a step
 create function pg_temp.answer(p_step text, p_status int, p_content text, p_headers jsonb default '{"Access-Control-Allow-Origin": "*"}') returns void language sql as $$
   insert into net._http_response (id, status_code, content, headers, timed_out, created) select request_id, p_status, p_content, p_headers, false, sent_at + interval '250 ms' from platform.robot_steps where step = p_step and state = 'waiting' $$;
 create function pg_temp.step(p text) returns text language sql as $$ select state from platform.robot_steps where step = p order by run_id desc limit 1 $$;
 create function pg_temp.good_run(p_invoice int default 201) returns text language plpgsql as $$ declare r text; begin
-  update platform.robot_settings set run_now = true; perform platform.robot_tick();
+  update platform.robot_settings set run_now = true where id; perform platform.robot_tick();
   perform pg_temp.answer('page', 200, '<title>ErpJoy</title>'), pg_temp.answer('signing', 404, '{"error": "This signing link isn''t valid"}'), pg_temp.answer('sign_in', 200, json_build_object('access_token', repeat('t', 30))::text);
   perform platform.robot_tick(); perform pg_temp.answer('invoice', p_invoice, case p_invoice when 201 then '{"id": "00000000-0000-0000-0000-0000000000ff"}' else '{"error": "Server is away"}' end);
   perform platform.robot_tick(); perform pg_temp.answer('clean_up', 200, '{"success": true}'); perform platform.robot_tick(); perform pg_temp.answer('sign_out', 204, '');
@@ -71,9 +72,9 @@ select pg_temp.ok((select ms = 250 from platform.robot_steps where step = 'page'
 select pg_temp.ok(not exists (select 1 from net._http_response where content ~ 'tttttt'), 'the sign-in key is wiped after the run');
 select pg_temp.ok(not exists (select 1 from crm.notifications), 'a good run tells nobody');
 select pg_temp.ok(platform.robot_tick() = 'waiting', 'rests until the next one is due');
-update platform.robot_runs set started_at = now() - interval '11 minutes';
+update platform.robot_runs set started_at = now() - interval '11 minutes' where true;
 select pg_temp.ok(platform.robot_tick() = 'started', 'starts again after ten minutes');
-delete from platform.robot_runs;
+delete from platform.robot_runs where true;
 
 -- Two failures in a row alert once; then one all-clear
 select pg_temp.ok(pg_temp.good_run() = 'finished', 'a clean start');
@@ -91,7 +92,7 @@ select pg_temp.ok((select count(*) = 1 from crm.notifications where title = 'Wor
 select pg_temp.ok(jsonb_array_length(public.platform_robot()->'alerts') = 1 and jsonb_array_length(public.platform_robot()->'steps') = 6, 'the screen gets the steps and past problems');
 
 -- No answer at all
-update platform.robot_settings set run_now = true; select platform.robot_tick();
+update platform.robot_settings set run_now = true where id; select platform.robot_tick();
 update platform.robot_steps set sent_at = now() - interval '3 minutes' where state = 'waiting';
 select platform.robot_tick() as r \gset
 select pg_temp.ok(:'r' = 'finished' and pg_temp.step('sign_in') = 'failed' and pg_temp.step('invoice') = 'skipped', 'no answer for two minutes is a failure');

@@ -42,8 +42,8 @@ alter table platform.robot_steps enable row level security;
 alter table platform.robot_alerts enable row level security;
 revoke all on platform.robot_settings, platform.robot_runs, platform.robot_steps, platform.robot_alerts from public, anon, authenticated;
 
--- A bell alert to every platform admin, and an email when asked. Never stops the work that called it.
-create function platform.tell_admins(p_title text, p_body text, p_link text, p_key text, p_email boolean default false) returns void
+-- A bell alert to every platform admin, and an email when asked. Never stops the work that called it. The same as in 9330, which went live first.
+create or replace function platform.tell_admins(p_title text, p_body text, p_link text, p_key text, p_email boolean default false) returns void
 language plpgsql security definer set search_path to '' as $$
 declare a record; v_desk uuid := core.sales_desk();
 begin
@@ -155,7 +155,7 @@ create function platform.robot_start() returns void language plpgsql security de
 declare v_run bigint;
 begin
   insert into platform.robot_runs default values returning id into v_run;
-  update platform.robot_settings set run_now = false;
+  update platform.robot_settings set run_now = false where id;
   perform platform.robot_send(v_run, x) from unnest(array['page', 'signing', 'sign_in']) x;
 end $$;
 
@@ -183,7 +183,7 @@ begin
     v_bad := case when t.timed_out then 'No answer within 20 seconds' when t.answer is not null and t.status_code is null then left(coalesce(t.error_msg, 'No answer'), 200)
       else platform.robot_judge(t.step, t.status_code, t.content, t.headers, accounting.app_url()) end;
     update platform.robot_steps set state = case when v_bad is null then 'ok' else 'failed' end, detail = v_bad,
-      ms = greatest(0, round(extract(epoch from t.created - t.sent_at) * 1000))::int where run_id = r.id and step = t.step;
+      ms = case when t.created is not null then greatest(0, round(extract(epoch from t.created - t.sent_at) * 1000))::int end where run_id = r.id and step = t.step;
     if t.step = 'invoice' and v_bad is null then update platform.robot_runs set invoice_id = (t.content::jsonb->>'id')::uuid where id = r.id; end if;
   end loop;
 
@@ -270,7 +270,7 @@ begin
   if not found then perform platform.robot_make(v_admin, p_api_url, p_anon_key);
   else
     update auth.users set encrypted_password = extensions.crypt(platform.robot_password(), extensions.gen_salt('bf')), updated_at = now() where id = s.user_id;
-    update platform.robot_settings set api_url = p_api_url, anon_key = p_anon_key, is_on = true, run_now = true;
+    update platform.robot_settings set api_url = p_api_url, anon_key = p_anon_key, is_on = true, run_now = true where id;
   end if;
   perform sysadmin.log('robot_setup', null, (select tenant_id from platform.robot_settings), '{}');
   return public.platform_robot();
@@ -280,7 +280,7 @@ create function public.platform_robot_save(p_on boolean, p_every int, p_email bo
 begin
   perform sysadmin.require_admin();
   if p_on is null or p_email is null or p_every is null or p_every not between 5 and 60 then raise exception 'Choose between 5 and 60 minutes'; end if;
-  update platform.robot_settings set is_on = p_on, every_minutes = p_every, email_alerts = p_email;
+  update platform.robot_settings set is_on = p_on, every_minutes = p_every, email_alerts = p_email where id;
   if not found then raise exception 'Set up the robot first'; end if;
   perform sysadmin.log('robot_settings', null, null, jsonb_build_object('on', p_on, 'every_minutes', p_every, 'email', p_email));
   return public.platform_robot();
@@ -289,7 +289,7 @@ end $$;
 create function public.platform_robot_run() returns jsonb language plpgsql security definer set search_path to '' as $$
 begin
   perform sysadmin.require_admin();
-  update platform.robot_settings set run_now = true;
+  update platform.robot_settings set run_now = true where id;
   if not found then raise exception 'Set up the robot first'; end if;
   return public.platform_robot();
 end $$;

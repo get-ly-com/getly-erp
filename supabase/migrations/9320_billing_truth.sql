@@ -36,7 +36,7 @@ language sql stable security definer set search_path to '' as $$
   select c.id, c.name, c.env, c.plan, r.problem, r.serious, r.detail from c cross join lateral (values
     ('pays_but_free', true, c.paying and c.plan = 'free', 'Its card is paid until ' || to_char(c.paid_through, 'DD Mon YYYY') || ', but it is on the free plan, so what it pays for is locked.'),
     ('charged_while_closed', true, c.subscribed and not coalesce(c.is_active, true), 'The company is suspended, but its card subscription is still running.'),
-    ('payment_late', true, c.subscribed and coalesce(c.paid_through < now(), true), 'Paid until ' || coalesce(to_char(c.paid_through, 'DD Mon YYYY'), 'never') || coalesce('. Last card error: ' || nullif(c.last_error, ''), '') || '.'),
+    ('payment_late', true, c.status = 'past_due' or (c.subscribed and coalesce(c.paid_through < now() - interval '1 day', true)), 'Paid until ' || coalesce(to_char(c.paid_through, 'DD Mon YYYY'), 'never') || coalesce('. Last card error: ' || nullif(c.last_error, ''), '') || '.'),
     ('charge_stuck', true, c.pending_since < now() - interval '1 day', 'A card charge from ' || to_char(c.pending_since, 'DD Mon YYYY') || ' never finished, so nobody knows if it was paid.'),
     ('no_card', false, c.subscribed and c.card_last4 is null, 'The subscription is running without a saved card, so the next charge will fail.'),
     ('contract_unpaid', false, c.contract and not c.agreed_now and not c.paying and not c.invoice_paid and c.starts_on < current_date - 45 and c.monthly > 0, 'It has a signed contract, but no payment was recorded in the last 45 days.'),
