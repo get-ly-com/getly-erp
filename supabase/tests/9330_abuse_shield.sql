@@ -24,8 +24,9 @@ insert into public.tenants (id, name, created_at) values (:A, 'Alpha Cleaning', 
 insert into public.tenant_members (tenant_id, user_id, role) values (:A, '00000000-0000-0000-0000-000000000001', 'owner'), (:B, '00000000-0000-0000-0000-000000000003', 'owner'), (:D, '00000000-0000-0000-0000-000000000009', 'owner');
 insert into sysadmin.tenant_plans (tenant_id, plan) values (:A, 'free'), (:B, 'paid') on conflict (tenant_id) do update set plan = excluded.plan;
 set local session_replication_role = origin;
+load 'safeupdate';   -- as on live: a change with no "where" is refused when the app asks for it
 select vault.create_secret('x', n) from unnest(array['resend_api_key', 'reminder_email_from']) n where not exists (select 1 from vault.secrets v where v.name = n);
-update platform.shield_settings set free_new = 3, free_daily = 5, paid_new = 8, paid_daily = 10, human_check = false;
+update platform.shield_settings set free_new = 3, free_daily = 5, paid_new = 8, paid_daily = 10, human_check = false where id;
 
 -- Daily limit
 select pg_temp.ok(platform.mail_limit(:A) = 3 and platform.mail_limit(:B) = 10 and platform.mail_limit(:D) is null, 'new free, older paid and our own company get the right limit');
@@ -48,7 +49,7 @@ insert into accounting.reminder_log (tenant_id, to_address) select :B, 'b' || g 
 select accounting.send_reminders()->>'sent' as n \gset
 select pg_temp.ok(:'n' = '10', 'a full company does not block the others, and each stops at its own limit');
 select pg_temp.ok((select count(*) from accounting.reminder_log where status = 'queued' and tenant_id = :A) = 60 and (select count(*) from accounting.reminder_log where status = 'queued' and tenant_id = :B) = 2, 'the rest wait, nothing is lost');
-update platform.mail_days set sent = 0;
+update platform.mail_days set sent = 0 where true;
 insert into marketing.sends (tenant_id, kind) select :B, 'campaign' from generate_series(1, 15);
 insert into marketing.sends (tenant_id, kind) select :A, 'campaign' from generate_series(1, 2);
 select marketing.send_queue()->>'sent' as n \gset
@@ -66,7 +67,7 @@ insert into public.tenants (id, name) values ('00000000-0000-0000-0000-000000000
 insert into integrations.sandboxes (parent_tenant_id, sandbox_tenant_id) values (:A, '00000000-0000-0000-0000-0000000000c5');
 select docs.share_mail('00000000-0000-0000-0000-0000000000c5', 'x@y.test', 's', 't') as r \gset
 select pg_temp.ok(not :'r', 'a practice company sends nothing');
-delete from marketing.sends;
+delete from marketing.sends where true;
 
 -- A long queue stays quick
 insert into marketing.sends (tenant_id, kind, address) select :A, 'campaign', 'q' from generate_series(1, 50000);
@@ -122,7 +123,7 @@ select pg_temp.ok((select count(*) from sysadmin.audit where action like 'shield
 select pg_temp.reset();
 
 -- Score
-delete from platform.shield_companies; delete from marketing.sends;
+delete from platform.shield_companies where true; delete from marketing.sends where true;
 update public.tenants set name = 'Alpha Cleaning' where id = :A;
 update auth.users set email = 'u1@mail.yopmail.com' where id = '00000000-0000-0000-0000-000000000001';
 insert into marketing.sends (tenant_id, kind, status, sent_at, bounced_at, complained_at) select :A, 'transactional', 'sent', now(), now(), now() from generate_series(1, 40) g;
@@ -156,7 +157,7 @@ select pg_temp.ok((select count(*) from crm.notifications where title = 'Please 
 insert into auth.users (id, email, email_confirmed_at) values ('00000000-0000-0000-0000-000000000011', 'x@yopmail.com', now()), ('00000000-0000-0000-0000-000000000012', 'y@notyopmail.com', now());
 select pg_temp.ok(sysadmin.signup_block('00000000-0000-0000-0000-000000000011') ~ 'Throwaway', 'a throwaway inbox cannot open a company');
 select pg_temp.ok(sysadmin.signup_block('00000000-0000-0000-0000-000000000012') is null, 'a similar but real domain can');
-update platform.shield_settings set human_check = true;
+update platform.shield_settings set human_check = true where id;
 select pg_temp.act(12);
 select pg_temp.fails('select public.create_tenant(''Gamma'')', 'robot check', 'with the robot check on, it comes first');
 select pg_temp.fails('select public.srv_human_checked(''wrong'')', 'not set up', 'the browser cannot say it passed');
