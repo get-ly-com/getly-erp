@@ -15,8 +15,19 @@ test('the device is worked out from the browser', () => {
 test('every portal call the server makes is in the migration, open to it, and closed to the public by name', () => {
   const sql = readFileSync(new URL('../../supabase/migrations/9320_portal_help.sql', import.meta.url), 'utf8');
   const [revoked, granted] = [sql.lastIndexOf('revoke all on function'), sql.lastIndexOf('grant execute on function')];
-  const code = ['data', 'action'].map((f) => readFileSync(new URL(`../pages/api/portal/${f}.ts`, import.meta.url), 'utf8')).join('\n');
-  for (const name of ['portal_help', 'portal_help_article', 'portal_help_vote', 'portal_questions', 'portal_question_ask', 'portal_feedback', 'portal_feedback_send', 'portal_visit']) {
+  const code = ['data', 'action']
+    .map((f) => readFileSync(new URL(`../pages/api/portal/${f}.ts`, import.meta.url), 'utf8'))
+    .join('\n');
+  for (const name of [
+    'portal_help',
+    'portal_help_article',
+    'portal_help_vote',
+    'portal_questions',
+    'portal_question_ask',
+    'portal_feedback',
+    'portal_feedback_send',
+    'portal_visit',
+  ]) {
     assert.ok(code.includes(`'${name}'`), `${name} is called`);
     assert.ok(sql.slice(revoked, granted).includes(`marketing.${name}(`), `${name} is taken back from everyone first`);
     assert.ok(sql.slice(granted).includes(`marketing.${name}(`), `${name} is granted`);
