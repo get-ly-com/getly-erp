@@ -1,14 +1,14 @@
 import Link from 'next/link';
-import { FormEvent, Fragment, useState } from 'react';
+import { Fragment, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CommissionCheck from '@/components/CommissionCheck';
 import CommissionInvoices from '@/components/CommissionInvoices';
 import CommissionPay, { Statement, canGoToPayroll } from '@/components/CommissionPay';
+import CommissionRuleForm, { COVERS, Rule, rulePays } from '@/components/CommissionRuleForm';
 import EmptyState from '@/components/EmptyState';
 import HrNav from '@/components/HrNav';
-import Modal from '@/components/Modal';
 import { hr, isoDate, useRpc } from '@/components/RetailKit';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -20,7 +20,14 @@ export default function Commissions() {
   return <AppShell><CommissionsApp /></AppShell>;
 }
 
-const COVERS: Record<string, string> = { all: 'All sales', products: 'All products', services: 'All services', item: 'One product', service: 'One service', field: 'Field jobs', invoices: 'Invoices' };
+// The rate of one line, and which way it pays when that is not a plain percentage of the sale
+function LineRate({ line }: { line: any }) {
+  if (line.source === 'Carried over') return null;
+  if (line.how === 'no_cost') return <span className="muted">No cost known</span>;
+  if (line.how === 'fixed' || line.source.startsWith('New customer bonus')) return <>Fixed</>;
+  if (line.rate == null) return <span className="muted">{line.how ? '' : 'No rule'}</span>;
+  return <>{Number(line.rate)}%{line.how === 'profit' && ' of profit'}{line.how === 'ladder' && ' (ladder)'}</>;
+}
 
 const monthStart = () => { const d = new Date(); return isoDate(new Date(d.getFullYear(), d.getMonth(), 1)); };
 const monthEnd = () => { const d = new Date(); return isoDate(new Date(d.getFullYear(), d.getMonth() + 1, 0)); };
@@ -30,7 +37,7 @@ function CommissionsApp() {
   const [from, setFrom] = useState(monthStart());
   const [to, setTo] = useState(monthEnd());
   const { data, error, reload } = useRpc<any>('hr', 'commission_report', { p_from: from, p_to: to });
-  const [rule, setRule] = useState<any>(null);
+  const [rule, setRule] = useState<Partial<Rule> | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -65,7 +72,7 @@ function CommissionsApp() {
 
   return (
     <div className="stack">
-      <PageHead title="Commissions" line="Set a percentage per person, product or service. Commission is worked out from shop and till sales, van sales, bookings, invoiced field jobs (credited to the job's technician) and, if you turn it on, invoices.">
+      <PageHead title="Commissions" line="Set a percentage, a ladder, a fixed amount or a share of the profit per person, product or service. Commission is worked out from shop and till sales, van sales, bookings, invoiced field jobs (credited to the job's technician) and, if you turn it on, invoices.">
         {data?.is_manager && <button className="primary" onClick={() => setRule({})}>Add a rule</button>}
       </PageHead>
       <HrNav />
@@ -105,7 +112,7 @@ function CommissionsApp() {
                               <thead><tr><th>Date</th><th>From</th><th>What</th><th className="num">Sale</th><th className="num">Rate</th><th className="num">Commission</th></tr></thead>
                               <tbody>
                                 {s.lines.map((l: any, i: number) => (
-                                  <tr key={i}><td>{formatDate(l.date)}</td><td>{l.source} {l.ref}</td><td className="wrap">{l.item}</td><td className="num">{money(l.sale)}</td><td className="num">{l.source === 'Carried over' ? '' : l.rate == null ? <span className="muted">No rule</span> : `${Number(l.rate)}%`}</td><td className="num">{money(l.commission)}</td></tr>
+                                  <tr key={i}><td>{formatDate(l.date)}</td><td>{l.source} {l.ref}</td><td className="wrap">{l.item}</td><td className="num">{l.source.startsWith('New customer bonus') ? '' : money(l.sale)}</td><td className="num"><LineRate line={l} /></td><td className="num">{money(l.commission)}</td></tr>
                                 ))}
                               </tbody>
                             </table>
@@ -122,15 +129,15 @@ function CommissionsApp() {
           {data.is_manager && (
             <section className="card">
               <h2 style={{ marginTop: 0 }}>Rules</h2>
-              <p className="muted small">The most specific rule wins: a person and a product beats a person and all sales, which beats a rule for everyone. Between equal rules, the highest target share reached wins, and its rate covers all of that month's sales.</p>
+              <p className="muted small">The most specific rule wins: a person and a product beats a person and all sales, which beats a rule for everyone. Between equal rules, the highest target share reached wins, and it covers all of that month's sales. A first-order bonus is paid on top.</p>
               {data.rules.length === 0 ? <p className="muted">No rules yet, so nobody earns commission.</p> : (
                 <div className="table-wrap">
                   <table>
-                    <thead><tr><th>Who</th><th>Covers</th><th>Applies</th><th className="num">Rate</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
+                    <thead><tr><th>Who</th><th>Covers</th><th>Applies</th><th>Pays</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
                     <tbody>
                       {data.rules.map((r: any) => (
                         <tr key={r.id}>
-                          <td>{r.who}</td><td>{COVERS[r.applies_to]}{r.target ? `: ${r.target}` : ''}</td><td>{r.min_target_pct == null ? 'Always' : `From ${Number(r.min_target_pct)}% of target`}</td><td className="num">{Number(r.rate_pct)}%</td>
+                          <td>{r.who}</td><td>{COVERS[r.applies_to] || r.applies_to}{r.target ? `: ${r.target}` : ''}</td><td>{r.min_target_pct == null ? 'Always' : `From ${Number(r.min_target_pct)}% of target`}</td><td className="wrap">{rulePays(r, data.currency)}</td>
                           <td><span className={`badge ${r.active ? 'paid' : 'draft'}`}>{r.active ? 'On' : 'Off'}</span></td>
                           <td className="num"><button className="small ghost" onClick={() => setRule(r)}>Edit</button></td>
                         </tr>
@@ -169,74 +176,7 @@ function CommissionsApp() {
       )}
 
       {paying && data && <CommissionPay statements={waiting} currency={data.currency} onClose={() => setPaying(false)} />}
-      {rule && data && <RuleForm rule={rule} data={data} onClose={() => setRule(null)} onDone={async () => { setRule(null); toast.success('Rule saved'); await reload(); }} />}
+      {rule && data && <CommissionRuleForm rule={rule} data={data} onClose={() => setRule(null)} onDone={async () => { setRule(null); toast.success('Rule saved'); await reload(); }} />}
     </div>
-  );
-}
-
-function RuleForm({ rule, data, onClose, onDone }: { rule: any; data: any; onClose: () => void; onDone: () => void }) {
-  const [form, setForm] = useState({
-    user_id: rule.user_id || '', applies_to: rule.applies_to || 'all', item_id: rule.item_id || '', service_id: rule.service_id || '',
-    rate_pct: rule.rate_pct == null ? '' : String(rule.rate_pct),
-    min_target_pct: rule.min_target_pct == null ? '' : String(Number(rule.min_target_pct)), active: rule.active ?? true
-  });
-  const [error, setError] = useState('');
-  const { busy, run } = useSubmit();
-  // A database without 8905 would drop the target share and save the rule as one that always applies
-  const extended = Boolean(data.invoices);
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    run(async () => {
-      try {
-        await hr('save_commission_rule', { p_id: rule.id || null, p_data: form });
-        onDone();
-      } catch (err: any) {
-        setError(err.message);
-      }
-    });
-  };
-  return (
-    <Modal title={rule.id ? 'Edit commission rule' : 'Add a commission rule'} onClose={onClose}>
-      <form onSubmit={submit}>
-        <label>Who
-          <select value={form.user_id} onChange={(e) => setForm({ ...form, user_id: e.target.value })}>
-            <option value="">Everyone</option>
-            {data.team.map((m: any) => <option key={m.id} value={m.id}>{m.name}</option>)}
-          </select>
-        </label>
-        <label>Covers
-          <select value={form.applies_to} onChange={(e) => setForm({ ...form, applies_to: e.target.value })}>
-            {Object.entries(COVERS).filter(([k]) => extended || k !== 'invoices').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </label>
-        {form.applies_to === 'item' && (
-          <label>Product
-            <select required value={form.item_id} onChange={(e) => setForm({ ...form, item_id: e.target.value })}>
-              <option value="">Choose a product</option>
-              {data.items.map((i: any) => <option key={i.id} value={i.id}>{i.name}</option>)}
-            </select>
-          </label>
-        )}
-        {form.applies_to === 'service' && (
-          <label>Service
-            <select required value={form.service_id} onChange={(e) => setForm({ ...form, service_id: e.target.value })}>
-              <option value="">Choose a service</option>
-              {data.services.map((s: any) => <option key={s.id} value={s.id}>{s.name}</option>)}
-            </select>
-          </label>
-        )}
-        <label>Rate (%)<input required type="number" min="0" max="100" step="0.01" value={form.rate_pct} onChange={(e) => setForm({ ...form, rate_pct: e.target.value })} /></label>
-        {extended && <>
-          <label>Only from this share of the sales target (%)
-            <input type="number" min="1" max="1000" step="0.01" placeholder="Always" value={form.min_target_pct} onChange={(e) => setForm({ ...form, min_target_pct: e.target.value })} />
-          </label>
-          <p className="muted small">Leave it empty to apply always. With 100, the rate starts once paid and forecast sales reach the month's target in CRM &gt; Sales targets, and covers that whole month.</p>
-        </>}
-        {form.applies_to === 'invoices' && data.invoices?.now === 'off' && <p className="muted small">Invoices do not earn commission yet. Turn that on at the top of the page.</p>}
-        <label className="check"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> On</label>
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
-      </form>
-    </Modal>
   );
 }
