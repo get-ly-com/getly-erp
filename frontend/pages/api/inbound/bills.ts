@@ -1,13 +1,13 @@
 import { assertPublic } from '@/lib/publicAddress';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { timingSafeEqual } from 'crypto';
-import { fileInbound, serviceDb } from '@/lib/billRead';
+import { fileInbound, findInbox, inboxServer } from '@/lib/billRead';
 
 // Inbound email webhook: each company forwards bills to bills+<token>@<BILL_INBOUND_DOMAIN> (token from the
 // bill inbox page). Works with Postmark inbound JSON (Attachments[].Content base64) and Resend inbound
 // (data.attachments[] with content or download_url). Every PDF/JPEG/PNG attachment becomes a draft in the
 // review queue, read by Claude. Protected by BILL_INBOUND_SECRET, sent as ?key=, Basic auth password or
-// the x-inbound-secret header. Off unless BILL_INBOUND_SECRET and SUPABASE_SERVICE_ROLE_KEY are set.
+// the x-inbound-secret header. Off unless BILL_INBOUND_SECRET and SERVER_KEY_AUTOMATIONS are set.
 
 export const config = { api: { bodyParser: { sizeLimit: '30mb' } }, maxDuration: 300 };
 
@@ -41,16 +41,16 @@ export const tokenFrom = (addresses: string[]) => {
 
 type Att = { name: string; content?: string; url?: string };
 
-function parse(body: any): { to: string[]; from: string; attachments: Att[] } {
+export function parse(body: any): { id: string; to: string[]; from: string; attachments: Att[] } {
   if (body?.data && (body.type === 'email.received' || body.data.attachments)) {
     const d = body.data;
     const to = ([] as string[]).concat(d.to || [], d.cc || []).map(String);
-    return { to, from: String(d.from || ''), attachments: (d.attachments || []).map((a: any) => ({ name: a.filename || a.name || 'bill', content: a.content, url: a.download_url || a.url })) };
+    return { id: String(d.email_id || d.message_id || ''), to, from: String(d.from || ''), attachments: (d.attachments || []).map((a: any) => ({ name: a.filename || a.name || 'bill', content: a.content, url: a.download_url || a.url })) };
   }
   const to = ([] as string[]).concat(
     body?.OriginalRecipient || [], (body?.ToFull || []).map((t: any) => t.Email), (body?.CcFull || []).map((t: any) => t.Email), body?.To ? String(body.To).split(',') : []
   ).map(String);
-  return { to, from: String(body?.FromFull?.Email || body?.From || ''), attachments: (body?.Attachments || []).map((a: any) => ({ name: a.Name || 'bill', content: a.Content })) };
+  return { id: String(body?.MessageID || ''), to, from: String(body?.FromFull?.Email || body?.From || ''), attachments: (body?.Attachments || []).map((a: any) => ({ name: a.Name || 'bill', content: a.Content })) };
 }
 
 async function bytesOf(a: Att): Promise<Buffer | null> {
@@ -70,15 +70,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
   const secret = process.env.BILL_INBOUND_SECRET || '';
-  const db = serviceDb();
-  if (secret.length < 16 || !db) return res.status(503).json({ error: 'Inbound email is not set up' });
+  const server = inboxServer();
+  if (secret.length < 16 || !server) return res.status(503).json({ error: 'Inbound email is not set up' });
   if (!same(secretOf(req), secret)) return res.status(401).json({ error: 'Bad secret' });
 
   const mail = parse(req.body);
   const token = tokenFrom(mail.to);
   // 200 on unknown addresses so the mail provider doesn't retry forever
   if (!token) return res.status(200).json({ ok: true, filed: 0, note: 'no inbox address' });
-  const { data: tenant } = await db.schema('accounting').rpc('bill_capture_srv_tenant_by_token', { p_token: token });
+  let tenant: string | null;
+  try { tenant = await findInbox(server, { token }); } catch { return res.status(502).json({ error: 'Try again' }); }
   if (!tenant) return res.status(200).json({ ok: true, filed: 0, note: 'unknown inbox' });
 
   const ids: string[] = [];
@@ -87,7 +88,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     try {
       const bytes = await bytesOf(a);
       if (!bytes) { skipped++; continue; }
-      const r = await fileInbound(db, tenant as string, { name: a.name, bytes }, 'email', mail.from);
+      const r = await fileInbound(server, tenant, { name: a.name, bytes }, 'email', mail.from, mail.id);
       if (r.id) ids.push(r.id); else skipped++;
     } catch {
       return res.status(502).json({ error: 'Try again' });

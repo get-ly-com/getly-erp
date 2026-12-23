@@ -1,5 +1,2 @@
-drop function if exists projects.wbs_set_parent(uuid, uuid, uuid);
-drop function if exists projects.wbs_tree(uuid, uuid);
-drop index if exists projects.tasks_parent_8290;
-alter table projects.tasks drop column if exists parent_task_id;
-notify pgrst, 'reload schema';
+-- Nothing to undo: 8290 was never applied. See 9430_audit_faults_down.sql.
+select 1;
