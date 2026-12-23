@@ -36,7 +36,8 @@ A tool runs as the person who connected it: `mcp.run_tool` is owned by the `auth
 2. Add a row to `mcp.tools`. `gate` is the Access permission to check first.
 3. If it returns a value worked out from other fields, or under a new name, add it to `mcp.ruled`.
 4. If it takes the id of a record, check that `mcp.target_of` names it, so the person sees what they approve.
-5. Add a check to `scripts/mcp-test/test.sql`.
+5. If it adds something, add its table to the list in `mcp.still_saved`, or a repeat of it within 5 minutes is refused with an error.
+6. Add a check to `scripts/mcp-test/test.sql`.
 
 ## Testing
 
@@ -45,4 +46,4 @@ Web side: `node --import ./tests/_alias.mjs --test tests/mcp.test.mts` in `front
 
 ## Going live
 
-Apply 9070, 9071, 9072, 9081 and 9082 in order, then deploy the app. Undo: `supabase/rollback/9070_mcp_server_down.sql`.
+Apply 9070, 9071, 9072, 9081, 9082 and 9083 in order, then deploy the app. Undo: `supabase/rollback/9070_mcp_server_down.sql`.

@@ -2,7 +2,7 @@
 create schema if not exists t; grant usage on schema t to public;
 create table if not exists t.results (n serial, ok boolean, name text); create table if not exists t.v (k text primary key, val text);
 truncate t.results, t.v; grant all on all tables in schema t to public; grant all on all sequences in schema t to public;
-create or replace function t.ok(c boolean, name text) returns void language sql as $$ insert into t.results (ok, name) values (coalesce(c, false), name) $$;
+create or replace function t.ok(c boolean, name text) returns void language sql as $$ insert into t.results (ok, name) values (coalesce(c, false), coalesce(name, 'a test with no name')) $$;
 create or replace function t.put(k text, v text) returns void language sql as $$ insert into t.v values (k, v) on conflict (k) do update set val = excluded.val $$;
 create or replace function t.g(p text) returns text language sql stable as $$ select val from t.v where k = p $$;
 create or replace function t.who(p uuid, p_aal text default 'aal1') returns void language sql as $$ select set_config('request.jwt.claims', case when p is null then '' else json_build_object('sub', p, 'role', 'authenticated', 'aal', p_aal, 'email', p || '@test.invalid')::text end, false), set_config('request.jwt.claim.sub', coalesce(p::text, ''), false) $$;
@@ -310,6 +310,90 @@ reset role;
 insert into mcp.hits (connection_id) select id from mcp.connections, generate_series(1, 120) where name = 'Ann write';
 select t.ok(t.err($$select t.call(t.g('annw'), 'company_overview')$$) ~ 'Too many requests', '120 calls a minute');
 select mcp.purge();
+
+-- 9. The same change asked for twice, as an AI tool does when no answer came back (9083). Separate statements, so each has its own time.
+delete from mcp.hits; delete from mcp.requests where status = 'pending'; update mcp.settings set disabled_tools = '{}' where tenant_id = t.g('A')::uuid;
+set role authenticated; select t.who(t.g('ann')::uuid); select public.mcp_settings_save(t.g('A')::uuid, '{"write_mode":"approve"}'); reset role;
+create or replace function t.ask(k text, tool text, a jsonb, who text default 'annw') returns void language plpgsql as $$ begin perform t.put(k, t.call(t.g(who), tool, a)::text); end $$;
+create or replace function t.same(x text, y text) returns boolean language sql as $$ select t.g(x)::jsonb ->> 'waiting' = t.g(y)::jsonb ->> 'waiting' $$;
+select t.ask('d1', 'create_lead', '{"name":"Twice","email":"twice@a.invalid"}');
+select t.ask('d2', 'create_lead', '{"email":"twice@a.invalid","name":"Twice","phone":null}');
+select t.ok(t.same('d1', 'd2') and (t.g('d2')::jsonb ->> 'again')::boolean and not t.g('d1')::jsonb ? 'again', 'asking again gives the same request, and says so: ' || t.g('d2'));
+select t.ok((select count(*) from mcp.requests where args ->> 'name' = 'Twice') = 1, 'and it waits only once');
+select t.ask('d3', 'create_lead', '{"name":"Twice","email":"other@a.invalid"}');
+select t.ok(not t.same('d1', 'd3') and t.g('d3')::jsonb ? 'waiting', 'a different change waits by itself');
+select t.ask('d4', 'create_contact', '{"name":"Twice","email":"twice@a.invalid"}');
+select t.ok(not t.same('d1', 'd4') and t.g('d4')::jsonb ? 'waiting', 'so does another kind of change with the same details');
+update mcp.settings set who = 'everyone' where tenant_id = t.g('A')::uuid;
+set role authenticated; select t.who('a0000000-0000-4000-8000-000000000002'); select t.put('adam2', public.mcp_key_create(t.g('A')::uuid, 'Adam', 'write', 30) ->> 'key'); reset role;
+select t.ask('d5', 'create_lead', '{"name":"Twice","email":"twice@a.invalid"}', 'adam2');
+select t.ok(not t.same('d1', 'd5') and t.g('d5')::jsonb ->> 'waiting' is not null, 'another person never gets this person''s request: ' || coalesce(t.g('d5'), 'no answer'));
+update mcp.requests set created_at = now() - interval '61 minutes' where id = (t.g('d1')::jsonb ->> 'waiting')::uuid;
+select t.ask('d6', 'create_lead', '{"name":"Twice","email":"twice@a.invalid"}');
+select t.ok(not t.same('d1', 'd6') and t.g('d6')::jsonb ? 'waiting', 'after an hour it is a new request');
+set role authenticated; select t.who(t.g('ann')::uuid); select public.mcp_decide(t.g('A')::uuid, (t.g('d6')::jsonb ->> 'waiting')::uuid, false); reset role;
+select t.ask('d7', 'create_lead', '{"name":"Twice","email":"twice@a.invalid"}');
+select t.ok(not t.same('d6', 'd7') and t.g('d7')::jsonb ? 'waiting', 'a rejected change can be asked for again');
+-- Approved before the retry arrives
+set role authenticated; select t.who(t.g('ann')::uuid); select public.mcp_decide(t.g('A')::uuid, (t.g('d7')::jsonb ->> 'waiting')::uuid, true); reset role;
+select t.ask('d8', 'create_lead', '{"name":"Twice","email":"twice@a.invalid"}');
+select t.ok(t.g('d8')::jsonb #>> '{result,message}' ~ 'not saved again' and not t.g('d8')::jsonb ? 'waiting' and (select count(*) from crm.leads where name = 'Twice') = 1, 'a retry after approval does not wait again: ' || t.g('d8'));
+-- Working, then new, then working again: the last one must be a new request, or approving them in order ends on "new"
+select t.put('two', (select id::text from crm.leads where name = 'Lead Two'));
+select t.ask('u1', 'update_lead', jsonb_build_object('lead_id', t.g('two'), 'status', 'working'));
+select t.ask('u2', 'update_lead', jsonb_build_object('lead_id', t.g('two'), 'status', 'working'));
+select t.ok(t.same('u1', 'u2'), 'the same update waits once');
+select t.ask('u3', 'update_lead', jsonb_build_object('lead_id', t.g('two'), 'status', 'new'));
+select t.ask('u4', 'update_lead', jsonb_build_object('lead_id', t.g('two'), 'status', 'working'));
+select t.ok(not t.same('u1', 'u4') and t.g('u4')::jsonb ? 'waiting', 'changing something back again is a new request');
+-- Straight away
+set role authenticated; select t.who(t.g('ann')::uuid); select public.mcp_settings_save(t.g('A')::uuid, '{"write_mode":"direct"}'); reset role;
+select t.ask('s1', 'create_lead', '{"name":"Saved Twice","email":"s@a.invalid"}');
+select t.ask('s2', 'create_lead', '{"name":"Saved Twice","email":"s@a.invalid"}');
+select t.ok((select count(*) from crm.leads where name = 'Saved Twice') = 1 and t.g('s1')::jsonb #>> '{result,record,id}' = t.g('s2')::jsonb #>> '{result,record,id}', 'a retry does not save a second lead');
+select t.ok(t.g('s2')::jsonb #>> '{result,message}' ~ 'not saved again' and not (t.g('s1')::jsonb -> 'result') ? 'message', 'and says so: ' || t.g('s2'));
+select t.ok((select count(*) from mcp.requests where args ->> 'name' = 'Saved Twice') = 1, 'and is written down once');
+update mcp.requests set decided_at = now() - interval '6 minutes' where args ->> 'name' = 'Saved Twice';
+select t.ask('s3', 'create_lead', '{"name":"Saved Twice","email":"s@a.invalid"}');
+select t.ok((select count(*) from crm.leads where name = 'Saved Twice') = 2, 'after five minutes it is a new change');
+select t.ask('g1', 'create_lead', '{"name":"Gone","email":"g@a.invalid"}');
+update crm.leads set job_title = 'Edited since' where name = 'Gone'; select t.ask('g2', 'create_lead', '{"name":"Gone","email":"g@a.invalid"}');
+select t.ok(t.g('g2')::jsonb #>> '{result,record,job_title}' = 'Edited since', 'a retry shows the record as it is now');
+delete from crm.leads where name = 'Gone'; select t.ask('g3', 'create_lead', '{"name":"Gone","email":"g@a.invalid"}');
+select t.ok((select count(*) from crm.leads where name = 'Gone') = 1 and not t.g('g3')::jsonb ? 'again', 'a record deleted since can be added again: ' || t.g('g3'));
+-- Every other kind that adds something: a retry returns the same thing and adds nothing
+do $$ declare r record; x jsonb; y jsonb; before text; con uuid := (select id from crm.contacts where name = 'Con Tact'); proj uuid := (select id from projects.projects where name = 'Proj');
+  task uuid := (select id from projects.tasks where title = 'Do it'); tick uuid := (select id from chat.tickets where subject = 'Broken'); begin
+  for r in select * from (values ('create_contact', '{"name":"Again"}'::jsonb), ('create_deal', '{"title":"Again","value":5}'), ('log_activity', '{"kind":"task","subject":"Again"}'),
+      ('create_quote', jsonb_build_object('contact_id', con, 'lines', '[{"description":"Again","quantity":1,"unit_price":5}]'::jsonb)), ('create_project', '{"name":"Again"}'),
+      ('create_task', jsonb_build_object('project_id', proj, 'title', 'Again')), ('comment_on_task', jsonb_build_object('task_id', task, 'body', 'Again')),
+      ('create_ticket', '{"subject":"Again"}'), ('add_ticket_note', jsonb_build_object('ticket_id', tick, 'body', 'Again'))) v(tool, a) loop
+    x := t.call(t.g('annw'), r.tool, r.a); before := t.rows(); y := t.call(t.g('annw'), r.tool, r.a);
+    perform t.ok(x #>> '{result,saved}' = 'true' and (y ->> 'again')::boolean and x #> '{result,record,id}' is not distinct from y #> '{result,record,id}' and x #> '{result,comment}' is not distinct from y #> '{result,comment}' and x #> '{result,note}' is not distinct from y #> '{result,note}' and t.rows() = before, r.tool || ' is not repeated: ' || left(y::text, 200));
+  end loop;
+end $$;
+-- A comment or a private note deleted since can be added again, and one on a deleted task is refused
+do $$ declare task uuid := (select id from projects.tasks where title = 'Do it'); tick uuid := (select id from chat.tickets where subject = 'Broken'); x jsonb; begin
+  delete from projects.task_comments where body = 'Again'; x := t.call(t.g('annw'), 'comment_on_task', jsonb_build_object('task_id', task, 'body', 'Again'));
+  perform t.ok(not x ? 'again' and (select count(*) from projects.task_comments where body = 'Again') = 1, 'a comment deleted since can be added again: ' || x::text);
+  delete from chat.ticket_notes where body = 'Again'; x := t.call(t.g('annw'), 'add_ticket_note', jsonb_build_object('ticket_id', tick, 'body', 'Again'));
+  perform t.ok(not x ? 'again' and (select count(*) from chat.ticket_notes where body = 'Again') = 1, 'so can a private note: ' || x::text);
+  select id into task from projects.tasks where title = 'Again';
+  perform t.call(t.g('annw'), 'comment_on_task', jsonb_build_object('task_id', task, 'body', 'Going')); delete from projects.tasks where id = task;
+  x := t.call(t.g('annw'), 'comment_on_task', jsonb_build_object('task_id', task, 'body', 'Going'));
+  perform t.ok(x ->> 'error' ~ 'Not found', 'a comment on a task deleted since is refused: ' || x::text);
+end $$;
+-- Still there, but this person can no longer open it (their role shows only their own records): not added again, and nothing about it is shown
+select t.ask('h1', 'create_lead', '{"name":"Moved","email":"m@a.invalid"}');
+create policy t_hide on crm.leads as restrictive for select to authenticated using (name <> 'Moved');
+select t.ask('h2', 'create_lead', '{"name":"Moved","email":"m@a.invalid"}');
+drop policy t_hide on crm.leads;
+select t.ok((select count(*) from crm.leads where name = 'Moved') = 1 and t.g('h2')::jsonb #>> '{result,message}' ~ 'not saved again' and not (t.g('h2')::jsonb -> 'result') ? 'record', 'a record this person can no longer open is not added again: ' || t.g('h2'));
+select t.ask('b1', 'update_lead', jsonb_build_object('lead_id', t.g('two'), 'status', 'working'));
+update crm.leads set status = 'new' where id = t.g('two')::uuid;
+select t.ask('b2', 'update_lead', jsonb_build_object('lead_id', t.g('two'), 'status', 'working'));
+select t.ok((select status from crm.leads where id = t.g('two')::uuid) = 'working', 'an update is always done, even if a person changed it back in between');
+delete from mcp.requests where status = 'pending';
 
 select case when ok then 'ok      ' else 'FAILED: ' end || name from t.results order by n;
 select count(*) filter (where ok) || ' passed, ' || count(*) filter (where not ok) || ' failed' from t.results;
