@@ -8,6 +8,7 @@ export const PLATFORM_SECTIONS = [
   { name: 'Instructions', path: '/dashboard/platform/instructions' },
   { name: 'Customer health', path: '/dashboard/platform/health' },
   { name: 'Money', path: '/dashboard/platform/money' },
+  { name: 'Trends', path: '/dashboard/platform/trends' },
   { name: 'Company lifecycle', path: '/dashboard/platform/lifecycle' },
   { name: 'Space and setup', path: '/dashboard/platform/setup' },
   { name: 'Features', path: '/dashboard/platform/features' },
