@@ -6,7 +6,7 @@ export default function StaffShell({ onSignOut, children }: { onSignOut: () => v
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 20px', borderBottom: '1px solid var(--border)' }}>
-        <BrandLockup />
+        <BrandLockup href="/dashboard/platform" />
         <button type="button" onClick={onSignOut}>Sign out</button>
       </header>
       <main id="main" style={{ maxWidth: 1240, margin: '0 auto', padding: 20 }}>{children}</main>
