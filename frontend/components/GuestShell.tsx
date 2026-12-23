@@ -6,7 +6,7 @@ import EmptyState from '@/components/EmptyState';
 import Skeleton from '@/components/Skeleton';
 import { ALL_PRODUCTS, productFor } from '@/lib/nav';
 import { getSupabase } from '@/lib/supabase';
-import { GuestAccess, Over, overFrom, timeLeft } from '@/lib/tempAccess';
+import { GuestAccess, Over, overFrom, timeLeft, whyOver } from '@/lib/tempAccess';
 import s from '@/styles/tempAccess.module.css';
 
 // The frame around the app for someone on a temporary access link: only the areas they were given, the time left and
@@ -38,7 +38,9 @@ export default function GuestShell({ children }: { children: ReactNode }) {
     return () => { clearInterval(asks); clearInterval(ticks); };
   }, [check]);
 
-  const ended = Boolean(over) || Boolean(me && new Date(me.ends_at).getTime() <= now + skew);
+  const timeUp = Boolean(me && new Date(me.ends_at).getTime() <= now + skew);
+  const ended = Boolean(over) || timeUp;
+  const reason = whyOver(over, timeUp);
   useEffect(() => { if (ended) getSupabase().auth.signOut({ scope: 'local' }).catch(() => undefined); }, [ended]);
 
   // The path pattern only (never ids or search words) goes in the activity log
@@ -53,13 +55,13 @@ export default function GuestShell({ children }: { children: ReactNode }) {
     window.location.replace('/temp-access?left=1');
   };
 
-  if (over === 'again') {
+  if (reason === 'again') {
     return <div className="auth"><div className="card auth-card"><h1>Open your link again</h1><p className="muted">The company changed something about your access, such as its PIN.</p></div></div>;
   }
-  if (over === 'lost') {
+  if (reason === 'lost') {
     return <div className="auth"><div className="card auth-card"><h1>You’re signed out</h1><p className="muted">Your access has ended or changed. Open your link again to check.</p></div></div>;
   }
-  if (ended) {
+  if (reason === 'ended') {
     return <div className="auth"><div className="card auth-card"><h1>Access ended</h1><p className="muted">Your temporary access has finished. Ask the person who sent you the link if you need more time.</p></div></div>;
   }
   if (!me) return <div className={s.guest}><main><Skeleton height={220} /></main></div>;

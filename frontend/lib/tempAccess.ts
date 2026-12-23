@@ -131,3 +131,5 @@ export const describe = (a: Activity, areas: Area[]): string => {
     default: return a.kind;
   }
 };
+// The page that closes a visit: once the time has run out that is the reason, whatever a late request says
+export const whyOver = (over: Over, timeUp: boolean): Over => (timeUp ? 'ended' : over);

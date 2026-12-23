@@ -7,6 +7,7 @@ import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
+import { saveFetched } from '@/lib/saveFile';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -302,6 +303,7 @@ const openAttachment = async (path: string, name: string) => {
   try {
     const { data, error } = await getSupabase().storage.from('email-attachments').createSignedUrl(path, 60, { download: name });
     if (error || !data?.signedUrl) throw new Error('That file couldn’t be opened. Please try again.');
+    if (saveFetched(data.signedUrl, name)) { tab?.close(); return; }
     if (tab) tab.location.href = data.signedUrl; else window.open(data.signedUrl, '_blank', 'noopener');
   } catch (err: any) {
     tab?.close();

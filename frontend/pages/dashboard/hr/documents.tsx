@@ -10,6 +10,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
+import { saveFetched } from '@/lib/saveFile';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -195,6 +196,7 @@ function DocumentsApp() {
     const name = d.file_name && extensionOf(d.file_name) === ext ? d.file_name : `${docName(d)}.${ext}`;
     const { data: signed, error: urlErr } = await getSupabase().storage.from(BUCKET).createSignedUrl(d.storage_path, 60, { download: name });
     if (urlErr || !signed?.signedUrl) { toast.error('That file could not be opened', { detail: 'Please try again.' }); return; }
+    if (saveFetched(signed.signedUrl, name)) return;
     window.location.assign(signed.signedUrl);
   };
 

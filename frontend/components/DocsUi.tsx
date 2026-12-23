@@ -1,6 +1,7 @@
 import { CSSProperties } from 'react';
 import { useAccount } from '@/components/AppShell';
 import { currentTenantId, rpc } from '@/lib/db';
+import { saveFetched } from '@/lib/saveFile';
 import { getSupabase } from '@/lib/supabase';
 import d from '@/styles/docs.module.css';
 
@@ -120,6 +121,7 @@ export function FileBadge({ name, mime, folder }: { name: string; mime?: string 
 export async function openFile(path: string, name?: string, download = false) {
   const { data, error } = await getSupabase().storage.from(BUCKET).createSignedUrl(path, 120, download ? { download: name || true } : undefined);
   if (error || !data?.signedUrl) throw new Error('That file could not be opened. Please try again.');
+  if (download && saveFetched(data.signedUrl, name || 'file')) return;
   window.open(data.signedUrl, '_blank', 'noopener');
 }
 
