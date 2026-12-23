@@ -1,3 +1,4 @@
+import { useMyRole } from '@/components/admin/RoleArea';
 import { useCallback, useEffect, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -15,6 +16,7 @@ export default function Alarm() {
   const [robot, setRobot] = useState<Robot | null>(null);
   const [error, setError] = useState('');
   const [settings, setSettings] = useState(false);
+  const owner = useMyRole().role === 'owner';
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
@@ -34,8 +36,8 @@ export default function Alarm() {
   if (!robot) return error ? <ErrorNotice title="We couldn’t load the alarm" message={error} onRetry={load} /> : <SkeletonTable rows={6} />;
   if (!robot.set_up) return (
     <EmptyState icon="bell" title="The alarm isn’t set up yet"
-      line="A robot opens ErpJoy, signs in, makes an invoice, removes it and signs out. It works in its own test company and never sees a customer’s data. If a step fails twice in a row, every platform admin gets a message and an email."
-      action={{ label: busy ? 'Setting up' : 'Switch on the alarm', onClick: () => act(watchApi.robotSetup, 'The alarm is on. The first check takes about five minutes.') }} />
+      line="A robot opens ErpJoy, signs in, makes an invoice, removes it and signs out. It works in its own test company and never sees a customer’s data. If a step fails twice in a row, the owners and technical admins get a message and an email."
+      action={owner ? { label: busy ? 'Setting up' : 'Switch on the alarm', onClick: () => act(watchApi.robotSetup, 'The alarm is on. The first check takes about five minutes.') } : undefined} />
   );
 
   const head = robotHeadline(robot);

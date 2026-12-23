@@ -24,6 +24,7 @@ import { canSee, useAllowedModules } from '@/lib/navAccess';
 import { fitsIndustry, isProductOn, isProductPlanLocked, useModuleState } from '@/lib/installedModules';
 import ModuleGate from '@/components/ModuleOff';
 import GuestShell from '@/components/GuestShell';
+import StaffShell from '@/components/admin/StaffShell';
 import { guestSession } from '@/lib/tempAccess';
 import { TrialBanner } from '@/components/LockedModule';
 import SendingBanner from '@/components/SendingBanner';
@@ -144,6 +145,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [helpDrawer, setHelpDrawer] = useState(false);
   // Someone on a temporary access link (migration 8810) gets a small frame of their own instead of the full app
   const [guestSignIn, setGuest] = useState(false);
+  const [staffOnly, setStaffOnly] = useState(false);
   const guest = guestSignIn || Boolean(me?.user.guest);
 
   useEffect(() => {
@@ -177,6 +179,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
         const account = await boot(savedCompanyId()) as Me;
         if (!account.tenant) {
           clearCached();
+          // ErpJoy's own staff may have no company. The admin page checks them itself.
+          if (router.pathname.startsWith('/dashboard/platform') && (await getSupabase().rpc('platform_admin_me')).data === true) return setStaffOnly(true);
           return router.replace('/start');
         }
         rememberCompany(account.tenant.id);
@@ -291,6 +295,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     );
   }
 
+  if (staffOnly) return <StaffShell onSignOut={signOut}>{children}</StaffShell>;
   if (!me && !guest) return <ShellSkeleton collapsed={collapsed} />;
   if (!me) return <GuestShell><Skeleton height={200} /></GuestShell>;
 

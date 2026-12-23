@@ -44,8 +44,8 @@ export default function ShieldLookup({ scope, rules, actions, me }: { scope: Sco
         <p className="muted small" style={{ margin: 0 }}>Shows who runs it, where it is registered, and whether public lists name it. The address is sent to those public directories.</p>
         <label>Address<input required value={ip} maxLength={45} placeholder="203.0.113.7" onChange={(e) => setIp(e.target.value)} /></label>
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <button type="submit" className="button primary" disabled={busy || !ip.trim()}>{busy ? 'Looking…' : 'Look up'}</button>
-          {me?.ip && <button type="button" className="button ghost" onClick={() => setIp(me.ip)}>Use my address</button>}
+          <button type="submit" className="button primary look" disabled={busy || !ip.trim()}>{busy ? 'Looking…' : 'Look up'}</button>
+          {me?.ip && <button type="button" className="button ghost look" onClick={() => setIp(me.ip)}>Use my address</button>}
         </div>
         {error && <p role="alert" className="error">{error}</p>}
       </form>

@@ -11,6 +11,7 @@ import { formatDate } from '@/lib/api';
 import { usd } from '@/lib/platformAdmin';
 import { Contract, ContractForm, ContractStatus, STATUS_LABEL, allowedStatuses, contractProblems, revenueApi } from '@/lib/platformRevenue';
 import { platformApi } from '@/lib/platform';
+import { OwnerOnly } from '@/components/admin/RoleArea';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
 
@@ -60,7 +61,7 @@ export default function Contracts() {
                   <td className="num">{Number(c.monthly).toLocaleString(undefined, { style: 'currency', currency: c.currency })}</td>
                   <td className="num">{usd(c.monthly * c.usd_rate)}</td>
                   <td>{c.starts_on ? formatDate(c.starts_on) : '—'}</td>
-                  <td>{c.environment === 'live' ? 'Live' : 'Test'} <button type="button" className="link" onClick={() => setEnvFor(c)}>Change</button></td>
+                  <td>{c.environment === 'live' ? 'Live' : 'Test'} <OwnerOnly><button type="button" className="link" onClick={() => setEnvFor(c)}>Change</button></OwnerOnly></td>
                   <td><button type="button" className="small ghost" onClick={() => setEditing(c)}>Edit</button></td>
                 </tr>
               ))}

@@ -86,7 +86,7 @@ export default function CompanyLifecycle() {
           )}
         <form style={{ display: 'flex', gap: 8, alignItems: 'flex-end', flexWrap: 'wrap' }} onSubmit={(e) => { e.preventDefault(); load(query); }} role="search">
           <label htmlFor="lc-search">Find a company<input id="lc-search" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
-          <button type="submit" className="ghost">Search</button>
+          <button type="submit" className="ghost look">Search</button>
         </form>
         {searched && data.search.length === 0 && <p className="muted small">No company matches.</p>}
         {data.search.length > 0 && (

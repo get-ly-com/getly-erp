@@ -11,20 +11,20 @@ begin
   end;
   raise exception 'FAILED: % (nothing was refused)', what;
 end $$;
-create function pg_temp.act(n int) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'), 'role', 'authenticated')::text, true), set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'), true) $$;
+create function pg_temp.act(n int) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'), 'role', 'authenticated', 'aal', 'aal2')::text, true), set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'), true) $$;
 create function pg_temp.states(o jsonb) returns text language sql as $$ select string_agg(i->>'company' || '=' || (i->>'state'), ',' order by i->>'company') from jsonb_array_elements(o->'items') i $$;
 \set A '''00000000-0000-0000-0000-00000000000a'''
 \set B '''00000000-0000-0000-0000-00000000000b'''
 \set C '''00000000-0000-0000-0000-00000000000c'''
 \set D '''00000000-0000-0000-0000-00000000000d'''
 insert into auth.users (id, email) select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 'u' || n || '@e.test' from generate_series(1, 9) n;
-insert into sysadmin.admins values ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000009');
+insert into sysadmin.admins (user_id, role) values ('00000000-0000-0000-0000-000000000001', 'owner'), ('00000000-0000-0000-0000-000000000009', 'owner');
 set local session_replication_role = replica;
 insert into public.tenants (id, name) values (:A, 'Ajman Clean'), (:B, 'Bright Clean'), (:C, 'Cook House'), (:D, 'Demo Clean');
 insert into public.tenant_members (tenant_id, user_id, role) select :A, ('00000000-0000-0000-0000-00000000000' || n)::uuid, 'owner' from generate_series(1, 4) n;
 insert into public.tenant_members (tenant_id, user_id, role) select :B, ('00000000-0000-0000-0000-00000000000' || n)::uuid, 'owner' from generate_series(5, 8) n;
 set local session_replication_role = origin;
-insert into platform.company_env values (:D, 'test');
+insert into platform.company_env (tenant_id, environment, set_by) values (:D, 'test', null), (:A, 'live', '00000000-0000-0000-0000-000000000009');
 insert into core.tenant_countries values (:A, 'AE', true), (:B, 'AE', true), (:C, 'AE', true), (:D, 'AE', true), (:C, 'GB', false);
 insert into core.industry_taxonomy values ('x.deep', 'Deep cleaning');
 insert into core.tenant_industry values (:A, 'x.deep'), (:B, 'commercial_cleaning'), (:C, 'restaurant'), (:D, 'x.deep');

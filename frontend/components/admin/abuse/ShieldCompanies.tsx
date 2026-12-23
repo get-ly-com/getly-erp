@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { toast } from '@/components/Toast';
 import PlatformAskModal from '@/components/admin/PlatformAskModal';
 import { errorText } from '@/components/admin/AdminKit';
+import { OwnerOnly } from '@/components/admin/RoleArea';
 import { ShieldCompany, WHY, limitProblem, shieldApi } from '@/lib/abuseShield';
 import { lifecycleApi } from '@/lib/companyLifecycle';
 import { formatDate } from '@/lib/api';
@@ -41,7 +42,7 @@ export default function ShieldCompanies({ rows, onChanged }: { rows: ShieldCompa
             {c.paused && <button type="button" className="primary" disabled={busy} onClick={() => allow(c)}>Allow</button>}
             {!c.paused && <button type="button" disabled={busy} onClick={() => setAsk({ kind: 'pause', company: c })}>Pause email</button>}
             <button type="button" disabled={busy} onClick={() => setAsk({ kind: 'limit', company: c })}>Change limit</button>
-            {c.lifecycle !== 'suspended' && <button type="button" className="danger" disabled={busy} onClick={() => setAsk({ kind: 'close', company: c })}>Close</button>}
+            <OwnerOnly>{c.lifecycle !== 'suspended' && <button type="button" className="danger" disabled={busy} onClick={() => setAsk({ kind: 'close', company: c })}>Close</button>}</OwnerOnly>
           </div>
         </article>
       ))}

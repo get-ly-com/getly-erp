@@ -5,6 +5,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import NewTag from '@/components/NewTag';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { OwnerOnly, useMyRole } from '@/components/admin/RoleArea';
 import ShieldCountries from '@/components/shield/ShieldCountries';
 import ShieldDashboard from '@/components/shield/ShieldDashboard';
 import ShieldLookup from '@/components/shield/ShieldLookup';
@@ -33,6 +34,7 @@ export type ShieldActions = {
 };
 
 export default function ShieldScreen({ scope }: { scope: Scope }) {
+  const owner = useMyRole().role === 'owner';   // may change the settings; always true on a company's own page
   const [data, setData] = useState<Overview | null>(null);
   const [me, setMe] = useState<Visit | null>(null);
   const [error, setError] = useState('');
@@ -124,7 +126,7 @@ export default function ShieldScreen({ scope }: { scope: Scope }) {
     { id: 'countries', label: 'Countries', count: count((r) => r.kind === 'country') },
     { id: 'allowed', label: 'Allow list', count: count((r) => r.kind === 'allow') },
     { id: 'lookup', label: 'Look up an address' },
-    { id: 'pages', label: 'Block page' },
+    ...(owner ? [{ id: 'pages' as const, label: 'Block page' }] : []),
     ...(scope === 'company' ? [{ id: 'site' as const, label: 'Your own website' }] : [])
   ];
 
@@ -136,10 +138,10 @@ export default function ShieldScreen({ scope }: { scope: Scope }) {
           <strong>{settings.enabled ? 'Blocking is on' : 'Blocking is off'}</strong>
           <p className="muted small" style={{ margin: 0 }}>{settings.enabled ? 'Changes take effect within about a minute.' : 'Set up your rules first. Nobody is blocked until you switch this on.'}</p>
         </div>
-        <button type="button" className={`button ${settings.enabled ? 'ghost' : 'primary'}`} disabled={busy}
+        <OwnerOnly><button type="button" className={`button ${settings.enabled ? 'ghost' : 'primary'}`} disabled={busy}
           onClick={() => actions.save({ enabled: !settings.enabled }, settings.enabled ? 'Blocking is off' : 'Blocking is on')}>
           {settings.enabled ? 'Switch off' : 'Switch on'}
-        </button>
+        </button></OwnerOnly>
       </section>
       {error && <ErrorNotice title="The latest numbers didn’t load" message={error} onRetry={load} />}
       {/* Every tab stays mounted, so half-typed text is still there after looking at another one */}

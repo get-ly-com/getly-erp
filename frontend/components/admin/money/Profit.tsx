@@ -120,7 +120,7 @@ function ProfitTable({ rows }: { rows: CompanyProfit[] }) {
           </tbody>
         </table>
       </div>
-      {match.length > shown && <div><button type="button" className="ghost" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, match.length - shown)} more</button></div>}
+      {match.length > shown && <div><button type="button" className="ghost look" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, match.length - shown)} more</button></div>}
     </>
   );
 }

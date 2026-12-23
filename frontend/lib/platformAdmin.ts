@@ -1,27 +1,31 @@
+import type { Needs } from './adminTeam';
+
 // Plain rules shared by the platform admin screens. No network here, so they can be tested on their own.
 
 // The pages in the platform admin menu. Every path must be a real file under pages/ (tests/platform-admin checks).
-export const PLATFORM_SECTIONS = [
-  { name: 'Overview', path: '/dashboard/platform' },
-  { name: 'Approvals', path: '/dashboard/platform/approvals' },
-  { name: 'Ask', path: '/dashboard/platform/ask' },
-  { name: 'Instructions', path: '/dashboard/platform/instructions' },
-  { name: 'Customer health', path: '/dashboard/platform/health' },
-  { name: 'Money', path: '/dashboard/platform/money' },
-  { name: 'Company lifecycle', path: '/dashboard/platform/lifecycle' },
-  { name: 'Space and setup', path: '/dashboard/platform/setup' },
-  { name: 'Features', path: '/dashboard/platform/features' },
-  { name: 'Add-ons', path: '/dashboard/platform/add-ons' },
-  { name: 'Company API', path: '/dashboard/platform/company-api' },
-  { name: 'Practice copies', path: '/dashboard/platform/sandboxes' },
-  { name: 'Distribution', path: '/dashboard/platform/distribution' },
-  { name: 'Screen audit', path: '/dashboard/platform/screen-audit' },
-  { name: 'Problems', path: '/dashboard/platform/problems' },
-  { name: 'Books check', path: '/dashboard/platform/books-check' },
-  { name: 'File scanner', path: '/dashboard/platform/file-scanner' },
-  { name: 'Abuse Shield', path: '/dashboard/platform/abuse-shield' },
-  { name: 'Visitor blocking', path: '/dashboard/platform/visitor-blocking' },
-  { name: 'SSO setup', path: '/dashboard/platform/sso-setup' }
+// needs: the part of the admin panel a role must cover to open the page (lib/adminTeam); 'owner' is owners only.
+// changes: what it must cover to use the buttons there, when that is something else.
+export const PLATFORM_SECTIONS: { name: string; path: string; needs: Needs; changes?: Needs }[] = [
+  { name: 'Overview', path: '/dashboard/platform', needs: 'overview' },
+  { name: 'Approvals', path: '/dashboard/platform/approvals', needs: 'owner' },
+  { name: 'Ask', path: '/dashboard/platform/ask', needs: 'owner' },
+  { name: 'Instructions', path: '/dashboard/platform/instructions', needs: 'owner' },
+  { name: 'Customer health', path: '/dashboard/platform/health', needs: 'companies', changes: 'owner' },
+  { name: 'Money', path: '/dashboard/platform/money', needs: 'money' },
+  { name: 'Company lifecycle', path: '/dashboard/platform/lifecycle', needs: 'companies', changes: 'owner' },
+  { name: 'Space and setup', path: '/dashboard/platform/setup', needs: 'owner' },
+  { name: 'Features', path: '/dashboard/platform/features', needs: 'technical' },
+  { name: 'Add-ons', path: '/dashboard/platform/add-ons', needs: 'owner' },
+  { name: 'Company API', path: '/dashboard/platform/company-api', needs: 'owner' },
+  { name: 'Practice copies', path: '/dashboard/platform/sandboxes', needs: 'technical' },
+  { name: 'Distribution', path: '/dashboard/platform/distribution', needs: 'owner' },
+  { name: 'Screen audit', path: '/dashboard/platform/screen-audit', needs: 'technical' },
+  { name: 'Problems', path: '/dashboard/platform/problems', needs: 'technical' },
+  { name: 'Books check', path: '/dashboard/platform/books-check', needs: 'technical' },
+  { name: 'File scanner', path: '/dashboard/platform/file-scanner', needs: 'owner' },
+  { name: 'Abuse Shield', path: '/dashboard/platform/abuse-shield', needs: 'technical' },
+  { name: 'Visitor blocking', path: '/dashboard/platform/visitor-blocking', needs: 'technical' },
+  { name: 'SSO setup', path: '/dashboard/platform/sso-setup', needs: 'owner' }
 ];
 
 // Where the two-step sign-in page sends the admin back to. Only a path inside this app is ever passed on.
