@@ -70,7 +70,9 @@ export function UploadModal({ workspaces, workspaceId, folderId, onClose, onDone
 
   const add = (list: FileList | null) => {
     if (!list) return;
-    setFiles((current) => [...current, ...Array.from(list).map((file) => ({ file, state: 'waiting' as const }))].slice(0, 25));
+    // Read now: the box is emptied straight after, which empties this list too
+    const picked = Array.from(list);
+    setFiles((current) => [...current, ...picked.map((file) => ({ file, state: 'waiting' as const }))].slice(0, 25));
   };
   const onDrop = (event: DragEvent) => {
     event.preventDefault();

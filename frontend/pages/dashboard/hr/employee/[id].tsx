@@ -18,6 +18,7 @@ import { api, formatDate, money, queryId, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import Modal from '@/components/Modal';
 import peopleStyles from '@/styles/people.module.css';
+import { saveFetched } from '@/lib/saveFile';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/hr.module.css';
@@ -438,6 +439,7 @@ function EmployeeDocuments({ employee, manager }: { employee: any; manager: bool
       setError('That file couldn’t be opened. Please try again.');
       return;
     }
+    if (saveFetched(data.signedUrl, downloadName)) return;
     window.location.assign(data.signedUrl);
   };
 
