@@ -144,7 +144,7 @@ try {
       const act = (await call('temp_access_activity', { p_tenant: T, p_link: j.link.id, p_changes: true }, me)).j;
       ok('the change is in the log', act.some((a) => a.kind === 'change' && a.what === 'post contacts'), act);
     })(),
-    (async () => { // 9400: the records themselves refuse a guest, whatever the function is called
+    (async () => { // 9410: the records themselves refuse a guest, whatever the function is called
       const { j } = await make({ p_name: 'Keeper', p_areas: ['crm', 'docs', 'accounting'], p_level: 'edit', p_kind: 'staff' }); const g = await enter(j.token);
       const id = async (q) => (await sql(q)).split('\n').pop(); const no = /can't (delete|void|approve)/;
       const [a, b] = [await id(`insert into crm.contacts(tenant_id,name) values ('${T}','Keep A') returning id`), await id(`insert into crm.contacts(tenant_id,name) values ('${T}','Keep B') returning id`)];

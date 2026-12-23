@@ -1,4 +1,4 @@
--- Undo 9400: guests are then stopped by function name only, as in 8810
+-- Undo 9410: guests are then stopped by function name only, as in 8810
 begin;
 set local lock_timeout = '3s';
 do $$
