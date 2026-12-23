@@ -56,6 +56,12 @@ test('a waiting change is never reported as saved', async () => {
   assert.equal(said.approve_at, 'https://app.erpjoy.com/dashboard/integrations/mcp');
 });
 
+test('a repeated change is said to be already waiting', async () => {
+  const note = async (out: object) => JSON.parse((await ask('tools/call', { name: 'update_lead', arguments: {} }, { mcp_call: out })).result.content[0].text).note;
+  assert.match(await note({ waiting: 'r1', again: true }), /already waiting, so it was not added again/);
+  assert.doesNotMatch(await note({ waiting: 'r1' }), /already waiting/);
+});
+
 test('results get full links, errors are marked, and text that looks like a link is left alone', async () => {
   const good = await ask('tools/call', { name: 'search' }, { mcp_call: { result: { records: [{ link: '/dashboard/crm/lead/1', name: '/dashboard/x' }] } } });
   assert.deepEqual(JSON.parse(good.result.content[0].text).records[0], { link: 'https://app.erpjoy.com/dashboard/crm/lead/1', name: '/dashboard/x' });

@@ -73,7 +73,7 @@ async function callTool(ctx: Context, params: Record<string, any>) {
       saved: false,
       request_id: out.waiting,
       approve_at: ctx.origin + APPROVE_PAGE,
-      note: 'Nothing has been changed yet. Ask the person to open approve_at and approve it.'
+      note: `${out.again ? 'This same change was already waiting, so it was not added again. If the person wants another one, change the wording. ' : ''}Nothing has been changed yet. Ask the person to open approve_at and approve it.`
     });
   }
   return text(fullLinks(out.result, ctx.origin));
