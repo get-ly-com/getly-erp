@@ -153,7 +153,9 @@ export const sectionsOf = (product: NavProduct): Section[] =>
 export const productFor = (pathname: string): NavProduct | undefined =>
   ALL_PRODUCTS
     .filter(({ path, alias }) => !alias && (pathname === path || pathname.startsWith(`${path}/`)))
-    .sort((a, b) => b.path.length - a.path.length)[0];
+    .sort((a, b) => b.path.length - a.path.length)[0]
+  // Pages that live outside their product's own address, such as Marketing's /dashboard/portal
+  ?? ALL_PRODUCTS.find(({ sections, alias }) => !alias && sections?.some(({ path }) => path === pathname));
 
 // Record pages belong to the list they were opened from
 const DETAIL: [string, string][] = [

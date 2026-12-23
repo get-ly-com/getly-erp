@@ -45,14 +45,14 @@ function Feedback() {
   const mark = (it: Item, status: Item['status']) => run(async () => {
     try {
       await rpc('crm', 'cp_feedback_update', { p_id: it.id, p_status: status, p_reply: replies[it.id] || null });
-      toast.success(`Marked ${STATUS_LABEL[status].toLowerCase()}`); load();
+      toast.success(`Marked ${STATUS_LABEL[status].toLowerCase()}`); setReplies((r) => ({ ...r, [it.id]: '' })); load();
     } catch (err: any) { toast.error('Couldn’t update the feedback', { detail: err.message }); }
   });
 
   const head = (
     <div className="page-head"><div>
       <h1>Customer feedback</h1>
-      <p className="muted">Ratings and comments customers leave in the portal. The lowest rated areas come first.</p>
+      <p className="muted">Ratings and comments customers leave in the portal. The lowest rated areas come first. A reply shows in the customer’s portal and they get an email about it.</p>
     </div></div>
   );
   if (error) return <div className="stack"><PortalNav />{head}<ErrorNotice title="Feedback didn’t load" message={error} onRetry={load} /></div>;
@@ -103,7 +103,7 @@ function Feedback() {
                   <td className="stack" style={{ gap: 4 }}>
                     {it.reply && <div className="small">{it.reply}</div>}
                     <input placeholder="Reply (optional)" maxLength={2000} value={replies[it.id] || ''}
-                      onChange={(e) => setReplies({ ...replies, [it.id]: e.target.value })} />
+                      onChange={(e) => { const v = e.target.value; setReplies((r) => ({ ...r, [it.id]: v })); }} />
                     <div className="row" style={{ gap: 6 }}>
                       <button className="btn small" disabled={busy} onClick={() => mark(it, 'seen')}>Seen</button>
                       <button className="btn small" disabled={busy} onClick={() => mark(it, 'acted')}>Acted on</button>
