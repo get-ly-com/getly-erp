@@ -1,7 +1,9 @@
 // Visitor blocking for proxy.ts (migration 8800): platform rules on every page, then the rules of the company whose
 // public page is being opened. Returns the answer to send, or null to carry on.
-import { NextRequest, NextResponse } from 'next/server';
-import { Compiled, Visit, blockHtml, decide, pageText, sameplace } from '@/lib/shield';
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { blockHtml, decide, pageText, sameplace } from '@/lib/shield';
+import type { Compiled, Visit } from '@/lib/shield';
 import { companyScope } from '@/lib/shieldScope';
 import { recordBlock, rulesFor, shieldReady, visitOf } from '@/lib/shieldServer';
 
@@ -41,10 +43,10 @@ export async function shieldCheck(req: NextRequest, defer: Defer, shopSlug?: str
     const { pathname } = req.nextUrl;
     const isApi = pathname.startsWith('/api/');
     const visit = visitOf((name) => req.headers.get(name) || '');
-    const stopped = check(await rulesFor('platform', null, defer), visit, req, isApi, defer);
-    if (stopped) return stopped;
     const scope = shopSlug ? { kind: 'shop' as const, ref: shopSlug } : companyScope(pathname);
-    return scope ? check(await rulesFor(scope.kind, scope.ref, defer), visit, req, isApi, defer) : null;
+    // Both lists load at the same time, so a visitor never waits for one after the other
+    const [platform, company] = await Promise.all([rulesFor('platform', null, defer), scope && rulesFor(scope.kind, scope.ref, defer)]);
+    return check(platform, visit, req, isApi, defer) || check(company, visit, req, isApi, defer);
   } catch (err: any) {
     console.error('Visitor blocking check failed:', err?.message || err);
     return null;

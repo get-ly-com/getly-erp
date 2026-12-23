@@ -13,6 +13,8 @@ const withExt = (file) => {
 };
 
 export async function resolve(specifier, context, next) {
+  // Next has no list of short names in its package file, so plain Node needs the full one
+  if (specifier === 'next/server') return next('next/server.js', context);
   let file = null;
   if (specifier.startsWith('@/')) file = withExt(path.join(ROOT, specifier.slice(2)));
   else if ((specifier.startsWith('./') || specifier.startsWith('../')) && context.parentURL?.startsWith('file:') && !path.extname(specifier)) {
