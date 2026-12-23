@@ -1,4 +1,4 @@
--- Undo of 9350: puts back the functions of 8905 as they were.
+-- Undo of 9360: puts back the functions of 8905 as they were.
 -- Rules that pay in one of the new ways cannot be kept as they are: they are switched off at 0%, so nobody is paid a wrong rate.
 -- Locked-in statements keep their amounts. Lock in what people earned under those rules before running this.
 

@@ -1,4 +1,4 @@
--- Test for 9350. Run with scripts/test-9350.sh; everything rolls back.
+-- Test for 9360. Run with scripts/test-9360.sh; everything rolls back.
 create or replace function pg_temp.act_as(p uuid) returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated', 'aal', 'aal2')::text, true);
@@ -30,13 +30,13 @@ declare
   t uuid; boss uuid; rep uuid; rep2 uuid; cust uuid; cust2 uuid; cust3 uuid; bank uuid; item uuid; nocost uuid; r jsonb; q uuid; a uuid; b uuid; c uuid; v uuid; rule uuid; rule2 uuid; st uuid;
   work jsonb := '[{"description":"Work","quantity":1,"unit_price":1000}]'; got text; j jsonb;
 begin
-  assert not exists ((select * from before_9350 except all
+  assert not exists ((select * from before_9360 except all
     select l.user_id, l.source, l.ref, l.happened_on, l.item, l.kind, l.sale, l.rate_pct, l.commission
       from (select distinct tenant_id from hr.commission_rules) x cross join lateral hr.commission_lines(x.tenant_id, '2020-01-01', '2030-01-01') l)), 'old lines changed';
-  assert (select count(*) from before_9350) = (select count(*) from (select distinct tenant_id from hr.commission_rules) x
+  assert (select count(*) from before_9360) = (select count(*) from (select distinct tenant_id from hr.commission_rules) x
     cross join lateral hr.commission_lines(x.tenant_id, '2020-01-01', '2030-01-01') l), 'line count changed';
-  assert (select count(*) from before_9350) > 0, 'nothing to compare';
-  raise notice 'PASS existing commission unchanged (% lines)', (select count(*) from before_9350);
+  assert (select count(*) from before_9360) > 0, 'nothing to compare';
+  raise notice 'PASS existing commission unchanged (% lines)', (select count(*) from before_9360);
 
   select x.id into t from public.tenants x
    where exists (select 1 from accounting.accounts k where k.tenant_id = x.id and k.code = '1200')
@@ -100,12 +100,12 @@ begin
   c := pg_temp.bill(t, cust, rep, '2022-07-15', work, bank);
   assert (select x.commission = 25 from hr.commission_catch_up(t, '2022-08-01', '2022-08-31') x), 'late sale at the fixed amount';
   -- Per unit on a product, less what came back, and only the product it names
-  insert into inventory.items (tenant_id, name, sku, price) values (t, 'T9350 costed', 'T9350-A', 100) returning id into item;
-  insert into inventory.items (tenant_id, name, sku, price) values (t, 'T9350 no cost', 'T9350-B', 100) returning id into nocost;
+  insert into inventory.items (tenant_id, name, sku, price) values (t, 'T9360 costed', 'T9360-A', 100) returning id into item;
+  insert into inventory.items (tenant_id, name, sku, price) values (t, 'T9360 no cost', 'T9360-B', 100) returning id into nocost;
   update inventory.items set avg_cost = 60 where id = item;
   rule2 := hr.save_commission_rule(t, null, jsonb_build_object('applies_to', 'item', 'item_id', item, 'pays', 'fixed', 'fixed_amount', '3'));
   insert into commerce.orders (tenant_id, number, channel, status, payment_method, customer_name, currency, total, created_by, paid_at)
-    values (t, 993501, 'pos', 'paid', 'register', 'Walk-in', accounting.base_currency(t), 600, rep2, '2022-03-05') returning id into q;
+    values (t, 993601, 'pos', 'paid', 'register', 'Walk-in', accounting.base_currency(t), 600, rep2, '2022-03-05') returning id into q;
   insert into commerce.order_lines (tenant_id, order_id, position, item_id, name, quantity, unit_price, net, tax, total, returned)
     values (t, q, 1, item, 'Costed', 5, 100, 500, 0, 500, 1), (t, q, 2, nocost, 'No cost', 1, 100, 100, 0, 100, 0);
   got := pg_temp.earned(t, rep2, '2022-03-01', '2022-03-31');
@@ -122,7 +122,7 @@ begin
   assert pg_temp.earned(t, rep2, '2022-03-01', '2022-03-31') = '500.00/0.00', 'a loss earns nothing';
   update inventory.items set avg_cost = 60 where id = item;
   -- An invoice: products with a cost, less a discount line; work without a cost is left out
-  insert into inventory.locations (tenant_id, name) values (t, 'T9350') returning id into v;
+  insert into inventory.locations (tenant_id, name) values (t, 'T9360') returning id into v;
   perform inventory.move_stock_at(t, item, v, 100, 5000, 'Opening', null, null, null);
   a := pg_temp.bill(t, cust, rep, '2022-04-05', jsonb_build_array(
     jsonb_build_object('description', 'Costed', 'item_id', item, 'location_id', v, 'quantity', 10, 'unit_price', 100),
@@ -232,7 +232,7 @@ begin
   assert (select sum(x.commission) = -25 from hr.commission_catch_up(t, '2022-03-01', '2022-03-31') x), 'voided: all of it back';
   -- A free booking earns its fixed amount
   insert into scheduler.staff (tenant_id, user_id, display_name) values (t, rep2, 'Rep 2') on conflict do nothing;
-  insert into scheduler.services (tenant_id, name, duration_minutes, price) values (t, 'T9350 free', 30, 0) returning id into q;
+  insert into scheduler.services (tenant_id, name, duration_minutes, price) values (t, 'T9360 free', 30, 0) returning id into q;
   insert into scheduler.bookings (tenant_id, service_id, staff_id, starts_at, ends_at, blocked_until, customer_name, location_type, source)
     select t, q, rep2, '2022-03-10 10:00+00', '2022-03-10 10:30+00', '2022-03-10 10:30+00', 'Someone', (select location_type from scheduler.services where id = q), 'staff';
   perform hr.save_commission_rule(t, null, '{"applies_to":"services","pays":"fixed","fixed_amount":"10"}');
@@ -244,19 +244,19 @@ begin
   perform hr.save_commission_rule(t, null, '{"applies_to":"all","pays":"profit","rate_pct":"10"}');
   update inventory.items set avg_cost = 60 where id = item;
   insert into commerce.orders (tenant_id, number, channel, status, payment_method, customer_name, currency, total, created_by, paid_at)
-    values (t, 993502, 'pos', 'paid', 'register', 'Walk-in', 'XAF', 10000, rep2, '2022-03-20') returning id into q;
+    values (t, 993602, 'pos', 'paid', 'register', 'Walk-in', 'XAF', 10000, rep2, '2022-03-20') returning id into q;
   insert into commerce.order_lines (tenant_id, order_id, position, item_id, name, quantity, unit_price, net, tax, total, returned) values (t, q, 1, item, 'Costed', 1, 10000, 10000, 0, 10000, 0);
   assert (select l.commission = 0 and l.how = 'no_cost' from hr.commission_lines(t, '2022-03-20', '2022-03-20') l where l.source = 'Shop order'), 'no rate, no guess';
   insert into accounting.invoices (tenant_id, customer_id, line_items, invoice_date, currency, exchange_rate) values (t, cust, '[{"description":"Costed","quantity":1,"unit_price":10000}]', '2022-03-20', 'XAF', 0.01) returning id into a;
   update accounting.invoices set status = 'sent' where id = a;
   update commerce.orders set invoice_id = a where id = q;
   assert (select l.commission = 4 from hr.commission_lines(t, '2022-03-20', '2022-03-20') l where l.source = 'Shop order'), '10,000 at 0.01 less 60, at 10%';
-  insert into inventory.locations (tenant_id, name) values (t, 'T9350 van') returning id into q;
-  insert into inventory.vans (tenant_id, name, location_id) values (t, 'T9350', q) returning id into v;
+  insert into inventory.locations (tenant_id, name) values (t, 'T9360 van') returning id into q;
+  insert into inventory.vans (tenant_id, name, location_id) values (t, 'T9360', q) returning id into v;
   perform inventory.move_stock_at(t, item, q, 100, 6000, 'Opening', null, null, null);
   a := pg_temp.bill(t, cust, null, '2022-03-25', jsonb_build_array(jsonb_build_object('description', 'Costed', 'item_id', item, 'location_id', q, 'quantity', 10, 'unit_price', 100),
     jsonb_build_object('description', 'Free: Costed', 'item_id', item, 'location_id', q, 'quantity', 2, 'unit_price', 0)));
-  insert into inventory.van_sales (tenant_id, number, van_id, invoice_id, rep_user_id) values (t, 993501, v, a, rep2);
+  insert into inventory.van_sales (tenant_id, number, van_id, invoice_id, rep_user_id) values (t, 993601, v, a, rep2);
   got := (select string_agg(l.commission::text, ',') from hr.commission_lines(t, '2022-03-25', '2022-03-25') l);
   assert got = round((1000 - (select -sum(cost) from inventory.movements where invoice_id = a)) * 0.1, 2)::text, 'free goods lower the profit: ' || coalesce(got, 'nothing');
   raise notice 'PASS profit in another currency and with free goods';
@@ -308,7 +308,7 @@ begin
   insert into accounting.customers (tenant_id, name) values (t, 'Fourth Ltd') returning id into q;
   a := pg_temp.bill(t, q, rep, '2023-03-03', work, bank);
   insert into field.technicians (tenant_id, user_id, display_name) values (t, rep2, 'Tech') returning id into v;
-  insert into field.jobs (tenant_id, number, title, customer_name, technician_id, status, invoice_id) values (t, 993501, 'Job', 'Fourth Ltd', v, 'completed', a);
+  insert into field.jobs (tenant_id, number, title, customer_name, technician_id, status, invoice_id) values (t, 993601, 'Job', 'Fourth Ltd', v, 'completed', a);
   assert (select count(*) = 1 and bool_and(l.user_id = rep2) from hr.commission_lines(t, '2023-03-01', '2023-03-31') l where l.kind = 'first_order'), 'the technician gets it';
   raise notice 'PASS when a bonus starts and who gets it';
 
@@ -318,7 +318,7 @@ begin
   a := pg_temp.bill(t, cust, rep, '2023-07-05', work); b := pg_temp.bill(t, cust, rep, '2023-07-05', work);
   perform accounting.record_payment(t, a, null, bank, '2023-07-10', 400, null);
   perform hr.approve_commissions(t, '2023-07-01', '2023-07-31', array[rep]);
-  -- As it was locked in before 9350
+  -- As it was locked in before 9360
   update hr.commission_statements x set lines = (select jsonb_agg(e - 'units' - 'how') from jsonb_array_elements(x.lines) e) where x.tenant_id = t;
   perform hr.save_commission_rule(t, rule, '{"applies_to":"invoices","pays":"fixed","fixed_amount":"25"}');
   perform accounting.record_payment(t, a, null, bank, '2023-08-10', 600, null);

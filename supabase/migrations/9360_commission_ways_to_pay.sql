@@ -1,4 +1,4 @@
--- 9350 More ways to pay commission: ladders, fixed amounts, a share of the profit, and a bonus for a first order.
+-- 9360 More ways to pay commission: ladders, fixed amounts, a share of the profit, and a bonus for a first order.
 --
 -- Extends the rules of 8905 (HR > Commissions). A rule now says how it pays; every existing rule stays a percentage of the sale, so
 -- nobody's pay changes by applying this file.
@@ -19,7 +19,7 @@
 -- Each of them can also ask for a share of the sales target first (8905), except the bonus.
 -- A refund or correction after locking in uses the rate the sale was locked in with; a fixed amount goes by how many were sold, and
 -- more money for a sale on a ladder earns what it adds to its month.
--- Needs 8905. Rollback: supabase/rollback/9350_commission_ways_to_pay_down.sql
+-- Needs 8905. Rollback: supabase/rollback/9360_commission_ways_to_pay_down.sql
 
 alter table hr.commission_rules add column if not exists pays text not null default 'percent';
 alter table hr.commission_rules add column if not exists fixed_amount numeric;
@@ -293,7 +293,7 @@ create or replace function hr.commission_locked(p_lines jsonb, out rate numeric,
 language sql immutable set search_path to '' as $$
   select case when bool_or(x.how = 'ladder') and sum(x.sale) > 0 then sum(x.paid) * 100 / sum(x.sale)
               else sum(x.paid) filter (where x.sale > 0) * 100 / nullif(sum(x.sale) filter (where x.sale > 0), 0) end,
-         -- A line from before 9350 has no units, and part of a sale can have been a percentage: then only the rate says what was paid
+         -- A line from before 9360 has no units, and part of a sale can have been a percentage: then only the rate says what was paid
          case when bool_and(x.how = 'fixed' and x.units is not null) filter (where x.sale > 0)
               then coalesce(sum(x.paid) / nullif(round(sum(x.units), 4), 0), sum(x.paid) filter (where x.sale > 0) / nullif(sum(x.units) filter (where x.sale > 0), 0)) end,
          coalesce(bool_or(x.how = 'ladder'), false)

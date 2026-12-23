@@ -5,7 +5,7 @@ import { hr } from '@/components/RetailKit';
 import { money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 
-// Adds or changes a commission rule: who, what it covers, and how it pays (migrations 8905 and 9350)
+// Adds or changes a commission rule: who, what it covers, and how it pays (migrations 8905 and 9360)
 
 type Pays = 'percent' | 'ladder' | 'fixed' | 'profit';
 type Step = { from: number; rate: number };
@@ -20,7 +20,7 @@ export type Rule = {
   min_target_pct: number | null;
   rate_pct: number;
   active: boolean;
-  // Missing on a database without 9350
+  // Missing on a database without 9360
   pays?: Pays;
   fixed_amount?: number | null;
   steps?: Step[] | null;
