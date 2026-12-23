@@ -1,6 +1,6 @@
--- 9350: saving the Abuse Shield rules. Calls from the app may not change a table without a "where" (the safeupdate setting), so
+-- 9380: saving the Abuse Shield rules. Calls from the app may not change a table without a "where" (the safeupdate setting), so
 -- the Save button on the Rules tab was refused. Same function as 9330, with the one row named.
--- Undo: supabase/rollback/9350_shield_rules_save_down.sql
+-- Undo: supabase/rollback/9380_shield_rules_save_down.sql
 create or replace function public.platform_shield_save(p jsonb) returns void language plpgsql volatile security definer set search_path to '' as $$
 declare v_admin uuid := sysadmin.require_admin(); s platform.shield_settings;
 begin
