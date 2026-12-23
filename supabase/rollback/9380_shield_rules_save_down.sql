@@ -1,4 +1,4 @@
--- Undo 9350: the function as 9330 made it
+-- Undo 9380: the function as 9330 made it
 create or replace function public.platform_shield_save(p jsonb) returns void language plpgsql volatile security definer set search_path to '' as $$
 declare v_admin uuid := sysadmin.require_admin(); s platform.shield_settings;
 begin
