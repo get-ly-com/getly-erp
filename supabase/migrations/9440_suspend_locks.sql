@@ -203,10 +203,13 @@ end $function$;
 do $$
 declare r record;
 begin
-  for r in select t.id, case when l.tenant_id is not null then to_jsonb(l) end as was from public.tenants t left join platform.company_lifecycle l on l.tenant_id = t.id
+  for r in select t.id, case when l.tenant_id is not null then to_jsonb(l) end as was,
+                  exists (select 1 from platform.api_companies a where a.tenant_id = t.id and a.suspended_by_key) as by_key
+           from public.tenants t left join platform.company_lifecycle l on l.tenant_id = t.id
            where t.is_active is false and (l.state is null or l.state in ('trial', 'active', 'past_due')) loop
     insert into platform.suspend_9440_before (tenant_id, was) values (r.id, r.was) on conflict (tenant_id) do nothing;
     perform platform.company_stop(r.id, true, 'Was marked suspended before 9440');
+    if r.by_key then update platform.api_companies set suspended_by_key = true where tenant_id = r.id; end if;   -- its partner may still reopen it
   end loop;
 end $$;
 commit;
