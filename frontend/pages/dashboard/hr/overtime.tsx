@@ -239,8 +239,8 @@ function Queue({ rows, picked, setPicked, busy, onApprove, onReject, onBulkAppro
       <div className="row-actions" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 8 }}>
         <span className="muted small">{picked.length ? `${picked.length} chosen, ${hrs(pickedHours)}` : 'Choose requests to approve several at once'}</span>
         <div className="row-actions">
-          <button className="small" disabled={busy || !picked.length} onClick={() => onReject(picked)}>Reject</button>
-          <button className="small primary" disabled={busy || !picked.length} onClick={() => onBulkApprove(picked)}><Icon name="check" size={14} /> Approve {picked.length || ''}</button>
+          <button className="small always" disabled={busy || !picked.length} onClick={() => onReject(picked)}>Reject</button>
+          <button className="small primary always" disabled={busy || !picked.length} onClick={() => onBulkApprove(picked)}><Icon name="check" size={14} /> Approve {picked.length || ''}</button>
         </div>
       </div>
       <table>
@@ -258,8 +258,8 @@ function Queue({ rows, picked, setPicked, busy, onApprove, onReject, onBulkAppro
               <td>{rate(r.multiplier)}<div className="muted small">{DAY[r.day_type]}</div></td>
               <td className="wrap small">{r.reason}{r.shift && <div className="muted">After shift {r.shift}</div>}<Warnings r={r} /></td>
               <td className="row-actions">
-                <button className="small" disabled={busy} onClick={() => onReject([r.id], r)}>Reject</button>
-                <button className="small primary" disabled={busy} onClick={() => onApprove([r.id], r)}>Approve</button>
+                <button className="small always" disabled={busy} onClick={() => onReject([r.id], r)}>Reject</button>
+                <button className="small primary always" disabled={busy} onClick={() => onApprove([r.id], r)}>Approve</button>
               </td>
             </tr>
           ))}
@@ -292,7 +292,7 @@ function RequestTable({ rows, showPerson, busy, onEdit, onSubmit, onCancel, onDe
                 {r.status === 'paid' && r.pay_run && <div className="muted small">{r.pay_run}</div>}
               </td>
               <td className="row-actions">
-                {r.can_approve && onDecide && <button className="small primary" disabled={busy} onClick={() => onDecide(r)}>Decide</button>}
+                {r.can_approve && onDecide && <button className="small primary always" disabled={busy} onClick={() => onDecide(r)}>Decide</button>}
                 {r.can_submit && <button className="small primary" disabled={busy} onClick={() => onSubmit(r)}>Send</button>}
                 {r.can_edit && <button className="small" disabled={busy} onClick={() => onEdit(r)}>Edit</button>}
                 {r.can_cancel && <button className="small ghost" disabled={busy} onClick={() => onCancel(r)}>Cancel</button>}

@@ -1,9 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { noStore, portalSession, sameOrigin, serverRpc } from '@/lib/serverRpc';
+import { deviceOf } from '@/lib/portalLook';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// Changes a portal user can make: raise a support request, send a secure message, answer a quote (customers),
+// Changes a portal user can make: raise a support request, ask a question, send feedback, vote on a help article, send a secure message, answer a quote (customers),
 // confirm an order, send a delivery notice or update their details (suppliers)
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   noStore(res);
@@ -20,6 +21,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   let result;
   if (body.action === 'ticket') {
     result = await serverRpc('portal_raise_ticket', { p_session: session, p_subject: text(body.subject, 200), p_description: text(body.description, 4000) });
+  } else if (body.action === 'question') {
+    result = await serverRpc('portal_question_ask', { p_session: session, p_question: text(body.question, 2001) });
+  } else if (body.action === 'feedback') {
+    if (!Number.isInteger(body.rating) || body.rating < 1 || body.rating > 5) return res.status(400).json({ error: 'Choose from 1 to 5 stars' });
+    result = await serverRpc('portal_feedback_send', { p_session: session, p_rating: body.rating, p_area: text(body.area, 60), p_comment: text(body.comment, 2001) });
+  } else if (body.action === 'help_vote') {
+    if (!UUID.test(String(body.id || '')) || typeof body.helpful !== 'boolean') return res.status(400).json({ error: 'This article is no longer here' });
+    result = await serverRpc('portal_help_vote', { p_session: session, p_id: body.id, p_helpful: body.helpful });
+  } else if (body.action === 'visit') {
+    // Counted for the company's portal report, at most once an hour per person
+    result = await serverRpc('portal_visit', { p_session: session, p_device: deviceOf(req.headers['user-agent']) });
   } else if (body.action === 'secure') {
     // A secure message the browser already encrypted; the database settles who gets it and applies the company's rules
     result = await serverRpc('portal_secure_send', {

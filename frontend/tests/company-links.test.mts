@@ -33,7 +33,7 @@ test('the portal shows the saved menu, in its order, after Overview', () => {
 });
 
 test('the tabs match the ones the database accepts', () => {
-  const sql = readFileSync(new URL('../../supabase/migrations/8990_company_links.sql', import.meta.url), 'utf8');
+  const sql = readFileSync(new URL('../../supabase/migrations/9320_portal_help.sql', import.meta.url), 'utf8');
   const listed = sql.match(/function crm\.cp_tabs[\s\S]*?array\[([^\]]+)\]/)![1].replace(/'/g, '').split(', ');
   assert.deepEqual(listed, [...PORTAL_TABS]);
 });
