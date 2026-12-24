@@ -11,12 +11,12 @@ begin
   end;
   raise exception 'FAILED: % (nothing was refused)', what;
 end $$;
-create function pg_temp.act(n int) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'), 'role', 'authenticated')::text, true), set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'), true) $$;
+create function pg_temp.act(n int) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'), 'role', 'authenticated', 'aal', 'aal2')::text, true), set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'), true) $$;
 \set A '''00000000-0000-0000-0000-00000000000a'''
 \set B '''00000000-0000-0000-0000-00000000000b'''
 \set K 'repeat(''k'', 40)'
 insert into auth.users (id, email) select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 'u' || n || '@e.test' from generate_series(1, 9) n;
-insert into sysadmin.admins values ('00000000-0000-0000-0000-000000000009');
+insert into sysadmin.admins (user_id, role) values ('00000000-0000-0000-0000-000000000009', 'owner');
 set local session_replication_role = replica;
 insert into public.tenants (id, name) values (:A, 'Alpha'), (:B, 'Beta');
 insert into public.tenant_members (tenant_id, user_id, role) values (:A, '00000000-0000-0000-0000-000000000001', 'owner'), (:A, '00000000-0000-0000-0000-000000000002', 'viewer'), (:B, '00000000-0000-0000-0000-000000000003', 'owner');

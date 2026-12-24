@@ -113,7 +113,7 @@ export default function TwoFactor() {
       )}
 
       {error && <p className="error">{error}</p>}
-      {mode === 'challenge' && <p className="muted small">Lost your phone? Ask an owner or admin of your company to reset your two-factor in Team and settings, Security. Then sign in with your password and set it up again.</p>}
+      {mode === 'challenge' && <p className="muted small">Lost your phone? Ask an owner or admin of your company to reset your two-factor in Team and settings, Security. Then sign in with your password and set it up again. ErpJoy staff: ask an owner of the admin team.</p>}
       <p><button className="link" onClick={signOut}>Sign out</button></p>
     </div>
   );

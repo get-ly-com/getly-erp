@@ -177,7 +177,7 @@ function SignalList({ signals }: { signals: Signals }) {
           {churn.map((s, i) => <li key={`${s.account_id}:${s.kind}:${i}`} className="small"><strong>Might leave</strong> · {s.name}: {s.reason}</li>)}
           {grow.map((s, i) => <li key={`${s.account_id}:${s.kind}:${i}`} className="small"><strong>Ready to grow</strong> · {s.name}: {s.reason}</li>)}
           {signals.renewals.map((r) => (
-            <li key={r.contract_id} className="small"><strong>Renewal</strong> · {r.name}: {r.plan_name}, {usd(r.monthly_usd)} a month, paid until {formatDate(r.ends_on)} ({r.days_left} days)</li>
+            <li key={r.contract_id} className="small"><strong>Renewal</strong> · {r.name}: {r.plan_name}, {r.monthly_usd !== undefined && `${usd(r.monthly_usd)} a month, `}paid until {formatDate(r.ends_on)} ({r.days_left} days)</li>
           ))}
         </ul>
       )}

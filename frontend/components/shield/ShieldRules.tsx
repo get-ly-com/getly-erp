@@ -1,3 +1,4 @@
+import { useMyRole } from '@/components/admin/RoleArea';
 import { FormEvent, useState } from 'react';
 import EmptyState from '@/components/EmptyState';
 import type { ShieldActions } from '@/components/shield/ShieldScreen';
@@ -36,6 +37,7 @@ function AddRule({ mode, actions, me }: { mode: 'block' | 'allow'; actions: Shie
   const [text, setText] = useState('');
   const [note, setNote] = useState('');
   const [redirect, setRedirect] = useState('');
+  const owner = useMyRole().role === 'owner';   // always true on a company's own page
   const [days, setDays] = useState(0);
   const choices = kind === 'browser' ? BROWSERS : kind === 'os' ? SYSTEMS : null;
 
@@ -66,7 +68,7 @@ function AddRule({ mode, actions, me }: { mode: 'block' | 'allow'; actions: Shie
             : <textarea required rows={3} value={text} onChange={(e) => setText(e.target.value)} />}
       </label>
       <p className="muted small" style={{ margin: 0 }}>{HINT[kind]}</p>
-      {mode === 'block' && <label>Send them to another page instead (optional)
+      {mode === 'block' && owner && <label>Send them to another page instead (optional)
         <input type="url" pattern="https://.*" title="Start with https://" placeholder="https://example.com/sorry" value={redirect} onChange={(e) => setRedirect(e.target.value)} />
       </label>}
       <label>Note (optional)<input maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} /></label>

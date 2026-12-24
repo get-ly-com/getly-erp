@@ -1,8 +1,10 @@
 import EmptyState from '@/components/EmptyState';
-import { useCallback, useEffect, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { AiStopReminder } from '@/components/admin/AiStop';
 import PlatformAskModal from '@/components/admin/PlatformAskModal';
 import { PlatformPage } from '@/components/admin/PlatformGate';
+import RoleArea, { OwnerOnly, useMyRole } from '@/components/admin/RoleArea';
+import AdminTeam from '@/components/admin/team/AdminTeam';
 import PlatformSupportRequests from '@/components/admin/PlatformSupportRequests';
 import useTab from '@/components/admin/useTab';
 import PlatformHelpAdmin from '@/components/PlatformHelpAdmin';
@@ -12,6 +14,7 @@ import PlatformTempAccess from '@/components/PlatformTempAccess';
 import PlatformUpgrades from '@/components/PlatformUpgrades';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { type Needs, mayChange, maySee } from '@/lib/adminTeam';
 import { reasonProblems } from '@/lib/aiStop';
 import { formatDate } from '@/lib/api';
 import { getSupabase } from '@/lib/supabase';
@@ -31,30 +34,35 @@ export default function Platform() {
   );
 }
 
-const TABS = [['overview', 'Overview'], ['users', 'Users'], ['companies', 'Companies'], ['upgrades', 'Upgrades'], ['temporary', 'Temporary access'], ['admins', 'Platform admins'], ['help', 'Help articles'], ['status', 'Status page'], ['guard', 'Guard'], ['audit', 'Audit log']] as const;
-type Tab = typeof TABS[number][0];
-const TAB_KEYS = TABS.map(([key]) => key);
+type Tab = 'overview' | 'users' | 'companies' | 'upgrades' | 'temporary' | 'admins' | 'help' | 'status' | 'guard' | 'audit';
+// Each tab, and what a role must cover to see it
+const TABS: { key: Tab; label: string; needs: Needs; changes?: Needs; screen: () => ReactNode }[] = [
+  { key: 'overview', label: 'Overview', needs: 'overview', screen: () => <OverviewTab /> },
+  { key: 'users', label: 'Users', needs: 'companies', screen: () => <UsersTab /> },
+  { key: 'companies', label: 'Companies', needs: 'companies', screen: () => <CompaniesTab /> },
+  { key: 'upgrades', label: 'Upgrades', needs: 'money', screen: () => <PlatformUpgrades /> },
+  { key: 'temporary', label: 'Temporary access', needs: 'companies', changes: 'owner', screen: () => <PlatformTempAccess /> },
+  { key: 'admins', label: 'Admin team', needs: 'owner', screen: () => <AdminTeam /> },
+  { key: 'help', label: 'Help articles', needs: 'help', screen: () => <PlatformHelpAdmin /> },
+  { key: 'status', label: 'Status page', needs: 'status', screen: () => <PlatformStatusAdmin /> },
+  { key: 'guard', label: 'Guard', needs: 'owner', screen: () => <PlatformGuardAdmin /> },
+  { key: 'audit', label: 'Audit log', needs: 'audit', screen: () => <AuditTab /> }
+];
+const TAB_KEYS = TABS.map(({ key }) => key);
 
 function PlatformApp() {
   const [tab, setTab] = useTab<Tab>(TAB_KEYS);
+  const me = useMyRole();
+  const open = TABS.find(({ key }) => key === tab) || TABS[0];
 
   return (
     <div className="stack">
       <div className="tabs" role="tablist">
-        {TABS.map(([key, label]) => (
+        {TABS.filter(({ needs }) => maySee(me, needs)).map(({ key, label }) => (
           <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
         ))}
       </div>
-      {tab === 'overview' && <OverviewTab />}
-      {tab === 'users' && <UsersTab />}
-      {tab === 'companies' && <CompaniesTab />}
-      {tab === 'upgrades' && <PlatformUpgrades />}
-      {tab === 'temporary' && <PlatformTempAccess />}
-      {tab === 'admins' && <AdminsTab />}
-      {tab === 'help' && <PlatformHelpAdmin />}
-      {tab === 'status' && <PlatformStatusAdmin />}
-      {tab === 'guard' && <PlatformGuardAdmin />}
-      {tab === 'audit' && <AuditTab />}
+      <RoleArea key={open.key} needs={open.needs} changes={open.changes}>{open.screen()}</RoleArea>
     </div>
   );
 }
@@ -80,6 +88,7 @@ function OverviewTab() {
   useEffect(() => { platformApi.overview().then(setD).catch((err) => toast.error(err.message)); }, []);
   const [t, setT] = useState<any[] | null>(null);
   useEffect(() => { platformApi.traction().then((r: any) => setT(r || [])).catch(() => setT([])); }, []);
+  const me = useMyRole();
   if (!d) return <Skeleton width="100%" height={140} />;
   const max = Math.max(1, ...d.signups.map((s: any) => s.n));
   return (
@@ -121,7 +130,7 @@ function OverviewTab() {
           </div>
         </div>
       </div>
-      <DemoSignIns />
+      {mayChange(me, 'companies') && <DemoSignIns />}
     </div>
   );
 }
@@ -149,8 +158,8 @@ function DemoSignIns() {
         <li><strong>demo-employee@get-ly.test</strong>: employee on the Customer desk role</li>
       </ul>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        <button className="small" onClick={() => open('customer')}>Open customer portal</button>
-        <button className="small" onClick={() => open('supplier')}>Open supplier portal</button>
+        <button className="small look" onClick={() => open('customer')}>Open customer portal</button>
+        <button className="small look" onClick={() => open('supplier')}>Open supplier portal</button>
       </div>
     </div>
   );
@@ -219,7 +228,7 @@ function UsersTab() {
                       <span className="row-actions">
                         <button className="small ghost" disabled={busy} onClick={() => sendReset(u)}>Send password reset</button>
                         <button className="small ghost" disabled={busy} onClick={() => act(() => platformApi.signOutUser(u.id), 'Signed out everywhere')}>Sign out</button>
-                        <button className="small ghost" disabled={busy}
+                        <OwnerOnly><button className="small ghost" disabled={busy}
                           onClick={() => {
                             const v = window.prompt(`How many companies may ${u.email} own? Now ${u.company_limit ?? 'no limit'}. Leave empty for the default (100).`, String(u.company_limit ?? ''));
                             if (v === null) return;
@@ -232,7 +241,7 @@ function UsersTab() {
                         ) : (
                           <button className="small ghost danger" disabled={busy}
                             onClick={() => setSuspending(u)}>Suspend</button>
-                        )}
+                        )}</OwnerOnly>
                       </span>
                     )}
                   </td>
@@ -244,9 +253,9 @@ function UsersTab() {
       )}
       {data && data.total > SIZE && (
         <div className={a.row}>
-          <button className="ghost" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button>
+          <button className="ghost look" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button>
           <span className="muted">Page {page + 1} of {Math.ceil(data.total / SIZE)}</span>
-          <button className="ghost" disabled={(page + 1) * SIZE >= data.total} onClick={() => setPage(page + 1)}>Next</button>
+          <button className="ghost look" disabled={(page + 1) * SIZE >= data.total} onClick={() => setPage(page + 1)}>Next</button>
         </div>
       )}
     </div>
@@ -255,6 +264,7 @@ function UsersTab() {
 
 // ------------------------------------------------------------------ Companies
 function CompaniesTab() {
+  const owner = useMyRole().role === 'owner';
   const [query, setQuery] = useState('');
   const [rows, setRows] = useState<any[] | null>(null);
   const load = useCallback(() => platformApi.companies(query).then(setRows).catch((err) => toast.error(err.message)), [query]);
@@ -299,54 +309,26 @@ function CompaniesTab() {
           {c.people.map((p: any) => (
             <div key={p.user_id} className={a.rule}>
               <strong>{p.email}</strong>{p.suspended && <span className="badge rejected">suspended</span>}
-              <select aria-label={`Role for ${p.email}`} value={p.role} disabled={busy}
+              {!owner && <span className="muted">{p.role}</span>}
+              <OwnerOnly><select aria-label={`Role for ${p.email}`} value={p.role} disabled={busy}
                 onChange={(e) => act(() => platformApi.setMemberRole(c.id, p.user_id, e.target.value), 'Role changed')}>
                 {['owner', 'admin', 'accountant', 'viewer'].map((r) => <option key={r}>{r}</option>)}
               </select>
               <button className="small ghost danger" disabled={busy}
-                onClick={async () => (await confirmDialog(`Remove ${p.email} from ${c.name}?`)) && act(() => platformApi.removeMember(c.id, p.user_id), 'Removed')}>Remove</button>
+                onClick={async () => (await confirmDialog(`Remove ${p.email} from ${c.name}?`)) && act(() => platformApi.removeMember(c.id, p.user_id), 'Removed')}>Remove</button></OwnerOnly>
             </div>
           ))}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button className="ghost" disabled={busy} onClick={() => setAsking(c)}>Ask to look inside</button>
-            {c.active ? (
+            <OwnerOnly>{c.active ? (
               <button className="ghost danger" disabled={busy}
                 onClick={() => setSuspending(c)}>Suspend company</button>
             ) : (
               <button className="primary" disabled={busy} onClick={() => act(() => platformApi.setCompanyActive(c.id, true), 'Company reactivated. A trial or overdue payment carries on as before.')}>Reactivate company</button>
-            )}
+            )}</OwnerOnly>
           </div>
         </div>
       ))}
-    </div>
-  );
-}
-
-// ------------------------------------------------------------------ Platform admins
-function AdminsTab() {
-  const [rows, setRows] = useState<any[] | null>(null);
-  const [email, setEmail] = useState('');
-  const load = useCallback(() => platformApi.admins().then(setRows).catch((err) => toast.error(err.message)), []);
-  useEffect(() => { load(); }, [load]);
-  const { busy, act } = useAct(load);
-  if (!rows) return <Skeleton width="100%" height={100} />;
-  return (
-    <div className="card">
-      <div className={a.section}>
-        <h2>Platform admins</h2>
-        <p className="muted">These accounts can open this panel. They sign in with their normal ErpJoy email and password.</p>
-        {rows.map((r) => (
-          <div key={r.user_id} className={a.rule}>
-            <strong>{r.email}</strong>{r.me && <span className="muted">(you)</span>}<span className="muted">since {formatDate(r.added_at)}</span>
-            {!r.me && <button className="small ghost danger" disabled={busy}
-              onClick={async () => (await confirmDialog(`Remove ${r.email} as a platform admin?`)) && act(() => platformApi.removeAdmin(r.user_id), 'Removed')}>Remove</button>}
-          </div>
-        ))}
-        <form className={a.row} onSubmit={(e) => { e.preventDefault(); act(async () => { await platformApi.addAdmin(email); setEmail(''); }, 'Platform admin added'); }}>
-          <label>Add by email (they must already have an account)<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-          <button className="primary" disabled={busy}>Add</button>
-        </form>
-      </div>
     </div>
   );
 }

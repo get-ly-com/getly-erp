@@ -34,7 +34,7 @@ export const normUrl = (u: string) => { try { const x = new URL(u); x.hash = '';
 export const clean = (v: unknown, n: number) => String(v ?? '').replace(EMAIL_RE, '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 
-export async function ask(model: string, body: Record<string, any>, beta: string[]) {
+export async function ask(model: string, body: Record<string, any>, beta: string[], timeoutMs = 240000) {
   const key = aiKey();
   if (!key) throw new RouteError('AI research isn’t switched on for this server', 503);
   const fallback = FALLBACK.test(model);
@@ -50,7 +50,7 @@ export async function ask(model: string, body: Record<string, any>, beta: string
       ...(betas.length ? { 'anthropic-beta': betas.join(',') } : {})
     },
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(240000)
+    signal: AbortSignal.timeout(timeoutMs)
   });
   const json: any = await response.json().catch(() => null);
   if (!response.ok) {

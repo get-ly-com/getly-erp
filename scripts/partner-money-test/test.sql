@@ -11,7 +11,8 @@ create function pg_temp.act(p_user text, p_aal text default 'aal2') returns void
 -- What the billing service does for one charge. No signed-in user.
 create function pg_temp.pay(p_tenant uuid, p_invoice text) returns void language plpgsql as $$ begin
   perform pg_temp.act('');
-  perform integrations.plan_billing_record(p_tenant, 'pending', p_invoice, null, null);
+  update sysadmin.plan_subscriptions set paid_through = now() - interval '1 minute' where tenant_id = p_tenant;   -- a month has passed
+  if not exists (select 1 from sysadmin.plan_charges where invoice = p_invoice) then perform integrations.plan_billing_prepare(p_tenant, p_invoice, null); end if;
   perform integrations.plan_billing_record(p_tenant, 'paid', p_invoice, null, null); end $$;
 
 \set admin   '''00000000-0000-0000-0000-00000000000a'''
@@ -58,7 +59,7 @@ select pg_temp.ok('a free gift of the paid plan is not a win', (select stage <> 
 -- 4. The customer pays 100.00 a month
 insert into sysadmin.plan_subscriptions (tenant_id, status, amount_cents, currency) values (:cust, 'quoted', 10000, 'usd'), (:offline, 'quoted', 20000, 'usd'), (:euro, 'quoted', 30000, 'eur');
 select pg_temp.act('');
-select integrations.plan_billing_record(:cust, 'pending', 'in_1', null, null);
+select integrations.plan_billing_prepare(:cust, 'in_1', null);
 select integrations.plan_billing_record(:cust, 'failed', 'in_1', null, 'declined');
 select pg_temp.ok('a declined card is not a win', (select stage = 'demo' from distribution.deals where id = :'deal') and not exists (select 1 from distribution.commissions));
 select pg_temp.pay(:cust, 'in_1');
@@ -166,6 +167,43 @@ select distribution.run_autopilot(true);
 select pg_temp.ok('payments in other currencies never move a tier down', (select tier = 'silver' from distribution.distributors where id = :'p'));
 select distribution.admin_set_tier(:'p', 'gold');
 select pg_temp.ok('a tier set by hand is kept and written down', (select tier = 'gold' and tier_locked from distribution.distributors where id = :'p') and exists (select 1 from sysadmin.audit where action = 'partner_tier_set'));
+
+-- 10b. Discounts, credit and refunds (9500)
+\set disc '''10000000-0000-0000-0000-000000000007'''
+insert into public.tenants (id, name) values (:disc, 'Discount Deli'); insert into public.tenant_members values (:disc, :owner, 'owner');
+select pg_temp.act(:owner, 'aal1'); select distribution.claim_referral(:disc, :'code');
+insert into sysadmin.plan_subscriptions (tenant_id, status, amount_cents, currency) values (:disc, 'quoted', 10000, 'usd');
+insert into sysadmin.plan_codes (id, code, percent, payments) values ('20000000-0000-0000-0000-000000000001', 'FREE1', 100, 1), ('20000000-0000-0000-0000-000000000002', 'HALF', 50, 1);
+insert into sysadmin.plan_code_uses (code_id, tenant_id, payments_left) values ('20000000-0000-0000-0000-000000000001', :disc, 1);
+select pg_temp.pay(:disc, 'in_40');
+select pg_temp.ok('a free first month is not a sale', (select total_cents = 0 and status = 'paid' from sysadmin.plan_charges where invoice = 'in_40') and (select stage <> 'won' from distribution.deals where tenant_id = :disc));
+insert into sysadmin.plan_code_uses (code_id, tenant_id, payments_left) values ('20000000-0000-0000-0000-000000000002', :disc, 1);
+select pg_temp.pay(:disc, 'in_41');
+select pg_temp.ok('commission is on what was paid after the discount', (select paid_amount = 50 and amount = 15 from distribution.commissions where invoice = 'in_41') and (select stage = 'won' and annual_value = 1200 from distribution.deals where tenant_id = :disc));
+select pg_temp.pay(:disc, 'in_42');
+select pg_temp.act(:admin);
+select platform_plan_refund('in_42', 4000, 'Part refund', false, '30000000-0000-0000-0000-000000000001');
+select pg_temp.ok('a part refund lowers commission by its share', (select amount = 18 and paid_amount = 60 and status = 'accrued' from distribution.commissions where invoice = 'in_42'));
+select platform_plan_refund('in_42', 6000, 'The rest', false, '30000000-0000-0000-0000-000000000002');
+select pg_temp.ok('a full refund cancels it', (select amount = 0 and status = 'clawed_back' from distribution.commissions where invoice = 'in_42'));
+select integrations.plan_refund_record('30000000-0000-0000-0000-000000000002', 'failed', null, 'Bank said no');
+select pg_temp.ok('a refund the bank turned down gives it back', (select amount = 18 and status = 'accrued' from distribution.commissions where invoice = 'in_42'));
+update distribution.commissions set payable_at = now() where invoice in ('in_41', 'in_42');
+select distribution.admin_build_payouts();
+select payout_id as rp from distribution.commissions where invoice = 'in_42' \gset
+select amount as before from distribution.payouts where id = :'rp' \gset
+select platform_plan_refund('in_42', 6000, 'The rest again', false, '30000000-0000-0000-0000-000000000003');
+select pg_temp.ok('a refund comes off a draft payout too', (select amount = :before - 18 from distribution.payouts where id = :'rp'));
+select distribution.admin_mark_payout_paid(:'rp');
+select platform_plan_refund('in_41', 5000, 'Late', false, '30000000-0000-0000-0000-000000000004');
+select pg_temp.ok('a refund after the partner was paid is marked, not hidden', (select status = 'paid' and amount = 15 and cancelled_reason like 'Refunded after%' from distribution.commissions where invoice = 'in_41') and (select count(*) = 1 from distribution.autopilot_log where action = 'refund_after_payout'));
+alter table distribution.commissions add constraint broken check (status <> 'clawed_back' or invoice <> 'in_43') not valid;
+select pg_temp.pay(:disc, 'in_43'); select pg_temp.act(:admin);
+select platform_plan_refund('in_43', 10000, 'Trouble', false, '30000000-0000-0000-0000-000000000005');
+select pg_temp.ok('a refund is saved even when commission fails', exists (select 1 from sysadmin.plan_refunds where invoice = 'in_43') and (select status = 'accrued' from distribution.commissions where invoice = 'in_43'));
+alter table distribution.commissions drop constraint broken;
+select distribution.run_autopilot(true);
+select pg_temp.ok('and the nightly run catches it up', (select status = 'clawed_back' from distribution.commissions where invoice = 'in_43'));
 
 -- 11. A failure here must never stop a customer's payment from being recorded
 alter table distribution.commissions add constraint broken check (invoice <> 'in_30') not valid;

@@ -6,11 +6,16 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { Card } from '@/components/PlanningKit';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { ApiError } from '@/lib/api';
-import { currentTenantId, rpc } from '@/lib/db';
-import { getSupabase } from '@/lib/supabase';
+import { rpc } from '@/lib/db';
+import { route } from '@/lib/discoveryClient';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { CheckQuestions, CheckResults, passesAll } from '@/components/discovery/Checks';
+import FindCompanies from '@/components/discovery/FindCompanies';
+import ReplyList from '@/components/discovery/ReplyList';
+import Segments from '@/components/discovery/Segments';
+import SiteSetup from '@/components/discovery/SiteSetup';
+import { type Finder, message } from '@/components/discovery/types';
 
 // Discovery finds companies showing a buying signal in public feeds and, with Research, on the public
 // web (Claude with Anthropic's web search and fetch tools, see /api/discovery/research). It scores
@@ -46,7 +51,7 @@ type Extra = {
   email?: string | null; phone?: string | null; contact_source?: string | null; opened_on?: string | null;
 };
 type Run = {
-  id: string; mode: 'research' | 'watch' | 'new'; trigger: 'manual' | 'nightly'; status: 'running' | 'done' | 'failed' | 'skipped'; queries: string[];
+  id: string; mode: 'research' | 'watch' | 'new' | 'ask' | 'similar' | 'setup' | 'check'; trigger: 'manual' | 'nightly'; status: 'running' | 'done' | 'failed' | 'skipped'; queries: string[];
   max_searches: number; searches_used: number; fetches_used: number; cost_estimate: number; found: number; added: number; merged: number;
   in_crm: number; dropped: number; error: string | null; started_at: string; finished_at: string | null;
 };
@@ -59,6 +64,9 @@ type Research = {
 
 const RULES = 'Research reads public web pages only, through Anthropic’s web tools, which respect robots.txt. It never uses LinkedIn or Facebook, collects business information only (no personal emails), and links every claim to its source. Your search and spend caps are always enforced.';
 const CRM_LABEL: Record<string, string> = { company: 'Already in CRM', contact: 'Already in CRM (contact)', lead: 'Already a lead' };
+const RUN_LABEL: Record<Run['mode'], string> = {
+  research: 'Research', watch: 'Watch list', new: 'New companies', ask: 'Search in your words', similar: 'Similar companies', setup: 'Your website', check: 'Website checks'
+};
 const money = (v: number) => `$${Number(v || 0).toFixed(2)}`;
 const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u.slice(0, 30); } };
 
@@ -69,36 +77,27 @@ const SUGGESTED = [
 
 const when = (v: string) => new Date(v).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
-async function route<T = any>(path: string, body: Record<string, unknown> = {}): Promise<T> {
-  const [{ data }, tenant] = await Promise.all([getSupabase().auth.getSession(), currentTenantId()]);
-  const response = await fetch(`/api/discovery/${path}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
-    body: JSON.stringify({ tenant, ...body })
-  }).catch(() => { throw new ApiError('We can’t reach ErpJoy right now. Check your connection and try again.', 0); });
-  const json = await response.json().catch(() => null);
-  if (!response.ok) throw new ApiError(json?.error || 'That didn’t work. Please try again.', response.status);
-  return json as T;
-}
-
 function Discovery() {
   const account = useAccount();
   const manager = account?.role === 'owner' || account?.role === 'admin';
   const canEdit = account?.canEdit !== false;
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState<'prospects' | 'trades' | 'research' | 'sources' | 'ideal'>('prospects');
+  const [tab, setTab] = useState<'prospects' | 'segments' | 'replies' | 'trades' | 'research' | 'sources' | 'ideal'>('prospects');
   const [research, setResearch] = useState<Research | null>(null);
   const [researching, setResearching] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [outreachSeq, setOutreachSeq] = useState('');
   const [outreachMin, setOutreachMin] = useState('');
-  const [show, setShow] = useState<'hot' | 'all' | 'added'>('all');
+  const [finder, setFinder] = useState<Finder | null>(null);
+  const [show, setShow] = useState<'hot' | 'all' | 'added' | 'last' | 'pass'>('all');
   const busy = useSubmit();
 
   const load = useCallback(async () => {
     try {
-      const [d, r] = await Promise.all([rpc<Data>('discovery', 'overview'), rpc<Research>('discovery', 'research_overview').catch(() => null)]);
-      setData(d); setResearch(r); setError('');
+      const [d, r, f] = await Promise.all([rpc<Data>('discovery', 'overview'), rpc<Research>('discovery', 'research_overview').catch(() => null),
+        rpc<Finder>('discovery', 'finder').catch(() => null)]);
+      setData(d); setResearch(r); setFinder(f); setError('');
       setOutreachMin((m) => m || String(d?.profile?.min_score ?? 60));
     }
     catch (err: any) { setError(err.message); }
@@ -107,7 +106,7 @@ function Discovery() {
 
   useEffect(() => {
     if (data && !data.profile?.ideal_customer) setTab('ideal');
-    else if (data && !data.sources.length) setTab('sources');
+    else if (data && !data.sources.length && !finder) setTab('sources');
   }, [data === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <div className="stack"><div className="card"><ErrorNotice title="Discovery didn’t load" message={error} onRetry={load} /></div></div>;
@@ -161,6 +160,31 @@ function Discovery() {
       else toast.info(mode === 'watch' ? 'No news on your watch list' : 'No new companies this time', { detail: `${r.searches} searches, about ${money(r.cost)}. Try widening your ideal customer or countries.` });
     } catch (err: any) { toast.error('Research didn’t finish', { detail: err.message }); }
     finally { setResearching(false); await load(); }
+  });
+
+  // Companies that match a request in plain words, resemble a customer's website, or belong to a segment
+  const find = (ask: string, segment: string | null) => busy.run(async () => {
+    setResearching(true); setTab('prospects');
+    try {
+      const r = await route<{ skipped?: boolean; message?: string; added: number; hits: number; searches: number; cost: number }>('find', { ask, segment });
+      if (r.skipped) toast.info('Nothing searched', { detail: r.message });
+      else if (r.hits) {
+        setShow('last');
+        toast.success(`${r.hits} ${r.hits === 1 ? 'company' : 'companies'} found`, { detail: `${r.added} new. ${r.searches} ${r.searches === 1 ? 'search' : 'searches'}, about ${money(r.cost)}.` });
+      } else toast.info('No companies found this time', { detail: `About ${money(r.cost)}. Try fewer conditions or a wider area.` });
+    } catch (err) { toast.error('Search didn’t finish', { detail: message(err) }); }
+    finally { setResearching(false); await load(); }
+  });
+
+  const checkSites = () => busy.run(async () => {
+    setChecking(true);
+    try {
+      const r = await route<{ skipped?: boolean; message?: string; checked: number; unread: number; left: number; stopped: string | null; cost: number }>('check');
+      if (r.skipped) toast.info('Nothing checked', { detail: r.message });
+      else if (r.stopped || r.left) toast.info(`${r.checked} checked, ${r.left} still to do`, { detail: r.stopped || 'The websites were slow. Press the button again to carry on.' });
+      else toast.success(`${r.checked} ${r.checked === 1 ? 'website' : 'websites'} checked`, { detail: `${r.unread ? `${r.unread} couldn’t be read. ` : ''}About ${money(r.cost)}.` });
+    } catch (err) { toast.error('Check didn’t finish', { detail: message(err) }); }
+    finally { setChecking(false); await load(); }
   });
 
   // Newly registered companies from public registries; a small model reads each one's website
@@ -229,11 +253,17 @@ function Discovery() {
     catch (err: any) { toast.error('Not dismissed', { detail: err.message }); }
   });
 
-  const list = (data?.prospects || []).filter((p) =>
+  const lastHits = new Set(finder?.last_search?.prospects || []);
+  const checks = finder?.checks || [];
+  const segmentName = (id: string) => finder?.segments.find((s) => s.id && s.id === finder.prospect_segments[id])?.name;
+  const listed = new Set((data?.prospects || []).map((p) => p.id));
+  const further = show === 'last' ? (finder?.last_search?.rows || []).filter((p) => !listed.has(p.id)) : [];
+  const list: Prospect[] = [...(data?.prospects || []), ...further].filter((p) =>
+    show === 'last' ? lastHits.has(p.id) : show === 'pass' ? p.status !== 'added' && passesAll(checks, finder?.answers[p.id]) :
     show === 'added' ? p.status === 'added' : show === 'hot' ? p.status === 'scored' && (p.score ?? 0) >= min : p.status !== 'added');
 
   return (
-    <div className="stack">
+    <div className="stack" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
       <div className="page-head">
         <div>
           <h1>Discovery</h1>
@@ -274,6 +304,8 @@ function Discovery() {
 
       <div className="tabs" role="tablist">
         <button className={tab === 'prospects' ? 'active' : ''} onClick={() => setTab('prospects')}>Prospects</button>
+        {finder && <button className={tab === 'segments' ? 'active' : ''} onClick={() => setTab('segments')}>Segments</button>}
+        {finder && <button className={tab === 'replies' ? 'active' : ''} onClick={() => setTab('replies')}>Replies</button>}
         <button className={tab === 'trades' ? 'active' : ''} onClick={() => setTab('trades')}>Trades</button>
         <button className={tab === 'research' ? 'active' : ''} onClick={() => setTab('research')}>Research</button>
         <button className={tab === 'sources' ? 'active' : ''} onClick={() => setTab('sources')}>Sources</button>
@@ -282,19 +314,34 @@ function Discovery() {
 
       {!data && <Skeleton height={160} />}
 
+      {data && tab === 'prospects' && finder && canEdit && (
+        <FindCompanies segments={finder.segments} busy={busy.busy} searching={researching} onFind={find} />
+      )}
+
       {data && tab === 'prospects' && (
         <Card title="Prospects" aside={
           <span className="row-actions">
-            <select aria-label="Show" value={show} onChange={(e) => setShow(e.target.value as any)}>
+            <select aria-label="Show" value={show} style={{ width: 'auto' }} onChange={(e) => setShow(e.target.value as any)}>
               <option value="all">To review</option>
               <option value="hot">Hot only</option>
               <option value="added">Sent to CRM</option>
+              {finder?.last_search && <option value="last">From the last search</option>}
+              {checks.length > 0 && <option value="pass">Yes to every question</option>}
             </select>
+            {canEdit && checks.length > 0 && finder.unchecked > 0 && (
+              <button className="small" disabled={busy.busy} onClick={checkSites} title="Reads the websites of the next 8 companies and answers your questions">
+                {checking ? 'Checking…' : `Check websites (${finder.unchecked} left)`}
+              </button>
+            )}
             {canEdit && data.counts.new > 0 && <button className="small" disabled={busy.busy} onClick={score}>Score {data.counts.new} new</button>}
           </span>
         }>
           {researching && <p className="notice" style={{ marginTop: 0 }}>Research is searching the public web. This usually takes one to three minutes.</p>}
-          {list.length === 0 ? (
+          {show === 'last' && finder?.last_search && <p className="muted small" style={{ marginTop: 0 }}>{finder.last_search.mode === 'similar' ? 'Similar to' : 'Search'}: {finder.last_search.ask}</p>}
+          {list.length === 0 && (show === 'last' || show === 'pass') ? (
+            <EmptyState compact icon="search" title={show === 'pass' ? 'No company has a yes to every question yet' : 'Nothing left from the last search'}
+              line="Choose “To review” to see the rest." />
+          ) : list.length === 0 ? (
             <EmptyState compact icon="lead" title={show === 'added' ? 'Nothing sent to CRM yet' : 'No prospects to review'}
               line={show === 'added' ? 'Prospects you send to CRM show here.' : 'Press “Research now” to search the public web for companies like your ideal customer, or read your feeds.'}
               action={show === 'added' || !canEdit ? undefined : { label: 'Research now', onClick: () => runResearch('research') }} />
@@ -310,6 +357,7 @@ function Discovery() {
                         {x?.new_signal && <> <span className="badge approved">New since last week</span></>}
                         {x?.in_crm && <> <span className="badge pending" title="Matched by website, email domain or name">{CRM_LABEL[x.in_crm]}</span></>}
                         {x?.watched && <> <span className="badge">Watching</span></>}
+                        {segmentName(p.id) && <> <span className="badge">{segmentName(p.id)}</span></>}
                         {p.website && <div className="small"><a href={p.website} target="_blank" rel="noopener noreferrer nofollow">{p.website.replace(/^https?:\/\//, '').slice(0, 48)}</a></div>}
                         {x && (x.industry || x.country || x.size_hint) && <div className="muted small">{[x.industry, [x.city, x.country].filter(Boolean).join(', '), x.size_hint].filter(Boolean).join(' · ')}</div>}
                         {x?.opened_on && <div className="small"><span className="badge approved" title="When this company opened or was incorporated">Opened {new Date(x.opened_on).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span></div>}
@@ -332,12 +380,13 @@ function Discovery() {
                           </div>
                         ) : p.signal}
                         {p.reason && <div className="muted">{p.reason}</div>}
+                        <CheckResults checks={checks} answers={finder?.answers[p.id]} />
                         {x?.opener && <div style={{ marginTop: 4 }}><span className="muted">Opener:</span> “{x.opener}”</div>}
                       </td>
                       <td className="num">
                         {p.score === null ? <span className="badge">Not scored</span> : <span className={`badge ${p.score >= min ? 'approved' : p.score >= 40 ? 'pending' : 'inactive'}`}>{p.score}</span>}
                       </td>
-                      <td className="row-actions">
+                      <td><div className="row-actions" style={{ flexWrap: 'wrap' }}>
                         {p.status === 'added' ? (
                           p.lead_id && <Link className="button small" href={`/dashboard/crm/lead/${p.lead_id}`}>Open lead</Link>
                         ) : canEdit && (
@@ -359,7 +408,7 @@ function Discovery() {
                         {canEdit && research && !research.sequences.length && (
                           <Link className="button small ghost" href="/dashboard/crm/sequences">Set up outreach</Link>
                         )}
-                      </td>
+                      </div></td>
                     </tr>
                   ); })}
                 </tbody>
@@ -372,9 +421,13 @@ function Discovery() {
       {data && tab === 'research' && (research
         ? <ResearchTab research={research} manager={manager} canEdit={canEdit} busy={busy.busy} onRun={runResearch} onSaved={load} />
         : <Card title="Research"><EmptyState compact icon="error" title="Research didn’t load" line="Try again in a moment." action={{ label: 'Try again', onClick: load }} /></Card>)}
+      {data && finder && tab === 'segments' && <Segments segments={finder.segments} canEdit={canEdit} busy={busy.busy} onFind={find} onChanged={load} />}
+      {data && finder && tab === 'replies' && <ReplyList canEdit={canEdit} onChanged={load} />}
       {data && tab === 'trades' && <Trades sequences={research?.sequences || []} canEdit={canEdit} />}
       {data && tab === 'sources' && <Sources data={data} manager={manager} onChanged={load} />}
-      {data && tab === 'ideal' && <Ideal data={data} canEdit={canEdit} onSaved={() => { load(); setTab(data.sources.length ? 'prospects' : 'sources'); }} />}
+      {data && finder && canEdit && tab === 'ideal' && <SiteSetup minScore={min} hasProfile={Boolean(data.profile?.ideal_customer)} onSaved={load} />}
+      {data && tab === 'ideal' && <Ideal key={`${data.profile?.ideal_customer || ''}|${data.profile?.offer || ''}`} data={data} canEdit={canEdit} onSaved={() => { load(); setTab(data.sources.length || finder ? 'prospects' : 'sources'); }} />}
+      {data && finder && tab === 'ideal' && <CheckQuestions key={checks.map((c) => c.id).join()} checks={checks} canEdit={canEdit} onSaved={load} />}
     </div>
   );
 }
@@ -565,7 +618,7 @@ function ResearchTab({ research, manager, canEdit, busy, onRun, onSaved }: {
                 {research.runs.map((r) => (
                   <tr key={r.id}>
                     <td className="small">{when(r.started_at)}</td>
-                    <td className="small">{r.mode === 'watch' ? 'Watch list' : 'Research'} · {r.trigger === 'nightly' ? 'Nightly' : 'By hand'}
+                    <td className="small">{RUN_LABEL[r.mode]} · {r.trigger === 'nightly' ? 'Nightly' : 'By hand'}
                       {r.queries?.length > 0 && <div className="muted small" title={r.queries.join('\n')}>{r.queries.slice(0, 2).join(' · ')}{r.queries.length > 2 ? ` +${r.queries.length - 2}` : ''}</div>}</td>
                     <td className="small">{r.searches_used} of {r.max_searches}{r.fetches_used ? ` · ${r.fetches_used} pages read` : ''}</td>
                     <td className="small">

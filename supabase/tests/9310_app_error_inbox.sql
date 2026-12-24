@@ -17,7 +17,7 @@ create function pg_temp.act(n int) returns void language sql as $$ select set_co
 \set K 'repeat(''k'', 40)'
 set local session_replication_role = replica;
 insert into auth.users (id, email) select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 'u' || n || '@e.test' from generate_series(1, 9) n;
-insert into sysadmin.admins values ('00000000-0000-0000-0000-000000000009');
+insert into sysadmin.admins (user_id, role) values ('00000000-0000-0000-0000-000000000009', 'owner');
 insert into public.tenants (id, name) select ('00000000-0000-0000-0000-00000000000' || x)::uuid, 'Company ' || x from unnest(array['a','b','c','d']) x;
 insert into public.tenant_members (tenant_id, user_id, role) values (:A, '00000000-0000-0000-0000-000000000001', 'viewer'), (:B, '00000000-0000-0000-0000-000000000002', 'owner'),
   ('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-000000000003', 'owner'), ('00000000-0000-0000-0000-00000000000d', '00000000-0000-0000-0000-000000000009', 'owner');

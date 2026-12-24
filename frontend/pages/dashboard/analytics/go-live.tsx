@@ -37,7 +37,7 @@ function GoLive() {
   const load = useCallback(async () => {
     try { setData(await rpc<Checklist>('analytics', 'go_live_checklist')); setError(''); } catch (err: any) { setError(err.message); }
     try {
-      if (await platformApi.isAdmin()) {
+      if (await platformApi.isOwner()) {
         const { data: s } = await getSupabase().auth.getSession();
         const r = await fetch('/api/platform/readiness', { headers: { Authorization: `Bearer ${s.session?.access_token || ''}` } });
         if (r.ok) setKeys((await r.json()).keys);

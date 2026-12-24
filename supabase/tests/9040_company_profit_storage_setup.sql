@@ -11,7 +11,7 @@ begin
   end;
   raise exception 'FAILED: % (nothing was refused)', what;
 end $$;
-create function pg_temp.act(u uuid) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated')::text, true), set_config('request.jwt.claim.sub', u::text, true) $$;
+create function pg_temp.act(u uuid) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated', 'aal', 'aal2')::text, true), set_config('request.jwt.claim.sub', u::text, true) $$;
 create function pg_temp.co(n text) returns jsonb language sql as $$ select c from jsonb_array_elements(public.platform_company_profit('live')->'companies') c where c->>'name' = n $$;
 \set admin '''00000000-0000-0000-0000-0000000000a9'''
 \set owner '''00000000-0000-0000-0000-0000000000a1'''
@@ -20,7 +20,7 @@ create function pg_temp.co(n text) returns jsonb language sql as $$ select c fro
 \set S '''00000000-0000-0000-0000-00000000000c'''
 \set T '''00000000-0000-0000-0000-00000000000d'''
 insert into auth.users (id, email) values (:admin, 'admin@e.test'), (:owner, 'owner@a.test');
-insert into sysadmin.admins values (:admin);
+insert into sysadmin.admins (user_id, role) values (:admin, 'owner');
 set local session_replication_role = replica;
 insert into public.tenants (id, name) values (:L, 'Live A'), (:M, 'Live B'), (:S, 'Template'), (:T, 'Test T');
 insert into public.tenant_members (tenant_id, user_id, role) values (:L, :owner, 'owner');

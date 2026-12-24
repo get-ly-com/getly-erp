@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import Modal from '@/components/Modal';
 import { errorText } from '@/components/admin/AdminKit';
 import { TextField } from '@/components/admin/FormFields';
+import { OwnerOnly } from '@/components/admin/RoleArea';
 import { Robot, everyProblem, watchApi } from '@/lib/platformWatch';
 import useSubmit from '@/lib/useSubmit';
 
@@ -32,10 +33,10 @@ export default function AlarmSettings({ robot, onSaved, onClose }: { robot: Robo
           <Check label="The alarm is on" checked={on} onChange={setOn} />
           <TextField id="alarm-every" label="Minutes between checks" type="number" value={every} onChange={setEvery} error={problem} help="From 5 to 60." />
           <Check label="Send an email as well as a message in ErpJoy" checked={email} onChange={setEmail} />
-          <div>
+          <OwnerOnly><div>
             <button type="button" disabled={busy} onClick={() => send(watchApi.robotSetup, 'The robot has a new password, and a check is starting')}>Give the robot a new password</button>
             <span className="muted small" style={{ display: 'block', marginTop: 4 }}>Do this if signing in fails for the robot but works for you. Nobody sees the password.</span>
-          </div>
+          </div></OwnerOnly>
         </div>
         {failed && <p className="error" role="alert">{failed}</p>}
         <div className="form-actions">

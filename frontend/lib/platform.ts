@@ -16,7 +16,7 @@ export type SupportRequest = {
 };
 
 export const platformApi = {
-  isAdmin: () => call<boolean>('platform_admin_me'),
+  isOwner: () => call<boolean>('am_platform_admin'),
   // Read-only support view of one company. The company must approve first: ask, an owner or admin approves on their
   // Access page, then open the view within 24 hours. The old one-step platform_support_start always refuses now.
   supportRequest: (tenant: string, reason: string, minutes: number) => call<{ id: string; status: string }>('platform_support_request', { p_tenant: tenant, p_reason: reason, p_minutes: minutes }),
@@ -31,7 +31,6 @@ export const platformApi = {
   traction: () => call('platform_traction'),
   users: (query: string, limit = 50, offset = 0) => call<{ total: number; rows: PlatformUser[] }>('platform_users', { p_query: query || null, p_limit: limit, p_offset: offset }),
   companies: (query: string) => call<any[]>('platform_companies', { p_query: query || null }),
-  admins: () => call<any[]>('platform_admins'),
   audit: () => call<any[]>('platform_audit', { p_limit: 200 }),
   suspendUser: (user: string, suspended: boolean, reason?: string) => call('platform_set_user_suspended', { p_user: user, p_suspended: suspended, p_reason: reason || null }),
   // How many companies one person may own (migration 3070); null puts them back on the default of 100
@@ -42,7 +41,5 @@ export const platformApi = {
   // Locks through the company lifecycle from migration 9440 on; reactivating returns a trial or an overdue payment as it was
   setCompanyActive: (tenant: string, active: boolean, reason?: string) => call('platform_set_company_active', { p_tenant: tenant, p_active: active, p_reason: reason?.trim() || null }),
   setMemberRole: (tenant: string, user: string, role: string) => call('platform_set_member_role', { p_tenant: tenant, p_user: user, p_role: role }),
-  removeMember: (tenant: string, user: string) => call('platform_remove_member', { p_tenant: tenant, p_user: user }),
-  addAdmin: (email: string) => call('platform_add_admin', { p_email: email }),
-  removeAdmin: (user: string) => call('platform_remove_admin', { p_user: user })
+  removeMember: (tenant: string, user: string) => call('platform_remove_member', { p_tenant: tenant, p_user: user })
 };

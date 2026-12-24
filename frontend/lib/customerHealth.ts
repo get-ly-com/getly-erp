@@ -21,7 +21,7 @@ export type Health = {
 
 // ------------------------------------------------------------------ signals and drafts
 export type Signal = { account_id: string; name: string; signal: 'churn' | 'expansion'; kind: string; reason: string };
-export type Renewal = { contract_id: string; account_id: string | null; name: string; plan_name: string; monthly_usd: number; ends_on: string; days_left: number };
+export type Renewal = { contract_id: string; account_id: string | null; name: string; plan_name: string; monthly_usd?: number; ends_on: string; days_left: number };
 export type Signals = { environment: Env; signals: Signal[]; renewals: Renewal[]; not_measured: string[]; ai_stopped: boolean };
 export type DraftStatus = 'pending' | 'approved' | 'rejected' | 'expired' | 'withdrawn';
 export type Draft = {

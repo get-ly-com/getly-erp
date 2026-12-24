@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import { BrandLockup } from '@/components/BrandMark';
-import { afterSignIn } from '@/lib/landing';
+import { afterSignIn, signUpLanding } from '@/lib/landing';
 import { refCode, startPath } from '@/lib/partnerRef';
 import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
@@ -84,16 +84,14 @@ export default function Login() {
     } else if (mode === 'signup') {
       const partner = refCode(router.query.ref);
       if (await isLeakedPassword(password)) { setError(LEAKED_PASSWORD_MESSAGE); setBusy(false); return; }
+      const landing = signUpLanding(router.query.next, router.query.audit === '1');
       const { data, error } = await auth.signUp({
         email,
         password,
-        options: {
-          emailRedirectTo: `${origin}/start${router.query.audit === '1' ? '?audit=1' : ''}`,
-          ...(partner ? { data: { partner_ref: partner } } : {})
-        }
+        options: { emailRedirectTo: `${origin}${landing}`, ...(partner ? { data: { partner_ref: partner } } : {}) }
       });
       if (error) setError(error.message);
-      else if (data.session) router.push(startPath(partner, router.query.audit === '1'));
+      else if (data.session) router.push(landing === '/admin-invite' ? landing : startPath(partner, router.query.audit === '1'));
       else setNotice('Check your email to confirm your account, then sign in.');
     } else {
       if (SSO) {

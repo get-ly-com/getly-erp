@@ -62,7 +62,7 @@ export default function PlatformTempAccess() {
       {data.links.length ? (
         <TempAccessList links={data.links} areas={data.areas} now={now} actions={(l) => (
           <>
-            <button className="small" onClick={() => setLogOf(l)}>Activity</button>
+            <button className="small look" onClick={() => setLogOf(l)}>Activity</button>
             {isOpen(l) && <button className="small danger" disabled={busy} onClick={() => end(l)}>End access</button>}
           </>
         )} />

@@ -4,8 +4,8 @@ do $$ begin
     raise exception 'Commission from customer payments exists. Keep 9470 and fix forward.'; end if;
 end $$;
 drop trigger if exists distribution_charge_paid on sysadmin.plan_charges;
-drop trigger if exists plan_charge_stamp on sysadmin.plan_charges;
-drop function if exists distribution._on_charge_paid(), sysadmin._plan_charge_stamp();
+drop trigger if exists distribution_refund on sysadmin.plan_refunds;
+drop function if exists distribution._on_charge_paid(), distribution._on_refund(), distribution._apply_refund(text), distribution._run_leads();
 drop function distribution.admin_cancel_commission(uuid, text), distribution.admin_link_deal(uuid, uuid), distribution.admin_set_tier(uuid, text),
   distribution.admin_mark_payout_paid(uuid);
 
@@ -282,8 +282,7 @@ create trigger distribution_win_on_paid after insert or update of plan on sysadm
 drop function distribution._credit_charge(text), distribution._money(uuid);
 drop index if exists distribution.commissions_invoice_uq, distribution.commissions_distributor_idx, distribution.deals_one_per_company;
 alter table distribution.commissions drop column invoice, drop column currency, drop column paid_amount, drop column rate_pct,
-  drop column payable_at, drop column cancelled_reason, add constraint commissions_deal_id_kind_period_key unique (deal_id, kind, period);
+  drop column payable_at, drop column cancelled_reason, drop column refund_cancelled, add constraint commissions_deal_id_kind_period_key unique (deal_id, kind, period);
 alter table distribution.deals drop column currency;
 alter table distribution.distributors drop column tier_locked;
-alter table sysadmin.plan_charges drop column amount_cents, drop column currency, drop column paid_at;
 notify pgrst, 'reload schema';

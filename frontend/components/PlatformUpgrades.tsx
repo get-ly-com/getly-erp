@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -46,6 +47,7 @@ type Ask = {
 
 // Free companies asking to try more modules (migration 8780). The same request is a lead with a task in ErpJoy's CRM.
 function TrialRequests() {
+  const hasCompany = !!useAccount();   // leads open inside a company; some of our staff have none
   const [asks, setAsks] = useState<Ask[] | null>(null);
   const [busy, setBusy] = useState('');
   useEffect(() => { rpc<Ask[]>('public', 'platform_module_requests', {}, false).then(setAsks).catch((e) => { setAsks([]); toast.error(e.message); }); }, []);
@@ -70,7 +72,7 @@ function TrialRequests() {
               <strong>{a.company}</strong> wants {a.modules.map((m) => m.name).join(', ')}<br />
               <span className="muted">Contact {byChannel(a.channel)}: {a.channel === 'email' ? a.email : a.phone} · asked {formatDate(a.requested_at)}</span>
             </span>
-            {a.lead_id && <Link className="button small ghost" href={`/dashboard/crm/lead/${a.lead_id}`}>Open lead</Link>}
+            {a.lead_id && hasCompany && <Link className="button small ghost" href={`/dashboard/crm/lead/${a.lead_id}`}>Open lead</Link>}
             <button type="button" className="button small primary" disabled={!!busy} onClick={() => give(a)}>{busy === a.tenant_id ? 'Giving…' : `Give ${TRIAL_DAYS} days`}</button>
           </li>
         ))}

@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { useMyRole } from '@/components/admin/RoleArea';
 import { RuleTable } from '@/components/shield/ShieldRules';
 import type { ShieldActions } from '@/components/shield/ShieldScreen';
 import { COUNTRIES, Rule, Settings } from '@/lib/shieldScreen';
@@ -6,6 +7,7 @@ import { COUNTRIES, Rule, Settings } from '@/lib/shieldScreen';
 export default function ShieldCountries({ settings, rules, actions }: { settings: Settings; rules: Rule[]; actions: ShieldActions }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [find, setFind] = useState('');
+  const owner = useMyRole().role === 'owner';
   const only = settings.country_mode === 'allow';
   const listed = new Set(rules.map((r) => r.value));
   const shown = COUNTRIES.filter((c) => !listed.has(c.code) && c.name.toLowerCase().includes(find.trim().toLowerCase()));
@@ -19,7 +21,7 @@ export default function ShieldCountries({ settings, rules, actions }: { settings
     <div className="stack">
       <section className="card stack">
         <h2>How the list works</h2>
-        <fieldset className="stack" style={{ border: 0, padding: 0, margin: 0, gap: 8 }} disabled={actions.busy}>
+        <fieldset className="stack" style={{ border: 0, padding: 0, margin: 0, gap: 8 }} disabled={actions.busy || !owner}>
           <legend className="muted small">Choose one</legend>
           <label className="row" style={{ gap: 8 }}><input type="radio" name="country-mode" checked={!only} onChange={() => actions.save({ country_mode: 'block' }, 'The list now blocks countries')} />Block the countries on the list (blacklist)</label>
           <label className="row" style={{ gap: 8 }}><input type="radio" name="country-mode" checked={only} onChange={() => actions.save({ country_mode: 'allow' }, 'Only listed countries get in now')} />Only let in the countries on the list (whitelist)</label>

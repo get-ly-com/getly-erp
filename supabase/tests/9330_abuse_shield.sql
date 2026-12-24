@@ -18,7 +18,7 @@ create function pg_temp.reset() returns void language sql as $$ select set_confi
 create function pg_temp.aal2() returns void language sql as $$ select pg_temp.act(9), set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000009","role":"authenticated","aal":"aal2"}', true) $$;
 \set D '''00000000-0000-0000-0000-00000000000d'''
 insert into auth.users (id, email, email_confirmed_at) select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 'u' || n || '@e.test', now() from generate_series(1, 9) n;
-insert into sysadmin.admins values ('00000000-0000-0000-0000-000000000009');
+insert into sysadmin.admins (user_id, role) values ('00000000-0000-0000-0000-000000000009', 'owner');
 set local session_replication_role = replica;
 insert into public.tenants (id, name, created_at) values (:A, 'Alpha Cleaning', now() - interval '1 day'), (:B, 'Beta Foods', now() - interval '90 days'), (:D, 'ErpJoy desk', now() - interval '900 days');
 insert into public.tenant_members (tenant_id, user_id, role) values (:A, '00000000-0000-0000-0000-000000000001', 'owner'), (:B, '00000000-0000-0000-0000-000000000003', 'owner'), (:D, '00000000-0000-0000-0000-000000000009', 'owner');

@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { Section, errorText } from '@/components/admin/AdminKit';
+import { OwnerOnly } from '@/components/admin/RoleArea';
 import { NUMBERS, NumberKey, ShieldSettings, settingProblems, shieldApi } from '@/lib/abuseShield';
 import { humanCheckReady } from '@/lib/humanCheck';
 import useSubmit from '@/lib/useSubmit';
@@ -63,7 +64,7 @@ export default function ShieldRules({ settings, onSaved }: { settings: ShieldSet
           );
         })}
       </Section>
-      <div className="form-actions"><button className="primary" disabled={busy}>{busy ? 'Saving' : 'Save rules'}</button></div>
+      <OwnerOnly><div className="form-actions"><button className="primary" disabled={busy}>{busy ? 'Saving' : 'Save rules'}</button></div></OwnerOnly>
     </form>
   );
 }

@@ -1,9 +1,10 @@
 -- 9470: partner commission comes only from money a customer really paid.
 --   * A deal is won when its company's plan charge is paid (sysadmin.plan_charges). A partner can no longer mark
 --     their own deal won, and a company given the paid plan by hand is not a sale.
---   * One commission line for each payment, worked out from the amount paid, in the currency paid. A customer who
---     stops paying makes no more lines, so commission stops by itself.
---   * Each line is held for 30 days before it can go in a payout. An admin cancels it if the customer is refunded.
+--   * One commission line for each payment, worked out from what the card really paid after any discount or credit (9500),
+--     in the currency paid. A customer who stops paying makes no more lines, so commission stops by itself.
+--   * Each line is held for 30 days before it can go in a payout. A refund (9500) lowers or cancels it by itself.
+-- Needs 9500.
 --   * A deal a partner typed in earns only after an admin links it to the real company.
 --   * A tier agreed by hand is kept; the nightly run used to put it back.
 --   * Every admin action here needs two-step sign-in, as on the rest of the platform pages.
@@ -15,32 +16,14 @@ begin
   perform sysadmin.require_admin();
 end $$;
 
--- What each invoice was for. The billing service charges the price on the subscription, and makes a new invoice
--- if that price changes, so the price when the invoice is first recorded is the amount of the invoice.
-alter table sysadmin.plan_charges add column if not exists amount_cents integer, add column if not exists currency text,
-  add column if not exists paid_at timestamptz;
-
-create or replace function sysadmin._plan_charge_stamp() returns trigger
-language plpgsql security definer set search_path = '' as $$
-begin
-  if new.amount_cents is null then
-    select amount_cents, currency into new.amount_cents, new.currency from sysadmin.plan_subscriptions where tenant_id = new.tenant_id;
-  end if;
-  if new.status = 'paid' and new.paid_at is null then new.paid_at := now(); end if;
-  return new;
-end $$;
-revoke all on function sysadmin._plan_charge_stamp() from public, anon, authenticated;
-drop trigger if exists plan_charge_stamp on sysadmin.plan_charges;
-create trigger plan_charge_stamp before insert or update on sysadmin.plan_charges
-  for each row execute function sysadmin._plan_charge_stamp();
-
 alter table distribution.distributors add column if not exists tier_locked boolean not null default false;
 alter table distribution.deals add column if not exists currency char(3) not null default 'USD';
 create unique index if not exists deals_one_per_company on distribution.deals (tenant_id) where tenant_id is not null and stage <> 'lost';
 
 alter table distribution.commissions add column if not exists invoice text, add column if not exists currency char(3) not null default 'USD',
   add column if not exists paid_amount numeric(14,2) not null default 0, add column if not exists rate_pct numeric(5,2) not null default 0,
-  add column if not exists payable_at timestamptz not null default now() + interval '30 days', add column if not exists cancelled_reason text;
+  add column if not exists payable_at timestamptz not null default now() + interval '30 days', add column if not exists cancelled_reason text,
+  add column if not exists refund_cancelled boolean not null default false;
 alter table distribution.commissions drop constraint if exists commissions_deal_id_kind_period_key;
 create unique index if not exists commissions_invoice_uq on distribution.commissions (invoice);
 create index if not exists commissions_distributor_idx on distribution.commissions (distributor_id, period);
@@ -51,16 +34,16 @@ create or replace function distribution._credit_charge(p_invoice text) returns b
 language plpgsql security definer set search_path = '' as $$
 declare c sysadmin.plan_charges; dl distribution.deals; v_partner record; v_kind text; v_rate numeric; v_paid numeric;
 begin
-  select * into c from sysadmin.plan_charges where invoice = p_invoice and status = 'paid' and amount_cents is not null;
-  if not found then return false; end if;
+  select * into c from sysadmin.plan_charges where invoice = p_invoice and status = 'paid' and total_cents > 0;
+  if not found then return false; end if;   -- a free month is not a sale
   -- Only payments made after the partner brought the company in
   select * into dl from distribution.deals where tenant_id = c.tenant_id and stage <> 'lost' and registered_at <= c.paid_at for update;
   if not found or exists (select 1 from distribution.commissions where invoice = p_invoice) then return false; end if;
-  v_paid := c.amount_cents / 100.0;
+  v_paid := c.total_cents / 100.0;
 
   if dl.stage <> 'won' then
     update distribution.deals set stage = 'won', stage_changed_at = now(), closed_at = c.paid_at,
-      annual_value = v_paid * 12, currency = upper(c.currency) where id = dl.id returning * into dl;
+      annual_value = coalesce(c.price_cents, c.total_cents) / 100.0 * 12, currency = upper(c.currency) where id = dl.id returning * into dl;
     update distribution.leads set status = 'won' where id = dl.lead_id;
     update distribution.distributors set last_activity_at = now() where id = dl.distributor_id;
     insert into distribution.autopilot_log (action, subject_id, detail)
@@ -78,8 +61,56 @@ begin
     values (dl.distributor_id, dl.id, v_kind, c.paid_at::date, round(v_paid * v_rate / 100, 2), p_invoice, upper(c.currency), v_paid, v_rate,
       c.paid_at + interval '30 days')
     on conflict (invoice) do nothing;
-  return found;
+  if not found then return false; end if;
+  perform distribution._apply_refund(p_invoice);   -- one made before this line was
+  return true;
 end $$;
+
+-- A refund takes the partner's share of it back, and gives it again if the bank turns the refund down. Safe to repeat.
+-- Commission already sent to the partner is only marked, for an admin to settle.
+create or replace function distribution._apply_refund(p_invoice text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare c distribution.commissions; p distribution.payouts; v_total int; v_left int; v_amount numeric; k_reason constant text := 'Payment refunded';
+begin
+  perform pg_advisory_xact_lock(hashtext('distribution.payouts'));
+  select * into c from distribution.commissions where invoice = p_invoice for update;
+  if not found or (c.status = 'clawed_back' and not c.refund_cancelled) then return; end if;   -- cancelled by hand stays cancelled
+  select total_cents into v_total from sysadmin.plan_charges where invoice = p_invoice;
+  v_left := greatest(v_total - coalesce((select sum(amount_cents) from sysadmin.plan_refunds where invoice = p_invoice and status <> 'failed'), 0), 0);
+  v_amount := round(v_left / 100.0 * c.rate_pct / 100, 2);
+  if v_left / 100.0 = c.paid_amount then return; end if;
+  if c.status = 'paid' then
+    if c.cancelled_reason is null then
+      update distribution.commissions set cancelled_reason = 'Refunded after the partner was paid' where id = c.id;
+      insert into distribution.autopilot_log (action, subject_id, detail) values ('refund_after_payout', c.id, jsonb_build_object('invoice', p_invoice));
+    end if;
+    return;
+  end if;
+  if c.status = 'approved' then
+    update distribution.payouts set amount = amount - c.amount + v_amount,
+      status = case when amount - c.amount + v_amount <= 0 then 'cancelled' else status end where id = c.payout_id;
+  end if;
+  update distribution.commissions set paid_amount = v_left / 100.0, amount = v_amount, refund_cancelled = v_left = 0,
+    status = case when v_left = 0 then 'clawed_back' when c.status = 'clawed_back' then 'accrued' else c.status end,
+    payout_id = case when c.status = 'clawed_back' then null else c.payout_id end,
+    cancelled_reason = case when v_left < v_total then k_reason end where id = c.id;
+end $$;
+
+-- Runs inside the refund's own save, so like a payment it is never stopped by a problem here
+create or replace function distribution._on_refund() returns trigger
+language plpgsql security definer set search_path = '' set lock_timeout = '500ms' as $$
+begin
+  begin
+    perform distribution._apply_refund(new.invoice);
+  exception when others then
+    insert into distribution.autopilot_log (action, subject_id, detail)
+      values ('commission_error', new.tenant_id, jsonb_build_object('invoice', new.invoice, 'error', sqlerrm));
+  end;
+  return new;
+end $$;
+drop trigger if exists distribution_refund on sysadmin.plan_refunds;
+create trigger distribution_refund after insert or update of status on sysadmin.plan_refunds
+  for each row execute function distribution._on_refund();
 
 -- Runs inside the billing service's own save, so a problem here is written down and never stops a payment being recorded.
 -- That save has 3 seconds in all, and running out of time cannot be caught, so waiting for a lock gives up well before.
@@ -114,17 +145,12 @@ language sql stable security definer set search_path = '' as $$
     group by currency) q
 $$;
 
-create or replace function distribution.run_autopilot(p_force boolean default false)
-returns jsonb language plpgsql security definer set search_path = '' as $$
-declare
-  s distribution.autopilot_settings;
-  v_routed int := 0; v_rescued int := 0; v_dormant int := 0; v_tiered int := 0; v_accrued int := 0;
-  r record; v_target uuid;
+-- As 6900, on its own so it can also run more often than once a night
+create or replace function distribution._run_leads() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare s distribution.autopilot_settings; r record; v_target uuid; v_routed int := 0; v_rescued int := 0;
 begin
-  if auth.uid() is not null then perform distribution._guard(); end if;
   select * into s from distribution.autopilot_settings;
-  if not s.enabled and not p_force then return jsonb_build_object('skipped', 'autopilot off'); end if;
-
   -- 1. Route new and returned leads
   if s.route_leads then
     for r in select id, country, trade from distribution.leads where status in ('new','returned') loop
@@ -146,6 +172,21 @@ begin
       values ('lead_rescued', r.id, jsonb_build_object('from', r.distributor_id));
     v_rescued := v_rescued + 1;
   end loop;
+  return jsonb_build_object('routed', v_routed, 'rescued', v_rescued);
+end $$;
+
+create or replace function distribution.run_autopilot(p_force boolean default false)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  s distribution.autopilot_settings;
+  v_leads jsonb; v_dormant int := 0; v_tiered int := 0; v_accrued int := 0;
+  r record;
+begin
+  if auth.uid() is not null then perform distribution._guard(); end if;
+  select * into s from distribution.autopilot_settings;
+  if not s.enabled and not p_force then return jsonb_build_object('skipped', 'autopilot off'); end if;
+
+  v_leads := distribution._run_leads();
 
   -- 3. Dormant distributors
   with u as (
@@ -179,9 +220,18 @@ begin
     end loop;
   end if;
 
-  -- 5. Commission is recorded as each payment arrives. This only catches up on any that failed then.
+  -- 5. Commission is recorded as each payment or refund arrives. This only catches up on any that failed then.
+  for r in select distinct f.invoice from sysadmin.plan_refunds f join distribution.commissions x on x.invoice = f.invoice
+    where f.created_at > now() - interval '90 days' loop
+    begin
+      perform distribution._apply_refund(r.invoice);
+    exception when others then
+      insert into distribution.autopilot_log (action, detail)
+        values ('commission_error', jsonb_build_object('invoice', r.invoice, 'error', sqlerrm));
+    end;
+  end loop;
   for r in select c.invoice from sysadmin.plan_charges c
-    where c.status = 'paid' and exists (select 1 from distribution.deals dl where dl.tenant_id = c.tenant_id and dl.stage <> 'lost')
+    where c.status = 'paid' and c.total_cents > 0 and exists (select 1 from distribution.deals dl where dl.tenant_id = c.tenant_id and dl.stage <> 'lost')
       and not exists (select 1 from distribution.commissions x where x.invoice = c.invoice) order by c.paid_at loop
     begin
       if distribution._credit_charge(r.invoice) then v_accrued := v_accrued + 1; end if;
@@ -192,9 +242,8 @@ begin
   end loop;
 
   insert into distribution.autopilot_log (action, detail) values ('run', jsonb_build_object(
-    'routed', v_routed, 'rescued', v_rescued, 'dormant', v_dormant, 'tier_changes', v_tiered, 'commissions', v_accrued));
-  return jsonb_build_object('routed', v_routed, 'rescued', v_rescued, 'dormant', v_dormant,
-    'tier_changes', v_tiered, 'commissions', v_accrued);
+    'dormant', v_dormant, 'tier_changes', v_tiered, 'commissions', v_accrued) || v_leads);
+  return jsonb_build_object('dormant', v_dormant, 'tier_changes', v_tiered, 'commissions', v_accrued) || v_leads;
 end $$;
 
 -- A draft payout for each partner and currency, from commission whose 30 days are over

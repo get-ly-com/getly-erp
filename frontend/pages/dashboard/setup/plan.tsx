@@ -7,6 +7,8 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { DiscountCode, NextPaymentLines, PlanRefunds, type PlanExtras } from '@/components/plan/PlanMoney';
+import { planCash } from '@/lib/planMoney';
 import { loadModules, useModuleState } from '@/lib/installedModules';
 
 // Plan & billing (migration 6828). Pricing is a custom quote: a free company asks for its price,
@@ -17,7 +19,7 @@ export default function PlanPage() {
   return <AppShell><Plan /></AppShell>;
 }
 
-type Upgrade = {
+type Upgrade = PlanExtras & {
   plan: 'free' | 'paid' | string;
   status: 'requested' | 'quoted' | 'active' | 'past_due' | 'cancelled' | null;
   note: string | null;
@@ -32,14 +34,6 @@ type Upgrade = {
   last_charged_at: string | null;
   last_invoice_url: string | null;
   last_error: string | null;
-};
-
-const money = (cents: number, currency: string) => {
-  try {
-    return new Intl.NumberFormat(undefined, { style: 'currency', currency: currency.toUpperCase() }).format(cents / 100);
-  } catch {
-    return `${(cents / 100).toFixed(2)} ${currency.toUpperCase()}`;
-  }
 };
 
 const PAID_GETS = [
@@ -126,8 +120,12 @@ function Plan() {
   }
 
   const trial = modState?.trial;
-  const price = up.amount_cents && up.currency ? money(up.amount_cents, up.currency) : '';
+  const price = up.amount_cents && up.currency ? planCash(up.amount_cents, up.currency) : '';
   const status = up.status;
+  // What is charged first: the price less discount and credit
+  const first = up.next ? planCash(up.next.total_cents, up.next.currency) : price;
+  const less = !!up.next && up.next.total_cents < up.next.price_cents;
+  const freeStart = up.next?.total_cents === 0;
 
   return (
     <div className="stack">
@@ -152,6 +150,8 @@ function Plan() {
           ) : (
             <p className="muted">Paid until {formatDate(up.paid_through)}. The next payment is taken that day.</p>
           )}
+          <NextPaymentLines up={up} label="Next payment" />
+          <DiscountCode up={up} tenant={tenant} onUsed={load} />
           <p className="muted"><Icon name="paid" size={14} /> {up.card_brand ? up.card_brand.toUpperCase() : 'Card'} ending {up.card_last4 || '????'}</p>
           <div className="actions">
             {status === 'past_due' && <button type="button" className="button primary always" disabled={busy} onClick={() => goStripe('card')}>Update card</button>}
@@ -167,11 +167,13 @@ function Plan() {
           <h2>Your price: {price} a month</h2>
           {up.quote_note && <p>{up.quote_note}</p>}
           <ul>{PAID_GETS.map((t) => <li key={t}>{t}</li>)}</ul>
+          <NextPaymentLines up={up} label="First payment" />
+          <DiscountCode up={up} tenant={tenant} onUsed={load} />
           {up.last_error && <p className="notice" role="alert"><strong>The payment didn’t go through:</strong> {up.last_error} Try another card.</p>}
           <div className="actions">
-            <button type="button" className="button primary always" disabled={busy} onClick={() => goStripe('card')}>{up.last_error ? 'Try another card' : `Pay ${price} by card`}</button>
+            <button type="button" className="button primary always" disabled={busy} onClick={() => goStripe('card')}>{up.last_error ? 'Try another card' : freeStart ? 'Add your card' : `Pay ${first} by card`}</button>
           </div>
-          <p className="muted" style={{ fontSize: 13 }}>You add your card on Stripe’s secure page; ErpJoy never sees the card number. You’re charged {price} today and then every month. Email <a href="mailto:support@erpjoy.com">support@erpjoy.com</a> any time to cancel.</p>
+          <p className="muted" style={{ fontSize: 13 }}>You add your card on Stripe’s secure page; ErpJoy never sees the card number. {freeStart ? 'Nothing is charged today.' : `You’re charged ${first} today.`} {less ? `Then it is ${price} every month, less any discount or credit you still have.` : 'The same is charged every month.'} Email <a href="mailto:support@erpjoy.com">support@erpjoy.com</a> any time to cancel.</p>
         </section>
       )}
 
@@ -196,6 +198,8 @@ function Plan() {
           </div>
         </section>
       )}
+
+      <PlanRefunds rows={up.refunds} />
 
       {up.plan === 'paid' && !status && (
         <section className="card">

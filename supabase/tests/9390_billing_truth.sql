@@ -19,10 +19,10 @@ create function pg_temp.t(n int) returns uuid language sql immutable as $$ selec
 create function pg_temp.has(n int) returns text language sql as $$ select coalesce(string_agg(problem, ',' order by problem), '') from platform.billing_truth() where tenant_id = pg_temp.t(n) $$;
 set local session_replication_role = replica;
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000009', 'u9@e.test'), ('00000000-0000-0000-0000-000000000001', 'u1@e.test');
-insert into sysadmin.admins values ('00000000-0000-0000-0000-000000000009');
+insert into sysadmin.admins (user_id, role) values ('00000000-0000-0000-0000-000000000009', 'owner');
 insert into public.tenants (id, name) select pg_temp.t(n), 'Co ' || lpad(n::text, 2, '0') from generate_series(1, 12) n;
 insert into public.tenant_members (tenant_id, user_id, role) values (pg_temp.t(1), '00000000-0000-0000-0000-000000000009', 'owner');
-insert into platform.company_env (tenant_id, environment, reason) select pg_temp.t(n), case n when 12 then 'test' else 'live' end, 't' from generate_series(1, 12) n;
+insert into platform.company_env (tenant_id, environment, reason, set_by) select pg_temp.t(n), case n when 12 then 'test' else 'live' end, 't', '00000000-0000-0000-0000-000000000009' from generate_series(1, 12) n;
 insert into sysadmin.tenant_plans (tenant_id, plan, reason) select pg_temp.t(n), 'paid', case n when 5 then 'grandfathered: x' else 'card subscription' end from unnest(array[2,4,5,6,7,8,9,10,11,12]) n;
 insert into sysadmin.plan_subscriptions (tenant_id, status, amount_cents, currency, card_last4, paid_through, last_error) values
   (pg_temp.t(2), 'active', 4900, 'usd', '4242', now() + interval '9 days', null), (pg_temp.t(3), 'active', 4900, 'usd', '4242', now() + interval '9 days', null),
