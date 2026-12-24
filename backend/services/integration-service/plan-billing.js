@@ -44,6 +44,10 @@ const cardOf = async (customer) => {
 const record = (tenantId, status, invoice, url, error) =>
   rpc('plan_billing_record', { p_tenant: tenantId, p_status: status, p_invoice: invoice, p_url: url || null, p_error: error || null });
 
+// What the company may read: a bank's answer as it is, anything technical as one plain sentence (the details are logged)
+const reasonFor = (error) => (error.stripe?.type === 'card_error' ? error.stripe.message : error.forCompany) || 'The payment could not be finished. We will try again.';
+
+const PAYABLE = ['quoted', 'active', 'past_due'];
 const isDue = (info) => info.status === 'quoted' || info.status === 'past_due'
   || (info.status === 'active' && info.paid_through && new Date(info.paid_through) <= new Date());
 
@@ -56,25 +60,39 @@ const settle = async (tenantId, given) => {
   if (inv.status === 'draft') inv = await stripe('POST', `/invoices/${inv.id}/finalize`, { auto_advance: 'false' });
   if (inv.status === 'paid') return record(tenantId, 'paid', inv.id, inv.hosted_invoice_url);
   if (inv.status !== 'open') return null;
+  // Look again right before the card is charged: the plan may have been stopped, and Stripe may have added an old balance
+  const info = await rpc('plan_billing_info', { p_tenant: tenantId });
+  if (!PAYABLE.includes(info?.status)) return dropInvoice(tenantId, inv.id);
+  if (info.last_invoice === inv.id && inv.amount_due !== info.last_total_cents) return refuseTotal(tenantId, inv.id);
   try {
     const paid = await stripe('POST', `/invoices/${inv.id}/pay`);
-    if (paid.status !== 'paid') throw new PlanBillingError('The payment didn’t go through');
+    if (paid.status !== 'paid') throw Object.assign(new Error('Not paid'), { forCompany: 'The payment didn’t go through' });
     return record(tenantId, 'paid', paid.id, paid.hosted_invoice_url);
   } catch (error) {
     // Paid a moment ago by another tab or the monthly run? Ask Stripe before calling it a failure.
     const now = await stripe('GET', `/invoices/${inv.id}`).catch(() => null);
     if (now?.status === 'paid') return record(tenantId, 'paid', now.id, now.hosted_invoice_url);
-    return record(tenantId, 'failed', inv.id, inv.hosted_invoice_url, error.stripe?.message || error.message);
+    console.error('[plan billing pay]', inv.id, error.message);
+    return record(tenantId, 'failed', inv.id, inv.hosted_invoice_url, reasonFor(error));
   }
+};
+
+// A draft we deleted is gone at Stripe
+const invoiceNow = (invoiceId) => stripe('GET', `/invoices/${invoiceId}`).catch((error) => {
+  if (error.stripe?.code === 'resource_missing') return { id: invoiceId, status: 'deleted' };
+  throw error;
+});
+
+// Never charge anything but the total the database worked out
+const refuseTotal = async (tenantId, invoiceId) => {
+  await dropInvoice(tenantId, invoiceId);
+  throw new PlanBillingError('The invoice did not add up, so nothing was charged. We will try again.');
 };
 
 // An invoice we will not collect any more. Paid while we looked? Then it counts as paid. Otherwise it is cancelled at
 // Stripe first and only then in the database, which gives its credit back (9500).
 const dropInvoice = async (tenantId, invoiceId) => {
-  const inv = await stripe('GET', `/invoices/${invoiceId}`).catch((error) => {
-    if (error.stripe?.code === 'resource_missing') return { status: 'deleted' };
-    throw error;
-  });
+  const inv = await invoiceNow(invoiceId);
   if (inv.status === 'paid') return settle(tenantId, inv);
   if (['open', 'uncollectible'].includes(inv.status)) await stripe('POST', `/invoices/${invoiceId}/void`);
   if (inv.status === 'draft') await stripe('DELETE', `/invoices/${invoiceId}`);
@@ -84,8 +102,8 @@ const dropInvoice = async (tenantId, invoiceId) => {
 
 // The last invoice, if it is still unpaid: pay it when it was made for today's price, discount and credit, else cancel it
 const finishLast = async (tenantId, info) => {
-  if (info.last_invoice_current) {
-    const inv = await stripe('GET', `/invoices/${info.last_invoice}`);
+  if (info.last_invoice_current && PAYABLE.includes(info.status)) {
+    const inv = await invoiceNow(info.last_invoice);
     // Paid or failed, this was the charge for the period: never make a second invoice beside it. A draft may miss lines.
     if (inv.status === 'paid' || (inv.status === 'open' && inv.total === info.last_total_cents)) return settle(tenantId, inv);
   }
@@ -121,12 +139,8 @@ const chargeNew = async (tenantId, info) => {
     await stripe('POST', '/invoiceitems', { customer: info.customer, invoice: invoice.id, amount, currency: due.currency, description },
       `erpjoy-plan-${key}-${invoice.id}`);
   }
-  // Never charge anything but the total the database worked out
   const filled = await stripe('GET', `/invoices/${invoice.id}`);
-  if (filled.status !== 'paid' && filled.total !== due.total_cents) {
-    await dropInvoice(tenantId, invoice.id);
-    throw new PlanBillingError('The invoice did not add up, so nothing was charged. We will try again.');
-  }
+  if (filled.status !== 'paid' && filled.total !== due.total_cents) return refuseTotal(tenantId, invoice.id);
   return (await settle(tenantId, filled))
     || record(tenantId, 'failed', invoice.id, null, 'The invoice could not be charged');
 };
@@ -234,6 +248,11 @@ const runPlanCharges = async () => {
     for (const old of (await rpc('plan_billing_to_void', {})) || []) {
       await dropInvoice(old.tenant_id, old.invoice).catch((error) => console.error('[plan billing cancel]', old.invoice, error.message));
     }
+    // First payments that were cut off: paid at Stripe after all? Then the month counts. The card is not charged here.
+    for (const cut of (await rpc('plan_billing_unsure', {})) || []) {
+      await invoiceNow(cut.invoice).then((inv) => (inv.status === 'paid' ? settle(cut.tenant_id, inv) : null))
+        .catch((error) => console.error('[plan billing check]', cut.invoice, error.message));
+    }
     const due = (await rpc('plan_billing_due', {})) || [];
     for (const sub of due) {
       try {
@@ -243,7 +262,7 @@ const runPlanCharges = async () => {
         console.error('[plan billing charge]', sub.tenant_id, error.message);
         const now = await rpc('plan_billing_info', { p_tenant: sub.tenant_id }).catch(() => null);
         if (now && !isDue(now)) continue;   // it was paid in the meantime
-        await record(sub.tenant_id, 'failed', null, null, `The payment could not be started: ${error.stripe?.message || error.message}`)
+        await record(sub.tenant_id, 'failed', null, null, reasonFor(error))
           .catch((e) => console.error('[plan billing record]', e.message));
       }
     }

@@ -2,7 +2,7 @@ import { FormEvent, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
-import { type NextPayment, codeLasts, codeWorth, planCash } from '@/lib/planMoney';
+import { type NextPayment, codeLeft, codeWorth, planCash } from '@/lib/planMoney';
 import useSubmit from '@/lib/useSubmit';
 
 // What comes off a company's next ErpJoy payment, its discount code and its refunds (migration 9500)
@@ -39,7 +39,7 @@ export function DiscountCode({ up, tenant, onUsed }: { up: PlanExtras; tenant: s
   if (up.next === undefined || up.next === null) return null;   // no price yet
   if (up.discount) {
     const { code: name, payments_left: left } = up.discount;
-    return <p className="muted">Code {name}: {codeWorth(up.discount)} for {left === null ? codeLasts(null) : `${codeLasts(left)} more`}.</p>;
+    return <p className="muted">Code {name}: {codeWorth(up.discount)} for {codeLeft(left)}.</p>;
   }
   if (!open) return <div><button type="button" className="button ghost always" onClick={() => setOpen(true)}>Use a discount code</button></div>;
 

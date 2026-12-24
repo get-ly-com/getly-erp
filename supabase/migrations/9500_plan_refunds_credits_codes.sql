@@ -5,7 +5,8 @@
 --   * One discount code at a time per company, and each code once per company.
 --   * A refund is written down first and sent by the integration-service. It can never be more than what was paid by card.
 --     It asks for a two-step code from the last 10 minutes (9400).
--- Works with the integration-service from before this change: it charges the full price and uses no credit or discount.
+-- Going live: this first, then the integration-service, then the app. The older service keeps working in between, but charges
+-- the full price and keeps no amounts, so make no codes or credit before the new one runs.
 -- Undo: supabase/rollback/9500_plan_refunds_credits_codes_down.sql
 
 -- ------------------------------------------------------------------ Tables
@@ -53,6 +54,7 @@ create table sysadmin.plan_credits (
   amount_cents int not null check (amount_cents <> 0),
   kind text not null check (kind in ('given', 'taken_back', 'used', 'returned')),
   invoice text, reason text, created_by uuid, created_at timestamptz not null default now(),
+  request uuid unique,   -- one per open dialog, so a lost answer and a second try give credit once
   check ((kind in ('given', 'returned')) = (amount_cents > 0))
 );
 create index plan_credits_tenant on sysadmin.plan_credits (tenant_id, currency);
@@ -82,8 +84,9 @@ revoke all on sysadmin.plan_codes, sysadmin.plan_code_uses, sysadmin.plan_code_t
 -- ------------------------------------------------------------------ What the next payment will be
 -- Stripe refuses smaller card payments than about this
 create function sysadmin.plan_min_charge(p_currency text) returns int language sql immutable set search_path = '' as $$
-  select case p_currency when 'aed' then 200 when 'czk' then 1500 when 'dkk' then 250 when 'hkd' then 400 when 'mxn' then 1000 when 'myr' then 200
-    when 'nok' then 300 when 'pln' then 200 when 'ron' then 200 when 'sek' then 300 when 'thb' then 1000 else 100 end;
+  select coalesce((jsonb_build_object('aed', 200, 'ars', 200000, 'bdt', 10000, 'cop', 400000, 'czk', 1500, 'dkk', 250, 'egp', 5000, 'hkd', 400, 'idr', 1500000, 'ils', 250,
+    'inr', 6000, 'kes', 10000, 'lkr', 25000, 'mad', 700, 'mxn', 1000, 'myr', 250, 'ngn', 150000, 'nok', 700, 'php', 4000, 'pkr', 20000, 'pln', 250, 'qar', 250, 'ron', 300,
+    'sar', 250, 'sek', 700, 'thb', 2000, 'try', 5000, 'uah', 3000, 'zar', 1200) ->> p_currency)::int, 100);
 $$;
 
 -- p_but: leave out what this invoice has reserved
@@ -103,12 +106,13 @@ begin
   select * into s from sysadmin.plan_subscriptions where tenant_id = p_tenant;
   if s.amount_cents is null or s.currency is null then return null; end if;
   v_min := sysadmin.plan_min_charge(s.currency);
-  select u.id, k.percent, k.amount_cents into c from sysadmin.plan_code_uses u join sysadmin.plan_codes k on k.id = u.code_id
+  select u.id, u.payments_left, k.percent, k.amount_cents into c from sysadmin.plan_code_uses u join sysadmin.plan_codes k on k.id = u.code_id
    where u.tenant_id = p_tenant and u.ended_at is null and (u.payments_left is null or u.payments_left > 0) and (k.currency is null or k.currency = s.currency);
   if found then
     v_use := c.id;
     v_off := least(s.amount_cents, coalesce(c.amount_cents, round(s.amount_cents * c.percent / 100.0)::int));
-    if s.amount_cents - v_off < v_min then v_off := s.amount_cents; end if;
+    -- Too little left to charge: free if the code ends by itself, else the least Stripe takes, so no code is free for ever
+    if s.amount_cents - v_off < v_min then v_off := case when c.payments_left is not null then s.amount_cents else greatest(s.amount_cents - v_min, 0) end; end if;
   end if;
   v_rest := s.amount_cents - v_off;
   v_credit := least(greatest(sysadmin.plan_credit_left(p_tenant, s.currency, p_but), 0), v_rest);
@@ -199,6 +203,13 @@ create function integrations.plan_billing_to_void() returns jsonb language sql s
    where c.status in ('pending', 'failed') and s.status = 'cancelled';
 $$;
 
+-- A first payment that was cut off before its result was saved: the service asks Stripe whether it was paid
+create function integrations.plan_billing_unsure() returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('tenant_id', c.tenant_id, 'invoice', c.invoice)), '[]'::jsonb)
+    from sysadmin.plan_charges c join sysadmin.plan_subscriptions s on s.tenant_id = c.tenant_id
+   where c.status = 'pending' and s.status = 'quoted' and c.created_at between now() - interval '7 days' and now() - interval '5 minutes';
+$$;
+
 create or replace function integrations.plan_billing_record(p_tenant uuid, p_status text, p_invoice text, p_url text, p_error text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare s sysadmin.plan_subscriptions%rowtype; c sysadmin.plan_charges; v_done text;
@@ -226,14 +237,19 @@ begin
         insert into sysadmin.plan_credits (tenant_id, currency, amount_cents, kind, invoice) values (p_tenant, c.currency, -c.credit_cents, 'used', p_invoice);
       end if;
       update sysadmin.plan_code_uses set payments_left = greatest(payments_left - 1, 0) where id = c.code_use and payments_left is not null;
-      update sysadmin.plan_subscriptions
-         set status = 'active', failed_count = 0, last_error = null, last_charged_at = now(),
-             last_invoice = p_invoice, last_invoice_url = coalesce(p_url, last_invoice_url),
-             paid_through = greatest(coalesce(paid_through, now()), now()) + interval '1 month', updated_at = now()
-       where tenant_id = p_tenant;
-      insert into sysadmin.tenant_plans (tenant_id, plan, reason, set_by, set_at)
-      values (p_tenant, 'paid', 'card subscription', null, now())
-      on conflict (tenant_id) do update set plan = 'paid', reason = 'card subscription', set_by = null, set_at = now();
+      if s.status in ('quoted', 'active', 'past_due') then
+        update sysadmin.plan_subscriptions
+           set status = 'active', failed_count = 0, last_error = null, last_charged_at = now(),
+               last_invoice = p_invoice, last_invoice_url = coalesce(p_url, last_invoice_url),
+               paid_through = greatest(coalesce(paid_through, now()), now()) + interval '1 month', updated_at = now()
+         where tenant_id = p_tenant;
+        insert into sysadmin.tenant_plans (tenant_id, plan, reason, set_by, set_at)
+        values (p_tenant, 'paid', 'card subscription', null, now())
+        on conflict (tenant_id) do update set plan = 'paid', reason = 'card subscription', set_by = null, set_at = now();
+      else   -- the plan was stopped while the card was being charged: it stays stopped, and an admin decides about the money
+        perform platform.tell_admins('A stopped plan was paid', (select name from public.tenants where id = p_tenant) || ' paid after its plan was stopped. The plan stays stopped, so refund the payment or start the plan again.',
+          '/dashboard/platform/money?tab=payments', 'plan-paid-stopped:' || p_invoice, true);
+      end if;
     end if;
   elsif p_status = 'failed' then
     if coalesce(v_done, '') not in ('paid', 'void') then   -- otherwise it was paid after all, or cancelled
@@ -256,28 +272,35 @@ begin
 end;
 $$;
 
--- Refunds to send, and sent ones Stripe has not finished yet
+-- Refunds to send, sent ones Stripe has not finished yet, and for 30 days the finished ones: a bank can still turn a refund down
 create function integrations.plan_refunds_due() returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'tenant_id', r.tenant_id, 'invoice', r.invoice, 'amount_cents', r.amount_cents, 'currency', r.currency,
       'status', r.status, 'stripe_refund', r.stripe_refund) order by r.created_at), '[]'::jsonb)
-    from sysadmin.plan_refunds r where r.status = 'waiting' or (r.status = 'sent' and coalesce(r.checked_at, '-infinity') < now() - interval '1 hour');
+    from sysadmin.plan_refunds r where r.status = 'waiting' or (r.status = 'sent' and coalesce(r.checked_at, '-infinity') < now() - interval '1 hour')
+      or (r.status = 'done' and r.done_at > now() - interval '30 days' and r.checked_at < now() - interval '1 day');
 $$;
 
 create function integrations.plan_refund_record(p_refund uuid, p_status text, p_stripe text, p_error text) returns void language plpgsql security definer set search_path = '' as $$
-declare r sysadmin.plan_refunds; v_what text; v_company text;
+declare r sysadmin.plan_refunds; v_new text; v_what text;
 begin
   if p_status not in ('waiting', 'sent', 'done', 'failed') then raise exception 'Unknown refund status %', p_status; end if;   -- waiting: that try did not work, the next one may
-  update sysadmin.plan_refunds set status = case when p_status = 'waiting' then status else p_status end, stripe_refund = coalesce(p_stripe, stripe_refund),
-         error = case when p_status in ('waiting', 'failed') then left(coalesce(p_error, 'Stripe refused it'), 300) end,
-         checked_at = now(), done_at = case when p_status = 'done' then now() end
-   where id = p_refund and status in ('waiting', 'sent') returning * into r;
-  if r.id is null then return; end if;   -- already finished
+  select * into r from sysadmin.plan_refunds where id = p_refund for update;
+  if r.id is null or (r.status = 'failed' and (p_status not in ('sent', 'done') or p_stripe is null)) then return; end if;   -- failed is final, unless Stripe has the refund after all
+  v_new := case when p_status = 'waiting' or (r.status = 'done' and p_status = 'sent') then r.status else p_status end;
+  update sysadmin.plan_refunds set status = v_new, stripe_refund = coalesce(p_stripe, stripe_refund), checked_at = now(),
+         error = case when v_new = 'failed' or (p_status = 'waiting' and v_new <> 'done') then left(coalesce(p_error, 'Stripe refused it'), 300) end,
+         done_at = case when v_new = 'done' then coalesce(done_at, now()) end
+   where id = p_refund;
+  if v_new = r.status then return; end if;
   v_what := sysadmin.plan_money(r.amount_cents, r.currency);
-  if p_status = 'done' then
+  if v_new = 'done' then
     perform sysadmin.plan_tell_company(r.tenant_id, 'Refund of ' || v_what, 'We refunded ' || v_what || ' to your card. Banks usually show it within 5 to 10 days.', 'plan-refund:' || r.id);
-  elsif p_status = 'failed' then
-    select name into v_company from public.tenants where id = r.tenant_id;
-    perform platform.tell_admins('A refund did not go through', v_what || ' to ' || v_company || ' was not refunded: ' || r.error, '/dashboard/platform/money?tab=payments', 'plan-refund-failed:' || r.id, true);
+  elsif v_new = 'failed' then
+    perform platform.tell_admins('A refund did not go through', v_what || ' to ' || (select name from public.tenants where id = r.tenant_id) || ' was not refunded: ' || coalesce(p_error, 'Stripe refused it'),
+      '/dashboard/platform/money?tab=payments', 'plan-refund-failed:' || r.id, true);
+    if r.status = 'done' then   -- the company was told it was refunded
+      perform sysadmin.plan_tell_company(r.tenant_id, 'Your refund of ' || v_what || ' did not arrive', 'Your bank turned the refund down. We are looking into it and will contact you.', 'plan-refund-back:' || r.id);
+    end if;
   end if;
 end $$;
 
@@ -311,7 +334,8 @@ begin
   return btrim(p_reason);
 end $$;
 
-create function public.platform_plan_refund(p_invoice text, p_amount_cents int, p_reason text, p_stop_plan boolean) returns uuid language plpgsql security definer set search_path = '' as $$
+-- p_request: one id per open dialog. After a lost answer the second try finds the first one, instead of refunding twice.
+create function public.platform_plan_refund(p_invoice text, p_amount_cents int, p_reason text, p_stop_plan boolean, p_request uuid) returns uuid language plpgsql security definer set search_path = '' as $$
 declare v_admin uuid := sysadmin.require_admin(); v_reason text := sysadmin.plan_reason(p_reason); c sysadmin.plan_charges; v_left int; v_id uuid; v_what text;
 begin
   perform sysadmin.require_new_code();
@@ -320,14 +344,21 @@ begin
   -- The company first, then the charge, like the charging functions. Two refunds at once wait for each other.
   perform 1 from sysadmin.plan_subscriptions where tenant_id = c.tenant_id for update;
   select * into c from sysadmin.plan_charges where invoice = p_invoice for update;
+  if p_request is null then raise exception 'Open the refund again'; end if;
+  select r.amount_cents into v_left from sysadmin.plan_refunds r where r.id = p_request;
+  if found then
+    if v_left is distinct from p_amount_cents then raise exception 'This refund was already started. Close this window and look at the payment.'; end if;
+    return p_request;
+  end if;
   if c.status <> 'paid' then raise exception 'Only a paid payment can be refunded'; end if;
   v_left := coalesce(c.total_cents, 0) - coalesce((select sum(r.amount_cents) from sysadmin.plan_refunds r where r.invoice = c.invoice and r.status <> 'failed'), 0);
   if v_left <= 0 then raise exception 'There is nothing left to refund on this payment'; end if;
   if p_amount_cents is null or p_amount_cents not between 1 and v_left then raise exception 'You can refund up to %', sysadmin.plan_money(v_left, c.currency); end if;
-  insert into sysadmin.plan_refunds (invoice, tenant_id, amount_cents, currency, reason, stopped_plan, created_by)
-  values (c.invoice, c.tenant_id, p_amount_cents, c.currency, v_reason, coalesce(p_stop_plan, false), v_admin) returning id into v_id;
+  insert into sysadmin.plan_refunds (id, invoice, tenant_id, amount_cents, currency, reason, stopped_plan, created_by)
+  values (p_request, c.invoice, c.tenant_id, p_amount_cents, c.currency, v_reason, coalesce(p_stop_plan, false), v_admin) returning id into v_id;
   if p_stop_plan then
-    update sysadmin.plan_subscriptions set status = 'cancelled', updated_at = now() where tenant_id = c.tenant_id;
+    -- The paid time ends too, or it would come back when the company starts again
+    update sysadmin.plan_subscriptions set status = 'cancelled', paid_through = least(paid_through, now()), updated_at = now() where tenant_id = c.tenant_id;
     update sysadmin.tenant_plans set plan = 'free', reason = 'card subscription refunded', set_by = v_admin, set_at = now() where tenant_id = c.tenant_id and reason = 'card subscription';
   end if;
   v_what := sysadmin.plan_money(p_amount_cents, c.currency);
@@ -337,17 +368,22 @@ begin
 end $$;
 
 -- More than nothing gives credit, less than nothing takes it back
-create function public.platform_plan_credit(p_tenant uuid, p_amount_cents int, p_reason text) returns int language plpgsql security definer set search_path = '' as $$
+create function public.platform_plan_credit(p_tenant uuid, p_amount_cents int, p_reason text, p_request uuid) returns int language plpgsql security definer set search_path = '' as $$
 declare v_admin uuid := sysadmin.require_admin(); v_reason text := sysadmin.plan_reason(p_reason); s sysadmin.plan_subscriptions; v_left int; v_id bigint; v_what text;
 begin
   select * into s from sysadmin.plan_subscriptions where tenant_id = p_tenant for update;
   if s.amount_cents is null then raise exception 'Give this company a price first'; end if;
   if coalesce(p_amount_cents, 0) = 0 then raise exception 'Enter an amount'; end if;
   v_left := greatest(sysadmin.plan_credit_left(p_tenant, s.currency), 0);
+  if p_request is null then raise exception 'Open the credit again'; end if;
+  if exists (select 1 from sysadmin.plan_credits where request = p_request) then   -- the first try went through after all
+    if not exists (select 1 from sysadmin.plan_credits where request = p_request and tenant_id = p_tenant and amount_cents = p_amount_cents) then raise exception 'This credit was already saved. Close this window and look at the list.'; end if;
+    return v_left;
+  end if;
   if p_amount_cents < 0 and v_left + p_amount_cents < 0 then raise exception 'There is only % credit to take back', sysadmin.plan_money(v_left, s.currency); end if;
   if p_amount_cents > 0 and v_left::bigint + p_amount_cents > s.amount_cents::bigint * 12 then raise exception 'Credit can be at most 12 months of the price: % in all', sysadmin.plan_money((least(s.amount_cents::bigint * 12, 2000000000))::int, s.currency); end if;
-  insert into sysadmin.plan_credits (tenant_id, currency, amount_cents, kind, reason, created_by)
-  values (p_tenant, s.currency, p_amount_cents, case when p_amount_cents > 0 then 'given' else 'taken_back' end, v_reason, v_admin) returning id into v_id;
+  insert into sysadmin.plan_credits (tenant_id, currency, amount_cents, kind, reason, created_by, request)
+  values (p_tenant, s.currency, p_amount_cents, case when p_amount_cents > 0 then 'given' else 'taken_back' end, v_reason, v_admin, p_request) returning id into v_id;
   v_what := sysadmin.plan_money(abs(p_amount_cents), s.currency);
   perform sysadmin.log(case when p_amount_cents > 0 then 'plan_credit_given' else 'plan_credit_taken_back' end, null, p_tenant, jsonb_build_object('amount', v_what, 'reason', v_reason));
   if p_amount_cents > 0 then
@@ -402,6 +438,37 @@ begin
   if v_code is null then raise exception 'This company has no discount'; end if;
   perform sysadmin.log('plan_discount_ended', null, p_tenant, jsonb_build_object('code', v_code));
 end $$;
+
+create or replace function public.platform_set_quote(p_tenant uuid, p_amount_cents integer, p_currency text, p_note text default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_cur text := lower(trim(coalesce(p_currency, ''))); s sysadmin.plan_subscriptions; v_credit int;
+begin
+  perform sysadmin.require_admin();
+  if not exists (select 1 from public.tenants where id = p_tenant) then raise exception 'Company not found'; end if;
+  if p_amount_cents is null or p_amount_cents < 100 then raise exception 'Enter a monthly price of at least 1.00'; end if;
+  if v_cur !~ '^[a-z]{3}$' then raise exception 'Enter a 3-letter currency code, such as USD or AED'; end if;
+  if v_cur = any (array['bif','clp','djf','gnf','jpy','kmf','krw','mga','pyg','rwf','ugx','vnd','vuv','xaf','xof','xpf','isk','huf','twd',
+                        'bhd','jod','kwd','omr','tnd']) then
+    raise exception 'Use a currency with 2 decimals, such as USD, EUR, GBP, AED or SAR';
+  end if;
+  -- 9500: credit and fixed discounts are in one currency, so they can't follow the price into another
+  select * into s from sysadmin.plan_subscriptions where tenant_id = p_tenant for update;
+  if s.currency <> v_cur then
+    v_credit := sysadmin.plan_credit_left(p_tenant, s.currency, sysadmin.plan_open_invoice(p_tenant));
+    if v_credit > 0 then raise exception 'This company has % credit. Take it back, or wait until its open payment is finished, before you change the currency.', sysadmin.plan_money(v_credit, s.currency); end if;
+    update sysadmin.plan_code_uses u set ended_at = now() from sysadmin.plan_codes k
+     where k.id = u.code_id and u.tenant_id = p_tenant and u.ended_at is null and k.currency <> v_cur;
+  end if;
+  insert into sysadmin.plan_subscriptions (tenant_id, status, amount_cents, currency, quoted_at, quoted_by, quote_note)
+  values (p_tenant, 'quoted', p_amount_cents, v_cur, now(), auth.uid(), nullif(trim(coalesce(p_note, '')), ''))
+  on conflict (tenant_id) do update
+    set status = case when sysadmin.plan_subscriptions.status in ('active', 'past_due') then sysadmin.plan_subscriptions.status else 'quoted' end,
+        amount_cents = excluded.amount_cents, currency = excluded.currency,
+        quoted_at = now(), quoted_by = auth.uid(), quote_note = excluded.quote_note, updated_at = now();
+  perform sysadmin.log('plan_quote_set', null, p_tenant, jsonb_build_object('amount_cents', p_amount_cents, 'currency', v_cur));
+  return public.platform_upgrade_requests();
+end;
+$$;
 
 -- ------------------------------------------------------------------ The company's own page
 create or replace function public.my_upgrade(p_tenant uuid) returns jsonb language plpgsql stable security definer set search_path = '' as $$
@@ -463,11 +530,11 @@ end $$;
 do $$ declare f text; begin
   foreach f in array array['sysadmin.plan_min_charge(text)', 'sysadmin.plan_credit_left(uuid, text, text)', 'sysadmin.plan_money(int, text)', 'sysadmin.plan_next(uuid, text)',
       'sysadmin.plan_charge_lines(sysadmin.plan_charges)', 'sysadmin.plan_open_invoice(uuid)', 'sysadmin.plan_tell_company(uuid, text, text, text)', 'sysadmin.plan_reason(text)',
-      'integrations.plan_billing_info(uuid)', 'integrations.plan_billing_prepare(uuid, text, text)', 'integrations.plan_billing_void(uuid, text)', 'integrations.plan_billing_to_void()',
+      'integrations.plan_billing_info(uuid)', 'integrations.plan_billing_prepare(uuid, text, text)', 'integrations.plan_billing_void(uuid, text)', 'integrations.plan_billing_to_void()', 'integrations.plan_billing_unsure()',
       'integrations.plan_billing_record(uuid, text, text, text, text)', 'integrations.plan_refunds_due()', 'integrations.plan_refund_record(uuid, text, text, text)'] loop
     execute format('revoke all on function %s from public, anon, authenticated', f);
   end loop;
-  foreach f in array array['platform_plan_payments(text)', 'platform_plan_refund(text, int, text, boolean)', 'platform_plan_credit(uuid, int, text)', 'platform_plan_codes()',
+  foreach f in array array['platform_plan_payments(text)', 'platform_plan_refund(text, int, text, boolean, uuid)', 'platform_plan_credit(uuid, int, text, uuid)', 'platform_set_quote(uuid, int, text, text)', 'platform_plan_codes()',
       'platform_plan_code_save(uuid, jsonb)', 'platform_plan_discount_end(uuid)', 'my_upgrade(uuid)', 'plan_code_use(uuid, text)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
@@ -478,5 +545,5 @@ insert into sysadmin.admin_actions (action, area, changes) values ('platform_pla
   ('platform_plan_refund', 'money', true), ('platform_plan_credit', 'money', true), ('platform_plan_code_save', 'money', true), ('platform_plan_discount_end', 'money', true);
 
 insert into sysadmin.server_key_functions (service, fn)
-select 'billing', f from unnest(array['integrations.plan_billing_prepare', 'integrations.plan_billing_void', 'integrations.plan_billing_to_void', 'integrations.plan_refunds_due', 'integrations.plan_refund_record']) f
+select 'billing', f from unnest(array['integrations.plan_billing_prepare', 'integrations.plan_billing_void', 'integrations.plan_billing_to_void', 'integrations.plan_billing_unsure', 'integrations.plan_refunds_due', 'integrations.plan_refund_record']) f
 where not exists (select 1 from sysadmin.server_key_functions k where k.service = 'billing' and k.fn = f);

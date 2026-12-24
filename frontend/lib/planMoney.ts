@@ -25,9 +25,11 @@ const call = <T>(name: string, params: Record<string, unknown> = {}) => rpc<T>('
 
 export const planMoneyApi = {
   payments: (env: Env) => call<PlanPayments>('platform_plan_payments', { p_env: env }),
-  refund: (invoice: string, cents: number, reason: string, stopPlan: boolean) =>
-    call<string>('platform_plan_refund', { p_invoice: invoice, p_amount_cents: cents, p_reason: reason, p_stop_plan: stopPlan }),
-  credit: (tenant: string, cents: number, reason: string) => call<number>('platform_plan_credit', { p_tenant: tenant, p_amount_cents: cents, p_reason: reason }),
+  // request: one id per open dialog, so trying again after a lost answer can't pay twice
+  refund: (invoice: string, cents: number, reason: string, stopPlan: boolean, request: string) =>
+    call<string>('platform_plan_refund', { p_invoice: invoice, p_amount_cents: cents, p_reason: reason, p_stop_plan: stopPlan, p_request: request }),
+  credit: (tenant: string, cents: number, reason: string, request: string) =>
+    call<number>('platform_plan_credit', { p_tenant: tenant, p_amount_cents: cents, p_reason: reason, p_request: request }),
   endDiscount: (tenant: string) => call('platform_plan_discount_end', { p_tenant: tenant }),
   codes: () => call<PlanCode[]>('platform_plan_codes'),
   saveCode: (id: string | null, p: Record<string, unknown>) => call<string>('platform_plan_code_save', { p_id: id, p })
@@ -105,6 +107,8 @@ export const codeToSave = (v: CodeForm): Record<string, unknown> => ({
 type Worth = { percent: number | null; amount_cents: number | null; currency: string | null };
 export const codeWorth = (c: Worth): string => (c.percent ? `${c.percent}% off` : `${planCash(c.amount_cents || 0, c.currency || 'usd')} off`);
 export const codeLasts = (payments: number | null): string => (payments === null ? 'every payment' : payments === 1 ? 'one payment' : `${payments} payments`);
+
+export const codeLeft = (left: number | null): string => (left === null ? 'every payment' : `${left} more payment${left === 1 ? '' : 's'}`);
 
 export type CodeState = 'on' | 'stopped' | 'ended' | 'full';
 export function codeState(c: Pick<PlanCode, 'active' | 'last_day' | 'max_companies' | 'used'>, today: string): CodeState {

@@ -30,6 +30,7 @@ function DialogForm({ title, line, confirm, danger, busy, failed, onSubmit, onCl
 // Money leaves ErpJoy here, so it asks for a new two-step code
 export function RefundDialog({ charge, planRunning, onDone, onClose }: { charge: PlanCharge; planRunning: boolean; onDone: (text: string) => void; onClose: () => void }) {
   const currency = charge.currency || 'usd';
+  const [request] = useState(() => crypto.randomUUID());
   const [amount, setAmount] = useState(centsText(charge.refundable_cents));
   const [reason, setReason] = useState('');
   const [stop, setStop] = useState(false);
@@ -48,7 +49,7 @@ export function RefundDialog({ charge, planRunning, onDone, onClose }: { charge:
       try {
         const cents = toCents(amount) || 0;
         await confirmCode(code);
-        await planMoneyApi.refund(charge.invoice, cents, reason.trim(), stop);
+        await planMoneyApi.refund(charge.invoice, cents, reason.trim(), stop, request);
         onDone(`Refund of ${planCash(cents, currency)} to ${charge.company} started`);
       } catch (err) {
         setCode('');   // a code works once
@@ -74,6 +75,7 @@ export function RefundDialog({ charge, planRunning, onDone, onClose }: { charge:
 }
 
 export function CreditDialog({ company, onDone, onClose }: { company: PlanCompany; onDone: (text: string) => void; onClose: () => void }) {
+  const [request] = useState(() => crypto.randomUUID());
   const [form, setForm] = useState({ kind: 'give', amount: '', reason: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failed, setFailed] = useState('');
@@ -89,7 +91,7 @@ export function CreditDialog({ company, onDone, onClose }: { company: PlanCompan
       setFailed('');
       try {
         const cents = toCents(form.amount) || 0;
-        const left = await planMoneyApi.credit(company.tenant_id, take ? -cents : cents, form.reason.trim());
+        const left = await planMoneyApi.credit(company.tenant_id, take ? -cents : cents, form.reason.trim(), request);
         onDone(`${company.company} has ${planCash(left, company.currency)} credit`);
       } catch (err) { setFailed(errorText(err)); }
     });

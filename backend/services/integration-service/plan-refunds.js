@@ -27,8 +27,10 @@ const askStripe = async (refund) => {
   return mine || stripe('POST', '/refunds', { ...payment, amount: refund.amount_cents, metadata: { product: PRODUCT, erpjoy_refund_id: refund.id } }, `erpjoy-plan-refund-${refund.id}`);
 };
 
-// Stripe said no, so asking again gives the same answer. Not a wrong key, too many calls or a lost connection.
-const isFinal = (error) => error instanceof PlanBillingError && error.status < 500
+// Stripe said no, so asking again gives the same answer. Not a wrong key, too many calls, the same request still running
+// elsewhere (409) or a lost connection.
+const NOT_FINAL = [401, 403, 409, 429];
+const isFinal = (error) => error instanceof PlanBillingError && error.status < 500 && !NOT_FINAL.includes(error.http)
   && (!error.stripe || (error.stripe.type === 'invalid_request_error' && error.stripe.code !== 'rate_limit' && !/permission|api key/i.test(error.stripe.message || '')));
 
 const sendRefund = async (refund) => {

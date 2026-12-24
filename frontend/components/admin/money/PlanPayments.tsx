@@ -6,7 +6,7 @@ import { toast } from '@/components/Toast';
 import PlatformAskModal from '@/components/admin/PlatformAskModal';
 import { formatDate } from '@/lib/api';
 import type { Env } from '@/lib/platformAdmin';
-import { CHARGE_STATE, CREDIT_KIND, type PlanCharge, type PlanCompany, type PlanCredit, type PlanPayments as Payments, type PlanRefund, REFUND_STATE, codeLasts, planCash, planMoneyApi, whatCameOff } from '@/lib/planMoney';
+import { CHARGE_STATE, CREDIT_KIND, type PlanCharge, type PlanCompany, type PlanCredit, type PlanPayments as Payments, type PlanRefund, REFUND_STATE, codeLeft, planCash, planMoneyApi, whatCameOff } from '@/lib/planMoney';
 import { Section, errorText } from '../AdminKit';
 import { CreditDialog, RefundDialog } from './PlanMoneyDialogs';
 
@@ -62,7 +62,7 @@ function Companies({ rows, onAsk }: { rows: PlanCompany[]; onAsk: (ask: Ask) => 
               <td style={{ fontWeight: 600 }}>{c.company}</td>
               <td>{PLAN[c.status]}{running(c.status) && <span className="muted small" style={{ display: 'block' }}>Paid until {formatDate(c.paid_through)}</span>}</td>
               <td className="num">{planCash(c.amount_cents, c.currency)}</td>
-              <td>{c.code || <span className="muted">None</span>}{c.code && <span className="muted small" style={{ display: 'block' }}>For {c.payments_left === null ? codeLasts(null) : `${codeLasts(c.payments_left)} more`}</span>}</td>
+              <td>{c.code || <span className="muted">None</span>}{c.code && <span className="muted small" style={{ display: 'block' }}>For {codeLeft(c.payments_left)}</span>}</td>
               <td className="num">{planCash(c.credit_cents, c.currency)}</td>
               <td className="num">{c.next && c.status !== 'cancelled' ? planCash(c.next.total_cents, c.currency) : <span className="muted">None</span>}</td>
               <td>

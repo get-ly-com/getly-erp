@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EMPTY_CODE, codeLasts, codeState, codeToSave, codeWorth, creditProblems, planCodeProblems, refundProblems, toCents, whatCameOff } from '../lib/planMoney.ts';
+import { EMPTY_CODE, codeLasts, codeLeft, codeState, codeToSave, codeWorth, creditProblems, planCodeProblems, refundProblems, toCents, whatCameOff } from '../lib/planMoney.ts';
 
 const TODAY = '2026-12-24';
 const good = { ...EMPTY_CODE, code: 'WELCOME20', value: '20' };
@@ -50,6 +50,7 @@ test('says what a code is worth and whether it still works', () => {
   assert.equal(codeWorth({ percent: 20, amount_cents: null, currency: null }), '20% off');
   assert.match(codeWorth({ percent: null, amount_cents: 500, currency: 'usd' }), /5\.00 off/);
   assert.deepEqual([null, 1, 3].map(codeLasts), ['every payment', 'one payment', '3 payments']);
+  assert.deepEqual([null, 1, 2].map(codeLeft), ['every payment', '1 more payment', '2 more payments']);
   const c = { active: true, last_day: TODAY, max_companies: 2, used: 1 };
   assert.deepEqual([c, { ...c, active: false }, { ...c, last_day: '2026-12-23' }, { ...c, used: 2 }].map((x) => codeState(x, TODAY)), ['on', 'stopped', 'ended', 'full']);
 });

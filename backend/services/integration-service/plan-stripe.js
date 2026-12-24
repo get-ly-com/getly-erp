@@ -44,6 +44,7 @@ const stripe = async (method, path, params, idempotencyKey) => {
   const json = await response.json().catch(() => null);
   if (!response.ok) {
     const err = new PlanBillingError(json?.error?.message || `Stripe ${response.status}`, response.status >= 500 ? 502 : 400);
+    err.http = response.status;
     err.stripe = json?.error || { type: 'unknown' };   // set for every answer that came from Stripe
     throw err;
   }

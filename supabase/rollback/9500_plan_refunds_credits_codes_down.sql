@@ -2,12 +2,13 @@
 do $$ begin
   if exists (select 1 from sysadmin.plan_refunds where status <> 'failed') then raise exception '9500 undo: there are refunds. Keep 9500, or save them somewhere first.'; end if;
   if exists (select 1 from sysadmin.plan_credits group by tenant_id, currency having sum(amount_cents) > 0) then raise exception '9500 undo: companies still have credit. Take it back first.'; end if;
+  if exists (select 1 from sysadmin.plan_charges where status in ('pending', 'failed') and credit_cents > 0) then raise exception '9500 undo: an open payment uses credit. Wait until it is paid or cancelled.'; end if;
 end $$;
-delete from sysadmin.server_key_functions where service = 'billing' and fn in ('integrations.plan_billing_prepare', 'integrations.plan_billing_void', 'integrations.plan_billing_to_void', 'integrations.plan_refunds_due', 'integrations.plan_refund_record');
+delete from sysadmin.server_key_functions where service = 'billing' and fn in ('integrations.plan_billing_prepare', 'integrations.plan_billing_void', 'integrations.plan_billing_to_void', 'integrations.plan_billing_unsure', 'integrations.plan_refunds_due', 'integrations.plan_refund_record');
 delete from sysadmin.admin_actions where action in ('platform_plan_payments', 'platform_plan_codes', 'platform_plan_refund', 'platform_plan_credit', 'platform_plan_code_save', 'platform_plan_discount_end');
-drop function public.platform_plan_payments(text), public.platform_plan_refund(text, int, text, boolean), public.platform_plan_credit(uuid, int, text), public.platform_plan_codes(),
+drop function public.platform_plan_payments(text), public.platform_plan_refund(text, int, text, boolean, uuid), public.platform_plan_credit(uuid, int, text, uuid), public.platform_plan_codes(),
   public.platform_plan_code_save(uuid, jsonb), public.platform_plan_discount_end(uuid), public.plan_code_use(uuid, text);
-drop function integrations.plan_billing_prepare(uuid, text, text), integrations.plan_billing_void(uuid, text), integrations.plan_billing_to_void(), integrations.plan_refunds_due(),
+drop function integrations.plan_billing_prepare(uuid, text, text), integrations.plan_billing_void(uuid, text), integrations.plan_billing_to_void(), integrations.plan_billing_unsure(), integrations.plan_refunds_due(),
   integrations.plan_refund_record(uuid, text, text, text);
 
 create or replace function integrations.plan_billing_info(p_tenant uuid)
@@ -105,9 +106,33 @@ begin
 end;
 $$;
 
+create or replace function public.platform_set_quote(p_tenant uuid, p_amount_cents integer, p_currency text, p_note text default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_cur text := lower(trim(coalesce(p_currency, '')));
+begin
+  perform sysadmin.require_admin();
+  if not exists (select 1 from public.tenants where id = p_tenant) then raise exception 'Company not found'; end if;
+  if p_amount_cents is null or p_amount_cents < 100 then raise exception 'Enter a monthly price of at least 1.00'; end if;
+  if v_cur !~ '^[a-z]{3}$' then raise exception 'Enter a 3-letter currency code, such as USD or AED'; end if;
+  if v_cur = any (array['bif','clp','djf','gnf','jpy','kmf','krw','mga','pyg','rwf','ugx','vnd','vuv','xaf','xof','xpf','isk','huf','twd',
+                        'bhd','jod','kwd','omr','tnd']) then
+    raise exception 'Use a currency with 2 decimals, such as USD, EUR, GBP, AED or SAR';
+  end if;
+  insert into sysadmin.plan_subscriptions (tenant_id, status, amount_cents, currency, quoted_at, quoted_by, quote_note)
+  values (p_tenant, 'quoted', p_amount_cents, v_cur, now(), auth.uid(), nullif(trim(coalesce(p_note, '')), ''))
+  on conflict (tenant_id) do update
+    set status = case when sysadmin.plan_subscriptions.status in ('active', 'past_due') then sysadmin.plan_subscriptions.status else 'quoted' end,
+        amount_cents = excluded.amount_cents, currency = excluded.currency,
+        quoted_at = now(), quoted_by = auth.uid(), quote_note = excluded.quote_note, updated_at = now();
+  perform sysadmin.log('plan_quote_set', null, p_tenant, jsonb_build_object('amount_cents', p_amount_cents, 'currency', v_cur));
+  return public.platform_upgrade_requests();
+end;
+$$;
+
 drop function sysadmin.plan_reason(text), sysadmin.plan_tell_company(uuid, text, text, text), sysadmin.plan_open_invoice(uuid), sysadmin.plan_charge_lines(sysadmin.plan_charges),
   sysadmin.plan_next(uuid, text), sysadmin.plan_money(int, text), sysadmin.plan_credit_left(uuid, text, text), sysadmin.plan_min_charge(text);
 drop table sysadmin.plan_refunds, sysadmin.plan_credits, sysadmin.plan_code_tries;
+update sysadmin.plan_subscriptions s set last_invoice = null where exists (select 1 from sysadmin.plan_charges c where c.invoice = s.last_invoice and c.status = 'void');   -- may be gone at Stripe
 delete from sysadmin.plan_charges where status = 'void';   -- never paid
 alter table sysadmin.plan_charges drop constraint plan_charges_status_check;
 alter table sysadmin.plan_charges add constraint plan_charges_status_check check (status in ('pending', 'paid', 'failed'));

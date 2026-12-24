@@ -53,8 +53,8 @@ create function pg_temp.code(j jsonb) returns uuid language sql as $$ select pub
 select pg_temp.ok(pg_temp.may(2, a) and pg_temp.may(9, a) and not pg_temp.may(1, a) and not pg_temp.may(3, a) and not pg_temp.may(4, a), 'owners and billing only: ' || a) from unnest(array['platform_plan_refund', 'platform_plan_credit', 'platform_plan_code_save', 'platform_plan_discount_end']) a;
 select pg_temp.ok(pg_temp.may(4, a) and pg_temp.may(2, a) and not pg_temp.may(1, a), 'read only may look, support may not: ' || a) from unnest(array['platform_plan_payments', 'platform_plan_codes']) a;
 select pg_temp.ok(not has_function_privilege('authenticated', f, 'execute') and not has_function_privilege('anon', f, 'execute'), 'not for the app: ' || f) from unnest(array['integrations.plan_billing_prepare(uuid,text,text)', 'integrations.plan_billing_void(uuid,text)',
-  'integrations.plan_billing_record(uuid,text,text,text,text)', 'integrations.plan_billing_info(uuid)', 'integrations.plan_refund_record(uuid,text,text,text)', 'integrations.plan_refunds_due()', 'integrations.plan_billing_to_void()', 'sysadmin.plan_next(uuid,text)']) f;
-select pg_temp.ok(not has_function_privilege('anon', f, 'execute') and has_function_privilege('authenticated', f, 'execute'), 'signed in only: ' || f) from unnest(array['public.plan_code_use(uuid,text)', 'public.my_upgrade(uuid)', 'public.platform_plan_refund(text,int,text,boolean)']) f;
+  'integrations.plan_billing_record(uuid,text,text,text,text)', 'integrations.plan_billing_info(uuid)', 'integrations.plan_refund_record(uuid,text,text,text)', 'integrations.plan_refunds_due()', 'integrations.plan_billing_to_void()', 'integrations.plan_billing_unsure()', 'sysadmin.plan_next(uuid,text)']) f;
+select pg_temp.ok(not has_function_privilege('anon', f, 'execute') and has_function_privilege('authenticated', f, 'execute'), 'signed in only: ' || f) from unnest(array['public.plan_code_use(uuid,text)', 'public.my_upgrade(uuid)', 'public.platform_plan_refund(text,int,text,boolean,uuid)']) f;
 select pg_temp.ok(not has_table_privilege('authenticated', 'sysadmin.' || t, 'select'), 'closed table: ' || t) from unnest(array['plan_codes', 'plan_code_uses', 'plan_credits', 'plan_refunds']) t;
 
 -- Making codes
@@ -81,18 +81,19 @@ select pg_temp.ok(public.plan_code_use(pg_temp.t(4), 'SAVE20') ->> 'problem' lik
 select public.plan_code_use(pg_temp.t(4), 'GUESS' || n) from generate_series(1, 9) n;
 select pg_temp.ok(public.plan_code_use(pg_temp.t(4), 'ONLY4') ->> 'problem' like 'Too many%', 'guessing stops after 10 wrong codes');
 delete from sysadmin.plan_code_tries where true;
-select pg_temp.ok(public.plan_code_use(pg_temp.t(4), 'ALMOST') ->> 'problem' is null and pg_temp.next(4) = '4900-4900-0=0', 'a rest too small for Stripe is free');
+select pg_temp.ok(public.plan_code_use(pg_temp.t(4), 'ALMOST') ->> 'problem' is null and pg_temp.next(4) = '4900-4700-0=200', 'a code without an end is never free');
+update sysadmin.plan_code_uses set payments_left = 2 where tenant_id = pg_temp.t(4); select pg_temp.ok(pg_temp.next(4) = '4900-4900-0=0', 'a code that ends may make a small rest free'); update sysadmin.plan_code_uses set payments_left = null where tenant_id = pg_temp.t(4);
 select pg_temp.act(2, 'platform_plan_discount_end'); select public.platform_plan_discount_end(pg_temp.t(4));
 select pg_temp.ok(pg_temp.next(4) = '4900-0-0=4900', 'an admin can end a discount'); select pg_temp.fails('select public.platform_plan_discount_end(pg_temp.t(4))', 'no discount', 'nothing left to end');
 
 -- Credit
 select pg_temp.act(2, 'platform_plan_credit');
-select pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), 0, ''why not'')', 'amount', 'no empty credit'), pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), 500, '' '')', 'Say why', 'needs a reason'),
-  pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), 120001, ''typo'')', '12 months', 'not more than 12 months'), pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), 2147483647, ''typo'')', '12 months', 'a huge number is refused too'),
-  pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), -1, ''typo'')', 'only 0.00', 'can''t take back what is not there'), pg_temp.fails('select public.platform_plan_credit(pg_temp.t(5), 100, ''typo'')', 'price first', 'needs a price');
-select pg_temp.ok(public.platform_plan_credit(pg_temp.t(3), 3000, 'Sorry for the outage') = 3000 and pg_temp.next(3) = '10000-2000-3000=5000', 'credit comes off after the discount');
+select pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), 0, ''why not'', gen_random_uuid())', 'amount', 'no empty credit'), pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), 500, '' '', gen_random_uuid())', 'Say why', 'needs a reason'),
+  pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), 120001, ''typo'', gen_random_uuid())', '12 months', 'not more than 12 months'), pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), 2147483647, ''typo'', gen_random_uuid())', '12 months', 'a huge number is refused too'),
+  pg_temp.fails('select public.platform_plan_credit(pg_temp.t(3), -1, ''typo'', gen_random_uuid())', 'only 0.00', 'can''t take back what is not there'), pg_temp.fails('select public.platform_plan_credit(pg_temp.t(5), 100, ''typo'', gen_random_uuid())', 'price first', 'needs a price');
+select pg_temp.ok(public.platform_plan_credit(pg_temp.t(3), 3000, 'Sorry for the outage', gen_random_uuid()) = 3000 and pg_temp.next(3) = '10000-2000-3000=5000', 'credit comes off after the discount');
 select pg_temp.ok(exists (select 1 from crm.notifications where tenant_id = pg_temp.t(3) and title like 'You got 30.00 USD%' and body not like '%outage%'), 'the company is told, without our reason');
-select pg_temp.ok(public.platform_plan_credit(pg_temp.t(3), 4950, 'More') = 7950 and pg_temp.next(3) = '10000-2000-7900=100', 'leaves enough for Stripe to charge');
+select pg_temp.ok(public.platform_plan_credit(pg_temp.t(3), 4950, 'More', gen_random_uuid()) = 7950 and pg_temp.next(3) = '10000-2000-7900=100', 'leaves enough for Stripe to charge');
 
 -- A payment
 select pg_temp.ok(x ->> 'total_cents' = '100' and pg_temp.credit(3) = 50, 'the credit is reserved when the invoice is made') from integrations.plan_billing_prepare(pg_temp.t(3), 'in_1', 'https://r/1') x;
@@ -101,7 +102,7 @@ select pg_temp.fails('select integrations.plan_billing_prepare(pg_temp.t(3), ''i
 select pg_temp.ok((integrations.plan_billing_info(pg_temp.t(3)) ->> 'last_invoice_current')::boolean and pg_temp.next(3) = '10000-2000-7900=100', 'the open invoice still fits');
 select integrations.plan_billing_record(pg_temp.t(3), 'failed', 'in_1', null, 'Card declined');
 select pg_temp.ok((integrations.plan_billing_info(pg_temp.t(3)) ->> 'last_invoice_current')::boolean and pg_temp.credit(3) = 50, 'a declined card keeps the invoice and the credit');
-select public.platform_plan_credit(pg_temp.t(3), -50, 'Correction');
+select public.platform_plan_credit(pg_temp.t(3), -50, 'Correction', gen_random_uuid());
 select pg_temp.ok((integrations.plan_billing_info(pg_temp.t(3)) ->> 'last_invoice_current')::boolean and pg_temp.next(3) = '10000-2000-7900=100' and pg_temp.credit(3) = 0, 'credit left over does not matter to the open invoice');
 select public.platform_set_quote(pg_temp.t(3), 12000, 'usd', null) from (select pg_temp.act(2, 'platform_set_quote')) z;
 select pg_temp.ok(not (integrations.plan_billing_info(pg_temp.t(3)) ->> 'last_invoice_current')::boolean, 'a new price means a new invoice');
@@ -119,7 +120,7 @@ select pg_temp.due(3); select pg_temp.pay(3, 'in_3'); select pg_temp.due(3); sel
 select pg_temp.ok((select string_agg(discount_cents::text, ',' order by invoice) from sysadmin.plan_charges where invoice in ('in_3', 'in_4')) = '2400,0', 'the discount ends after its payments');
 select pg_temp.act(5); select pg_temp.ok(public.plan_code_use(pg_temp.t(3), 'SAVE20') ->> 'problem' is not null, 'a code works once per company');
 -- Paid after it was cancelled here
-select pg_temp.act(2, 'platform_plan_credit'); select public.platform_plan_credit(pg_temp.t(3), 1000, 'Test'); select pg_temp.due(3);
+select pg_temp.act(2, 'platform_plan_credit'); select public.platform_plan_credit(pg_temp.t(3), 1000, 'Test', gen_random_uuid()); select pg_temp.due(3);
 select integrations.plan_billing_prepare(pg_temp.t(3), 'in_5', null); select integrations.plan_billing_void(pg_temp.t(3), 'in_5'); select integrations.plan_billing_record(pg_temp.t(3), 'paid', 'in_5', null, null);
 select pg_temp.ok(pg_temp.credit(3) = 0, 'a cancelled invoice that was paid after all uses its credit');
 -- The service from before 9500
@@ -128,30 +129,63 @@ select integrations.plan_billing_record(pg_temp.t(4), 'pending', 'in_old', null,
 select pg_temp.ok((select status = 'paid' and total_cents is null from sysadmin.plan_charges where invoice = 'in_old'), 'the older service still works');
 
 -- Refunds
-select pg_temp.act(2, 'platform_plan_refund', 11); select pg_temp.fails('select public.platform_plan_refund(''in_3'', 100, ''Asked for it'', false)', 'new two-step code', 'needs a new code');
+select pg_temp.act(2, 'platform_plan_refund', 11); select pg_temp.fails('select public.platform_plan_refund(''in_3'', 100, ''Asked for it'', false, gen_random_uuid())', 'new two-step code', 'needs a new code');
 select pg_temp.act(2, 'platform_plan_refund');
-select pg_temp.fails('select public.platform_plan_refund(''in_3'', 9601, ''Asked for it'', false)', 'up to 96.00 USD', 'not more than was paid'), pg_temp.fails('select public.platform_plan_refund(''in_3'', 0, ''Asked for it'', false)', 'up to', 'not nothing'),
-  pg_temp.fails('select public.platform_plan_refund(''in_3'', -5, ''Asked for it'', false)', 'up to', 'not less than nothing'), pg_temp.fails('select public.platform_plan_refund(''in_3'', 5, '''', false)', 'Say why', 'needs a reason'),
-  pg_temp.fails('select public.platform_plan_refund(''in_1'', 5, ''Asked'', false)', 'Only a paid', 'not on a cancelled invoice'), pg_temp.fails('select public.platform_plan_refund(''in_x'', 5, ''Asked'', false)', 'not found', 'not on an unknown one'),
-  pg_temp.fails('select public.platform_plan_refund(''in_old'', 5, ''Asked'', false)', 'nothing left', 'not without a known amount');
-select public.platform_plan_refund('in_3', 6000, 'Asked for it', false) as r1 \gset
-select pg_temp.fails('select public.platform_plan_refund(''in_3'', 3601, ''Again'', false)', 'up to 36.00', 'waiting refunds count');
+select pg_temp.fails('select public.platform_plan_refund(''in_3'', 9601, ''Asked for it'', false, gen_random_uuid())', 'up to 96.00 USD', 'not more than was paid'), pg_temp.fails('select public.platform_plan_refund(''in_3'', 0, ''Asked for it'', false, gen_random_uuid())', 'up to', 'not nothing'),
+  pg_temp.fails('select public.platform_plan_refund(''in_3'', -5, ''Asked for it'', false, gen_random_uuid())', 'up to', 'not less than nothing'), pg_temp.fails('select public.platform_plan_refund(''in_3'', 5, '''', false, gen_random_uuid())', 'Say why', 'needs a reason'),
+  pg_temp.fails('select public.platform_plan_refund(''in_1'', 5, ''Asked'', false, gen_random_uuid())', 'Only a paid', 'not on a cancelled invoice'), pg_temp.fails('select public.platform_plan_refund(''in_x'', 5, ''Asked'', false, gen_random_uuid())', 'not found', 'not on an unknown one'),
+  pg_temp.fails('select public.platform_plan_refund(''in_old'', 5, ''Asked'', false, gen_random_uuid())', 'nothing left', 'not without a known amount');
+select public.platform_plan_refund('in_3', 6000, 'Asked for it', false, gen_random_uuid()) as r1 \gset
+select pg_temp.fails('select public.platform_plan_refund(''in_3'', 3601, ''Again'', false, gen_random_uuid())', 'up to 36.00', 'waiting refunds count');
 select pg_temp.ok(jsonb_array_length(integrations.plan_refunds_due()) = 1, 'the service sees it');
 select integrations.plan_refund_record(:'r1', 'waiting', null, 'No answer');
 select pg_temp.ok((select status = 'waiting' and error = 'No answer' from sysadmin.plan_refunds where id = :'r1') and jsonb_array_length(integrations.plan_refunds_due()) = 1, 'a try that did not work says why and is tried again');
 select integrations.plan_refund_record(:'r1', 'sent', 're_1', null); select pg_temp.ok(jsonb_array_length(integrations.plan_refunds_due()) = 0, 'a sent refund is asked about once an hour');
-select integrations.plan_refund_record(:'r1', 'done', 're_1', null), integrations.plan_refund_record(:'r1', 'failed', null, 'late');
+select integrations.plan_refund_record(:'r1', 'done', 're_1', null), integrations.plan_refund_record(:'r1', 'sent', 're_1', null), integrations.plan_refund_record(:'r1', 'waiting', null, 'no answer');
 select pg_temp.ok((select status = 'done' and error is null from sysadmin.plan_refunds where id = :'r1') and (select count(*) = 1 from crm.notifications where tenant_id = pg_temp.t(3) and title = 'Refund of 60.00 USD'), 'done stays done, and the company is told once');
-select public.platform_plan_refund('in_3', 3600, 'The rest', true) as r2 \gset
+select public.platform_plan_refund('in_3', 3600, 'The rest', true, gen_random_uuid()) as r2 \gset
 select pg_temp.ok(status = 'cancelled' and sysadmin.tenant_plan(pg_temp.t(3)) = 'free', 'a refund can stop the plan') from sysadmin.plan_subscriptions where tenant_id = pg_temp.t(3);
 select integrations.plan_refund_record(:'r2', 'failed', null, 'No such charge');
 select pg_temp.ok(p #>> '{charges,0,company}' is not null and (select x ->> 'refundable_cents' from jsonb_array_elements(p -> 'charges') x where x ->> 'invoice' = 'in_3') = '3600', 'a failed refund can be tried again') from (select pg_temp.act(4, 'platform_plan_payments')) z, public.platform_plan_payments('live') p;
 select pg_temp.ok(not exists (select 1 from jsonb_array_elements(public.platform_plan_payments('live') -> 'charges') x where x ->> 'status' = 'void'), 'cancelled invoices are left out');
+-- Asked twice after a lost answer
+select pg_temp.act(2, 'platform_plan_refund');
+select public.platform_plan_refund('in_4', 1000, 'Twice', false, pg_temp.t(90)), public.platform_plan_refund('in_4', 1000, 'Twice', false, pg_temp.t(90));
+select pg_temp.ok((select count(*) = 1 from sysadmin.plan_refunds where invoice = 'in_4'), 'the same refund sent twice counts once');
+select pg_temp.fails('select public.platform_plan_refund(''in_4'', 2000, ''Twice'', false, pg_temp.t(90))', 'already started', 'and can''t change its amount');
+select pg_temp.fails('select public.platform_plan_refund(''in_4'', 2000, ''Twice'', false, null)', 'again', 'needs a request');
+delete from sysadmin.plan_refunds where invoice = 'in_4';
+-- The bank turns a finished refund down
+update sysadmin.plan_refunds set checked_at = now() - interval '2 days' where id = :'r1';
+select pg_temp.ok(integrations.plan_refunds_due() @> jsonb_build_array(jsonb_build_object('id', :'r1')), 'a finished refund is looked at again');
+update sysadmin.plan_refunds set done_at = now() - interval '31 days' where id = :'r1'; select pg_temp.ok(jsonb_array_length(integrations.plan_refunds_due()) = 0, 'for 30 days');
+select integrations.plan_refund_record(:'r1', 'failed', 're_1', 'account closed');
+select pg_temp.ok((select status = 'failed' from sysadmin.plan_refunds where id = :'r1') and exists (select 1 from crm.notifications where tenant_id = pg_temp.t(3) and title like '%did not arrive'), 'a refund the bank turned down has failed, and the company hears it');
+select integrations.plan_refund_record(:'r1', 'waiting', null, 'x'); select pg_temp.ok((select status = 'failed' from sysadmin.plan_refunds where id = :'r1'), 'failed is final');
+select integrations.plan_refund_record(:'r1', 'done', 're_1', null); select pg_temp.ok((select status = 'done' and error is null from sysadmin.plan_refunds where id = :'r1'), 'unless Stripe has it after all');
+-- A stopped plan
+select pg_temp.ok(paid_through <= now(), 'stopping a plan ends its paid time') from sysadmin.plan_subscriptions where tenant_id = pg_temp.t(3);
+insert into sysadmin.plan_charges (invoice, tenant_id, status, total_cents, currency) values ('in_late', pg_temp.t(3), 'pending', 5000, 'usd'); select integrations.plan_billing_record(pg_temp.t(3), 'paid', 'in_late', null, null);
+select pg_temp.ok((select status = 'cancelled' from sysadmin.plan_subscriptions where tenant_id = pg_temp.t(3)) and sysadmin.tenant_plan(pg_temp.t(3)) = 'free' and (select status = 'paid' from sysadmin.plan_charges where invoice = 'in_late'), 'a late payment is kept, but does not start the plan again');
+select pg_temp.act(2, 'platform_plan_refund'); select pg_temp.ok(public.platform_plan_refund('in_late', 5000, 'Late payment', false, pg_temp.t(91)) = pg_temp.t(91), 'and can be refunded');
+delete from sysadmin.plan_refunds where invoice = 'in_late';
 select pg_temp.act(5); select pg_temp.ok(jsonb_array_length(public.my_upgrade(pg_temp.t(3)) -> 'refunds') = 1 and public.my_upgrade(pg_temp.t(3))::text not like '%Asked for it%', 'the company sees its refund, not our reason');
 -- An open invoice of a stopped plan
-select pg_temp.act(2, 'platform_plan_credit'); select pg_temp.due(4); select public.platform_plan_credit(pg_temp.t(4), 1000, 'Test'); select integrations.plan_billing_prepare(pg_temp.t(4), 'in_9', null);
+select pg_temp.act(2, 'platform_plan_credit'); select pg_temp.due(4); select public.platform_plan_credit(pg_temp.t(4), 1000, 'Test', gen_random_uuid()); select integrations.plan_billing_prepare(pg_temp.t(4), 'in_9', null);
 update sysadmin.plan_subscriptions set status = 'cancelled' where tenant_id = pg_temp.t(4);
 select pg_temp.ok(integrations.plan_billing_to_void() #>> '{0,invoice}' = 'in_9', 'the open invoice of a stopped plan is to be cancelled');
 select integrations.plan_billing_void(pg_temp.t(4), 'in_9'); select pg_temp.ok(jsonb_array_length(integrations.plan_billing_to_void()) = 0 and pg_temp.credit(4, 'aed') = 1000, 'then it is done, and the credit is back');
+-- Credit asked twice, and another currency
+select pg_temp.act(2, 'platform_plan_credit');
+select public.platform_plan_credit(pg_temp.t(4), 500, 'Twice', pg_temp.t(92)); select pg_temp.ok(public.platform_plan_credit(pg_temp.t(4), 500, 'Twice', pg_temp.t(92)) = 1500 and pg_temp.credit(4, 'aed') = 1500, 'the same credit sent twice counts once');
+select pg_temp.fails('select public.platform_plan_credit(pg_temp.t(4), 600, ''Twice'', pg_temp.t(92))', 'already saved', 'and can''t change its amount');
+select pg_temp.act(2, 'platform_set_quote'); select pg_temp.fails('select public.platform_set_quote(pg_temp.t(4), 2000, ''usd'', null)', '15.00 AED credit', 'no other currency while there is credit');
+select pg_temp.act(2, 'platform_plan_credit'); select public.platform_plan_credit(pg_temp.t(4), -1500, 'Other currency', gen_random_uuid());
+insert into sysadmin.plan_codes (code, amount_cents, currency) values ('AED-ONLY', 300, 'aed'); insert into sysadmin.plan_code_uses (code_id, tenant_id) select id, pg_temp.t(4) from sysadmin.plan_codes where code = 'AED-ONLY';
+select pg_temp.act(2, 'platform_set_quote'); select public.platform_set_quote(pg_temp.t(4), 2000, 'usd', null);
+select pg_temp.ok(pg_temp.next(4) = '2000-0-0=2000' and (select ended_at is not null from sysadmin.plan_code_uses u join sysadmin.plan_codes k on k.id = u.code_id where k.code = 'AED-ONLY'), 'then it can, and a fixed discount in the old one ends');
+-- A first payment that was cut off
+select integrations.plan_billing_prepare(pg_temp.t(4), 'in_cut', null); select pg_temp.ok(jsonb_array_length(integrations.plan_billing_unsure()) = 0, 'a payment just started is left alone');
+update sysadmin.plan_charges set created_at = now() - interval '1 hour' where invoice = 'in_cut'; select pg_temp.ok(integrations.plan_billing_unsure() #>> '{0,invoice}' = 'in_cut', 'one that was cut off is checked');
 select pg_temp.ok((select count(*) from sysadmin.audit where action like 'plan_%') >= 8, 'everything is in the audit log');
 rollback;

@@ -37,7 +37,8 @@ const FUNCTIONS = {
   plan_billing_record: ({ p_status, p_invoice, p_error }) => {
     const c = db.charges.get(p_invoice);
     db.saved.push([p_status, p_invoice, p_error]);
-    if (p_status === 'paid' && c?.status !== 'paid') { db.months += 1; db.status = 'active'; db.paidThrough = new Date(Date.now() + 30 * 864e5).toISOString(); }
+    if (p_status === 'failed' && ['paid', 'void'].includes(c?.status)) return { status: db.status };
+    if (p_status === 'paid' && c?.status !== 'paid' && db.status !== 'cancelled') { db.months += 1; db.status = 'active'; db.paidThrough = new Date(Date.now() + 30 * 864e5).toISOString(); }
     if (p_status === 'failed') db.status = 'past_due';
     if (c) db.charges.set(p_invoice, { ...c, status: p_status });
     return { status: db.status };
@@ -45,6 +46,7 @@ const FUNCTIONS = {
   plan_billing_lapse: () => [],
   plan_billing_to_void: () => (db.status === 'cancelled' ? [...db.charges].filter(([, c]) => c.status !== 'void' && c.status !== 'paid').map(([invoice]) => ({ tenant_id: T, invoice })) : []),
   plan_billing_due: () => (db.status === 'cancelled' ? [] : [{ tenant_id: T }]),
+  plan_billing_unsure: () => (db.status === 'quoted' ? [...db.charges].filter(([, c]) => c.status === 'pending').map(([invoice]) => ({ tenant_id: T, invoice })) : []),
   plan_refunds_due: () => db.refunds.filter((r) => ['waiting', 'sent'].includes(r.status)).map((r) => ({ ...r })),
   plan_refund_record: ({ p_refund, p_status, p_stripe, p_error }) => {
     const r = db.refunds.find((x) => x.id === p_refund);
@@ -57,7 +59,7 @@ const client = { rpc: async (name, args) => { try { return { data: FUNCTIONS[nam
 require.cache[require.resolve('./svc-client')] = { exports: { svcClient: () => ({ schema: () => client }) } };
 
 // ---- Pretend Stripe: drafts, lines, paying, cancelling, refunds, and repeated requests answered from memory
-const freshStripe = () => ({ made: 0, invoices: new Map(), refunds: [], seen: new Map(), calls: [], card: 'good', fail: null, charged: 0 });
+const freshStripe = () => ({ made: 0, invoices: new Map(), refunds: [], seen: new Map(), calls: [], card: 'good', fail: null, charged: 0, balance: 0 });
 const no = (message, code, type = 'invalid_request_error', status = 400) => ({ status, body: { error: { message, code, type } } });
 const ROUTES = [
   ['POST', /^\/invoices$/, (m, p) => {
@@ -65,12 +67,12 @@ const ROUTES = [
     stripe.invoices.set(inv.id, inv); return inv;
   }],
   ['POST', /^\/invoiceitems$/, (m, p) => { const inv = stripe.invoices.get(p.invoice); if (inv.status !== 'draft') return no('Not a draft'); inv.total += Number(p.amount); return { id: 'ii' }; }],
-  ['POST', /^\/invoices\/(\w+)\/finalize$/, (m) => { const inv = stripe.invoices.get(m[1]); inv.status = inv.total > 0 ? 'open' : 'paid'; return inv; }],
+  ['POST', /^\/invoices\/(\w+)\/finalize$/, (m) => { const inv = stripe.invoices.get(m[1]); inv.amount_due = Math.max(inv.total + stripe.balance, 0); inv.status = inv.amount_due > 0 ? 'open' : 'paid'; return inv; }],
   ['POST', /^\/invoices\/(\w+)\/pay$/, (m) => {
     const inv = stripe.invoices.get(m[1]);
     if (inv.status !== 'open') return no('Not open');
     if (stripe.card !== 'good') return no('Your card was declined.', 'card_declined', 'card_error', 402);
-    inv.status = 'paid'; inv.payment_intent = `pi_${inv.id}`; stripe.charged += inv.total; return inv;
+    inv.status = 'paid'; inv.payment_intent = `pi_${inv.id}`; stripe.charged += inv.amount_due; return inv;
   }],
   ['POST', /^\/invoices\/(\w+)\/void$/, (m) => { const inv = stripe.invoices.get(m[1]); if (inv.status === 'paid') return no('Already paid'); inv.status = 'void'; return inv; }],
   ['DELETE', /^\/invoices\/(\w+)$/, (m) => { stripe.invoices.delete(m[1]); return { deleted: true }; }],
@@ -170,6 +172,48 @@ test('the open invoice of a stopped plan is cancelled and its credit comes back'
   assert.equal(stripe.invoices.get('in_1').status, 'void'); assert.equal(db.credit, 1000); assert.equal(stripe.charged, 0);
 });
 
+test('a crash between deleting a draft and saving that does not block charging', async () => {
+  db.credit = 1000; stripe.fail = once('POST', /^\/invoiceitems$/, 'before', no('Try later', undefined, 'api_error', 500));
+  await chargeMonth(T).catch(() => null);
+  const real = FUNCTIONS.plan_billing_void; let failed = false;
+  FUNCTIONS.plan_billing_void = (a) => { if (!failed) { failed = true; throw new Error('The database was away'); } return real(a); };
+  try { await assert.rejects(chargeMonth(T)); await chargeMonth(T); } finally { FUNCTIONS.plan_billing_void = real; }
+  assert.equal(stripe.charged, 9000); assert.equal(db.months, 1); assert.equal(db.credit, 0);
+});
+
+test('a plan stopped after the run began is not charged', async () => {
+  stripe.card = 'bad'; await chargeMonth(T); stripe.card = 'good'; db.status = 'cancelled';
+  await chargeMonth(T);
+  assert.equal(stripe.charged, 0); assert.equal(db.months, 0); assert.equal(stripe.invoices.get('in_1').status, 'void');
+});
+
+test('a plan stopped while the invoice is being made is not charged', async () => {
+  stripe.fail = (m, p, w) => { if (/finalize$/.test(p) && w === 'before') db.status = 'cancelled'; return null; };
+  await chargeMonth(T);
+  assert.equal(stripe.charged, 0); assert.equal(db.months, 0); assert.equal(db.charges.get('in_1').status, 'void');
+});
+
+test('an old balance at Stripe never changes what is charged', async () => {
+  stripe.balance = 1000;
+  await assert.rejects(chargeMonth(T), /did not add up/);
+  assert.equal(stripe.charged, 0); assert.equal(stripe.invoices.get('in_1').status, 'void');
+});
+
+test('a first payment whose result was lost still gives its month, without another charge', async () => {
+  const real = FUNCTIONS.plan_billing_record; FUNCTIONS.plan_billing_record = () => { throw new Error('The database was away'); };
+  try { await assert.rejects(chargeMonth(T)); } finally { FUNCTIONS.plan_billing_record = real; }
+  assert.equal(db.months, 0);
+  await runPlanCharges();
+  assert.equal(db.months, 1); assert.equal(stripe.charged, 10000);
+});
+
+test('the company reads the bank\u2019s answer, but no technical errors', async () => {
+  stripe.card = 'bad'; await chargeMonth(T);
+  assert.equal(db.saved.at(-1)[2], 'Your card was declined.');
+  stripe.fail = once('POST', /pay$/, 'before', no('No such key sk_test_x', undefined, 'invalid_request_error')); await chargeMonth(T);
+  assert.doesNotMatch(db.saved.at(-1)[2], /key/);
+});
+
 // ---- Refunds
 const paidWithRefund = async (more = {}) => { await chargeMonth(T); db.refunds = [{ id: 'r1', tenant_id: T, invoice: db.last, amount_cents: 4000, currency: 'usd', status: 'waiting', stripe_refund: null, ...more }]; };
 
@@ -200,7 +244,7 @@ test('a refund Stripe refuses has failed', async () => {
 });
 
 for (const [what, reply] of [['a key without permission', no('The provided key does not have the required permissions', undefined, 'invalid_request_error', 403)],
-  ['too many calls', no('Too many requests', 'rate_limit', 'invalid_request_error', 429)], ['Stripe being down', { status: 500, body: null }], ['an unreadable answer', { status: 404, body: null }]]) {
+  ['too many calls', no('Too many requests', 'rate_limit', 'invalid_request_error', 429)], ['the same request still running elsewhere', no('Another request is in progress', 'idempotency_key_in_use', 'invalid_request_error', 409)], ['Stripe being down', { status: 500, body: null }], ['an unreadable answer', { status: 404, body: null }]]) {
   test(`${what} leaves the refund waiting, with the reason`, async () => {
     await paidWithRefund(); stripe.fail = once('POST', /^\/refunds$/, 'before', reply); await runRefunds();
     assert.equal(db.refunds[0].status, 'waiting'); assert.ok(db.refunds[0].error);
