@@ -239,6 +239,33 @@ select integrations.plan_refund_record('30000000-0000-0000-0000-000000000007', '
 select pg_temp.ok('nor one that then fails', (select a.amount = -24 from distribution.commissions a join distribution.commissions c on c.id = a.adjusts where c.invoice = 'in_51'));
 select integrations.plan_refund_record('30000000-0000-0000-0000-000000000008', 'failed', null, 'No');
 select pg_temp.ok('all refunds turned down leaves three dollars owed', (select a.amount = 3 and a.status = 'accrued' from distribution.commissions a join distribution.commissions c on c.id = a.adjusts where c.invoice = 'in_51'));
+-- One paid line, two corrections, and a draft payout that comes to nothing
+update distribution.commissions set status = 'paid' where status = 'accrued';
+select pg_temp.pay(:disc, 'in_60'); select pg_temp.pay(:disc, 'in_61'); select pg_temp.act(:admin);
+update distribution.commissions set status = 'paid' where invoice = 'in_60'; update distribution.commissions set payable_at = now() where invoice = 'in_61';
+select platform_plan_refund('in_60', 5000, 'Test a', false, '30000000-0000-0000-0000-000000000011');
+select distribution.admin_build_payouts();
+select platform_plan_refund('in_60', 1000, 'Test b', false, '30000000-0000-0000-0000-000000000012');
+select platform_plan_refund('in_61', 9000, 'Test c', false, '30000000-0000-0000-0000-000000000013');
+select pg_temp.ok('two corrections of one line can wait together', (select amount = 3 and status = 'accrued' from distribution.commissions where invoice = 'in_61') and (select sum(a.amount) = -18 from distribution.commissions a join distribution.commissions c on c.id = a.adjusts where c.invoice = 'in_60' and a.status = 'accrued') and not exists (select 1 from distribution.autopilot_log where action = 'commission_error' and detail ->> 'invoice' = 'in_61'));
+-- The bank turns a payout down after a refund, and after the correction was already used in the next payout
+update distribution.commissions set status = 'paid' where status = 'accrued';
+select pg_temp.pay(:disc, 'in_62'); select pg_temp.act(:admin); update distribution.commissions set payable_at = now() where invoice = 'in_62';
+select distribution.admin_build_payouts(); select payout_id as u1 from distribution.commissions where invoice = 'in_62' \gset
+select pg_temp.refuses('a draft was never sent, so it cannot be taken back', format('select distribution.admin_unlock_payout(%L)', :'u1'), '%being sent%');
+select distribution.admin_lock_payout(:'u1', 30);
+select platform_plan_refund('in_62', 5000, 'Test d', false, '30000000-0000-0000-0000-000000000014');
+select distribution.admin_unlock_payout(:'u1');
+select pg_temp.ok('a payout not sent gives its lines back, less the refund', (select amount = 15 and status = 'accrued' and payout_id is null from distribution.commissions where invoice = 'in_62') and not exists (select 1 from distribution.commissions a join distribution.commissions c on c.id = a.adjusts where c.invoice = 'in_62') and (select status = 'cancelled' from distribution.payouts where id = :'u1'));
+select distribution.admin_build_payouts(); select payout_id as u2 from distribution.commissions where invoice = 'in_62' \gset
+select distribution.admin_lock_payout(:'u2', 15);
+select platform_plan_refund('in_62', 5000, 'Test e', false, '30000000-0000-0000-0000-000000000015');
+select pg_temp.pay(:disc, 'in_63'); select pg_temp.act(:admin); update distribution.commissions set payable_at = now() where invoice = 'in_63';
+select distribution.admin_build_payouts(); select payout_id as u3 from distribution.commissions where invoice = 'in_63' \gset
+select distribution.admin_lock_payout(:'u3', 15); select distribution.admin_mark_payout_paid(:'u3');
+select distribution.admin_unlock_payout(:'u2'); select distribution.run_autopilot(true);
+select pg_temp.ok('a correction already used is not taken twice', (select sum(amount) = 0 from distribution.commissions where invoice = 'in_62' or adjusts = (select id from distribution.commissions where invoice = 'in_62')));
+select pg_temp.refuses('and that line cannot be cancelled too', format('select distribution.admin_cancel_commission(%L, ''x'')', (select id from distribution.commissions where invoice = 'in_62')), '%already taken off%');
 -- An almost full refund leaves commission of 0.00 in a draft payout
 update distribution.commissions set status = 'paid' where status = 'accrued';
 select pg_temp.pay(:disc, 'in_52'); update distribution.commissions set payable_at = now() where invoice = 'in_52'; select pg_temp.act(:admin);
@@ -254,6 +281,43 @@ select pg_temp.ok('a refund is saved even when commission fails', exists (select
 alter table distribution.commissions drop constraint broken;
 select distribution.run_autopilot(true);
 select pg_temp.ok('and the nightly run catches it up', (select status = 'clawed_back' from distribution.commissions where invoice = 'in_43'));
+
+-- 10c. Four hundred random steps: refunds, refunds turned down, payouts built, started, sent, not sent. The sums must always hold.
+update distribution.commissions set status = 'paid' where status in ('accrued', 'approved'); update distribution.payouts set status = 'paid' where status in ('draft', 'approved');
+select pg_temp.pay(:disc, 'rnd_' || n) from generate_series(1, 5) n; select pg_temp.act(:admin);
+update distribution.commissions set payable_at = now() where invoice like 'rnd_%';
+create function pg_temp.random_steps(p_steps int) returns text language plpgsql as $$
+declare v_inv text; v_left int; v_id uuid; v_amt numeric; k int; bad text; begin
+  for i in 1..p_steps loop
+    k := floor(random() * 6);
+    if k <= 1 then
+      v_inv := 'rnd_' || (1 + floor(random() * 5))::int;
+      select 10000 - coalesce(sum(amount_cents) filter (where status <> 'failed'), 0) into v_left from sysadmin.plan_refunds where invoice = v_inv;
+      if v_left > 0 then perform public.platform_plan_refund(v_inv, greatest(1, ceil(random() * v_left)::int), 'Random', false, gen_random_uuid()); end if;
+    elsif k = 2 then
+      select id into v_id from sysadmin.plan_refunds where invoice like 'rnd_%' and status = 'waiting' order by random() limit 1;
+      if v_id is not null then perform integrations.plan_refund_record(v_id, 'failed', null, 'No'); end if;
+    elsif k = 3 then perform distribution.admin_build_payouts();
+    elsif k = 4 then
+      select id, amount into v_id, v_amt from distribution.payouts where status = 'draft' order by random() limit 1;
+      if v_id is not null then perform distribution.admin_lock_payout(v_id, v_amt); end if;
+    else
+      select id into v_id from distribution.payouts where status = 'approved' order by random() limit 1;
+      if v_id is not null then if random() < 0.5 then perform distribution.admin_mark_payout_paid(v_id); else perform distribution.admin_unlock_payout(v_id); end if; end if;
+    end if;
+    select string_agg(c.invoice, ',') into bad from distribution.commissions c where c.invoice like 'rnd_%'
+      and (select sum(x.amount) from distribution.commissions x where (x.id = c.id or x.adjusts = c.id) and x.status <> 'clawed_back')
+        is distinct from nullif(round((10000 - coalesce((select sum(amount_cents) from sysadmin.plan_refunds r where r.invoice = c.invoice and r.status <> 'failed'), 0)) / 100.0 * c.rate_pct / 100, 2), case when c.status = 'clawed_back' then 0 end);
+    if bad is not null then return 'step ' || i || ' kind ' || k || ': wrong commission on ' || bad; end if;
+    if exists (select 1 from distribution.payouts p where p.status in ('draft', 'approved') and p.amount is distinct from (select sum(amount) from distribution.commissions where payout_id = p.id and status = 'approved')) then
+      return 'step ' || i || ' kind ' || k || ': a payout differs from its lines'; end if;
+  end loop; return 'fine'; end $$;
+select count(*) as errs from distribution.autopilot_log where action = 'commission_error' \gset
+select pg_temp.random_steps(400) as rnd \gset
+select count(*) filter (where status = 'failed') || ' turned down of ' || count(*) as cover from sysadmin.plan_refunds where invoice like 'rnd_%' \gset
+select count(*) as undone from sysadmin.audit where action = 'partner_payout_not_sent' \gset
+\echo random steps: :rnd, :cover, :undone not sent
+select pg_temp.ok('the sums hold after 400 random steps', :'rnd' = 'fine' and (select count(*) = :errs from distribution.autopilot_log where action = 'commission_error'));
 
 -- 11. A failure here must never stop a customer's payment from being recorded
 alter table distribution.commissions add constraint broken check (invoice <> 'in_30') not valid;

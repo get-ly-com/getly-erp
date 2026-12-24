@@ -153,6 +153,7 @@ function Distribution() {
       {data.payouts && <PartnerPayouts payouts={data.payouts} waiting={work?.no_payout}
         howToPay={work ? (id) => call<any>('admin_payout_details', { p_payout: id }).catch((e: any) => { setError(e.message || 'Could not load the details'); return null; }) : undefined}
         onStart={(p) => act(() => call('admin_lock_payout', { p_id: p.id, p_amount: p.amount }), 'Payment started. The amount is locked.')}
+        onNotSent={(id) => act(() => call('admin_unlock_payout', { p_id: id }), 'Payout taken back. Build payouts again when you are ready.')}
         onPaid={(id) => act(() => call('admin_mark_payout_paid', { p_id: id }), 'Payout marked as paid')} />}
 
       {work && <PartnerAgreement draft={work.draft} published={work.published}

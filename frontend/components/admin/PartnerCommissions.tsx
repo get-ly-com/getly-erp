@@ -4,9 +4,9 @@ import { type LineStatus, day, lineStatus, money } from '@/lib/partnerMoney';
 
 export type CommissionLine = {
   id: string; partner: string; customer: string; paid_on: string; paid_amount: number; rate_pct: number; amount: number; currency: string;
-  payable_at: string; status: LineStatus; cancelled_reason: string | null; payout_status: string | null;
+  payable_at: string; status: LineStatus; cancelled_reason: string | null; correction?: boolean; payout_status: string | null;
 };
-const canCancel = (l: CommissionLine) => l.amount > 0 && ['accrued', 'approved'].includes(l.status) && (!l.payout_status || l.payout_status === 'draft');
+const canCancel = (l: CommissionLine) => l.amount > 0 && !l.correction && ['accrued', 'approved'].includes(l.status) && (!l.payout_status || l.payout_status === 'draft');
 
 // One line for each customer payment. A refund made on the Money page lowers it by itself; one made in Stripe does not.
 export default function PartnerCommissions({ lines, onCancel }: { lines: CommissionLine[]; onCancel: (id: string, reason: string) => Promise<unknown> }) {

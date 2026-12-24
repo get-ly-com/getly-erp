@@ -124,9 +124,12 @@ select pg_temp.ok('the partner is told they said no', (distribution.portal_work(
 select pg_temp.refuses('and cannot be introduced after that', format('select distribution.portal_ask_intro(%L)', :'deal'), '%asked not to be contacted%');
 select pg_temp.act(:owner); select distribution.share_contact(:salon, 'Lina');
 select pg_temp.act(:sara); select pg_temp.ok('details shared later reach her too', distribution.portal_work() #>> array['deals', :'deal2', 'contact', 'email'] = 'owner@test.local');
-select pg_temp.act(:owner); select distribution.stop_sharing_contact(:salon);
-select pg_temp.ok('stop sharing erases them', (select name is null and email is null and withdrawn_at is not null from distribution.partner_contacts where tenant_id = :salon) and distribution.partner_sharing(:salon) -> 'contact' = 'null');
+select pg_temp.act(:owner); select distribution.set_partner_sharing(:salon, false);
+select pg_temp.ok('saying no erases them', not exists (select 1 from distribution.partner_contacts where tenant_id = :salon) and distribution.partner_sharing(:salon) -> 'contact' = 'null');
 select pg_temp.act(:sara); select pg_temp.refuses('which is also a no to being introduced', format('select distribution.portal_ask_intro(%L)', :'deal2'), '%asked not to be contacted%');
+select distribution.portal_prospect('add', 'J.P. Booking.com'); select distribution.portal_register_deal('J.P. Booking.com', 'AE', 1) as dotted \gset
+select pg_temp.ok('a name with dots is kept as typed and ticked off', (select deal_id = :'dotted' from distribution.prospects where business = 'J.P. Booking.com'));
+delete from distribution.prospects where deal_id = :'dotted'; delete from distribution.deals where id = :'dotted';
 -- A customer from the partner's own link has a deal but never was a lead
 insert into public.tenants (id, name) values ('10000000-0000-0000-0000-000000000008', 'Link Customer');
 insert into public.tenant_members values ('10000000-0000-0000-0000-000000000008', :owner, 'owner');

@@ -43,9 +43,8 @@ create unique index prospects_once on distribution.prospects (distributor_id, lo
 -- A customer's own choice, apart from the partner_optouts one: name and email for the partner who accepts them
 create table distribution.partner_contacts (
   tenant_id uuid primary key references public.tenants(id) on delete cascade,
-  name text check (length(name) <= 120), email text,
-  shared_by uuid not null references auth.users(id) on delete cascade, shared_at timestamptz not null default now(),
-  withdrawn_at timestamptz, check (withdrawn_at is null or (name is null and email is null))   -- taken back: only the fact is kept
+  name text not null check (length(name) <= 120), email text not null,
+  shared_by uuid not null references auth.users(id) on delete cascade, shared_at timestamptz not null default now()
 );
 create table distribution.emails (
   key text primary key, distributor_id uuid references distribution.distributors(id) on delete cascade, sent_at timestamptz not null default now()
@@ -122,7 +121,11 @@ exception when others then
   insert into distribution.autopilot_log (action, subject_id, detail) values ('email_error', p_partner, jsonb_build_object('key', p_key, 'error', sqlerrm));
 end $$;
 
--- Names typed by other people, on one line and without anything an email app would turn into a link (evil.com becomes evil. com)
+-- What someone typed, on one line, kept as they wrote it
+create function distribution._plain(p text) returns text language sql immutable set search_path = '' as $$
+  select left(btrim(regexp_replace(coalesce(p, ''), '[[:cntrl:]]+', ' ', 'g')), 200)
+$$;
+-- For emails only: also without anything an email app would turn into a link (evil.com becomes evil. com)
 create function distribution._line(p text) returns text language sql immutable set search_path = '' as $$
   select left(btrim(regexp_replace(regexp_replace(regexp_replace(coalesce(p, ''), '[[:cntrl:]]+', ' ', 'g'), '(\w+://|www\.)\S*', '', 'gi'), '\.(?=\w)', '. ', 'g')), 200)
 $$;
@@ -265,8 +268,8 @@ begin
   end if;
   if exists (select 1 from distribution.partner_optouts where tenant_id = p_tenant) then raise exception 'This company chose not to hear from partners'; end if;
   select email into v_email from auth.users where id = auth.uid();
-  insert into distribution.partner_contacts (tenant_id, name, email, shared_by) values (p_tenant, left(distribution._line(p_name), 120), v_email, auth.uid())
-  on conflict (tenant_id) do update set name = excluded.name, email = excluded.email, shared_by = excluded.shared_by, shared_at = now(), withdrawn_at = null;
+  insert into distribution.partner_contacts (tenant_id, name, email, shared_by) values (p_tenant, left(distribution._plain(p_name), 120), v_email, auth.uid())
+  on conflict (tenant_id) do update set name = excluded.name, email = excluded.email, shared_by = excluded.shared_by, shared_at = now();
 end $$;
 
 create function distribution.partner_sharing(p_tenant uuid) returns jsonb
@@ -276,23 +279,13 @@ begin
     raise exception 'Not a member of this company' using errcode = '42501';
   end if;
   return jsonb_build_object('partners', not exists (select 1 from distribution.partner_optouts where tenant_id = p_tenant),
-    'contact', (select jsonb_build_object('name', name, 'email', email) from distribution.partner_contacts where tenant_id = p_tenant and withdrawn_at is null),
+    'contact', (select jsonb_build_object('name', name, 'email', email) from distribution.partner_contacts where tenant_id = p_tenant),
     'partner', (select d.company_name from distribution.deals dl join distribution.distributors d on d.id = dl.distributor_id where dl.tenant_id = p_tenant and dl.stage <> 'lost' limit 1));
 end $$;
 
-create function distribution.stop_sharing_contact(p_tenant uuid) returns void
-language plpgsql security definer set search_path = '' as $$
-begin
-  if auth.uid() is null or not exists (select 1 from public.tenant_members where tenant_id = p_tenant and user_id = auth.uid()) then
-    raise exception 'Not a member of this company' using errcode = '42501';
-  end if;
-  update distribution.partner_contacts set name = null, email = null, withdrawn_at = now() where tenant_id = p_tenant;
-end $$;
-
--- The customer said no to partners, or took their details back
+-- The customer said no to partners
 create function distribution._declined(p_tenant uuid) returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from distribution.partner_optouts where tenant_id = p_tenant)
-    or exists (select 1 from distribution.partner_contacts where tenant_id = p_tenant and withdrawn_at is not null)
 $$;
 
 -- Saying no to partners also takes the contact details away, even from a partner who already accepted
@@ -414,7 +407,7 @@ end $$;
 
 create function distribution.portal_deal_next(p_deal uuid, p_step text, p_on date) returns void
 language plpgsql security definer set search_path = '' as $$
-declare v uuid := distribution._me_agreed(); v_step text := nullif(left(distribution._line(p_step), 200), '');
+declare v uuid := distribution._me_agreed(); v_step text := nullif(distribution._plain(p_step), '');
 begin
   if v_step is not null and (p_on is null or p_on < current_date - 1 or p_on > current_date + 366) then raise exception 'Choose a day in the next year'; end if;
   update distribution.deals set next_step = v_step, next_on = case when v_step is not null then p_on end, reminded_for = null
@@ -425,7 +418,7 @@ end $$;
 
 create function distribution.portal_agree(p_version int, p_name text) returns void
 language plpgsql security definer set search_path = '' as $$
-declare v uuid := distribution._me(); v_name text := distribution._line(p_name);
+declare v uuid := distribution._me(); v_name text := distribution._plain(p_name);
 begin
   if p_version is distinct from (select max(id) from distribution.agreement_versions where published_at is not null) then raise exception 'The agreement has changed. Reload the page and read it again.'; end if;
   if length(v_name) < 2 then raise exception 'Type your full name'; end if;
@@ -437,7 +430,7 @@ end $$;
 
 create function distribution.portal_payout_details(p_method text, p_name text, p_details text) returns void
 language plpgsql security definer set search_path = '' as $$
-declare v uuid := distribution._me_agreed(); v_text text := btrim(coalesce(p_details, '')); v_name text := distribution._line(p_name); v_secret uuid; v_hint text;
+declare v uuid := distribution._me_agreed(); v_text text := btrim(coalesce(p_details, '')); v_name text := distribution._plain(p_name); v_secret uuid; v_hint text;
 begin
   if coalesce(p_method, '') not in ('bank', 'wise', 'paypal') then raise exception 'Choose how you want to be paid'; end if;
   if length(v_name) < 2 then raise exception 'Enter the name on the account'; end if;
@@ -473,13 +466,13 @@ end $$;
 -- add: p_value is the business, p_trade its trade. contacted and remove: p_value is the id.
 create function distribution.portal_prospect(p_action text, p_value text, p_trade text default null) returns void
 language plpgsql security definer set search_path = '' as $$
-declare v uuid := distribution._me(); v_name text := distribution._line(p_value);
+declare v uuid := distribution._me(); v_name text := distribution._plain(p_value);
 begin
   if p_action = 'add' then
     if length(v_name) < 2 then raise exception 'Enter the name of the business'; end if;
     if v_name like '%@%' then raise exception 'Only the name of the business, not a person''s email'; end if;
     if (select count(*) from distribution.prospects where distributor_id = v) >= 100 then raise exception 'You can list up to 100 businesses'; end if;
-    insert into distribution.prospects (distributor_id, business, trade) values (v, v_name, nullif(left(distribution._line(p_trade), 100), '')) on conflict do nothing;
+    insert into distribution.prospects (distributor_id, business, trade) values (v, v_name, nullif(left(distribution._plain(p_trade), 100), '')) on conflict do nothing;
     if not found then raise exception '% is already on your list', v_name; end if;
   elsif p_action = 'contacted' then
     update distribution.prospects set contacted_at = coalesce(contacted_at, now()) where id::text = p_value and distributor_id = v;
@@ -518,7 +511,7 @@ begin
     'deals', (select coalesce(jsonb_object_agg(dl.id, jsonb_build_object('next_step', dl.next_step, 'next_on', dl.next_on, 'lost_reason', dl.lost_reason, 'lost_note', dl.lost_note,
         'lead', dl.lead_id is not null, 'intro_asked', l.intro_asked_at is not null, 'declined', dl.tenant_id is not null and distribution._declined(dl.tenant_id),
         'contact', (select jsonb_build_object('name', c.name, 'email', c.email) from distribution.partner_contacts c
-          where c.tenant_id = dl.tenant_id and c.withdrawn_at is null and dl.stage <> 'lost' and distribution._agreed(v)))), '{}')
+          where c.tenant_id = dl.tenant_id and dl.stage <> 'lost' and distribution._agreed(v)))), '{}')
       from distribution.deals dl left join distribution.leads l on l.id = dl.lead_id and l.distributor_id = v where dl.distributor_id = v),
     'prospects', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'business', business, 'trade', trade, 'contacted', contacted_at is not null, 'deal', deal_id is not null) order by created_at), '[]')
       from distribution.prospects where distributor_id = v));
@@ -604,7 +597,7 @@ begin
       from (select * from distribution.deals order by stage_changed_at desc limit 200) x),
     'leads', (select coalesce(jsonb_agg(to_jsonb(q) order by q.intro_asked_at desc nulls last, q.created_at desc), '[]') from (
       select l.id, l.company_name, l.country, l.trade, l.status, l.created_at, l.intro_asked_at, d.company_name as partner, cardinality(l.tried) as tried,
-        exists (select 1 from distribution.partner_contacts c where c.tenant_id = l.tenant_id and c.withdrawn_at is null) as contact, coalesce(distribution._declined(l.tenant_id), false) as declined,
+        exists (select 1 from distribution.partner_contacts c where c.tenant_id = l.tenant_id) as contact, coalesce(distribution._declined(l.tenant_id), false) as declined,
         case when l.status = 'routed' then l.routed_at + make_interval(days => (select rescue_stale_days from distribution.autopilot_settings)) end as accept_by
       from distribution.leads l left join distribution.distributors d on d.id = l.distributor_id
       where l.status in ('new','routed','accepted','returned') order by l.created_at desc limit 200) q));
@@ -619,7 +612,7 @@ do $$ declare f regprocedure; begin
     execute format('revoke all on function %s from authenticated', f);
   end loop;
 end $$;
-grant execute on function distribution.share_contact(uuid, text), distribution.partner_sharing(uuid), distribution.stop_sharing_contact(uuid),
+grant execute on function distribution.share_contact(uuid, text), distribution.partner_sharing(uuid),
   distribution.portal_ask_intro(uuid), distribution.portal_deal_stage(uuid, text, text, text), distribution.portal_deal_next(uuid, text, date), distribution.portal_agree(int, text),
   distribution.portal_payout_details(text, text, text), distribution.portal_trained(), distribution.portal_prospect(text, text, text), distribution.portal_work(),
   distribution.admin_payout_details(uuid), distribution.admin_agreement_save(text, boolean), distribution.admin_partner_work() to authenticated;

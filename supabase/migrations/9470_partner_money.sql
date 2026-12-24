@@ -27,7 +27,7 @@ alter table distribution.commissions add column if not exists invoice text, add 
   add column if not exists adjusts uuid references distribution.commissions(id) on delete cascade;   -- the line this one corrects
 alter table distribution.commissions drop constraint if exists commissions_amount_check;
 alter table distribution.commissions add constraint commissions_amount_check check (amount >= 0 or adjusts is not null);
-create unique index if not exists commissions_one_open_correction on distribution.commissions (adjusts) where status = 'accrued';
+create index if not exists commissions_adjusts_idx on distribution.commissions (adjusts) where adjusts is not null;
 alter table distribution.commissions drop constraint if exists commissions_deal_id_kind_period_key;
 create unique index if not exists commissions_invoice_uq on distribution.commissions (invoice);
 create index if not exists commissions_distributor_idx on distribution.commissions (distributor_id, period);
@@ -80,7 +80,7 @@ end $$;
 
 -- A refund takes the partner's share of it back, and gives it again if the bank turns the refund down. Safe to repeat.
 -- Commission not sent yet is changed itself. Once it is being sent or is paid the line stays as it was, and the
--- difference is one waiting line of its own, plus or minus, for the partner's next payout.
+-- difference waits as a line of its own, plus or minus, for the partner's next payout.
 create or replace function distribution._apply_refund(p_invoice text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare c distribution.commissions; v_total int; v_left int; v_amount numeric; v_diff numeric; v_paid numeric; v_old numeric;
@@ -92,7 +92,8 @@ begin
   v_left := greatest(v_total - coalesce((select sum(amount_cents) from sysadmin.plan_refunds where invoice = p_invoice and status <> 'failed'), 0), 0);
   v_amount := round(v_left / 100.0 * c.rate_pct / 100, 2);
 
-  if c.status = 'paid' or exists (select 1 from distribution.payouts where id = c.payout_id and status in ('approved', 'paid')) then
+  if c.status = 'paid' or exists (select 1 from distribution.payouts where id = c.payout_id and status in ('approved', 'paid'))
+     or exists (select 1 from distribution.commissions where adjusts = c.id and status <> 'accrued') then   -- the last: sending failed after a correction was used
     -- What is owed now, less what was sent and what earlier differences already settled
     select v_amount - c.amount - coalesce(sum(amount) filter (where status <> 'accrued'), 0),
         v_left / 100.0 - c.paid_amount - coalesce(sum(paid_amount) filter (where status <> 'accrued'), 0), coalesce(sum(amount) filter (where status = 'accrued'), 0)
@@ -109,6 +110,7 @@ begin
     return;
   end if;
 
+  delete from distribution.commissions where adjusts = c.id;   -- left from a payout that was not sent after all
   if v_left / 100.0 = c.paid_amount then return; end if;
   update distribution.commissions set paid_amount = v_left / 100.0, amount = v_amount, refund_cancelled = v_left = 0,
     status = case when v_left = 0 then 'clawed_back' when c.status = 'clawed_back' then 'accrued' else c.status end,
@@ -304,6 +306,23 @@ begin
   perform sysadmin.log('partner_payout_locked', null, null, jsonb_build_object('payout', p_id, 'partner', p.distributor_id, 'amount', p.amount, 'currency', p.currency));
 end $$;
 
+-- The bank turned it down, or the admin stopped. The lines go back to wait for the next payout, less any refund since.
+create or replace function distribution.admin_unlock_payout(p_id uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare p distribution.payouts; v_invoices text[]; v text;
+begin
+  perform sysadmin.require_admin();
+  perform pg_advisory_xact_lock(hashtext('distribution.payouts'));
+  select * into p from distribution.payouts where id = p_id for update;
+  if not found then raise exception 'Payout not found'; end if;
+  if p.status <> 'approved' then raise exception 'Only a payout that is being sent can be taken back'; end if;
+  update distribution.payouts set status = 'cancelled' where id = p_id;
+  select array_agg(invoice) into v_invoices from distribution.commissions where payout_id = p_id and invoice is not null;
+  update distribution.commissions set status = 'accrued', payout_id = null where payout_id = p_id and status = 'approved';
+  foreach v in array coalesce(v_invoices, '{}') loop perform distribution._apply_refund(v); end loop;
+  perform sysadmin.log('partner_payout_not_sent', null, null, jsonb_build_object('payout', p_id, 'partner', p.distributor_id, 'amount', p.amount, 'currency', p.currency));
+end $$;
+
 -- Written down after the money has been sent from the bank. Nothing is sent from here.
 create or replace function distribution.admin_mark_payout_paid(p_id uuid) returns void
 language plpgsql security definer set search_path = '' as $$
@@ -332,6 +351,7 @@ begin
   if not found then raise exception 'Commission not found'; end if;
   if c.status = 'clawed_back' then raise exception 'This commission is already cancelled'; end if;
   if c.adjusts is not null then raise exception 'This line follows the customer''s refunds and cannot be cancelled'; end if;
+  if exists (select 1 from distribution.commissions where adjusts = c.id) then raise exception 'A refund was already taken off for this payment'; end if;
   select * into p from distribution.payouts where id = c.payout_id for update;
   if c.status = 'paid' or p.status in ('approved','paid') then raise exception 'This commission is already in a payout that was approved or sent'; end if;
   update distribution.commissions set status = 'clawed_back', cancelled_reason = v_reason where id = p_id;
@@ -443,7 +463,7 @@ begin
       from distribution.payouts p join distribution.distributors d on d.id = p.distributor_id order by p.created_at desc, p.id limit 100) q),
     'commissions', (select coalesce(jsonb_agg(to_jsonb(q) order by q.paid_on desc, q.id), '[]') from (
       select c.id, d.company_name as partner, dl.customer_name as customer, c.period as paid_on, c.paid_amount, c.rate_pct,
-        c.amount, c.currency, c.payable_at, c.status, c.cancelled_reason, p.status as payout_status
+        c.amount, c.currency, c.payable_at, c.status, c.cancelled_reason, c.adjusts is not null as correction, p.status as payout_status
       from distribution.commissions c join distribution.distributors d on d.id = c.distributor_id
       join distribution.deals dl on dl.id = c.deal_id left join distribution.payouts p on p.id = c.payout_id
       order by c.period desc, c.id limit 200) q)
@@ -549,5 +569,5 @@ do $$ declare f regprocedure; begin
   end loop;
 end $$;
 grant execute on function distribution.admin_cancel_commission(uuid, text), distribution.admin_link_deal(uuid, uuid),
-  distribution.admin_set_tier(uuid, text), distribution.admin_mark_payout_paid(uuid), distribution.admin_lock_payout(uuid, numeric) to authenticated;
+  distribution.admin_set_tier(uuid, text), distribution.admin_mark_payout_paid(uuid), distribution.admin_lock_payout(uuid, numeric), distribution.admin_unlock_payout(uuid) to authenticated;
 notify pgrst, 'reload schema';

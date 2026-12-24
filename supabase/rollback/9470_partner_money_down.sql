@@ -7,7 +7,7 @@ drop trigger if exists distribution_charge_paid on sysadmin.plan_charges;
 drop trigger if exists distribution_refund on sysadmin.plan_refunds;
 drop function if exists distribution._on_charge_paid(), distribution._on_refund(), distribution._apply_refund(text), distribution._drop_empty_payout(uuid), distribution._run_leads();
 drop function distribution.admin_cancel_commission(uuid, text), distribution.admin_link_deal(uuid, uuid), distribution.admin_set_tier(uuid, text),
-  distribution.admin_mark_payout_paid(uuid), distribution.admin_lock_payout(uuid, numeric);
+  distribution.admin_mark_payout_paid(uuid), distribution.admin_lock_payout(uuid, numeric), distribution.admin_unlock_payout(uuid);
 
 create or replace function distribution._guard() returns void
 language plpgsql stable security definer set search_path = '' as $$

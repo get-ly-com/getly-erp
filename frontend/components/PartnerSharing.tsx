@@ -25,7 +25,7 @@ export default function PartnerSharing({ tenant }: { tenant: string }) {
         <input type="checkbox" style={{ width: 'auto', marginTop: 3 }} checked={s.partners} onChange={(e) => change('set_partner_sharing', { p_share: e.target.checked })} />
         <span>A local partner may offer to help us. They see only our company name, country and trade.</span>
       </label>
-      {s.contact && <p>You also share {s.contact.name && `${s.contact.name}, `}{s.contact.email} with the partner who helps you. <button type="button" onClick={() => change('stop_sharing_contact')}>Stop sharing</button></p>}
+      {s.contact && <p>You also share {s.contact.name && `${s.contact.name}, `}{s.contact.email} with the partner who helps you. To stop, untick the box above. That stops all contact from partners.</p>}
       <p className="muted" style={{ fontSize: 13 }}>Partners never see your business data.</p>
       {error && <p className="error" role="alert">{error}</p>}
     </section>

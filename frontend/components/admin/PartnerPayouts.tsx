@@ -6,10 +6,10 @@ import { METHODS, type PayoutMethod } from '@/lib/partnerWork';
 
 export type PartnerPayout = { id: string; partner: string; amount: number; currency: string; status: string; created_at: string; paid_at: string | null };
 type HowToPay = { method: PayoutMethod; account_name: string; details: string; changed_at: string };
-type Props = { payouts: PartnerPayout[]; waiting?: string[]; onStart: (p: PartnerPayout) => Promise<boolean>; onPaid: (id: string) => Promise<unknown>; howToPay?: (id: string) => Promise<HowToPay | null> };
+type Props = { payouts: PartnerPayout[]; waiting?: string[]; onStart: (p: PartnerPayout) => Promise<boolean>; onPaid: (id: string) => Promise<unknown>; onNotSent: (id: string) => Promise<unknown>; howToPay?: (id: string) => Promise<HowToPay | null> };
 
 // Payouts are sent from the bank, not from here. Starting one locks its amount, so a refund meanwhile comes off the next one.
-export default function PartnerPayouts({ payouts, waiting = [], onStart, onPaid, howToPay }: Props) {
+export default function PartnerPayouts({ payouts, waiting = [], onStart, onPaid, onNotSent, howToPay }: Props) {
   const [shown, setShown] = useState<{ payout: PartnerPayout; how: HowToPay } | null>(null);
   const show = async (p: PartnerPayout) => { const how = await howToPay?.(p.id); if (how) setShown({ payout: p, how }); };
   const start = async (p: PartnerPayout) => {
@@ -18,6 +18,9 @@ export default function PartnerPayouts({ payouts, waiting = [], onStart, onPaid,
   };
   const paid = async (p: PartnerPayout) => {
     if (await confirmDialog(`Mark ${money(p.amount, p.currency)} to ${p.partner} as paid? Do this only after you have sent the money.`, { confirmLabel: 'Mark as paid' })) onPaid(p.id);
+  };
+  const notSent = async (p: PartnerPayout) => {
+    if (await confirmDialog(`Was the ${money(p.amount, p.currency)} to ${p.partner} not sent, or sent back by the bank? The commission goes back to wait for the next payout.`, { confirmLabel: 'It was not sent' })) onNotSent(p.id);
   };
   return (
     <section>
@@ -32,7 +35,7 @@ export default function PartnerPayouts({ payouts, waiting = [], onStart, onPaid,
             <tr key={p.id}>
               <td>{p.partner}</td><td>{money(p.amount, p.currency)}</td><td>{day(p.created_at)}</td>
               <td>{p.status === 'paid' && p.paid_at ? `Paid ${day(p.paid_at)}` : payoutStatus(p.status)}</td>
-              <td>{p.status === 'draft' && <button onClick={() => start(p)}>Start payment</button>}{p.status === 'approved' && <>{howToPay && <><button onClick={() => show(p)}>How to pay</button>{' '}</>}<button onClick={() => paid(p)}>Mark as paid</button></>}</td>
+              <td>{p.status === 'draft' && <button onClick={() => start(p)}>Start payment</button>}{p.status === 'approved' && <>{howToPay && <><button onClick={() => show(p)}>How to pay</button>{' '}</>}<button onClick={() => paid(p)}>Mark as paid</button>{' '}<button onClick={() => notSent(p)}>Not sent</button></>}</td>
             </tr>
           ))}
         </tbody>

@@ -11,8 +11,8 @@ drop trigger distribution_optout_contact on distribution.partner_optouts;
 delete from distribution.payout_details;
 drop table distribution.payout_details, distribution.agreements, distribution.agreement_versions, distribution.prospects, distribution.partner_contacts, distribution.emails;
 do $$ declare f regprocedure; begin
-  for f in select oid::regprocedure from pg_proc where pronamespace = 'distribution'::regnamespace and proname in ('_email', '_line', '_welcome_email', '_agreed', '_best_distributor',
-      '_run_reminders', 'run_leads_hourly', 'run_reminders_daily', 'share_contact', 'partner_sharing', 'stop_sharing_contact', '_optout_contact', '_declined', '_me_agreed', '_deal_next', 'portal_ask_intro',
+  for f in select oid::regprocedure from pg_proc where pronamespace = 'distribution'::regnamespace and proname in ('_email', '_line', '_plain', '_welcome_email', '_agreed', '_best_distributor',
+      '_run_reminders', 'run_leads_hourly', 'run_reminders_daily', 'share_contact', 'partner_sharing', '_optout_contact', '_declined', '_me_agreed', '_deal_next', 'portal_ask_intro',
       'portal_deal_stage', 'portal_deal_next', 'portal_agree', 'portal_payout_details', '_payout_details_gone', 'portal_trained', 'portal_prospect', '_start', 'portal_work', 'admin_payout_details',
       'admin_agreement_save', 'admin_partner_work') loop
     execute format('drop function %s', f);
