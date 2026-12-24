@@ -1,5 +1,5 @@
 // Server only. One model call that reads a company's own website (no web search) for the Discovery setup and checks.
-import { BLOCKED, PRICES, ask } from '@/lib/discoveryModel';
+import { PRICES, ask } from '@/lib/discoveryModel';
 import { jsonIn } from '@/lib/discoveryFinder';
 
 export const READ_MODEL = () => process.env.DISCOVERY_REGISTRY_MODEL || 'claude-haiku-5-5';
@@ -33,5 +33,3 @@ export async function readSite(system: string, content: string, domain: string, 
     cost: (tokensIn * inPrice + (usage.output_tokens || 0) * outPrice) / 1e6
   };
 }
-
-export const isBlockedSite = (domain: string) => BLOCKED.some((b) => domain === b || domain.endsWith(`.${b}`));

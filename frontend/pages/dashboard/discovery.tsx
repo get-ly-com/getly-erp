@@ -182,7 +182,7 @@ function Discovery() {
       const r = await route<{ skipped?: boolean; message?: string; checked: number; unread: number; left: number; stopped: string | null; cost: number }>('check');
       if (r.skipped) toast.info('Nothing checked', { detail: r.message });
       else if (r.stopped || r.left) toast.info(`${r.checked} checked, ${r.left} still to do`, { detail: r.stopped || 'The websites were slow. Press the button again to carry on.' });
-      else toast.success(`${r.checked} ${r.checked === 1 ? 'website' : 'websites'} checked`, { detail: `${r.unread ? `${r.unread} couldn’t be read. ` : ''}About ${money(r.cost)}.` });
+      else toast[r.checked ? 'success' : 'info'](`${r.checked} ${r.checked === 1 ? 'website' : 'websites'} checked`, { detail: `${r.unread ? `${r.unread} couldn’t be read. ` : ''}About ${money(r.cost)}.` });
     } catch (err) { toast.error('Check didn’t finish', { detail: message(err) }); }
     finally { setChecking(false); await load(); }
   });

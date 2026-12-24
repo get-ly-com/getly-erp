@@ -15,7 +15,7 @@ test('websites alone mean similar companies, anything else is a request in plain
 
 test('a website is reduced to its domain and social networks are refused', () => {
   assert.equal(siteOf('http://shop.acme.co.uk/x?y=1'), 'shop.acme.co.uk');
-  for (const bad of ['', 'acme', 'https://linkedin.com/company/acme', 'uk.linkedin.com', 'http://127.0.0.1', 'a b.com', '-acme.com']) assert.equal(siteOf(bad), '', bad);
+  for (const bad of ['', 'acme', 'https://linkedin.com/company/acme', 'uk.linkedin.com', 'http://127.0.0.1', 'a b.com', '-acme.com', 'Domain 524']) assert.equal(siteOf(bad), '', bad);
 });
 
 test('JSON is found inside a fence or prose, and rubbish gives null', () => {
