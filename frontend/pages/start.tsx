@@ -13,6 +13,8 @@ import ContactFields from '@/components/ContactFields';
 import BusinessFinder, { type IndustryHit } from '@/components/BusinessFinder';
 import Icon from '@/components/Icon';
 import { api, openCompany, rememberCompany } from '@/lib/api';
+import { creditPartner, partnerCode } from '@/lib/partnerClaim';
+import { fullSetupPath } from '@/lib/partnerRef';
 import { createCompany } from '@/lib/createCompany';
 import { setFocusModules } from '@/lib/companyProfile';
 import { rpc } from '@/lib/db';
@@ -188,14 +190,8 @@ export default function Start() {
       }, true);
     }
     // Claim referral if the user came through a partner link
-    const refCode = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('ref') : null;
-    if (refCode) {
-      await step('partner', 'Crediting partner', async () => {
-        const { error: e } = await rpc('distribution', 'claim_referral', { p_tenant: id, p_code: refCode }, true);
-        if (e?.code === 'PGRST') return; // Silent fail for unknown/inactive codes
-        if (e) throw e;
-      });
-    }
+    const partner = await partnerCode();
+    if (partner) await step('partner', 'Crediting partner', () => creditPartner(id, partner));
     // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
     await step('setup', `Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
       const { data, error: e } = await getSupabase().schema('core').rpc('start_setup', {
@@ -437,7 +433,7 @@ export default function Start() {
           <div className={s.dots} aria-label={`Step ${step + 1} of ${STEPS.length}`}>
             {STEPS.map((label, i) => <span key={label} className={`${s.dot} ${i === step ? s.dotOn : i < step ? s.dotDone : ''}`} />)}
           </div>
-          {step === 0 && <Link href="/onboarding" className={`ghost ${s.linkish}`}>Several companies or countries? Full setup</Link>}
+          {step === 0 && <Link href={fullSetupPath(router.query.ref)} className={`ghost ${s.linkish}`}>Several companies or countries? Full setup</Link>}
           {step > 0 && !sent && !tenantId && <button type="button" className="ghost" disabled={busy} onClick={() => setStep(step - 1)}>Back</button>}
           {tenantId && !sent && !busy && <button type="button" className="ghost" onClick={() => { rememberCompany(tenantId); window.location.assign('/dashboard/today'); }}>Open ErpJoy anyway</button>}
           {sent ? (

@@ -1,23 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import { type LineStatus, type MoneyRow, day, lineStatus, money, total } from '@/lib/partnerMoney';
 import { getSupabase } from '@/lib/supabase';
 
 // Distributor portal: separate from the ERP. Sign in by email link, then see routed
 // leads, register and move deals, and track commission and payouts.
 type Portal = {
-  me: { company_name: string; status: string; tier: string; commission_pct: number; recurring_pct: number;
+  me: { company_name: string; status: string; tier: string; commission_pct: number; recurring_pct: number; tier_locked?: boolean;
     next_tier: { name: string; min_annual_revenue: number; min_active_customers: number } | null;
     won_12m: number; customers_12m: number; countries: string[] };
   leads: { id: string; company_name: string; country: string; trade: string | null; est_value: number; status: string }[];
-  deals: { id: string; customer_name: string; country: string; stage: string; annual_value: number; protected_until: string }[];
-  commissions: { accrued: number; approved: number; paid: number };
+  deals: { id: string; customer_name: string; country: string; stage: string; annual_value: number; currency?: string; protected_until: string }[];
+  money?: MoneyRow[];
+  payments?: { id: string; customer: string; paid_on: string; rate_pct: number; amount: number; currency: string; payable_at: string; status: LineStatus }[];
   payouts: { amount: number; currency: string; status: string; created_at: string }[];
   referral?: { code: string; signups: number; paying: number };
 };
 
-const STAGES = ['registered', 'demo', 'proposal', 'won', 'lost'];
-const money = (n: number) => Number(n || 0).toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+// Won is set by the customer's payment, never by hand (migration 9470)
+const STAGES = ['registered', 'demo', 'proposal', 'lost'];
 const db = () => getSupabase().schema('distribution');
 const page: React.CSSProperties = { maxWidth: 960, margin: '32px auto', padding: 16, fontFamily: 'system-ui, sans-serif' };
 
@@ -96,9 +98,9 @@ function Dashboard() {
       </div>
       {error && <p role="alert">{error}</p>}
       <p><b>{d.me.tier}</b> · {d.me.commission_pct}% first year, {d.me.recurring_pct}% after · Countries: {d.me.countries.join(', ') || 'none yet'}</p>
-      <p>Last 12 months: {money(d.me.won_12m)} won from {d.me.customers_12m} customers.
-        {nt && <> Next: <b>{nt.name}</b> at {money(nt.min_annual_revenue)} and {nt.min_active_customers} customers.</>}</p>
-      <p>Commission: {money(d.commissions.accrued)} earned · {money(d.commissions.approved)} approved · {money(d.commissions.paid)} paid</p>
+      <p>Last 12 months: {money(d.me.won_12m)} paid by {d.me.customers_12m} customers.
+        {nt && !d.me.tier_locked && <> Next: <b>{nt.name}</b> at {money(nt.min_annual_revenue)} and {nt.min_active_customers} customers.</>}</p>
+      <p>Your commission: {total(d.money || [], (r) => r.held)} held · {total(d.money || [], (r) => r.ready + r.in_payout)} ready or in a payout · {total(d.money || [], (r) => r.paid)} paid</p>
 
       {d.referral && (
         <div style={{ padding: 12, backgroundColor: '#f0f9ff', borderRadius: 4, marginBottom: 16 }}>
@@ -130,20 +132,29 @@ function Dashboard() {
         <input type="number" min={0} placeholder="Yearly value $" value={deal.value} onChange={(e) => setDeal({ ...deal, value: e.target.value })} />
         <button type="submit">Register deal</button>
       </form>
-      <p style={{ fontSize: 13, color: '#666' }}>Registering protects the customer for you for 90 days.</p>
+      <p style={{ fontSize: 13, color: '#666' }}>Registering protects the customer for you for 90 days. The deal is marked won when the customer pays.</p>
       {d.deals.length === 0 ? <p>No deals yet.</p> : (
         <table><thead><tr><th>Customer</th><th>Country</th><th>Yearly value</th><th>Stage</th></tr></thead><tbody>
           {d.deals.map((x) => (
-            <tr key={x.id}><td>{x.customer_name}</td><td>{x.country}</td><td>{money(x.annual_value)}</td>
+            <tr key={x.id}><td>{x.customer_name}</td><td>{x.country}</td><td>{money(x.annual_value, x.currency)}</td>
               <td>{x.stage === 'won' ? 'Won' : (
                 <select aria-label="Stage" value={x.stage} onChange={(e) => act('portal_deal_stage', { p_deal: x.id, p_stage: e.target.value })}>
                   {STAGES.map((s) => <option key={s} value={s}>{s}</option>)}</select>)}</td></tr>
           ))}</tbody></table>
       )}
 
+      <h2>Your commission</h2>
+      <p style={{ fontSize: 13, color: '#666' }}>You earn on each payment a customer makes. It is held for 30 days in case they are refunded.</p>
+      {!d.payments?.length ? <p>No commission yet. It starts with a customer’s first payment.</p> : (
+        <table><thead><tr><th>Customer</th><th>Paid on</th><th>Rate</th><th>You earn</th><th>Status</th></tr></thead><tbody>
+          {d.payments.map((p) => (
+            <tr key={p.id}><td>{p.customer}</td><td>{day(p.paid_on)}</td><td>{p.rate_pct}%</td><td>{money(p.amount, p.currency)}</td><td>{lineStatus(p)}</td></tr>
+          ))}</tbody></table>
+      )}
+
       <h2>Payouts</h2>
       {d.payouts.length === 0 ? <p>No payouts yet.</p> : (
-        <ul>{d.payouts.map((p, i) => <li key={i}>{money(p.amount)} · {p.status} · {new Date(p.created_at).toLocaleDateString()}</li>)}</ul>
+        <ul>{d.payouts.map((p, i) => <li key={i}>{money(p.amount, p.currency)} · {p.status} · {new Date(p.created_at).toLocaleDateString()}</li>)}</ul>
       )}
     </>
   );

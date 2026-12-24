@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PlatformPage } from '@/components/admin/PlatformGate';
+import PartnerCommissions, { type CommissionLine } from '@/components/admin/PartnerCommissions';
+import PartnerDeals, { type PartnerDeal } from '@/components/admin/PartnerDeals';
+import PartnerPayouts, { type PartnerPayout } from '@/components/admin/PartnerPayouts';
+import { confirmDialog } from '@/components/ConfirmDialog';
 import { rpc } from '@/lib/db';
+import { type MoneyRow, money, total } from '@/lib/partnerMoney';
 
 // Platform admin: worldwide distribution network. Distributors sign in on their own portal.
 type Tier = { code: string; name: string; commission_pct: number; recurring_pct: number; min_annual_revenue: number; min_active_customers: number };
-type Distributor = { id: string; company_name: string; email: string; home_country: string; tier: string; status: string; countries: string[]; open_leads: number; won: number; last_activity_at: string | null };
+type Distributor = { id: string; company_name: string; email: string; home_country: string; tier: string; tier_locked?: boolean; status: string; countries: string[]; open_leads: number; won: number; last_activity_at: string | null };
 type Settings = { enabled: boolean; feed_signups: boolean; route_leads: boolean; rescue_stale_days: number; dormant_days: number; auto_tier: boolean; accrue_commissions: boolean };
 type Overview = {
   kpis: Record<string, number>;
@@ -12,11 +17,15 @@ type Overview = {
   settings: Settings;
   distributors: Distributor[];
   recruit_targets: { country: string; leads: number }[];
+  // From migration 9470
+  money?: MoneyRow[];
+  deals?: PartnerDeal[];
+  payouts?: PartnerPayout[];
+  commissions?: CommissionLine[];
   log: { ran_at: string; action: string; detail: Record<string, unknown> }[];
 };
 
 const call = <T,>(name: string, params: Record<string, unknown> = {}) => rpc<T>('distribution', name, params, false);
-const money = (n: number) => Number(n || 0).toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const EMPTY = { company_name: '', email: '', home_country: '', contact_name: '', tier: 'referral' };
 
 export default function DistributionPage() {
@@ -36,8 +45,9 @@ function Distribution() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
-  const act = async (fn: () => Promise<unknown>, done: string) => {
-    try { await fn(); setNote(done); await load(); }
+  // Leave done out when the action writes its own note
+  const act = async (fn: () => Promise<unknown>, done?: string) => {
+    try { setError(''); await fn(); if (done) setNote(done); await load(); }
     catch (e: any) { setError(e.message || 'That did not work'); }
   };
 
@@ -46,9 +56,9 @@ function Distribution() {
   const k = data.kpis;
 
   return (
-    <main className="page">
+    <main className="page" style={{ width: '100%', minWidth: 0 }}>
       <h1>Distribution network</h1>
-      <p className="muted">Resellers and distributors selling ErpJoy worldwide. The autopilot routes leads, rescues stale ones, moves tiers and accrues commission every day at 03:15 UTC.</p>
+      <p className="muted">Resellers and distributors selling ErpJoy worldwide. The autopilot routes leads, rescues stale ones and moves tiers every day at 03:15 UTC. Commission is recorded when a customer pays, and held for 30 days.</p>
       {error && <p role="alert">{error}</p>}
       {note && <p role="status">{note}</p>}
 
@@ -59,8 +69,9 @@ function Distribution() {
         <Kpi label="Dormant" value={k.dormant} />
         <Kpi label="Leads not routed" value={k.unrouted} />
         <Kpi label="Open pipeline" value={money(k.pipeline)} />
-        <Kpi label="Won, last 12 months" value={money(k.won_12m)} />
-        <Kpi label="Commission owed" value={money(k.owed)} />
+        <Kpi label="Paid by customers in dollars, 12 months" value={money(k.won_12m)} />
+        <Kpi label="Commission held" value={total(data.money || [], (r) => r.held)} />
+        <Kpi label="Commission ready to pay" value={total(data.money || [], (r) => r.ready)} />
       </section>
 
       <section>
@@ -70,8 +81,11 @@ function Distribution() {
           <button onClick={() => act(async () => {
             const r = await call<Record<string, number>>('run_autopilot', { p_force: true });
             setNote(`Ran now: ${r.routed} routed, ${r.rescued} rescued, ${r.dormant} dormant, ${r.tier_changes} tier changes, ${r.commissions} commissions`);
-          }, 'Autopilot ran')}>Run now</button>
-          <button onClick={() => act(() => call('admin_build_payouts'), 'Draft payouts built')}>Build payouts</button>
+          })}>Run now</button>
+          <button onClick={async () => {
+            if (!(await confirmDialog('Make draft payouts from commission that is ready to pay?', { confirmLabel: 'Make drafts' }))) return;
+            act(async () => { const n = await call<number>('admin_build_payouts'); setNote(`${n} draft payout${n === 1 ? '' : 's'} made. No money was sent.`); });
+          }}>Build payouts</button>
         </div>
       </section>
 
@@ -85,19 +99,27 @@ function Distribution() {
 
       <section>
         <h2>Distributors</h2>
-        <table>
-          <thead><tr><th>Company</th><th>Home</th><th>Tier</th><th>Status</th><th>Territories</th><th>Open leads</th><th>Won</th><th /></tr></thead>
+        <div style={{ overflowX: 'auto' }}><table>
+          <thead><tr><th>Company</th><th>Home</th><th>Tier</th><th>Status</th><th>Territories</th><th>Open leads</th><th>Customers paid ($)</th><th /></tr></thead>
           <tbody>
             {data.distributors.length === 0 && <tr><td colSpan={8}>No distributors yet. Add the first one below.</td></tr>}
             {data.distributors.map((d) => (
               <tr key={d.id}>
                 <td>{d.company_name}<br /><small className="muted">{d.email}</small></td>
                 <td>{d.home_country}</td>
-                <td>{data.tiers.find((t) => t.code === d.tier)?.name || d.tier}</td>
+                <td>
+                  {d.tier_locked === undefined ? data.tiers.find((t) => t.code === d.tier)?.name || d.tier : (
+                    <select aria-label={`Tier for ${d.company_name}`} value={d.tier_locked ? d.tier : ''} style={{ minWidth: 210 }}
+                      onChange={(e) => act(() => call('admin_set_tier', { p_id: d.id, p_tier: e.target.value || null }), `Tier saved for ${d.company_name}`)}>
+                      <option value="">Automatic{d.tier_locked ? '' : ` (${data.tiers.find((t) => t.code === d.tier)?.name || d.tier})`}</option>
+                      {data.tiers.map((t) => <option key={t.code} value={t.code}>Agreed: {t.name}</option>)}
+                    </select>
+                  )}
+                </td>
                 <td>{d.status}</td>
                 <td>
                   {d.countries.join(', ') || '—'}
-                  <form onSubmit={(e) => { e.preventDefault(); act(() => call('admin_add_territory', { p_distributor: d.id, p_country: territory[d.id] || '', p_exclusive: false }), 'Territory added'); }}>
+                  <form style={{ display: 'flex', gap: 8, minWidth: 170 }} onSubmit={(e) => { e.preventDefault(); act(() => call('admin_add_territory', { p_distributor: d.id, p_country: territory[d.id] || '', p_exclusive: false }), 'Territory added'); }}>
                     <input aria-label="Add country" placeholder="AE" maxLength={2} size={3} value={territory[d.id] || ''} onChange={(e) => setTerritory({ ...territory, [d.id]: e.target.value.toUpperCase() })} />
                     <button type="submit">Add</button>
                   </form>
@@ -112,8 +134,12 @@ function Distribution() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
+
+      {data.deals && <PartnerDeals deals={data.deals} onLink={(deal, tenant, company) => act(() => call('admin_link_deal', { p_deal: deal, p_tenant: tenant }), `Linked to ${company}`)} />}
+      {data.commissions && <PartnerCommissions lines={data.commissions} onCancel={(id, reason) => act(() => call('admin_cancel_commission', { p_id: id, p_reason: reason }), 'Commission cancelled')} />}
+      {data.payouts && <PartnerPayouts payouts={data.payouts} onPaid={(id) => act(() => call('admin_mark_payout_paid', { p_id: id }), 'Payout marked as paid')} />}
 
       <section>
         <h2>Add a distributor</h2>

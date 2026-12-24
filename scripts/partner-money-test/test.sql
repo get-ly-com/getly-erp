@@ -1,0 +1,206 @@
+-- One pretend customer from partner link to payment to commission, then every way the money could go wrong.
+create function pg_temp.ok(p_name text, p_true boolean) returns void language plpgsql as $$ begin
+  if p_true is not true then raise exception 'FAILED: %', p_name; end if; raise notice 'ok  %', p_name; end $$;
+create function pg_temp.refuses(p_name text, p_sql text, p_like text) returns void language plpgsql as $$ begin
+  begin execute p_sql; exception when others then
+    if sqlerrm ilike p_like then raise notice 'ok  %', p_name; return; end if;
+    raise exception 'FAILED: % (said: %)', p_name, sqlerrm; end;
+  raise exception 'FAILED: % (was allowed)', p_name; end $$;
+create function pg_temp.act(p_user text, p_aal text default 'aal2') returns void language sql as $$
+  select set_config('test.user', p_user, false), set_config('test.aal', p_aal, false) $$;
+-- What the billing service does for one charge. No signed-in user.
+create function pg_temp.pay(p_tenant uuid, p_invoice text) returns void language plpgsql as $$ begin
+  perform pg_temp.act('');
+  perform integrations.plan_billing_record(p_tenant, 'pending', p_invoice, null, null);
+  perform integrations.plan_billing_record(p_tenant, 'paid', p_invoice, null, null); end $$;
+
+\set admin   '''00000000-0000-0000-0000-00000000000a'''
+\set partner '''00000000-0000-0000-0000-00000000000b'''
+\set owner   '''00000000-0000-0000-0000-00000000000c'''
+\set cust    '''10000000-0000-0000-0000-000000000001'''
+\set offline '''10000000-0000-0000-0000-000000000002'''
+\set gift    '''10000000-0000-0000-0000-000000000003'''
+\set euro    '''10000000-0000-0000-0000-000000000004'''
+\set own     '''10000000-0000-0000-0000-000000000005'''
+insert into auth.users (id, email) values (:admin, 'admin@test.local'), (:partner, 'partner@test.local'), (:owner, 'owner@test.local');
+insert into sysadmin.admins values (:admin);
+insert into public.tenants (id, name) values (:cust, 'Bright Bakery'), (:offline, 'Harbour Foods'), (:gift, 'Gift Co'), (:euro, 'Euro Tools'), (:own, 'Partner Own Co');
+insert into public.tenant_members values (:cust, :owner, 'owner'), (:gift, :owner, 'owner'), (:euro, :owner, 'owner'), (:own, :partner, 'owner');
+
+-- The partner: added by hand as Silver, which was agreed
+select pg_temp.act(:admin);
+select distribution.admin_save_distributor('{"company_name":"Sara Accounts","email":"Partner@test.local","home_country":"AE","tier":"silver","status":"active"}') as p \gset
+select ref_code as code from distribution.distributors where id = :'p' \gset
+
+-- 1. Partner link to sign-up
+select pg_temp.act(:partner, 'aal1');
+select pg_temp.ok('a partner cannot refer their own company, even before their first portal visit', not distribution.claim_referral(:own, :'code'));
+update distribution.distributors set status = 'dormant' where id = :'p';
+select pg_temp.act(:owner, 'aal1');
+select pg_temp.ok('a sign-up through the link is credited, even to a quiet partner', distribution.claim_referral(:cust, :'code'));
+select pg_temp.ok('the quiet partner is active again', (select status = 'active' from distribution.distributors where id = :'p'));
+select id as deal from distribution.deals where tenant_id = :cust \gset
+
+-- 2. A partner cannot make their own win
+select pg_temp.act(:partner, 'aal1');
+select pg_temp.refuses('a partner cannot mark a deal won', format('select distribution.portal_deal_stage(%L, ''won'')', :'deal'), '%when the customer pays%');
+select distribution.portal_deal_stage(:'deal', 'demo');
+select distribution.portal_register_deal('Harbour Foods', 'AE', 9000000) as typed \gset
+select pg_temp.act('');
+select distribution.run_autopilot(true);
+select pg_temp.ok('no payment, no commission', not exists (select 1 from distribution.commissions));
+
+-- 3. A company given the paid plan by hand is not a sale
+select pg_temp.act(:owner, 'aal1'); select distribution.claim_referral(:gift, :'code');
+insert into sysadmin.tenant_plans values (:gift, 'paid', 'gift', :admin, now());
+select pg_temp.ok('a free gift of the paid plan is not a win', (select stage <> 'won' from distribution.deals where tenant_id = :gift));
+
+-- 4. The customer pays 100.00 a month
+insert into sysadmin.plan_subscriptions (tenant_id, status, amount_cents, currency) values (:cust, 'quoted', 10000, 'usd'), (:offline, 'quoted', 20000, 'usd'), (:euro, 'quoted', 30000, 'eur');
+select pg_temp.act('');
+select integrations.plan_billing_record(:cust, 'pending', 'in_1', null, null);
+select integrations.plan_billing_record(:cust, 'failed', 'in_1', null, 'declined');
+select pg_temp.ok('a declined card is not a win', (select stage = 'demo' from distribution.deals where id = :'deal') and not exists (select 1 from distribution.commissions));
+select pg_temp.pay(:cust, 'in_1');
+select pg_temp.ok('the payment marks the deal won', (select stage = 'won' and annual_value = 1200 and currency = 'USD' from distribution.deals where id = :'deal'));
+select pg_temp.ok('commission is 20% of the 100.00 paid', (select amount = 20 and paid_amount = 100 and currency = 'USD' and kind = 'first_year' and status = 'accrued' from distribution.commissions where invoice = 'in_1'));
+select pg_temp.ok('it is held for 30 days', (select payable_at between now() + interval '29 days 23 hours' and now() + interval '30 days 1 hour' from distribution.commissions where invoice = 'in_1'));
+select pg_temp.pay(:cust, 'in_1'); select distribution.run_autopilot(true);
+select pg_temp.ok('the same payment never pays twice', (select count(*) = 1 from distribution.commissions));
+
+-- 5. Held money cannot be paid out
+select pg_temp.act(:admin, 'aal1');
+select pg_temp.refuses('payouts need two-step sign-in', 'select distribution.admin_build_payouts()', '%two-factor%');
+select pg_temp.act(:owner);
+select pg_temp.refuses('payouts need a platform admin', 'select distribution.admin_build_payouts()', '%not found%');
+select pg_temp.act(:admin);
+select pg_temp.ok('nothing to pay out before 30 days', distribution.admin_build_payouts() = 0);
+update distribution.commissions set payable_at = now() - interval '1 minute' where invoice = 'in_1';
+select distribution.admin_build_payouts() as n \gset
+select pg_temp.ok('paid out after 30 days', :n = 1 and (select amount = 20 and currency = 'USD' and status = 'draft' from distribution.payouts));
+select pg_temp.ok('never paid out twice', distribution.admin_build_payouts() = 0);
+
+insert into distribution.commissions (distributor_id, deal_id, kind, period, amount, payable_at) values (:'p', :'deal', 'first_year', '2026-01-01', 200000, now());
+select pg_temp.ok('an old line with no customer payment behind it is never paid out', distribution.admin_build_payouts() = 0);
+delete from distribution.commissions where invoice is null;
+
+-- 6. Stops when the customer stops, changes with the price and the year
+select pg_temp.act(''); select distribution.run_autopilot(true);
+select pg_temp.ok('no new payment, no new commission', (select count(*) = 1 from distribution.commissions));
+update sysadmin.plan_subscriptions set amount_cents = 15000 where tenant_id = :cust;
+select pg_temp.pay(:cust, 'in_2');
+select pg_temp.ok('a new price changes the next commission only', (select amount = 30 from distribution.commissions where invoice = 'in_2') and (select amount = 20 from distribution.commissions where invoice = 'in_1'));
+update distribution.deals set closed_at = now() - interval '13 months' where id = :'deal';
+select pg_temp.pay(:cust, 'in_3');
+select pg_temp.ok('second year uses the yearly-after rate', (select amount = 15 and kind = 'recurring' from distribution.commissions where invoice = 'in_3'));
+update distribution.deals set closed_at = now() where id = :'deal';
+
+-- 7. Refunds
+select pg_temp.act(:admin);
+select id as c1 from distribution.commissions where invoice = 'in_1' \gset
+select id as c2 from distribution.commissions where invoice = 'in_2' \gset
+select pg_temp.refuses('a cancelled commission needs a reason', format('select distribution.admin_cancel_commission(%L, '' '')', :'c2'), '%reason%');
+select distribution.admin_cancel_commission(:'c2', 'Customer refunded');
+select distribution.admin_cancel_commission(:'c1', 'Customer refunded');
+select pg_temp.ok('a refund cancels commission and the draft payout', (select count(*) = 2 from distribution.commissions where status = 'clawed_back') and (select status = 'cancelled' and amount = 0 from distribution.payouts));
+select pg_temp.act(''); select distribution.run_autopilot(true);
+select pg_temp.ok('a cancelled commission does not come back', (select count(*) = 3 from distribution.commissions));
+update distribution.payouts set status = 'paid';
+update distribution.commissions set status = 'paid', payout_id = (select id from distribution.payouts limit 1) where invoice = 'in_3';
+select pg_temp.act(:admin);
+select pg_temp.refuses('money already sent cannot be quietly cancelled', format('select distribution.admin_cancel_commission(%L, ''late'')', (select id from distribution.commissions where invoice = 'in_3')), '%already%');
+
+-- 8. A deal typed in by a partner counts only once an admin links it to the real company
+select pg_temp.pay(:offline, 'in_10');
+select pg_temp.ok('an unlinked deal earns nothing', not exists (select 1 from distribution.commissions where invoice = 'in_10'));
+select pg_temp.act(:partner, 'aal2');
+select pg_temp.refuses('a partner cannot link a deal', format('select distribution.admin_link_deal(%L, %L)', :'typed', :offline), '%not found%');
+select pg_temp.act(:admin);
+select pg_temp.refuses('a company already credited cannot be linked again', format('select distribution.admin_link_deal(%L, %L)', :'typed', :cust), '%already%');
+select distribution.admin_link_deal(:'typed', :offline);
+select pg_temp.ok('linking credits payments since the deal was registered', (select amount = 40 from distribution.commissions where invoice = 'in_10') and (select stage = 'won' and annual_value = 2400 from distribution.deals where id = :'typed'));
+select pg_temp.refuses('a won deal cannot be moved to another company', format('select distribution.admin_link_deal(%L, %L)', :'typed', :gift), '%won%');
+
+insert into public.tenants (id, name) values ('10000000-0000-0000-0000-000000000006', 'Old Win Co');
+insert into distribution.deals (distributor_id, customer_name, country, stage, annual_value, closed_at) values (:'p', 'Old Win Co', 'AE', 'won', 9999, now() - interval '2 years') returning id as oldwin \gset
+select distribution.admin_link_deal(:'oldwin', '10000000-0000-0000-0000-000000000006');
+insert into sysadmin.plan_subscriptions (tenant_id, status, amount_cents, currency) values ('10000000-0000-0000-0000-000000000006', 'quoted', 5000, 'usd');
+select pg_temp.pay('10000000-0000-0000-0000-000000000006', 'in_15');
+select pg_temp.ok('a deal a partner once marked won can be linked, and starts from the real payment', (select amount = 10 and kind = 'first_year' from distribution.commissions where invoice = 'in_15') and (select annual_value = 600 from distribution.deals where id = :'oldwin'));
+update distribution.commissions set status = 'paid' where invoice = 'in_15';
+
+-- 9. Payments made before the partner registered the deal are not theirs
+select pg_temp.pay(:euro, 'in_20');
+update sysadmin.plan_charges set paid_at = now() - interval '2 days' where invoice = 'in_20';
+select pg_temp.act(:partner, 'aal1'); select distribution.portal_register_deal('Euro Tools', 'DE', 1) as late \gset
+select pg_temp.act(:admin); select distribution.admin_link_deal(:'late', :euro);
+select pg_temp.ok('older payments are not credited', not exists (select 1 from distribution.commissions where invoice = 'in_20'));
+select pg_temp.pay(:euro, 'in_21');
+select pg_temp.ok('commission is in the currency the customer paid', (select amount = 60 and currency = 'EUR' from distribution.commissions where invoice = 'in_21'));
+update distribution.commissions set payable_at = now() where status = 'accrued';
+select pg_temp.act(:admin);
+select distribution.admin_build_payouts() as n \gset
+select pg_temp.ok('one payout for each currency', :n = 2 and (select count(*) = 2 from distribution.payouts where status = 'draft' and (currency, amount) in (('USD', 40), ('EUR', 60))));
+
+select id as draft from distribution.payouts where currency = 'EUR' \gset
+select distribution.admin_mark_payout_paid(:'draft');
+select pg_temp.ok('a sent payout is written down with its commission', (select status = 'paid' and paid_at is not null from distribution.payouts where id = :'draft') and (select status = 'paid' from distribution.commissions where invoice = 'in_21'));
+select pg_temp.refuses('a payout is never marked paid twice', format('select distribution.admin_mark_payout_paid(%L)', :'draft'), '%already paid%');
+select pg_temp.refuses('nor its commission cancelled after', format('select distribution.admin_cancel_commission(%L, ''late'')', (select id from distribution.commissions where invoice = 'in_21')), '%already%');
+
+-- 10. Agreed tiers
+select pg_temp.act(:admin, 'aal1');
+select pg_temp.refuses('a tier cannot be given without two-step sign-in', $q$select distribution.admin_save_distributor('{"company_name":"X Co","email":"x@test.local","home_country":"AE","tier":"master"}')$q$, '%two-factor%');
+select pg_temp.act(''); select distribution.run_autopilot(true);
+select pg_temp.ok('an agreed tier survives the nightly run', (select tier = 'silver' from distribution.distributors where id = :'p'));
+select pg_temp.act(:admin); select distribution.admin_set_tier(:'p', null);
+update distribution.commissions set currency = 'USD' where currency = 'EUR';
+select distribution.run_autopilot(true);
+select pg_temp.ok('an automatic tier follows money really received', (select tier = 'referral' from distribution.distributors where id = :'p'));
+insert into distribution.commissions (distributor_id, deal_id, kind, period, amount, invoice, currency, paid_amount, rate_pct, payable_at)
+  select :'p', id, 'first_year', current_date, 0, 'big_' || id, 'USD', 20000, 0, now() from distribution.deals where distributor_id = :'p';
+select distribution.run_autopilot(true);
+select pg_temp.ok('it moves up on real payments', (select tier = 'silver' from distribution.distributors where id = :'p'));
+update distribution.commissions set currency = 'EUR' where invoice like 'big_%';
+select distribution.run_autopilot(true);
+select pg_temp.ok('payments in other currencies never move a tier down', (select tier = 'silver' from distribution.distributors where id = :'p'));
+select distribution.admin_set_tier(:'p', 'gold');
+select pg_temp.ok('a tier set by hand is kept and written down', (select tier = 'gold' and tier_locked from distribution.distributors where id = :'p') and exists (select 1 from sysadmin.audit where action = 'partner_tier_set'));
+
+-- 11. A failure here must never stop a customer's payment from being recorded
+alter table distribution.commissions add constraint broken check (invoice <> 'in_30') not valid;
+select pg_temp.pay(:cust, 'in_30');
+select distribution.run_autopilot(true) as ran \gset
+select pg_temp.ok('one bad charge does not stop the nightly run', (:'ran'::jsonb) ? 'routed');
+select pg_temp.ok('the payment is safe when commission fails', (select status = 'paid' from sysadmin.plan_charges where invoice = 'in_30') and exists (select 1 from distribution.autopilot_log where action = 'commission_error'));
+alter table distribution.commissions drop constraint broken;
+select distribution.run_autopilot(true);
+select pg_temp.ok('the nightly run catches up', exists (select 1 from distribution.commissions where invoice = 'in_30'));
+
+-- The live billing service gets 3 seconds in all. Here someone else is holding the deal while the customer pays
+create extension if not exists dblink;
+select dblink_connect('other', format('host=127.0.0.1 user=supabase_admin dbname=%s', current_database()));
+select dblink_exec('other', 'begin'); select dblink_exec('other', format('update distribution.deals set stage = stage where id = %L', :'deal'));
+set statement_timeout = '3s';
+select pg_temp.pay(:cust, 'in_32');
+reset statement_timeout;
+select pg_temp.ok('the payment is safe when the deal is busy', (select status = 'paid' from sysadmin.plan_charges where invoice = 'in_32') and not exists (select 1 from distribution.commissions where invoice = 'in_32'));
+select dblink_exec('other', 'rollback'); select dblink_disconnect('other');
+select distribution.run_autopilot(true);
+select pg_temp.ok('and its commission is caught up that night', exists (select 1 from distribution.commissions where invoice = 'in_32'));
+
+-- 12. A removed partner earns nothing more, and nothing back-dated later
+update distribution.distributors set status = 'terminated' where id = :'p';
+select pg_temp.pay(:cust, 'in_31');
+update distribution.distributors set status = 'active' where id = :'p'; select distribution.run_autopilot(true);
+select pg_temp.ok('no commission while removed', (select amount = 0 from distribution.commissions where invoice = 'in_31'));
+
+-- 13. What each side sees, and who may call what
+select pg_temp.act(:partner, 'aal1');
+select distribution.portal_overview() as portal \gset
+select pg_temp.ok('the partner sees money by currency and each payment', jsonb_array_length((:'portal'::jsonb) -> 'money') > 0 and jsonb_array_length((:'portal'::jsonb) -> 'payments') > 0);
+select pg_temp.act(:admin);
+select distribution.admin_overview() as adm \gset
+select pg_temp.ok('the admin sees deals, commissions and money by currency', jsonb_array_length((:'adm'::jsonb) -> 'deals') > 0 and jsonb_array_length((:'adm'::jsonb) -> 'commissions') > 0 and jsonb_array_length((:'adm'::jsonb) -> 'money') > 0);
+select pg_temp.ok('visitors cannot call any money function', not exists (select 1 from pg_proc p where p.pronamespace = 'distribution'::regnamespace and p.proname <> 'apply' and has_function_privilege('anon', p.oid, 'execute')));
+select pg_temp.ok('nobody signed in can call the inside functions', not exists (select 1 from pg_proc p where p.pronamespace = 'distribution'::regnamespace and p.proname like '\_%' and has_function_privilege('authenticated', p.oid, 'execute')));

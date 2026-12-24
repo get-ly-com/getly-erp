@@ -10,6 +10,7 @@ import { api, openCompany, rememberCompany } from '@/lib/api';
 import { createCompany } from '@/lib/createCompany';
 import { rpc } from '@/lib/db';
 import { parseAmount } from '@/lib/parseAmount';
+import { creditPartner, partnerCode } from '@/lib/partnerClaim';
 import { NAV_GROUPS, type NavProduct } from '@/lib/nav';
 import { EMPTY_DNA, QUESTIONS, TIER_LABEL, applyAnswer, recommend, type Dna, type Tier } from '@/lib/modules';
 import type { Overview } from '@/lib/packs';
@@ -284,6 +285,9 @@ export default function Onboarding() {
         const company = await createCompany(name);
         id = company.id;
         setTenantId(id);
+        const partner = await partnerCode();
+        // Never holds up setting up the company
+        if (partner) await creditPartner(id, partner).catch((err) => console.error('partner credit', err));
       }
       rememberCompany(id);
       const d = await loadOverview();

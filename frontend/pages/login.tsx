@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import { BrandLockup } from '@/components/BrandMark';
 import { afterSignIn } from '@/lib/landing';
+import { refCode, startPath } from '@/lib/partnerRef';
 import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 import { companyHere } from '@/lib/appDomain';
@@ -81,14 +82,18 @@ export default function Login() {
       if (error) setError(error.message);
       else setNotice('If that email has an account, a reset link is on its way.');
     } else if (mode === 'signup') {
+      const partner = refCode(router.query.ref);
       if (await isLeakedPassword(password)) { setError(LEAKED_PASSWORD_MESSAGE); setBusy(false); return; }
       const { data, error } = await auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${origin}/start${router.query.audit === '1' ? '?audit=1' : ''}` }
+        options: {
+          emailRedirectTo: `${origin}/start${router.query.audit === '1' ? '?audit=1' : ''}`,
+          ...(partner ? { data: { partner_ref: partner } } : {})
+        }
       });
       if (error) setError(error.message);
-      else if (data.session) router.push(router.query.audit === '1' ? '/start?audit=1' : '/start');
+      else if (data.session) router.push(startPath(partner, router.query.audit === '1'));
       else setNotice('Check your email to confirm your account, then sign in.');
     } else {
       if (SSO) {
@@ -106,7 +111,9 @@ export default function Login() {
       if (error) setError(error.message);
       else {
         // Each person lands where their role starts; two-factor users give their code first
-        router.push(await afterSignIn(router.query.next));
+        // Someone with an account but no company yet, who came by a partner's link, keeps the partner's code
+        const dest = await afterSignIn(router.query.next);
+        router.push(dest === '/start' ? startPath(router.query.ref) : dest);
       }
     }
 
