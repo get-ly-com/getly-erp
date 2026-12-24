@@ -1,5 +1,6 @@
 import EmptyState from '@/components/EmptyState';
 import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { AiStopReminder } from '@/components/admin/AiStop';
 import PlatformAskModal from '@/components/admin/PlatformAskModal';
 import { PlatformPage } from '@/components/admin/PlatformGate';
 import RoleArea, { OwnerOnly, useMyRole } from '@/components/admin/RoleArea';
@@ -14,6 +15,7 @@ import PlatformUpgrades from '@/components/PlatformUpgrades';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { type Needs, mayChange, maySee } from '@/lib/adminTeam';
+import { reasonProblems } from '@/lib/aiStop';
 import { formatDate } from '@/lib/api';
 import { getSupabase } from '@/lib/supabase';
 import { PlatformUser, platformApi } from '@/lib/platform';
@@ -91,6 +93,7 @@ function OverviewTab() {
   const max = Math.max(1, ...d.signups.map((s: any) => s.n));
   return (
     <div className="stack">
+      <AiStopReminder />
       <div className={a.kpis}>
         <div className={a.kpi}><strong>{d.users}</strong><span>Users</span></div>
         <div className={a.kpi}><strong>{d.users_7d}</strong><span>New in 7 days</span></div>
@@ -293,8 +296,8 @@ function CompaniesTab() {
         />
       )}
       {suspending && (
-        <PlatformAskModal danger title={`Suspend ${suspending.name}?`} line="Its API keys and automations stop."
-          fields={[{ key: 'reason', label: 'Reason' }]} confirm="Suspend company"
+        <PlatformAskModal danger title={`Suspend ${suspending.name}?`} line="It becomes read-only at once: its people can view and export, but not change anything. Its API keys and automations stop too. The company is not told automatically, so tell its owner yourself."
+          fields={[{ key: 'reason', label: 'Reason', required: true, help: 'Kept in the history.' }]} validate={(v) => reasonProblems(v.reason, true)} confirm="Suspend company"
           onSubmit={async (v) => { await platformApi.setCompanyActive(suspending.id, false, v.reason); setSuspending(null); toast.success('Company suspended'); await load(); }}
           onClose={() => setSuspending(null)} />
       )}
@@ -321,7 +324,7 @@ function CompaniesTab() {
               <button className="ghost danger" disabled={busy}
                 onClick={() => setSuspending(c)}>Suspend company</button>
             ) : (
-              <button className="primary" disabled={busy} onClick={() => act(() => platformApi.setCompanyActive(c.id, true), 'Company reactivated')}>Reactivate company</button>
+              <button className="primary" disabled={busy} onClick={() => act(() => platformApi.setCompanyActive(c.id, true), 'Company reactivated. A trial or overdue payment carries on as before.')}>Reactivate company</button>
             )}</OwnerOnly>
           </div>
         </div>

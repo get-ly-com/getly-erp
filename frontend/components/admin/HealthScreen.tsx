@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StatusPill } from '@/components/AccountingKit';
 import EmptyState from '@/components/EmptyState';
@@ -168,7 +169,7 @@ function SignalList({ signals }: { signals: Signals }) {
   const grow = signals.signals.filter((s) => s.signal === 'expansion');
   return (
     <Section title="Warning signs and chances" line={`${churn.length} might leave, ${grow.length} ready to grow, ${signals.renewals.length} renewals due in 60 days`}>
-      {signals.ai_stopped && <Banner tone="warn">The AI stop is on for the whole platform, so no new drafts are being made.</Banner>}
+      {signals.ai_stopped && <Banner tone="warn">The AI stop is on for the whole platform, so no new drafts are being made. <Link href="/dashboard/platform/ai-stop">Open AI stop</Link></Banner>}
       {!signals.signals.length && !signals.renewals.length ? (
         <p className="muted small" style={{ margin: 0 }}>Nothing to report.</p>
       ) : (

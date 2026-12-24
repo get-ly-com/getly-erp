@@ -77,5 +77,5 @@ test('someone invited who signs up goes back to the invitation, everyone else to
 
 test('the most dangerous pages are for owners', () => {
   const owners = PLATFORM_SECTIONS.filter((s) => s.needs === 'owner').map((s) => s.path.split('/').pop());
-  for (const page of ['approvals', 'ask', 'instructions', 'setup', 'add-ons', 'company-api', 'file-scanner', 'sso-setup', 'distribution']) assert.ok(owners.includes(page), page);
+  for (const page of ['approvals', 'ask', 'instructions', 'setup', 'add-ons', 'company-api', 'file-scanner', 'sso-setup', 'distribution', 'ai-stop', 'trends']) assert.ok(owners.includes(page), page);
 });

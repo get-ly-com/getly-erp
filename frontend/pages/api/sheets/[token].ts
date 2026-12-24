@@ -1,11 +1,11 @@
 // Live sheet feed (migration 8688): GET /api/sheets/<token> returns a report as CSV for
 // Google Sheets =IMPORTDATA(url) and Excel "Get Data > From Web".
-// The token is hashed here; only the hash goes to the database. accounting.sheet_feed_serve is granted to
-// service_role only, finds the feed and company itself, applies the export guard (8660), the 60/hour limit and logs.
-// Env: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+// The token is hashed here; only the hash goes to the database. planning.sheet_feed_srv_serve
+// (9430) asks for the limited "automations" server key, then finds the feed and company itself, applies the export guard (8660), the 60/hour limit and logs.
+// Env: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SERVER_KEY_AUTOMATIONS.
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createHash } from 'crypto';
-import { serviceDb } from '@/lib/billRead';
+import { inboxServer } from '@/lib/billRead';
 import { clientIp, overLimit } from '@/lib/serverDb';
 
 const TOKEN = /^[0-9a-f]{64}$/;
@@ -41,11 +41,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const token = String(req.query.token || '').trim().toLowerCase();
   if (!TOKEN.test(token)) return plain(res, 404, 'This feed link is not valid');
 
-  const db = serviceDb();
-  if (!db) return plain(res, 503, 'Feeds are not set up on this server yet');
+  const server = inboxServer();
+  if (!server) return plain(res, 503, 'Feeds are not set up on this server yet');
 
   const hash = createHash('sha256').update(token, 'utf8').digest('hex');
-  const { data, error } = await db.schema('accounting').rpc('sheet_feed_serve', { p_token_hash: hash, p_ip: clientIp(req) || null });
+  const { data, error } = await server.db.schema('planning').rpc('sheet_feed_srv_serve', { p_key: server.key, p_token_hash: hash, p_ip: clientIp(req) || null });
   if (error || !data) {
     console.error('Sheet feed failed:', error?.message || 'no data');
     return plain(res, 500, 'Something went wrong. Please try again.');

@@ -1,20 +1,33 @@
 // Server only. Zero data entry: files that arrive without a signed-in user (forwarded email, WhatsApp)
-// are stored in the private 'bill-inbox' bucket with the service role, read with Claude vision using
+// are stored in the private 'bill-inbox' bucket, read with Claude vision using
 // structured output when the company opted in to AI (Settings → AI), and saved to the bill inbox review queue
-// (migrations 107 + 210).
+// (migrations 107 + 210). The database part uses the limited "automations" server key, never the full-access key:
+// planning.bill_inbox_srv_* (migration 9430) give one upload place per file and add it to that company's inbox.
 // Same schema and clean-up as backend/services/accounting-service/bill-capture.js, so both paths agree.
-// Env: SUPABASE_SERVICE_ROLE_KEY. The model and key come from the company's AI choice (lib/aiGate).
+// Env: SERVER_KEY_AUTOMATIONS. The model and key come from the company's AI choice (lib/aiGate).
 import { aiForServer, textOf } from '@/lib/aiGate';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { randomUUID } from 'crypto';
+import { createHash } from 'crypto';
+import { serviceKey } from '@/lib/serverKeys';
 
 export const MAX_BYTES = 10 * 1024 * 1024;
 
-export const serviceDb = (): SupabaseClient | null => {
+// The public database connection plus the limited key its server functions ask for
+export type InboxServer = { db: SupabaseClient; key: string };
+
+export const inboxServer = (): InboxServer | null => {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return url && key ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = serviceKey('automations');
+  return url && anon && key ? { db: createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } }), key } : null;
 };
+
+// Whose bill inbox this is; null when nobody's. Throws when the database can't answer, so the sender tries again.
+export async function findInbox({ db, key }: InboxServer, by: { token?: string; phone?: string }): Promise<string | null> {
+  const { data, error } = await db.schema('planning').rpc('bill_inbox_srv_find', { p_key: key, p_token: by.token || null, p_phone: by.phone || null });
+  if (error) { console.error('Bill inbox lookup failed:', error.message); throw new Error('inbox lookup failed'); }
+  return (data as string | null) || null;
+}
 
 export const sniff = (b: Buffer): string | null => {
   if (b.toString('ascii', 0, 5) === '%PDF-') return 'application/pdf';
@@ -113,11 +126,14 @@ export function clean(raw: string): Read | null {
 
 // AI reading happens only when the company switched AI on in Settings → AI (aiForServer checks the opt-in, the
 // monthly cap and meters the call). Otherwise the file waits in the inbox for someone to type the details in.
+// Reading without a signed-in person needs the AI service functions, which this server may not reach. The screen can still read it.
+export const AI_LATER = 'This document has not been read yet. Open it and choose Read again, or type the details in.';
+
 export const AI_OFF_READ = 'AI reading is off for this company, so this document was not read. Open it and type the details in, or turn AI on in Settings → AI.';
 
 export async function readDocument(tenant: string, bytes: Buffer, type: string): Promise<{ read: Read | null; error: string | null }> {
   const ai = await aiForServer(tenant, 'bill_reading');
-  if (!ai) return { read: null, error: AI_OFF_READ };
+  if (!ai) return { read: null, error: process.env.SUPABASE_SERVICE_ROLE_KEY ? AI_OFF_READ : AI_LATER };
   const source = { type: 'base64', media_type: type, data: bytes.toString('base64') };
   try {
     // send() retries once without structured output if the API rejects it
@@ -141,21 +157,32 @@ export async function readDocument(tenant: string, bytes: Buffer, type: string):
 }
 
 // Stores one file for a company, adds it to the inbox, reads it, saves the result. Returns the capture id.
-export async function fileInbound(db: SupabaseClient, tenant: string, file: { name: string; bytes: Buffer },
-  source: 'email' | 'whatsapp', sender: string): Promise<{ id?: string; skipped?: string }> {
+// messageId is the provider's id for the message: when it is sent again, files already in the inbox are skipped.
+// P0001 is the database saying no for good (inbox full, test company), so sending again would not help.
+const REFUSED = 'P0001';
+export async function fileInbound({ db, key }: InboxServer, tenant: string, file: { name: string; bytes: Buffer },
+  source: 'email' | 'whatsapp', sender: string, messageId: string): Promise<{ id?: string; skipped?: string }> {
   if (file.bytes.length === 0 || file.bytes.length > MAX_BYTES) return { skipped: 'size' };
   const type = sniff(file.bytes);
   if (!type) return { skipped: 'type' };
-  const safe = (file.name || 'bill').replace(/[^A-Za-z0-9._-]+/g, '-').slice(-80) || 'bill';
-  const path = `${tenant}/${randomUUID()}-${safe}`;
+  const srv = db.schema('planning');
+  const name = file.name || 'bill';
+  const ref = createHash('sha256').update(`${source}\n${messageId || sender}\n`).update(file.bytes).digest('hex');
+  const slot = await srv.rpc('bill_inbox_srv_slot', { p_key: key, p_tenant: tenant, p_name: name, p_ref: ref });
+  if (slot.error?.code === REFUSED) { console.error('Bill not filed:', slot.error.message); return { skipped: 'refused' }; }
+  if (slot.error) throw new Error('no upload place');
+  if (!slot.data) return { skipped: 'already filed' };
+  const path = slot.data as string;
   const up = await db.storage.from('bill-inbox').upload(path, file.bytes, { contentType: type, upsert: false });
   if (up.error) throw new Error('storage upload failed');
-  const acc = db.schema('accounting');
-  const added = await acc.rpc('bill_capture_srv_add', { p_tenant: tenant, p_path: path, p_name: file.name || safe, p_source: source, p_sender: sender || null, p_kind: 'bill' });
-  if (added.error) throw new Error('inbox add failed');
-  const id = (added.data as any).id as string;
+  const added = await srv.rpc('bill_inbox_srv_add', { p_key: key, p_tenant: tenant, p_path: path, p_name: name, p_source: source, p_sender: sender || null });
+  if (added.error || !added.data) throw new Error('inbox add failed');
+  const id = added.data as string;
   const { read, error } = await readDocument(tenant, file.bytes, type);
-  await acc.rpc('bill_capture_srv_save', { p_tenant: tenant, p_capture: id, p_data: read?.fields ?? null, p_confidence: read?.confidence ?? null, p_error: error });
-  if (read?.kind === 'expense') await acc.from('bill_captures').update({ kind: 'expense' }).eq('id', id).eq('tenant_id', tenant);
+  const saved = await srv.rpc('bill_inbox_srv_save', {
+    p_key: key, p_tenant: tenant, p_capture: id, p_data: read?.fields ?? null, p_confidence: read?.confidence ?? null, p_error: error, p_kind: read?.kind ?? 'bill'
+  });
+  // The file is already in the inbox, so asking the sender to try again would file it twice
+  if (saved.error) console.error('Bill details not saved:', saved.error.message);
   return { id };
 }

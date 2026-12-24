@@ -10,7 +10,7 @@ import Stat from '@/components/ui/Stat';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { rpc, rows } from '@/lib/db';
+import { rpc } from '@/lib/db';
 import { marketingPost } from '@/lib/marketingApi';
 import { RFM_LABEL, dayText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
@@ -227,9 +227,14 @@ function Editor({ journey, onClose, onDone }: { journey: Partial<Journey>; onClo
   const [steps, setSteps] = useState<Step[]>(journey.steps || []);
   const [error, setError] = useState('');
   const [ask, setAsk] = useState('');
-  const [templates, setTemplates] = useState<{ id: string; name: string; body: string }[]>([]);
+  const [templates, setTemplates] = useState<{ id: string; name: string }[] | null>(null);
+  const [templatesError, setTemplatesError] = useState('');
   const { busy, run } = useSubmit();
-  useEffect(() => { rows('marketing', 'wa_templates').then((t) => setTemplates(t as any), () => setTemplates([])); }, []);
+  const loadTemplates = useCallback(() => {
+    rpc<{ templates: { id: string; name: string }[] }>('marketing', 'wa_overview')
+      .then((o) => { setTemplates(o.templates || []); setTemplatesError(''); }, (err: any) => setTemplatesError(err.message));
+  }, []);
+  useEffect(loadTemplates, [loadTemplates]);
   const draft = () => run(async () => {
     try {
       const out = await marketingPost<{ name: string; trigger: Trigger; steps: Step[] }>('/api/marketing/assistant', { kind: 'journey', prompt: ask });
@@ -303,8 +308,9 @@ function Editor({ journey, onClose, onDone }: { journey: Partial<Journey>; onClo
               </>}
               {s.type === 'whatsapp' && <>
                 <label>Approved template<select value={s.template_id} onChange={(e) => set(i, { template_id: e.target.value })}>
-                  <option value="">Pick one</option>{templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-                {templates.length === 0 && <span className={m.hint}>Add and get a template approved under Marketing → WhatsApp first.</span>}
+                  <option value="">Pick one</option>{(templates || []).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+                {templatesError && <ErrorNotice message={templatesError} onRetry={loadTemplates} />}
+                {!templatesError && templates?.length === 0 && <span className={m.hint}>Add and get a template approved under Marketing → WhatsApp first.</span>}
                 <label>Template values (one per line, in order)<textarea rows={2} value={(s.values || []).join('\n')} onChange={(e) => set(i, { values: e.target.value.split('\n') })} /></label>
               </>}
               {s.type === 'inapp' && <>
