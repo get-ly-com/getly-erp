@@ -5,7 +5,7 @@ import type { Env } from './platformAdmin';
 
 export type NextPayment = { price_cents: number; discount_cents: number; credit_cents: number; total_cents: number; currency: string };
 export type RefundStatus = 'waiting' | 'sent' | 'done' | 'failed';
-export type PlanRefund = { id: string; amount_cents: number; status: RefundStatus; reason: string; error: string | null; stopped_plan: boolean; by: string | null; at: string };
+export type PlanRefund = { id: string; amount_cents: number; status: RefundStatus; reason: string; error: string | null; approval_url: string | null; stopped_plan: boolean; by: string | null; at: string };
 export type PlanCompany = {
   tenant_id: string; company: string; status: 'requested' | 'quoted' | 'active' | 'past_due' | 'cancelled'; amount_cents: number; currency: string;
   paid_through: string | null; credit_cents: number; next: NextPayment | null; code: string | null; payments_left: number | null;
@@ -123,6 +123,12 @@ export const CODE_STATE: Record<CodeState, { text: string; badge: string }> = {
 export const REFUND_STATE: Record<RefundStatus, { text: string; badge: string }> = {
   waiting: { text: 'Waiting for Stripe', badge: 'pending' }, sent: { text: 'Sent to the bank', badge: 'pending' }, done: { text: 'Refunded', badge: 'done' }, failed: { text: 'Refund failed', badge: 'failed' }
 };
+// What a refund's row says. approval_url: Stripe holds the refund until a person approves it on that page (9501).
+export function refundView(r: Pick<PlanRefund, 'status' | 'error' | 'approval_url'>): { text: string; badge: string; note: string | null; link: string | null } {
+  if (r.status !== 'waiting') return { ...REFUND_STATE[r.status], note: r.error, link: null };
+  if (r.approval_url && !r.error) return { text: 'Needs your approval', badge: 'pending', note: 'Nothing is refunded until someone approves it in Stripe.', link: r.approval_url };
+  return { ...REFUND_STATE.waiting, note: r.error && `Trying again. Last answer: ${r.error}`, link: r.approval_url };
+}
 export const CHARGE_STATE: Record<PlanCharge['status'], { text: string; badge: string }> = {
   pending: { text: 'Not finished', badge: 'pending' }, paid: { text: 'Paid', badge: 'paid' }, failed: { text: 'Declined', badge: 'failed' }
 };

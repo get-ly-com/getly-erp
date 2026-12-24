@@ -53,14 +53,20 @@ const FUNCTIONS = {
     if (p_status !== 'waiting') r.status = p_status;
     if (p_stripe) r.stripe_refund = p_stripe;
     r.error = p_error;
-  }
+  },
+  plan_refund_approval: ({ p_refund, p_approval, p_url }) => Object.assign(db.refunds.find((x) => x.id === p_refund), { approval: p_approval, error: null, ...(p_url && { approval_url: p_url }) }) && null
 };
 const client = { rpc: async (name, args) => { try { return { data: FUNCTIONS[name](args) ?? null }; } catch (error) { return { error }; } } };
 require.cache[require.resolve('./svc-client')] = { exports: { svcClient: () => ({ schema: () => client }) } };
 
 // ---- Pretend Stripe: drafts, lines, paying, cancelling, refunds, and repeated requests answered from memory
-const freshStripe = () => ({ made: 0, invoices: new Map(), refunds: [], seen: new Map(), calls: [], card: 'good', fail: null, charged: 0, balance: 0 });
+const freshStripe = () => ({ made: 0, invoices: new Map(), refunds: [], seen: new Map(), approvals: new Map(), needsApproval: false, calls: [], card: 'good', fail: null, charged: 0, balance: 0 });
 const no = (message, code, type = 'invalid_request_error', status = 400) => ({ status, body: { error: { message, code, type } } });
+const askApproval = () => {
+  const id = `apreq_test_${stripe.approvals.size + 1}`;
+  stripe.approvals.set(id, { id, status: 'requires_review', dashboard_url: `https://dashboard.stripe.com/approvals/${id}` });
+  return { status: 403, body: { error: { type: 'invalid_request_error', code: 'approval_required', message: 'This action requires human approval. GET /v2/core/approval_requests', approval_request_id: id } } };
+};
 const ROUTES = [
   ['POST', /^\/invoices$/, (m, p) => {
     const inv = { id: `in_${stripe.made += 1}`, status: 'draft', total: 0, currency: p.currency, metadata: { product: p['metadata[product]'], erpjoy_tenant_id: p['metadata[erpjoy_tenant_id]'] } };
@@ -80,7 +86,9 @@ const ROUTES = [
   ['GET', /^\/invoice_payments$/, () => ({ data: [{ payment: { type: 'payment_intent', payment_intent: 'pi_new' } }] })],
   ['GET', /^\/refunds$/, (m, p) => ({ data: stripe.refunds.filter((r) => r.payment_intent === p.payment_intent) })],
   ['GET', /^\/refunds\/(\w+)$/, (m) => stripe.refunds.find((r) => r.id === m[1])],
+  ['GET', /^\/v2\/core\/approval_requests\/(\w+)$/, (m) => stripe.approvals.get(m[1])],
   ['POST', /^\/refunds$/, (m, p) => {
+    if (stripe.needsApproval) return askApproval();
     const made = { id: `re_${stripe.refunds.length + 1}`, status: stripe.refundStatus || 'succeeded', amount: Number(p.amount), payment_intent: p.payment_intent, metadata: { erpjoy_refund_id: p['metadata[erpjoy_refund_id]'] } };
     stripe.refunds.push(made); return made;
   }]
@@ -261,3 +269,44 @@ test('finds the payment where newer Stripe versions keep it', async () => {
   await paidWithRefund(); delete stripe.invoices.get('in_1').payment_intent; await runRefunds();
   assert.equal(stripe.refunds[0].payment_intent, 'pi_new');
 });
+
+// ---- Refunds a person has to approve at Stripe
+const heldRefund = async () => { await paidWithRefund(); stripe.needsApproval = true; await runRefunds(); };
+const decide = (status) => { stripe.approvals.get('apreq_test_1').status = status; stripe.seen.clear(); };
+const refundsAsked = () => stripe.calls.filter((c) => c === 'POST /refunds').length;
+
+test('a refund that needs approval waits with a link, and is asked for once', async () => {
+  await heldRefund(); stripe.seen.clear(); await runRefunds(); await runRefunds();
+  const [r] = db.refunds;
+  assert.deepEqual([r.status, r.approval, r.approval_url, r.error], ['waiting', 'apreq_test_1', 'https://dashboard.stripe.com/approvals/apreq_test_1', null]);
+  assert.equal(refundsAsked(), 1); assert.equal(stripe.approvals.size, 1);
+});
+
+test('an approved refund is found and finished, without asking again', async () => {
+  await heldRefund(); decide('succeeded');
+  stripe.refunds.push({ id: 're_9', status: 'succeeded', amount: 4000, payment_intent: 'pi_in_1', metadata: { erpjoy_refund_id: 'r1' } });
+  await runRefunds();
+  assert.equal(db.refunds[0].status, 'done'); assert.equal(db.refunds[0].stripe_refund, 're_9'); assert.equal(refundsAsked(), 1);
+});
+
+for (const [status, says] of [['rejected', /turned down/], ['canceled', /cancelled/], ['expired', /in time/], ['failed', /could not make/]]) {
+  test(`a request that is ${status} at Stripe ends the refund`, async () => {
+    await heldRefund(); decide(status); await runRefunds(); await runRefunds();
+    assert.equal(db.refunds[0].status, 'failed'); assert.match(db.refunds[0].error, says);
+    assert.equal(refundsAsked(), 1); assert.equal(stripe.refunds.length, 0);
+  });
+}
+
+test('approved but not visible yet keeps waiting and never asks twice', async () => {
+  await heldRefund(); decide('succeeded'); await runRefunds(); await runRefunds();
+  assert.equal(db.refunds[0].status, 'waiting'); assert.match(db.refunds[0].error, /can’t see the refund/); assert.equal(refundsAsked(), 1);
+});
+
+for (const [what, reply] of [['is away', { status: 500, body: null }], ['does not know the request', no('No such approval request', 'resource_missing', 'invalid_request_error', 404)]]) {
+  test(`when Stripe ${what}, the held refund keeps waiting and its request is remembered`, async () => {
+    stripe.fail = once('GET', /approval_requests/, 'before', reply); await heldRefund();
+    assert.equal(db.refunds[0].status, 'waiting'); assert.equal(db.refunds[0].approval, 'apreq_test_1'); assert.ok(db.refunds[0].error);
+    stripe.seen.clear(); await runRefunds();
+    assert.equal(db.refunds[0].error, null); assert.ok(db.refunds[0].approval_url); assert.equal(refundsAsked(), 1);
+  });
+}

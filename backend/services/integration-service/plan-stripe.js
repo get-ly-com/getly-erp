@@ -1,7 +1,8 @@
 // Shared by plan-billing.js and plan-refunds.js: the billing part of the database, and Stripe.
 const { svcClient } = require('./svc-client');
 
-const STRIPE_API = 'https://api.stripe.com/v1';
+const STRIPE_API = 'https://api.stripe.com';
+const V2_VERSION = '2026-08-26.preview';   // Stripe's newer addresses (/v2/…) need a version by name
 const PRODUCT = 'erpjoy_plan';
 
 let db = null;
@@ -31,7 +32,9 @@ const form = (value, prefix, out = new URLSearchParams()) => {
 
 const stripe = async (method, path, params, idempotencyKey) => {
   const headers = { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` };
-  let url = `${STRIPE_API}${path}`;
+  const v2 = path.startsWith('/v2/');
+  if (v2) headers['Stripe-Version'] = V2_VERSION;
+  let url = `${STRIPE_API}${v2 ? '' : '/v1'}${path}`;
   let body;
   if (method === 'GET') {
     if (params) url += `?${form(params)}`;

@@ -6,7 +6,7 @@ import { toast } from '@/components/Toast';
 import PlatformAskModal from '@/components/admin/PlatformAskModal';
 import { formatDate } from '@/lib/api';
 import type { Env } from '@/lib/platformAdmin';
-import { CHARGE_STATE, CREDIT_KIND, type PlanCharge, type PlanCompany, type PlanCredit, type PlanPayments as Payments, type PlanRefund, REFUND_STATE, codeLeft, planCash, planMoneyApi, whatCameOff } from '@/lib/planMoney';
+import { CHARGE_STATE, CREDIT_KIND, type PlanCharge, type PlanCompany, type PlanCredit, type PlanPayments as Payments, type PlanRefund, codeLeft, planCash, planMoneyApi, refundView, whatCameOff } from '@/lib/planMoney';
 import { Section, errorText } from '../AdminKit';
 import { CreditDialog, RefundDialog } from './PlanMoneyDialogs';
 
@@ -107,11 +107,13 @@ function Charges({ rows, onAsk }: { rows: PlanCharge[]; onAsk: (ask: Ask) => voi
 }
 
 function Refund({ refund: r, currency }: { refund: PlanRefund; currency: string }) {
+  const view = refundView(r);
   return (
     <div style={{ marginTop: 6 }}>
-      <span className={`badge ${REFUND_STATE[r.status].badge}`}>{REFUND_STATE[r.status].text}</span> {planCash(r.amount_cents, currency)}
+      <span className={`badge ${view.badge}`}>{view.text}</span> {planCash(r.amount_cents, currency)}
       <span className="muted small" style={{ display: 'block' }}>{r.reason}{r.by ? ` · ${r.by}` : ''} · {formatDate(r.at)}{r.stopped_plan ? ' · plan stopped' : ''}</span>
-      {r.error && <span className="small" style={{ display: 'block', color: 'var(--danger)' }}>{r.status === 'waiting' ? `Trying again. Last answer: ${r.error}` : r.error}</span>}
+      {view.note && <span className="small" style={{ display: 'block', color: r.error ? 'var(--danger)' : undefined }}>{view.note}</span>}
+      {view.link && <a className="small" href={view.link} target="_blank" rel="noopener noreferrer">{r.error ? 'Open it in Stripe' : 'Approve this refund in Stripe'}</a>}
     </div>
   );
 }

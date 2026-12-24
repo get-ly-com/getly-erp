@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EMPTY_CODE, codeLasts, codeLeft, codeState, codeToSave, codeWorth, creditProblems, planCodeProblems, refundProblems, toCents, whatCameOff } from '../lib/planMoney.ts';
+import { EMPTY_CODE, codeLasts, codeLeft, codeState, codeToSave, codeWorth, creditProblems, planCodeProblems, refundProblems, refundView, toCents, whatCameOff } from '../lib/planMoney.ts';
 
 const TODAY = '2026-12-24';
 const good = { ...EMPTY_CODE, code: 'WELCOME20', value: '20' };
@@ -58,4 +58,14 @@ test('says what a code is worth and whether it still works', () => {
 test('explains what came off a payment', () => {
   assert.match(whatCameOff({ price_cents: 12000, discount_cents: 2400, credit_cents: 1000, currency: 'usd' }), /120\.00 less .*24\.00 discount and .*10\.00 credit/);
   assert.equal(whatCameOff({ price_cents: 12000, discount_cents: 0, credit_cents: 0, currency: 'usd' }), '');
+});
+
+test('a refund says in plain words what it waits for', () => {
+  const url = 'https://dashboard.stripe.com/x';
+  assert.deepEqual(refundView({ status: 'waiting', error: null, approval_url: url }), { text: 'Needs your approval', badge: 'pending', note: 'Nothing is refunded until someone approves it in Stripe.', link: url });
+  assert.equal(refundView({ status: 'waiting', error: null, approval_url: null }).text, 'Waiting for Stripe');
+  const stuck = refundView({ status: 'waiting', error: 'No answer', approval_url: url });
+  assert.equal(stuck.link, url); assert.match(stuck.note, /Trying again.*No answer/);
+  assert.deepEqual(refundView({ status: 'failed', error: 'It was turned down in Stripe.', approval_url: url }), { text: 'Refund failed', badge: 'failed', note: 'It was turned down in Stripe.', link: null });
+  assert.equal(refundView({ status: 'done', error: null, approval_url: url }).link, null);
 });
