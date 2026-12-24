@@ -47,7 +47,7 @@ select pg_temp.refuses('the draft as written cannot be published', format('selec
 insert into distribution.leads (company_name, country, source) values ('Early Lead', 'AE', 'website') returning id as early \gset
 select distribution._run_leads();
 select pg_temp.ok('no lead goes to a partner who has not agreed', (select status = 'new' from distribution.leads where id = :'early'));
-delete from distribution.leads;
+delete from distribution.leads where true;
 select distribution.admin_agreement_save(repeat('Fair terms. ', 30), true);
 select pg_temp.act(:sara);
 select pg_temp.refuses('a name is needed', 'select distribution.portal_agree(1, '' '')', '%full name%');
@@ -70,7 +70,7 @@ select distribution.portal_payout_details('wise', 'Sara Khan', 'pay@sara.example
 select pg_temp.ok('a change replaces it and she is told each time', (select count(*) = 1 from vault.secrets where name like 'partner_payout_%') and pg_temp.mails('sara@test.local', '%were changed%') = 2);
 
 -- 4. A customer signs up and chooses what to share
-update distribution.autopilot_settings set feed_signups = true;
+update distribution.autopilot_settings set feed_signups = true where true;
 select pg_temp.act(:omar);
 select pg_temp.refuses('nobody can share for another company', format('select distribution.share_contact(%L, ''X'')', :bakery), '%not a member%');
 select pg_temp.act(:owner);
@@ -185,7 +185,7 @@ insert into public.tenants (id, name) values ('10000000-0000-0000-0000-000000000
 insert into sysadmin.plan_subscriptions (tenant_id, status, amount_cents, currency) values ('10000000-0000-0000-0000-000000000003', 'quoted', 10000, 'usd');
 insert into distribution.deals (distributor_id, customer_name, country, tenant_id) values (:'o', 'Omar Client', 'AE', '10000000-0000-0000-0000-000000000003');
 select integrations.plan_billing_prepare('10000000-0000-0000-0000-000000000003', 'in_2', null); select integrations.plan_billing_record('10000000-0000-0000-0000-000000000003', 'paid', 'in_2', null, null);
-update distribution.commissions set payable_at = now();
+update distribution.commissions set payable_at = now() where true;
 select pg_temp.act(:admin, 'aal2');
 select distribution.admin_build_payouts() as n \gset
 select pg_temp.ok('a payout waits until we know where to send it', :n = 1 and distribution.admin_partner_work() -> 'no_payout' = '["Omar IT"]');
@@ -208,7 +208,7 @@ select pg_temp.ok('the admin sees leads and progress', jsonb_array_length(distri
 update vault.secrets set secret = '' where name = 'resend_api_key';
 insert into distribution.leads (company_name, country) values ('No Email Co', 'AE'); select distribution._run_leads();
 select pg_temp.ok('a lead still goes out when email is down', (select status = 'routed' from distribution.leads where company_name = 'No Email Co'));
-delete from distribution.payouts; delete from distribution.distributors where id = :'s';
+delete from distribution.payouts where true; delete from distribution.distributors where id = :'s';
 select pg_temp.ok('payment details go when the partner is deleted', not exists (select 1 from vault.secrets where name like 'partner_payout_%'));
 select pg_temp.ok('visitors can only apply', not exists (select 1 from pg_proc p where p.pronamespace = 'distribution'::regnamespace and p.proname <> 'apply' and has_function_privilege('anon', p.oid, 'execute')));
 select pg_temp.ok('nobody signed in can call the inside functions', not exists (select 1 from pg_proc p where p.pronamespace = 'distribution'::regnamespace and (p.proname like '\_%' or p.proname like 'run\_%ly') and has_function_privilege('authenticated', p.oid, 'execute')));

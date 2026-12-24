@@ -14,6 +14,7 @@ esac
 { echo "create database $db template template0;"; echo "\\connect $db"; echo "\\o /dev/null"
   cat "$here/fixtures.sql" "$m/6828_plan_billing.sql" "$m/6829_plan_billing_hardening.sql" "$m/6831_plan_billing_record_no_admin_log.sql" "$m/9500_plan_refunds_credits_codes.sql" \
     "$m"/69{00,10,25,35,45,55,65,95}_distribution_*.sql "${base[@]}"
+  echo "load 'safeupdate';"   # as on live: no update or delete without a where
   cat "$up"; echo "\\echo ok  applies"
   cat "$down" "$up"; echo "\\echo ok  undone and applied again"
   cat "$test"; echo "\\echo ALL PASSED"; } | q postgres 2>&1

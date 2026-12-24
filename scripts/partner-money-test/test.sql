@@ -106,7 +106,7 @@ select distribution.admin_cancel_commission(:'c1', 'Customer refunded');
 select pg_temp.ok('a refund cancels commission and the draft payout', (select count(*) = 2 from distribution.commissions where status = 'clawed_back') and (select status = 'cancelled' and amount = 0 from distribution.payouts));
 select pg_temp.act(''); select distribution.run_autopilot(true);
 select pg_temp.ok('a cancelled commission does not come back', (select count(*) = 3 from distribution.commissions));
-update distribution.payouts set status = 'paid';
+update distribution.payouts set status = 'paid' where true;
 update distribution.commissions set status = 'paid', payout_id = (select id from distribution.payouts limit 1) where invoice = 'in_3';
 select pg_temp.act(:admin);
 select pg_temp.refuses('money already sent cannot be quietly cancelled', format('select distribution.admin_cancel_commission(%L, ''late'')', (select id from distribution.commissions where invoice = 'in_3')), '%already%');

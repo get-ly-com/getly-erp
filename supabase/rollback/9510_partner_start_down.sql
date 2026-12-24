@@ -8,7 +8,7 @@ end $$;
 drop trigger distribution_welcome_email on distribution.distributors;
 drop trigger distribution_deal_next on distribution.deals;
 drop trigger distribution_optout_contact on distribution.partner_optouts;
-delete from distribution.payout_details;
+delete from distribution.payout_details where true;
 drop table distribution.payout_details, distribution.agreements, distribution.agreement_versions, distribution.prospects, distribution.partner_contacts, distribution.emails;
 do $$ declare f regprocedure; begin
   for f in select oid::regprocedure from pg_proc where pronamespace = 'distribution'::regnamespace and proname in ('_email', '_line', '_plain', '_welcome_email', '_agreed', '_best_distributor',
