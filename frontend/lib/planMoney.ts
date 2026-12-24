@@ -126,7 +126,7 @@ export const REFUND_STATE: Record<RefundStatus, { text: string; badge: string }>
 // What a refund's row says. approval_url: Stripe holds the refund until a person approves it on that page (9501).
 export function refundView(r: Pick<PlanRefund, 'status' | 'error' | 'approval_url'>): { text: string; badge: string; note: string | null; link: string | null } {
   if (r.status !== 'waiting') return { ...REFUND_STATE[r.status], note: r.error, link: null };
-  if (r.approval_url && !r.error) return { text: 'Needs your approval', badge: 'pending', note: 'Nothing is refunded until someone approves it in Stripe.', link: r.approval_url };
+  if (r.approval_url && !r.error) return { text: 'Needs approval in Stripe', badge: 'pending', note: 'Nothing is refunded until someone approves it. Stripe cancels the request after about a day.', link: r.approval_url };
   return { ...REFUND_STATE.waiting, note: r.error && `Trying again. Last answer: ${r.error}`, link: r.approval_url };
 }
 export const CHARGE_STATE: Record<PlanCharge['status'], { text: string; badge: string }> = {

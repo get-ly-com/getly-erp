@@ -62,7 +62,7 @@ test('explains what came off a payment', () => {
 
 test('a refund says in plain words what it waits for', () => {
   const url = 'https://dashboard.stripe.com/x';
-  assert.deepEqual(refundView({ status: 'waiting', error: null, approval_url: url }), { text: 'Needs your approval', badge: 'pending', note: 'Nothing is refunded until someone approves it in Stripe.', link: url });
+  assert.deepEqual(refundView({ status: 'waiting', error: null, approval_url: url }), { text: 'Needs approval in Stripe', badge: 'pending', note: 'Nothing is refunded until someone approves it. Stripe cancels the request after about a day.', link: url });
   assert.equal(refundView({ status: 'waiting', error: null, approval_url: null }).text, 'Waiting for Stripe');
   const stuck = refundView({ status: 'waiting', error: 'No answer', approval_url: url });
   assert.equal(stuck.link, url); assert.match(stuck.note, /Trying again.*No answer/);

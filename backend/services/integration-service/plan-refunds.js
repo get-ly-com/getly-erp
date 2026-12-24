@@ -35,7 +35,8 @@ const followApproval = async (refund, id) => {
     .catch((error) => { throw new Error(`Could not look up the approval: ${error.message}`); });
   if (request.status === 'requires_review') { await save(request.dashboard_url || null); return null; }
   if (ENDED[request.status]) return ENDED[request.status];
-  throw new Error('It was approved in Stripe, but we can’t see the refund there yet.');
+  throw new Error(['approved', 'succeeded'].includes(request.status) ? 'It was approved in Stripe, but we can’t see the refund there yet.'
+    : `Stripe says this about the approval: ${request.status}`);
 };
 
 const askStripe = async (refund) => {
@@ -70,8 +71,9 @@ const sendRefund = async (refund) => {
     await save(DONE[made.status] || 'sent', made.id, made.failure_reason ? `Stripe: ${made.failure_reason}` : null);
   } catch (error) {
     console.error('[plan refund]', refund.id, error.message);
-    // Not final: it keeps its place and is tried again, and the admin sees why
-    await save(!refund.stripe_refund && isFinal(error) ? 'failed' : 'waiting', null, error.stripe?.message || error.message);
+    // Not final: it keeps its place and is tried again, and the admin sees why. A held refund can still be approved, so only
+    // the answer to its approval request ends it.
+    await save(!refund.stripe_refund && !refund.approval && isFinal(error) ? 'failed' : 'waiting', null, error.stripe?.message || error.message);
   }
 };
 

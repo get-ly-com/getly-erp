@@ -297,6 +297,16 @@ for (const [status, says] of [['rejected', /turned down/], ['canceled', /cancell
   });
 }
 
+test('a held refund is not given up for another error, because it can still be approved', async () => {
+  await heldRefund(); stripe.fail = once('GET', /^\/invoices\//, 'before', no('No such invoice', 'resource_missing', 'invalid_request_error', 404)); await runRefunds();
+  assert.equal(db.refunds[0].status, 'waiting'); assert.match(db.refunds[0].error, /No such invoice/);
+});
+
+test('an answer we do not know is shown as it is, not as approved', async () => {
+  await heldRefund(); decide('something_new'); await runRefunds();
+  assert.equal(db.refunds[0].status, 'waiting'); assert.match(db.refunds[0].error, /something_new/); assert.doesNotMatch(db.refunds[0].error, /was approved/);
+});
+
 test('approved but not visible yet keeps waiting and never asks twice', async () => {
   await heldRefund(); decide('succeeded'); await runRefunds(); await runRefunds();
   assert.equal(db.refunds[0].status, 'waiting'); assert.match(db.refunds[0].error, /can’t see the refund/); assert.equal(refundsAsked(), 1);

@@ -1,6 +1,7 @@
--- Undo 9501. It stops while a refund waits for approval, because the older service would ask Stripe for it again.
+-- Undo 9501: first the app, then the integration-service, then this. It stops while any refund waits, because the older service
+-- does not remember which ones Stripe holds for approval.
 do $$ begin
-  if exists (select 1 from sysadmin.plan_refunds where status = 'waiting' and approval is not null) then raise exception '9501 undo: a refund waits for approval in Stripe. Approve or deny it first.'; end if;
+  if exists (select 1 from sysadmin.plan_refunds where status = 'waiting') then raise exception '9501 undo: a refund is still waiting. Approve or deny it in Stripe first.'; end if;
 end $$;
 delete from sysadmin.server_key_functions where service = 'billing' and fn = 'integrations.plan_refund_approval';
 drop function integrations.plan_refund_approval(uuid, text, text);
