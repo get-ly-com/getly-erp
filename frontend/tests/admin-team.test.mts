@@ -14,6 +14,8 @@ const actions = new Map<string, { area: string; changes: boolean }>();
 for (const [, area, changes, names] of list.matchAll(/\('(\w+)', (true|false), array\[([^\]]+)\]\)/g)) {
   for (const [, name] of names.matchAll(/'(\w+)'/g)) actions.set(name, { area, changes: changes === 'true' });
 }
+// Later migrations add single rows: ('name', 'area', changes)
+for (const [, name, area, changes] of read('../../supabase/migrations/9500_plan_refunds_credits_codes.sql').matchAll(/\('(\w+)', '(\w+)', (true|false)\)/g)) actions.set(name, { area, changes: changes === 'true' });
 const callsIn = (files: string[]) => [...new Set(files.flatMap((f) => [...read(`../${f}`).matchAll(/'((?:platform|shield|books)_[a-z_]+)'/g)].map((m) => m[1])))];
 
 test('the allow list was read', () => {
@@ -49,7 +51,7 @@ const PAGES: Record<string, { files: string[]; ownerOnly: string[]; elsewhere?: 
   'books-check': { files: ['pages/dashboard/platform/books-check.tsx'], ownerOnly: [] },
   'abuse-shield': { files: ['lib/abuseShield.ts'], ownerOnly: ['platform_shield_save'] },
   'visitor-blocking': { files: ['components/shield/ShieldScreen.tsx'], ownerOnly: ['shield_save_settings', 'shield_new_key'] },
-  money: { files: ['lib/platformRevenue.ts'], ownerOnly: ['platform_set_company_env'] }
+  money: { files: ['lib/platformRevenue.ts', 'lib/planMoney.ts'], ownerOnly: ['platform_set_company_env'] }
 };
 for (const [name, page] of Object.entries(PAGES)) {
   test(`the ${name} page only asks for what its area covers`, () => {

@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import Modal from '@/components/Modal';
+import CodeField from '@/components/admin/CodeField';
 import { SelectField, TextField, focusFirst } from '@/components/admin/FormFields';
 import { errorText } from '@/components/admin/AdminKit';
 import { type AdminRole, INVITE_ROLES, ROLES, type TeamPerson, codeProblem, emailProblem, teamApi } from '@/lib/adminTeam';
@@ -70,11 +71,7 @@ export default function TeamDialog({ ask, onDone, onClose }: { ask: TeamAsk; onD
             <SelectField id="team-role" label="Role" value={role} onChange={(v) => setRole(v as AdminRole)} error={errors.role} help={ROLES[role].line}
               options={options(ask.kind === 'invite' ? INVITE_ROLES : ['owner', ...INVITE_ROLES])} />
           )}
-          <label htmlFor="team-code">Your two-step code
-            <input id="team-code" inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)}
-              aria-invalid={errors.code ? true : undefined} aria-describedby="team-code-note" />
-            <span id="team-code-note" className={errors.code ? 'small' : 'muted small'} style={errors.code ? { color: 'var(--danger)' } : undefined}>{errors.code || 'The 6 digits in your authenticator app now.'}</span>
-          </label>
+          <CodeField id="team-code" value={code} onChange={setCode} error={errors.code} />
         </div>
         {failed && <p className="error" role="alert">{failed}</p>}
         <div className="form-actions">

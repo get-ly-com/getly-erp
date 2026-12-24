@@ -42,7 +42,7 @@ export default function BillingCheck({ env }: { env: Env }) {
         <Kpi value={num(serious.length)} label="Need fixing" bad={serious.length > 0} />
         <Kpi value={num(others.length)} label="Worth a look" />
       </div>
-      <Banner>This compares each plan with the payments recorded in ErpJoy. It doesn’t ask Stripe, so a refund made there is not seen. {env === 'live' ? 'New problems that need fixing are sent to you each morning.' : 'You get no messages about test companies.'}</Banner>
+      <Banner>This compares each plan with the payments recorded in ErpJoy. It doesn’t ask Stripe, so a refund made on Stripe’s own site is not seen. Refund under Plan payments instead. {env === 'live' ? 'New problems that need fixing are sent to you each morning.' : 'You get no messages about test companies.'}</Banner>
       {!data.problems.length && <EmptyState compact tone="done" title="Plans and payments match" line="Every company here is on the plan it pays for." />}
       {serious.length > 0 && <Section title="Need fixing"><Problems rows={serious} onAct={act} /></Section>}
       {others.length > 0 && <Section title="Worth a look"><Problems rows={others} onAct={act} /></Section>}
