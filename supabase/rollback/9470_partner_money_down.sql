@@ -5,9 +5,9 @@ do $$ begin
 end $$;
 drop trigger if exists distribution_charge_paid on sysadmin.plan_charges;
 drop trigger if exists distribution_refund on sysadmin.plan_refunds;
-drop function if exists distribution._on_charge_paid(), distribution._on_refund(), distribution._apply_refund(text), distribution._run_leads();
+drop function if exists distribution._on_charge_paid(), distribution._on_refund(), distribution._apply_refund(text), distribution._drop_empty_payout(uuid), distribution._run_leads();
 drop function distribution.admin_cancel_commission(uuid, text), distribution.admin_link_deal(uuid, uuid), distribution.admin_set_tier(uuid, text),
-  distribution.admin_mark_payout_paid(uuid);
+  distribution.admin_mark_payout_paid(uuid), distribution.admin_lock_payout(uuid, numeric);
 
 create or replace function distribution._guard() returns void
 language plpgsql stable security definer set search_path = '' as $$
@@ -280,6 +280,7 @@ end $$;
 create trigger distribution_win_on_paid after insert or update of plan on sysadmin.tenant_plans
   for each row execute function distribution._win_on_paid();
 drop function distribution._credit_charge(text), distribution._money(uuid);
+alter table distribution.commissions drop constraint commissions_amount_check, add constraint commissions_amount_check check (amount >= 0), drop column adjusts;
 drop index if exists distribution.commissions_invoice_uq, distribution.commissions_distributor_idx, distribution.deals_one_per_company;
 alter table distribution.commissions drop column invoice, drop column currency, drop column paid_amount, drop column rate_pct,
   drop column payable_at, drop column cancelled_reason, drop column refund_cancelled, add constraint commissions_deal_id_kind_period_key unique (deal_id, kind, period);

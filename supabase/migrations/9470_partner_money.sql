@@ -4,11 +4,11 @@
 --   * One commission line for each payment, worked out from what the card really paid after any discount or credit (9500),
 --     in the currency paid. A customer who stops paying makes no more lines, so commission stops by itself.
 --   * Each line is held for 30 days before it can go in a payout. A refund (9500) lowers or cancels it by itself.
--- Needs 9500.
+--   * A payout is locked before the money is sent, so its amount can't change on the way. A refund after that comes off the next one.
 --   * A deal a partner typed in earns only after an admin links it to the real company.
 --   * A tier agreed by hand is kept; the nightly run used to put it back.
 --   * Every admin action here needs two-step sign-in, as on the rest of the platform pages.
--- Rollback: supabase/rollback/9470_partner_money_down.sql (refuses once commission from payments exists)
+-- Needs 9500. Rollback: supabase/rollback/9470_partner_money_down.sql (refuses once commission from payments exists)
 
 create or replace function distribution._guard() returns void
 language plpgsql stable security definer set search_path = '' as $$
@@ -23,7 +23,11 @@ create unique index if not exists deals_one_per_company on distribution.deals (t
 alter table distribution.commissions add column if not exists invoice text, add column if not exists currency char(3) not null default 'USD',
   add column if not exists paid_amount numeric(14,2) not null default 0, add column if not exists rate_pct numeric(5,2) not null default 0,
   add column if not exists payable_at timestamptz not null default now() + interval '30 days', add column if not exists cancelled_reason text,
-  add column if not exists refund_cancelled boolean not null default false;
+  add column if not exists refund_cancelled boolean not null default false,
+  add column if not exists adjusts uuid references distribution.commissions(id) on delete cascade;   -- the line this one corrects
+alter table distribution.commissions drop constraint if exists commissions_amount_check;
+alter table distribution.commissions add constraint commissions_amount_check check (amount >= 0 or adjusts is not null);
+create unique index if not exists commissions_one_open_correction on distribution.commissions (adjusts) where status = 'accrued';
 alter table distribution.commissions drop constraint if exists commissions_deal_id_kind_period_key;
 create unique index if not exists commissions_invoice_uq on distribution.commissions (invoice);
 create index if not exists commissions_distributor_idx on distribution.commissions (distributor_id, period);
@@ -66,11 +70,20 @@ begin
   return true;
 end $$;
 
+-- A payout that comes to nothing is dropped, and its lines wait for the next one
+create or replace function distribution._drop_empty_payout(p_id uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  update distribution.payouts set status = 'cancelled' where id = p_id and status = 'draft' and amount <= 0;
+  if found then update distribution.commissions set status = 'accrued', payout_id = null where payout_id = p_id and status = 'approved'; end if;
+end $$;
+
 -- A refund takes the partner's share of it back, and gives it again if the bank turns the refund down. Safe to repeat.
--- Commission already sent to the partner is only marked, for an admin to settle.
+-- Commission not sent yet is changed itself. Once it is being sent or is paid the line stays as it was, and the
+-- difference is one waiting line of its own, plus or minus, for the partner's next payout.
 create or replace function distribution._apply_refund(p_invoice text) returns void
 language plpgsql security definer set search_path = '' as $$
-declare c distribution.commissions; p distribution.payouts; v_total int; v_left int; v_amount numeric; k_reason constant text := 'Payment refunded';
+declare c distribution.commissions; v_total int; v_left int; v_amount numeric; v_diff numeric; v_paid numeric; v_old numeric;
 begin
   perform pg_advisory_xact_lock(hashtext('distribution.payouts'));
   select * into c from distribution.commissions where invoice = p_invoice for update;
@@ -78,22 +91,33 @@ begin
   select total_cents into v_total from sysadmin.plan_charges where invoice = p_invoice;
   v_left := greatest(v_total - coalesce((select sum(amount_cents) from sysadmin.plan_refunds where invoice = p_invoice and status <> 'failed'), 0), 0);
   v_amount := round(v_left / 100.0 * c.rate_pct / 100, 2);
-  if v_left / 100.0 = c.paid_amount then return; end if;
-  if c.status = 'paid' then
-    if c.cancelled_reason is null then
-      update distribution.commissions set cancelled_reason = 'Refunded after the partner was paid' where id = c.id;
-      insert into distribution.autopilot_log (action, subject_id, detail) values ('refund_after_payout', c.id, jsonb_build_object('invoice', p_invoice));
+
+  if c.status = 'paid' or exists (select 1 from distribution.payouts where id = c.payout_id and status in ('approved', 'paid')) then
+    -- What is owed now, less what was sent and what earlier differences already settled
+    select v_amount - c.amount - coalesce(sum(amount) filter (where status <> 'accrued'), 0),
+        v_left / 100.0 - c.paid_amount - coalesce(sum(paid_amount) filter (where status <> 'accrued'), 0), coalesce(sum(amount) filter (where status = 'accrued'), 0)
+      into v_diff, v_paid, v_old from distribution.commissions where adjusts = c.id;
+    if v_diff = v_old then return; end if;
+    delete from distribution.commissions where adjusts = c.id and status = 'accrued';
+    if v_diff <> 0 then
+      insert into distribution.commissions (distributor_id, deal_id, kind, period, amount, currency, paid_amount, rate_pct, payable_at, adjusts, cancelled_reason)
+        values (c.distributor_id, c.deal_id, c.kind, c.period, v_diff, c.currency, v_paid, c.rate_pct, now(), c.id,
+          case when v_diff < 0 then 'Customer refunded after this was paid out' else 'A refund did not go through' end);
     end if;
+    insert into distribution.autopilot_log (action, subject_id, detail)
+      values ('refund_after_payout', c.id, jsonb_build_object('invoice', p_invoice, 'next_payout', v_diff));
     return;
   end if;
-  if c.status = 'approved' then
-    update distribution.payouts set amount = amount - c.amount + v_amount,
-      status = case when amount - c.amount + v_amount <= 0 then 'cancelled' else status end where id = c.payout_id;
-  end if;
+
+  if v_left / 100.0 = c.paid_amount then return; end if;
   update distribution.commissions set paid_amount = v_left / 100.0, amount = v_amount, refund_cancelled = v_left = 0,
     status = case when v_left = 0 then 'clawed_back' when c.status = 'clawed_back' then 'accrued' else c.status end,
     payout_id = case when c.status = 'clawed_back' then null else c.payout_id end,
-    cancelled_reason = case when v_left < v_total then k_reason end where id = c.id;
+    cancelled_reason = case when v_left < v_total then 'Payment refunded' end where id = c.id;
+  if c.status = 'approved' then
+    update distribution.payouts set amount = amount - c.amount + v_amount where id = c.payout_id;
+    perform distribution._drop_empty_payout(c.payout_id);
+  end if;
 end $$;
 
 -- Runs inside the refund's own save, so like a payment it is never stopped by a problem here
@@ -141,7 +165,7 @@ language sql stable security definer set search_path = '' as $$
     select currency, coalesce(sum(amount) filter (where status = 'accrued' and payable_at > now()), 0) held,
       coalesce(sum(amount) filter (where status = 'accrued' and payable_at <= now()), 0) ready,
       coalesce(sum(amount) filter (where status = 'approved'), 0) in_payout, coalesce(sum(amount) filter (where status = 'paid'), 0) paid
-    from distribution.commissions where (p_distributor is null or distributor_id = p_distributor) and status <> 'clawed_back' and amount > 0
+    from distribution.commissions where (p_distributor is null or distributor_id = p_distributor) and status <> 'clawed_back' and amount <> 0
     group by currency) q
 $$;
 
@@ -205,9 +229,9 @@ begin
           order by tr.rank desc limit 1) new_tier
       from distribution.distributors d
       left join lateral (
-        select sum(c.paid_amount) rev, count(distinct c.deal_id) cust, bool_and(c.currency = 'USD') all_usd
-        from distribution.commissions c
-        where c.distributor_id = d.id and c.status <> 'clawed_back' and c.period > current_date - interval '12 months'
+        select sum(g.paid) rev, count(*) filter (where g.paid > 0) cust, bool_and(g.usd) all_usd from (
+          select sum(c.paid_amount) paid, bool_and(c.currency = 'USD') usd from distribution.commissions c
+          where c.distributor_id = d.id and c.status <> 'clawed_back' and c.period > current_date - interval '12 months' group by c.deal_id) g
       ) x on true
       where d.status = 'active' and not d.tier_locked and coalesce(x.all_usd, true)
     loop
@@ -246,7 +270,7 @@ begin
   return jsonb_build_object('dormant', v_dormant, 'tier_changes', v_tiered, 'commissions', v_accrued) || v_leads;
 end $$;
 
--- A draft payout for each partner and currency, from commission whose 30 days are over
+-- A draft payout for each partner and currency, from commission whose 30 days are over. Nothing is made while they owe us more than that.
 create or replace function distribution.admin_build_payouts() returns integer
 language plpgsql security definer set search_path = '' as $$
 declare r record; v_pid uuid; v_n int := 0;
@@ -255,14 +279,29 @@ begin
   perform pg_advisory_xact_lock(hashtext('distribution.payouts'));
   for r in select distributor_id, currency, array_agg(id) ids, sum(amount) total from (
       select id, distributor_id, currency, amount from distribution.commissions
-      where status = 'accrued' and invoice is not null and payout_id is null and payable_at <= now() and amount > 0 for update) x
-    group by distributor_id, currency loop
+      where status = 'accrued' and (invoice is not null or adjusts is not null) and payout_id is null and payable_at <= now() and amount <> 0 for update) x
+    group by distributor_id, currency having sum(amount) > 0 loop
     insert into distribution.payouts (distributor_id, amount, currency) values (r.distributor_id, r.total, r.currency) returning id into v_pid;
     update distribution.commissions set payout_id = v_pid, status = 'approved' where id = any (r.ids);
     v_n := v_n + 1;
   end loop;
   perform sysadmin.log('partner_payouts_built', null, null, jsonb_build_object('payouts', v_n));
   return v_n;
+end $$;
+
+-- Before the money is sent: from here the amount can't change. It must still be the amount the admin was looking at.
+create or replace function distribution.admin_lock_payout(p_id uuid, p_amount numeric) returns void
+language plpgsql security definer set search_path = '' as $$
+declare p distribution.payouts;
+begin
+  perform sysadmin.require_admin();
+  perform pg_advisory_xact_lock(hashtext('distribution.payouts'));
+  select * into p from distribution.payouts where id = p_id for update;
+  if not found then raise exception 'Payout not found'; end if;
+  if p.status <> 'draft' then raise exception 'This payout is already %', case p.status when 'approved' then 'being sent' else p.status end; end if;
+  if p.amount is distinct from p_amount then raise exception 'This payout changed to % %. Nothing was locked. Reload the page.', p.amount, p.currency; end if;
+  update distribution.payouts set status = 'approved' where id = p_id;
+  perform sysadmin.log('partner_payout_locked', null, null, jsonb_build_object('payout', p_id, 'partner', p.distributor_id, 'amount', p.amount, 'currency', p.currency));
 end $$;
 
 -- Written down after the money has been sent from the bank. Nothing is sent from here.
@@ -274,7 +313,8 @@ begin
   perform pg_advisory_xact_lock(hashtext('distribution.payouts'));
   select * into p from distribution.payouts where id = p_id for update;
   if not found then raise exception 'Payout not found'; end if;
-  if p.status not in ('draft','approved') then raise exception 'This payout is already %', p.status; end if;
+  if p.status = 'draft' then raise exception 'Start the payment first'; end if;
+  if p.status <> 'approved' then raise exception 'This payout is already %', p.status; end if;
   update distribution.payouts set status = 'paid', paid_at = now() where id = p_id;
   update distribution.commissions set status = 'paid' where payout_id = p_id and status = 'approved';
   perform sysadmin.log('partner_payout_paid', null, null, jsonb_build_object('payout', p_id, 'partner', p.distributor_id, 'amount', p.amount, 'currency', p.currency));
@@ -291,10 +331,12 @@ begin
   select * into c from distribution.commissions where id = p_id for update;
   if not found then raise exception 'Commission not found'; end if;
   if c.status = 'clawed_back' then raise exception 'This commission is already cancelled'; end if;
+  if c.adjusts is not null then raise exception 'This line follows the customer''s refunds and cannot be cancelled'; end if;
   select * into p from distribution.payouts where id = c.payout_id for update;
   if c.status = 'paid' or p.status in ('approved','paid') then raise exception 'This commission is already in a payout that was approved or sent'; end if;
   update distribution.commissions set status = 'clawed_back', cancelled_reason = v_reason where id = p_id;
-  update distribution.payouts set amount = amount - c.amount, status = case when amount - c.amount <= 0 then 'cancelled' else status end where id = p.id;
+  update distribution.payouts set amount = amount - c.amount where id = p.id;
+  perform distribution._drop_empty_payout(p.id);
   perform sysadmin.log('partner_commission_cancelled', null, null, jsonb_build_object('commission', p_id, 'amount', c.amount, 'currency', c.currency, 'reason', v_reason));
 end $$;
 
@@ -470,8 +512,8 @@ begin
           from distribution.tiers n where n.rank = tr.rank + 1),
         'won_12m', (select coalesce(sum(paid_amount),0) from distribution.commissions
           where distributor_id = v and currency = 'USD' and status <> 'clawed_back' and period > current_date - interval '12 months'),
-        'customers_12m', (select count(distinct deal_id) from distribution.commissions
-          where distributor_id = v and status <> 'clawed_back' and period > current_date - interval '12 months'),
+        'customers_12m', (select count(*) from (select 1 from distribution.commissions   -- one refunded in full does not count
+          where distributor_id = v and status <> 'clawed_back' and period > current_date - interval '12 months' group by deal_id having sum(paid_amount) > 0) q),
         'countries', (select coalesce(array_agg(distinct country), '{}') from distribution.territories where distributor_id = v))
       from distribution.distributors d join distribution.tiers tr on tr.code = d.tier where d.id = v),
     'leads', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'company_name', company_name, 'country', country,
@@ -487,9 +529,10 @@ begin
       from distribution.commissions where distributor_id = v and currency = 'USD'),
     'money', distribution._money(v),
     'payments', (select coalesce(jsonb_agg(to_jsonb(q) order by q.paid_on desc, q.id), '[]') from (
-      select c.id, dl.customer_name as customer, c.period as paid_on, c.rate_pct, c.amount, c.currency, c.payable_at, c.status
+      select c.id, dl.customer_name as customer, c.period as paid_on, c.rate_pct, c.amount, c.currency, c.payable_at, c.status,
+        case when c.adjusts is not null then c.cancelled_reason end as note
       from distribution.commissions c join distribution.deals dl on dl.id = c.deal_id
-      where c.distributor_id = v and c.amount > 0 order by c.period desc, c.id limit 100) q),
+      where c.distributor_id = v and c.amount <> 0 order by c.period desc, c.id limit 100) q),
     'payouts', (select coalesce(jsonb_agg(jsonb_build_object('amount', amount, 'currency', currency, 'status', status,
         'created_at', created_at, 'paid_at', paid_at) order by created_at desc), '[]')
       from distribution.payouts where distributor_id = v)
@@ -506,5 +549,5 @@ do $$ declare f regprocedure; begin
   end loop;
 end $$;
 grant execute on function distribution.admin_cancel_commission(uuid, text), distribution.admin_link_deal(uuid, uuid),
-  distribution.admin_set_tier(uuid, text), distribution.admin_mark_payout_paid(uuid) to authenticated;
+  distribution.admin_set_tier(uuid, text), distribution.admin_mark_payout_paid(uuid), distribution.admin_lock_payout(uuid, numeric) to authenticated;
 notify pgrst, 'reload schema';

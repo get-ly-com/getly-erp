@@ -7,6 +7,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import PartnerSharing from '@/components/PartnerSharing';
 import { DiscountCode, NextPaymentLines, PlanRefunds, type PlanExtras } from '@/components/plan/PlanMoney';
 import { planCash } from '@/lib/planMoney';
 import { loadModules, useModuleState } from '@/lib/installedModules';
@@ -200,6 +201,7 @@ function Plan() {
       )}
 
       <PlanRefunds rows={up.refunds} />
+      <PartnerSharing tenant={tenant} />
 
       {up.plan === 'paid' && !status && (
         <section className="card">

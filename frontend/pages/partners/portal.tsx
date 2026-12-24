@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { type LineStatus, type MoneyRow, day, lineStatus, money, total } from '@/lib/partnerMoney';
+import { DealContact, DealNextStep, LostDeal } from '@/components/partner/DealWorkCells';
+import StartChecklist from '@/components/partner/StartChecklist';
+import { type LineStatus, type MoneyRow, day, lineStatus, money, payoutStatus, total } from '@/lib/partnerMoney';
+import { STAGE_NAMES, type Work, byNextStep, timeLeft } from '@/lib/partnerWork';
 import { getSupabase } from '@/lib/supabase';
 
 // Distributor portal: separate from the ERP. Sign in by email link, then see routed
@@ -13,7 +16,7 @@ type Portal = {
   leads: { id: string; company_name: string; country: string; trade: string | null; est_value: number; status: string }[];
   deals: { id: string; customer_name: string; country: string; stage: string; annual_value: number; currency?: string; protected_until: string }[];
   money?: MoneyRow[];
-  payments?: { id: string; customer: string; paid_on: string; rate_pct: number; amount: number; currency: string; payable_at: string; status: LineStatus }[];
+  payments?: { id: string; customer: string; paid_on: string; rate_pct: number; amount: number; currency: string; payable_at: string; status: LineStatus; note?: string | null }[];
   payouts: { amount: number; currency: string; status: string; created_at: string }[];
   referral?: { code: string; signups: number; paying: number };
 };
@@ -67,6 +70,8 @@ function SignIn() {
 function Dashboard() {
   const [d, setD] = useState<Portal | null>(null);
   const [error, setError] = useState('');
+  const [work, setWork] = useState<Work | null>(null);
+  const [losing, setLosing] = useState<Portal['deals'][number] | null>(null);
   const [deal, setDeal] = useState({ customer: '', country: '', value: '' });
 
   const load = useCallback(async () => {
@@ -75,21 +80,28 @@ function Dashboard() {
       const portal = data as Portal;
       const { data: ref, error: refErr } = await db().rpc('portal_referral');
       if (!refErr) portal.referral = ref as any;
+      // From migration 9510; the page works without it
+      const { data: more, error: moreErr } = await db().rpc('portal_work');
+      if (!moreErr) setWork(more as Work);
       setD(portal);
       setError('');
     }
   }, []);
   useEffect(() => { load(); }, [load]);
 
-  const act = async (fn: string, args: Record<string, unknown>) => {
+  const act = async (fn: string, args: Record<string, unknown> = {}) => {
+    setError('');
     const { error: err } = await db().rpc(fn, args);
-    if (err) setError(err.message); else await load();
+    if (err) { setError(err.message); return false; }
+    await load();
+    return true;
   };
   const signOut = () => getSupabase().auth.signOut();
 
   if (error && !d) return <><p role="alert">{error}</p><p>If you applied, your account opens once we approve you.</p><button onClick={signOut}>Sign out</button></>;
   if (!d) return <p>Loading…</p>;
   const nt = d.me.next_tier;
+  const canWork = !work || work.start.agreed;
 
   return (
     <>
@@ -102,7 +114,9 @@ function Dashboard() {
         {nt && !d.me.tier_locked && <> Next: <b>{nt.name}</b> at {money(nt.min_annual_revenue)} and {nt.min_active_customers} customers.</>}</p>
       <p>Your commission: {total(d.money || [], (r) => r.held)} held · {total(d.money || [], (r) => r.ready + r.in_payout)} ready or in a payout · {total(d.money || [], (r) => r.paid)} paid</p>
 
-      {d.referral && (
+      {work && <StartChecklist work={work} act={act} />}
+
+      {canWork && d.referral && (
         <div style={{ padding: 12, backgroundColor: '#f0f9ff', borderRadius: 4, marginBottom: 16 }}>
           <h3 style={{ marginTop: 0 }}>Your referral link</h3>
           <p><code style={{ backgroundColor: '#fff', padding: '4px 8px', borderRadius: 2, fontFamily: 'monospace', fontSize: 13 }}>
@@ -113,19 +127,22 @@ function Dashboard() {
         </div>
       )}
 
+      {canWork && <>
       <h2>Leads for you</h2>
+      {work && <p style={{ fontSize: 13, color: '#666' }}>Accept a lead within {work.lead_days} days, or it goes to another partner. You see who to contact after you accept.</p>}
       {d.leads.length === 0 ? <p>No new leads right now.</p> : (
         <table><thead><tr><th>Company</th><th>Country</th><th>Trade</th><th>Est. value</th><th /></tr></thead><tbody>
           {d.leads.map((l) => (
             <tr key={l.id}><td>{l.company_name}</td><td>{l.country}</td><td>{l.trade || '—'}</td><td>{money(l.est_value)}</td>
               <td>{l.status === 'routed' ? <>
+                {work?.leads[l.id] && <><small>{timeLeft(work.leads[l.id])}</small><br /></>}
                 <button onClick={() => act('portal_lead', { p_lead: l.id, p_action: 'accept' })}>Accept</button>{' '}
                 <button onClick={() => act('portal_lead', { p_lead: l.id, p_action: 'return' })}>Pass</button></> : 'Accepted'}</td></tr>
           ))}</tbody></table>
       )}
 
       <h2>Your deals</h2>
-      <form onSubmit={(e) => { e.preventDefault(); act('portal_register_deal', { p_customer: deal.customer, p_country: deal.country, p_annual_value: Number(deal.value) || 0 }).then(() => setDeal({ customer: '', country: '', value: '' })); }}
+      <form onSubmit={(e) => { e.preventDefault(); act('portal_register_deal', { p_customer: deal.customer, p_country: deal.country, p_annual_value: Number(deal.value) || 0 }).then((ok) => ok && setDeal({ customer: '', country: '', value: '' })); }}
         style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <input required placeholder="Customer name" value={deal.customer} onChange={(e) => setDeal({ ...deal, customer: e.target.value })} />
         <input required placeholder="Country (AE)" maxLength={2} size={6} value={deal.country} onChange={(e) => setDeal({ ...deal, country: e.target.value.toUpperCase() })} />
@@ -134,27 +151,30 @@ function Dashboard() {
       </form>
       <p style={{ fontSize: 13, color: '#666' }}>Registering protects the customer for you for 90 days. The deal is marked won when the customer pays.</p>
       {d.deals.length === 0 ? <p>No deals yet.</p> : (
-        <table><thead><tr><th>Customer</th><th>Country</th><th>Yearly value</th><th>Stage</th></tr></thead><tbody>
-          {d.deals.map((x) => (
-            <tr key={x.id}><td>{x.customer_name}</td><td>{x.country}</td><td>{money(x.annual_value, x.currency)}</td>
+        <div style={{ overflowX: 'auto' }}><table><thead><tr><th>Customer</th><th>Country</th><th>Yearly value</th><th>Stage</th>{work && <th>Next step</th>}</tr></thead><tbody>
+          {(work ? byNextStep(d.deals, work.deals) : d.deals).map((x) => (
+            <tr key={x.id}><td>{x.customer_name}<DealContact deal={x} work={work?.deals[x.id]} act={act} /></td><td>{x.country}</td><td>{money(x.annual_value, x.currency)}</td>
               <td>{x.stage === 'won' ? 'Won' : (
-                <select aria-label="Stage" value={x.stage} onChange={(e) => act('portal_deal_stage', { p_deal: x.id, p_stage: e.target.value })}>
-                  {STAGES.map((s) => <option key={s} value={s}>{s}</option>)}</select>)}</td></tr>
-          ))}</tbody></table>
+                <select aria-label="Stage" value={x.stage} onChange={(e) => (e.target.value === 'lost' && work ? (setError(''), setLosing(x)) : act('portal_deal_stage', { p_deal: x.id, p_stage: e.target.value }))}>
+                  {STAGES.map((s) => <option key={s} value={s}>{STAGE_NAMES[s]}</option>)}</select>)}</td>
+              {work && <td><DealNextStep deal={x} work={work.deals[x.id]} act={act} error={error} /></td>}</tr>
+          ))}</tbody></table></div>
       )}
+      </>}
+      {losing && <LostDeal deal={losing} act={act} error={error} onClose={() => setLosing(null)} />}
 
       <h2>Your commission</h2>
-      <p style={{ fontSize: 13, color: '#666' }}>You earn on each payment a customer makes. It is held for 30 days in case they are refunded.</p>
+      <p style={{ fontSize: 13, color: '#666' }}>You earn on each payment a customer makes. It is held for 30 days in case they are refunded. A refund after you were paid comes off your next payout.</p>
       {!d.payments?.length ? <p>No commission yet. It starts with a customer’s first payment.</p> : (
         <table><thead><tr><th>Customer</th><th>Paid on</th><th>Rate</th><th>You earn</th><th>Status</th></tr></thead><tbody>
           {d.payments.map((p) => (
-            <tr key={p.id}><td>{p.customer}</td><td>{day(p.paid_on)}</td><td>{p.rate_pct}%</td><td>{money(p.amount, p.currency)}</td><td>{lineStatus(p)}</td></tr>
+            <tr key={p.id}><td>{p.customer}{p.note && <><br /><small className="muted">{p.note}</small></>}</td><td>{day(p.paid_on)}</td><td>{p.rate_pct}%</td><td>{money(p.amount, p.currency)}</td><td>{lineStatus(p)}</td></tr>
           ))}</tbody></table>
       )}
 
       <h2>Payouts</h2>
       {d.payouts.length === 0 ? <p>No payouts yet.</p> : (
-        <ul>{d.payouts.map((p, i) => <li key={i}>{money(p.amount, p.currency)} · {p.status} · {new Date(p.created_at).toLocaleDateString()}</li>)}</ul>
+        <ul>{d.payouts.map((p, i) => <li key={i}>{money(p.amount, p.currency)} · {payoutStatus(p.status)} · {new Date(p.created_at).toLocaleDateString()}</li>)}</ul>
       )}
     </>
   );

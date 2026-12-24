@@ -75,6 +75,8 @@ export default function Start() {
   const [phone, setPhone] = useState('');
   const [bestTime, setBestTime] = useState<string>(BEST_TIMES[0]);
   const [partnerHelp, setPartnerHelp] = useState(true);
+  const [shareContact, setShareContact] = useState(false);
+  const [canShare, setCanShare] = useState(false);
   const [tenantId, setTenantId] = useState('');
   const finished = useRef(new Set<string>());
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -103,6 +105,9 @@ export default function Start() {
       api.get('/api/invites').then((list) => setInvites(Array.isArray(list) ? list : [])).catch(() => setInvites([]));
       setReady(true);
     });
+    // Migration 9510 may not be there yet. Asked about no company at all, it refuses; when missing, it is not found.
+    getSupabase().schema('distribution').rpc('partner_sharing', { p_tenant: '00000000-0000-0000-0000-000000000000' })
+      .then(({ error: e }) => setCanShare(e?.code === '42501'), () => undefined);
     getSupabase().schema('accounting').from('country_packs').select('country, name').order('name')
       .then(({ data }) => setCountries((data as Country[]) || []), () => setCountries([]));
   }, []);
@@ -188,6 +193,10 @@ export default function Start() {
         const { error: e } = await getSupabase().schema('distribution').rpc('set_partner_sharing', { p_tenant: id, p_share: false });
         if (e) throw e;
       }, true);
+    }
+    // Only when they ticked it: a partner who accepts them then sees their name and sign-in email
+    if (partnerHelp && shareContact) {
+      await step('contact', 'Sharing your contact details with a local partner', () => rpc('distribution', 'share_contact', { p_tenant: id, p_name: contact.trim() }, false));
     }
     // Claim referral if the user came through a partner link
     const partner = await partnerCode();
@@ -392,6 +401,12 @@ export default function Start() {
                   <input type="checkbox" style={{ width: 'auto', marginTop: 2 }} checked={partnerHelp} disabled={Boolean(tenantId)} onChange={(e) => setPartnerHelp(e.target.checked)} />
                   <span>A local ErpJoy partner may contact us to help with set-up. We share only your company name, country and trade, never your business data.</span>
                 </label>
+                {partnerHelp && canShare && (
+                  <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginTop: 10, fontSize: 13 }}>
+                    <input type="checkbox" style={{ width: 'auto', marginTop: 2 }} checked={shareContact} disabled={Boolean(tenantId)} onChange={(e) => setShareContact(e.target.checked)} />
+                    <span>Share my name and email too, so the partner can contact me directly. You can stop this any time in Plan &amp; billing.</span>
+                  </label>
+                )}
                 {!wantQuote ? (
                   <button type="button" className={`ghost ${s.linkish}`} style={{ marginTop: 10 }} onClick={() => setWantQuote(true)}>
                     Need more than the free plan? Request a custom quote instead

@@ -1,29 +1,31 @@
 import { FormEvent, useState } from 'react';
 import Modal from '@/components/Modal';
 import { money } from '@/lib/partnerMoney';
+import { type DealWork, LOST_REASONS, STAGE_NAMES, dueLabel } from '@/lib/partnerWork';
 import { platformApi } from '@/lib/platform';
 
 export type PartnerDeal = {
   id: string; customer_name: string; country: string; stage: string; annual_value: number; currency: string; source: string;
   tenant_id: string | null; company: string | null; partner: string;
 };
-type Link = (deal: string, tenant: string, company: string) => Promise<void>;
+type Link = (deal: string, tenant: string, company: string) => Promise<unknown>;
 
 // Partners' deals. One a partner typed in earns only after it is linked here to the real company.
-export default function PartnerDeals({ deals, onLink }: { deals: PartnerDeal[]; onLink: Link }) {
+export default function PartnerDeals({ deals, work, onLink }: { deals: PartnerDeal[]; work?: Record<string, DealWork>; onLink: Link }) {
   const [linking, setLinking] = useState<PartnerDeal | null>(null);
   return (
     <section>
       <h2>Deals</h2>
-      <p className="muted">A deal is won when the customer pays. Deals from a partner’s link know their company; link the others yourself.</p>
+      <p className="muted">A deal is won when the customer pays. Deals from a partner’s link or a lead know their company; link the others yourself.</p>
       <div style={{ overflowX: 'auto' }}><table>
-        <thead><tr><th>Customer</th><th>Partner</th><th>Country</th><th>Stage</th><th>Yearly value</th><th>Company in ErpJoy</th></tr></thead>
+        <thead><tr><th>Customer</th><th>Partner</th><th>Country</th><th>Stage</th><th>Yearly value</th>{work && <th>Next step</th>}<th>Company in ErpJoy</th></tr></thead>
         <tbody>
-          {deals.length === 0 && <tr><td colSpan={6}>No deals yet.</td></tr>}
+          {deals.length === 0 && <tr><td colSpan={7}>No deals yet.</td></tr>}
           {deals.map((d) => (
             <tr key={d.id}>
-              <td>{d.customer_name}</td><td>{d.partner}</td><td>{d.country}</td><td>{d.stage}</td>
+              <td>{d.customer_name}</td><td>{d.partner}</td><td>{d.country}</td><td>{STAGE_NAMES[d.stage] || d.stage}</td>
               <td>{money(d.annual_value, d.currency)}{d.stage !== 'won' && <small className="muted"> estimate</small>}</td>
+              {work && <td><NextStep work={work[d.id]} /></td>}
               <td>{d.tenant_id ? d.company || 'Linked' : d.stage === 'lost' ? '—' : <button onClick={() => setLinking(d)}>Link company</button>}</td>
             </tr>
           ))}
@@ -32,6 +34,13 @@ export default function PartnerDeals({ deals, onLink }: { deals: PartnerDeal[]; 
       {linking && <LinkCompany deal={linking} onClose={() => setLinking(null)} onLink={onLink} />}
     </section>
   );
+}
+
+function NextStep({ work }: { work?: DealWork }) {
+  if (work?.lost_reason) return <>{LOST_REASONS[work.lost_reason]}{work.lost_note && <><br /><small className="muted">{work.lost_note}</small></>}</>;
+  if (!work?.next_step) return <>—</>;
+  const due = dueLabel(work.next_on);
+  return <>{work.next_step}<br /><small className={due.late ? 'late' : 'muted'}>{due.text}</small></>;
 }
 
 function LinkCompany({ deal, onClose, onLink }: { deal: PartnerDeal; onClose: () => void; onLink: Link }) {

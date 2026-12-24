@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PlatformPage } from '@/components/admin/PlatformGate';
+import PartnerAgreement from '@/components/admin/PartnerAgreement';
 import PartnerCommissions, { type CommissionLine } from '@/components/admin/PartnerCommissions';
 import PartnerDeals, { type PartnerDeal } from '@/components/admin/PartnerDeals';
+import PartnerLeadList, { type AdminLead } from '@/components/admin/PartnerLeadList';
 import PartnerPayouts, { type PartnerPayout } from '@/components/admin/PartnerPayouts';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { rpc } from '@/lib/db';
 import { type MoneyRow, money, total } from '@/lib/partnerMoney';
+import { type DealWork, type Start, doneCount, steps } from '@/lib/partnerWork';
 
 // Platform admin: worldwide distribution network. Distributors sign in on their own portal.
 type Tier = { code: string; name: string; commission_pct: number; recurring_pct: number; min_annual_revenue: number; min_active_customers: number };
@@ -24,6 +27,9 @@ type Overview = {
   commissions?: CommissionLine[];
   log: { ran_at: string; action: string; detail: Record<string, unknown> }[];
 };
+// From migration 9510
+type PartnerWork = { start: Record<string, Start>; no_payout: string[]; draft: string | null; published: { version: number; body: string; at: string } | null;
+  deals: Record<string, DealWork>; leads: AdminLead[] };
 
 const call = <T,>(name: string, params: Record<string, unknown> = {}) => rpc<T>('distribution', name, params, false);
 const EMPTY = { company_name: '', email: '', home_country: '', contact_name: '', tier: 'referral' };
@@ -34,6 +40,7 @@ export default function DistributionPage() {
 
 function Distribution() {
   const [data, setData] = useState<Overview | null>(null);
+  const [work, setWork] = useState<PartnerWork | null>(null);
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
   const [form, setForm] = useState(EMPTY);
@@ -42,13 +49,15 @@ function Distribution() {
   const load = useCallback(async () => {
     try { setData(await call<Overview>('admin_overview')); setError(''); }
     catch (e: any) { setError(e.message || 'Could not load the distribution network'); }
+    // The page works without 9510
+    setWork(await call<PartnerWork>('admin_partner_work').catch(() => null));
   }, []);
   useEffect(() => { load(); }, [load]);
 
   // Leave done out when the action writes its own note
   const act = async (fn: () => Promise<unknown>, done?: string) => {
-    try { setError(''); await fn(); if (done) setNote(done); await load(); }
-    catch (e: any) { setError(e.message || 'That did not work'); }
+    try { setError(''); await fn(); if (done) setNote(done); await load(); return true; }
+    catch (e: any) { setError(e.message || 'That did not work'); return false; }
   };
 
   if (error && !data) return <main className="page"><p role="alert">{error}</p></main>;
@@ -58,7 +67,7 @@ function Distribution() {
   return (
     <main className="page" style={{ width: '100%', minWidth: 0 }}>
       <h1>Distribution network</h1>
-      <p className="muted">Resellers and distributors selling ErpJoy worldwide. The autopilot routes leads, rescues stale ones and moves tiers every day at 03:15 UTC. Commission is recorded when a customer pays, and held for 30 days.</p>
+      <p className="muted">Resellers and distributors selling ErpJoy worldwide. The autopilot offers leads to partners every hour, and moves tiers every day at 03:15 UTC. Commission is recorded when a customer pays, and held for 30 days.</p>
       {error && <p role="alert">{error}</p>}
       {note && <p role="status">{note}</p>}
 
@@ -100,9 +109,9 @@ function Distribution() {
       <section>
         <h2>Distributors</h2>
         <div style={{ overflowX: 'auto' }}><table>
-          <thead><tr><th>Company</th><th>Home</th><th>Tier</th><th>Status</th><th>Territories</th><th>Open leads</th><th>Customers paid ($)</th><th /></tr></thead>
+          <thead><tr><th>Company</th><th>Home</th><th>Tier</th><th>Status</th>{work && <th>Ready</th>}<th>Territories</th><th>Open leads</th><th>Customers paid ($)</th><th /></tr></thead>
           <tbody>
-            {data.distributors.length === 0 && <tr><td colSpan={8}>No distributors yet. Add the first one below.</td></tr>}
+            {data.distributors.length === 0 && <tr><td colSpan={9}>No distributors yet. Add the first one below.</td></tr>}
             {data.distributors.map((d) => (
               <tr key={d.id}>
                 <td>{d.company_name}<br /><small className="muted">{d.email}</small></td>
@@ -117,6 +126,7 @@ function Distribution() {
                   )}
                 </td>
                 <td>{d.status}</td>
+                {work && <td>{work.start[d.id] ? <Ready start={work.start[d.id]} /> : '—'}</td>}
                 <td>
                   {d.countries.join(', ') || '—'}
                   <form style={{ display: 'flex', gap: 8, minWidth: 170 }} onSubmit={(e) => { e.preventDefault(); act(() => call('admin_add_territory', { p_distributor: d.id, p_country: territory[d.id] || '', p_exclusive: false }), 'Territory added'); }}>
@@ -137,9 +147,16 @@ function Distribution() {
         </table></div>
       </section>
 
-      {data.deals && <PartnerDeals deals={data.deals} onLink={(deal, tenant, company) => act(() => call('admin_link_deal', { p_deal: deal, p_tenant: tenant }), `Linked to ${company}`)} />}
+      {work && <PartnerLeadList leads={work.leads} />}
+      {data.deals && <PartnerDeals deals={data.deals} work={work?.deals} onLink={(deal, tenant, company) => act(() => call('admin_link_deal', { p_deal: deal, p_tenant: tenant }), `Linked to ${company}`)} />}
       {data.commissions && <PartnerCommissions lines={data.commissions} onCancel={(id, reason) => act(() => call('admin_cancel_commission', { p_id: id, p_reason: reason }), 'Commission cancelled')} />}
-      {data.payouts && <PartnerPayouts payouts={data.payouts} onPaid={(id) => act(() => call('admin_mark_payout_paid', { p_id: id }), 'Payout marked as paid')} />}
+      {data.payouts && <PartnerPayouts payouts={data.payouts} waiting={work?.no_payout}
+        howToPay={work ? (id) => call<any>('admin_payout_details', { p_payout: id }).catch((e: any) => { setError(e.message || 'Could not load the details'); return null; }) : undefined}
+        onStart={(p) => act(() => call('admin_lock_payout', { p_id: p.id, p_amount: p.amount }), 'Payment started. The amount is locked.')}
+        onPaid={(id) => act(() => call('admin_mark_payout_paid', { p_id: id }), 'Payout marked as paid')} />}
+
+      {work && <PartnerAgreement draft={work.draft} published={work.published}
+        onSave={(body, publish) => act(() => call('admin_agreement_save', { p_body: body, p_publish: publish }), publish ? 'Agreement published' : 'Draft saved')} />}
 
       <section>
         <h2>Add a distributor</h2>
@@ -172,6 +189,11 @@ function Distribution() {
   );
 }
 
+function Ready({ start }: { start: Start }) {
+  const next = steps(start).find((s) => !s.done);
+  return <>{doneCount(start)} of {steps(start).length}{next && <><br /><small className="muted">Next: {next.title}</small></>}</>;
+}
+
 function Kpi({ label, value }: { label: string; value: number | string }) {
   return <div className="card" style={{ padding: 12 }}><div className="muted" style={{ fontSize: 12 }}>{label}</div><div style={{ fontSize: 22, fontWeight: 600 }}>{value ?? 0}</div></div>;
 }
@@ -189,7 +211,7 @@ function Autopilot({ settings, onSave }: { settings: Settings; onSave: (s: Setti
       {flag('auto_tier', 'Move tiers')}
       {flag('accrue_commissions', 'Accrue commission')}
       {flag('feed_signups', 'Send new sign-ups to distributors')}
-      <label>Rescue leads after <input type="number" min={1} style={{ width: 60 }} value={s.rescue_stale_days} onChange={(e) => setS({ ...s, rescue_stale_days: Number(e.target.value) })} /> days</label>
+      <label>Partners have <input type="number" min={1} style={{ width: 60 }} value={s.rescue_stale_days} onChange={(e) => setS({ ...s, rescue_stale_days: Number(e.target.value) })} /> days to accept a lead</label>
       <label>Dormant after <input type="number" min={7} style={{ width: 60 }} value={s.dormant_days} onChange={(e) => setS({ ...s, dormant_days: Number(e.target.value) })} /> days</label>
       <button type="submit">Save</button>
     </form>

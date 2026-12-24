@@ -144,6 +144,10 @@ select distribution.admin_build_payouts() as n \gset
 select pg_temp.ok('one payout for each currency', :n = 2 and (select count(*) = 2 from distribution.payouts where status = 'draft' and (currency, amount) in (('USD', 40), ('EUR', 60))));
 
 select id as draft from distribution.payouts where currency = 'EUR' \gset
+select pg_temp.refuses('a payout is locked before it is sent', format('select distribution.admin_mark_payout_paid(%L)', :'draft'), '%Start the payment%');
+select pg_temp.refuses('only at the amount the admin saw', format('select distribution.admin_lock_payout(%L, 61)', :'draft'), '%changed to 60%');
+select distribution.admin_lock_payout(:'draft', 60);
+select pg_temp.refuses('and only once', format('select distribution.admin_lock_payout(%L, 60)', :'draft'), '%being sent%');
 select distribution.admin_mark_payout_paid(:'draft');
 select pg_temp.ok('a sent payout is written down with its commission', (select status = 'paid' and paid_at is not null from distribution.payouts where id = :'draft') and (select status = 'paid' from distribution.commissions where invoice = 'in_21'));
 select pg_temp.refuses('a payout is never marked paid twice', format('select distribution.admin_mark_payout_paid(%L)', :'draft'), '%already paid%');
@@ -194,9 +198,55 @@ select payout_id as rp from distribution.commissions where invoice = 'in_42' \gs
 select amount as before from distribution.payouts where id = :'rp' \gset
 select platform_plan_refund('in_42', 6000, 'The rest again', false, '30000000-0000-0000-0000-000000000003');
 select pg_temp.ok('a refund comes off a draft payout too', (select amount = :before - 18 from distribution.payouts where id = :'rp'));
-select distribution.admin_mark_payout_paid(:'rp');
+select distribution.admin_lock_payout(:'rp', :before - 18); select distribution.admin_mark_payout_paid(:'rp');
 select platform_plan_refund('in_41', 5000, 'Late', false, '30000000-0000-0000-0000-000000000004');
-select pg_temp.ok('a refund after the partner was paid is marked, not hidden', (select status = 'paid' and amount = 15 and cancelled_reason like 'Refunded after%' from distribution.commissions where invoice = 'in_41') and (select count(*) = 1 from distribution.autopilot_log where action = 'refund_after_payout'));
+select id as l41 from distribution.commissions where invoice = 'in_41' \gset
+select pg_temp.ok('a refund after the partner was paid waits as minus 15, and the paid line stays', (select status = 'paid' and amount = 15 from distribution.commissions where id = :'l41') and (select amount = -15 and paid_amount = -50 and status = 'accrued' and currency = 'USD' from distribution.commissions where adjusts = :'l41'));
+select pg_temp.act(:admin); select pg_temp.refuses('that line cannot be cancelled by hand', format('select distribution.admin_cancel_commission(%L, ''x'')', (select id from distribution.commissions where adjusts = :'l41')), '%follows%');
+select distribution.run_autopilot(true); select distribution.run_autopilot(true);
+select pg_temp.ok('the nightly run does not take it twice', (select count(*) = 1 and sum(amount) = -15 from distribution.commissions where adjusts = :'l41'));
+select pg_temp.act(:admin);
+create temp table owed as select coalesce(sum(amount), 0) as n from distribution.commissions where status = 'accrued' and currency = 'USD' and payable_at <= now();
+select pg_temp.ok('no payout is made while the partner owes more', (select n <= 0 from owed) and distribution.admin_build_payouts() = 0);
+select pg_temp.pay(:disc, 'in_50'); update distribution.commissions set payable_at = now() where invoice = 'in_50'; select pg_temp.act(:admin);
+select distribution.admin_build_payouts();
+select payout_id as np from distribution.commissions where invoice = 'in_50' \gset
+select pg_temp.ok('it comes off the next payout', (select amount = 30 + (select n from owed) from distribution.payouts where id = :'np') and (select payout_id = :'np' from distribution.commissions where adjusts = :'l41'));
+-- The refund turned down while that payout is a draft, then a refund while the next one is on its way
+select integrations.plan_refund_record('30000000-0000-0000-0000-000000000004', 'failed', null, 'Bank said no');
+select pg_temp.ok('a refund turned down after that is owed again', (select sum(amount) = 0 and count(*) = 2 from distribution.commissions where adjusts = :'l41') and exists (select 1 from distribution.commissions where adjusts = :'l41' and amount = 15 and status = 'accrued'));
+select pg_temp.ok('no draft payout differs from its lines', not exists (select 1 from distribution.payouts p where p.status in ('draft', 'approved') and p.amount <> (select sum(amount) from distribution.commissions where payout_id = p.id and status = 'approved')));
+select amount as npa from distribution.payouts where id = :'np' \gset
+select distribution.admin_lock_payout(:'np', :npa);
+select platform_plan_refund('in_50', 10000, 'On its way', false, '30000000-0000-0000-0000-000000000006');
+select pg_temp.ok('a refund while the money is on its way does not change that payout', (select amount = :npa and status = 'approved' from distribution.payouts where id = :'np') and (select amount = 30 and status = 'approved' from distribution.commissions where invoice = 'in_50') and exists (select 1 from distribution.commissions a join distribution.commissions c on c.id = a.adjusts where c.invoice = 'in_50' and a.amount = -30));
+select distribution.admin_mark_payout_paid(:'np');
+select pg_temp.ok('and it is still recorded as sent in full', (select amount = :npa and status = 'paid' from distribution.payouts where id = :'np'));
+select pg_temp.act(:partner, 'aal1');
+select (distribution.portal_overview() #>> '{me,customers_12m}')::int as custs \gset
+select pg_temp.act(:admin);
+insert into distribution.commissions (distributor_id, deal_id, kind, period, amount, currency, paid_amount, payable_at, adjusts, status) select distributor_id, deal_id, kind, period, -amount, currency, -1000000, now(), id, 'paid' from distribution.commissions where invoice = 'in_10' returning id as gone \gset
+select pg_temp.act(:partner, 'aal1');
+select pg_temp.ok('a customer refunded in full is not counted as one', (distribution.portal_overview() #>> '{me,customers_12m}')::int = :custs - 1);
+delete from distribution.commissions where id = :'gone'; select pg_temp.act(:admin);
+-- Part refunded, paid out, then the rest refunded
+select pg_temp.pay(:disc, 'in_51'); select pg_temp.act(:admin);
+select platform_plan_refund('in_51', 1000, 'Part', false, '30000000-0000-0000-0000-000000000007');
+update distribution.commissions set status = 'paid' where invoice = 'in_51';
+select platform_plan_refund('in_51', 9000, 'Rest', false, '30000000-0000-0000-0000-000000000008');
+select pg_temp.ok('a second refund after payout is not missed', (select a.amount = -27 from distribution.commissions a join distribution.commissions c on c.id = a.adjusts where c.invoice = 'in_51'));
+select integrations.plan_refund_record('30000000-0000-0000-0000-000000000007', 'failed', null, 'No');
+select pg_temp.ok('nor one that then fails', (select a.amount = -24 from distribution.commissions a join distribution.commissions c on c.id = a.adjusts where c.invoice = 'in_51'));
+select integrations.plan_refund_record('30000000-0000-0000-0000-000000000008', 'failed', null, 'No');
+select pg_temp.ok('all refunds turned down leaves three dollars owed', (select a.amount = 3 and a.status = 'accrued' from distribution.commissions a join distribution.commissions c on c.id = a.adjusts where c.invoice = 'in_51'));
+-- An almost full refund leaves commission of 0.00 in a draft payout
+update distribution.commissions set status = 'paid' where status = 'accrued';
+select pg_temp.pay(:disc, 'in_52'); update distribution.commissions set payable_at = now() where invoice = 'in_52'; select pg_temp.act(:admin);
+select distribution.admin_build_payouts();
+select platform_plan_refund('in_52', 9999, 'Nearly all', false, '30000000-0000-0000-0000-000000000009');
+select pg_temp.ok('an empty payout lets go of its lines', (select status = 'accrued' and payout_id is null and amount = 0 from distribution.commissions where invoice = 'in_52'));
+select integrations.plan_refund_record('30000000-0000-0000-0000-000000000009', 'failed', null, 'No');
+select pg_temp.ok('so they can be paid when the refund fails', distribution.admin_build_payouts() = 1 and (select amount = 30 from distribution.commissions where invoice = 'in_52'));
 alter table distribution.commissions add constraint broken check (status <> 'clawed_back' or invoice <> 'in_43') not valid;
 select pg_temp.pay(:disc, 'in_43'); select pg_temp.act(:admin);
 select platform_plan_refund('in_43', 10000, 'Trouble', false, '30000000-0000-0000-0000-000000000005');

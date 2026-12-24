@@ -50,6 +50,8 @@ test('each commission line says where the money is', () => {
   assert.equal(line('paid', '2027-01-09T00:00:00Z'), 'Paid');
   assert.equal(line('clawed_back', '2027-01-20T00:00:00Z'), 'Cancelled');
   assert.equal(lineStatus({ status: 'accrued', payable_at: '2027-01-09T00:00:00Z', amount: 0 }, now), 'No commission');
+  assert.equal(lineStatus({ status: 'accrued', payable_at: '2027-01-09T00:00:00Z', amount: -15 }, now), 'Comes off the next payout');
+  assert.equal(lineStatus({ status: 'paid', payable_at: '2027-01-09T00:00:00Z', amount: -15 }, now), 'Taken off a payout');
 });
 
 test('currencies are listed side by side, never added together', () => {
@@ -57,4 +59,5 @@ test('currencies are listed side by side, never added together', () => {
   const text = total([row('USD', 20), row('EUR', 60), row('GBP', 0)], (r) => r.held);
   assert.match(text, /20/); assert.match(text, /60/); assert.match(text, / and /); assert.doesNotMatch(text, /80|£/);
   assert.match(total([], (r) => r.held), /0/);
+  assert.match(total([row('USD', -15)], (r) => r.held), /-.*15/);   // owed back is shown, not hidden
 });

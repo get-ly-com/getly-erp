@@ -8,14 +8,14 @@ export type CommissionLine = {
 };
 const canCancel = (l: CommissionLine) => l.amount > 0 && ['accrued', 'approved'].includes(l.status) && (!l.payout_status || l.payout_status === 'draft');
 
-// One line for each customer payment. We are not told about refunds by Stripe, so an admin cancels the line.
-export default function PartnerCommissions({ lines, onCancel }: { lines: CommissionLine[]; onCancel: (id: string, reason: string) => Promise<void> }) {
+// One line for each customer payment. A refund made on the Money page lowers it by itself; one made in Stripe does not.
+export default function PartnerCommissions({ lines, onCancel }: { lines: CommissionLine[]; onCancel: (id: string, reason: string) => Promise<unknown> }) {
   const [open, setOpen] = useState<CommissionLine | null>(null);
   const [reason, setReason] = useState('');
   return (
     <section>
       <h2>Commission</h2>
-      <p className="muted">One line for each customer payment. If you refund a customer in Stripe, cancel the line here before its 30 days end.</p>
+      <p className="muted">One line for each customer payment. A refund you make on the Money page is taken off by itself, or off the next payout if the partner was already paid. If you refund a customer in Stripe instead, cancel the line here before its 30 days end.</p>
       <div style={{ overflowX: 'auto' }}><table>
         <thead><tr><th>Partner</th><th>Customer</th><th>Paid on</th><th>Customer paid</th><th>Commission</th><th>Status</th><th /></tr></thead>
         <tbody>
