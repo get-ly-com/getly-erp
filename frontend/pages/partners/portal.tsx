@@ -2,8 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { DealContact, DealNextStep, LostDeal } from '@/components/partner/DealWorkCells';
+import ShareLink from '@/components/partner/ShareLink';
 import StartChecklist from '@/components/partner/StartChecklist';
+import Team, { type Invite, Invites, type TeamData } from '@/components/partner/Team';
 import { type LineStatus, type MoneyRow, day, lineStatus, money, payoutStatus, total } from '@/lib/partnerMoney';
+import type { Kind } from '@/lib/partnerScale';
 import { STAGE_NAMES, type Work, byNextStep, timeLeft } from '@/lib/partnerWork';
 import { getSupabase } from '@/lib/supabase';
 
@@ -71,18 +74,27 @@ function Dashboard() {
   const [d, setD] = useState<Portal | null>(null);
   const [error, setError] = useState('');
   const [work, setWork] = useState<Work | null>(null);
+  const [team, setTeam] = useState<(TeamData & { kind?: Kind }) | null>(null);
+  const [invites, setInvites] = useState<Invite[]>([]);
   const [losing, setLosing] = useState<Portal['deals'][number] | null>(null);
   const [deal, setDeal] = useState({ customer: '', country: '', value: '' });
 
   const load = useCallback(async () => {
     const { data, error: err } = await db().rpc('portal_overview');
-    if (err) setError(err.message); else {
+    if (err) {
+      const { data: asked } = await db().rpc('portal_invites');
+      setInvites((asked as Invite[]) || []);
+      setError(err.message);
+    } else {
       const portal = data as Portal;
       const { data: ref, error: refErr } = await db().rpc('portal_referral');
       if (!refErr) portal.referral = ref as any;
       // From migration 9510; the page works without it
       const { data: more, error: moreErr } = await db().rpc('portal_work');
       if (!moreErr) setWork(more as Work);
+      // From migration 9540; the page works without it
+      const { data: people, error: peopleErr } = await db().rpc('portal_team');
+      if (!peopleErr) setTeam(people as TeamData & { kind?: Kind });
       setD(portal);
       setError('');
     }
@@ -98,6 +110,8 @@ function Dashboard() {
   };
   const signOut = () => getSupabase().auth.signOut();
 
+  const join = async (id: string) => { const { error: err } = await db().rpc('portal_join', { p_invite: id }); if (err) setError(err.message); else { setInvites([]); setError(''); await load(); } };
+  if (!d && invites.length > 0) return <><Invites invites={invites} onJoin={join} error={/not a distributor/i.test(error) ? '' : error} /><button onClick={signOut}>Sign out</button></>;
   if (error && !d) return <><p role="alert">{error}</p><p>If you applied, your account opens once we approve you.</p><button onClick={signOut}>Sign out</button></>;
   if (!d) return <p>Loading…</p>;
   const nt = d.me.next_tier;
@@ -116,20 +130,11 @@ function Dashboard() {
 
       {work && <StartChecklist work={work} act={act} />}
 
-      {canWork && d.referral && (
-        <div style={{ padding: 12, backgroundColor: '#f0f9ff', borderRadius: 4, marginBottom: 16 }}>
-          <h3 style={{ marginTop: 0 }}>Your referral link</h3>
-          <p><code style={{ backgroundColor: '#fff', padding: '4px 8px', borderRadius: 2, fontFamily: 'monospace', fontSize: 13 }}>
-            {typeof window !== 'undefined' && `${window.location.origin}/p/${d.referral.code}`}
-          </code></p>
-          <p>Signups: {d.referral.signups} · Paying: {d.referral.paying}</p>
-          <p style={{ fontSize: 13, color: '#666' }}>Anyone who signs up through this link becomes your customer automatically.</p>
-        </div>
-      )}
+      {canWork && d.referral && <ShareLink code={d.referral.code} kind={team?.kind || 'other'} signups={d.referral.signups} paying={d.referral.paying} />}
 
       {canWork && <>
       <h2>Leads for you</h2>
-      {work && <p style={{ fontSize: 13, color: '#666' }}>Accept a lead within {work.lead_days} days, or it goes to another partner. You see who to contact after you accept.</p>}
+      {work && <p style={{ fontSize: 13, color: '#666' }}>Accept a lead within {work.lead_days} days, or it goes to another partner. You see who to contact after you accept.{work.leads_ok === false ? ' We start sending you leads after your first own customer pays. Share your link above to find one.' : !work.start.trained && ' Read the training above first: leads start after it.'}</p>}
       {d.leads.length === 0 ? <p>No new leads right now.</p> : (
         <table><thead><tr><th>Company</th><th>Country</th><th>Trade</th><th>Est. value</th><th /></tr></thead><tbody>
           {d.leads.map((l) => (
@@ -164,13 +169,15 @@ function Dashboard() {
       {losing && <LostDeal deal={losing} act={act} error={error} onClose={() => setLosing(null)} />}
 
       <h2>Your commission</h2>
-      <p style={{ fontSize: 13, color: '#666' }}>You earn on each payment a customer makes. It is held for 30 days in case they are refunded. A refund after you were paid comes off your next payout.</p>
+      <p style={{ fontSize: 13, color: '#666' }}>You earn on each payment a customer makes. It is held for 30 days in case they are refunded. A refund after you were paid comes off your next payout.{team && team.min_payout > 0 && ` We pay out from ${money(team.min_payout)}. Less than that is added to the next payout.`}</p>
       {!d.payments?.length ? <p>No commission yet. It starts with a customer’s first payment.</p> : (
         <table><thead><tr><th>Customer</th><th>Paid on</th><th>Rate</th><th>You earn</th><th>Status</th></tr></thead><tbody>
           {d.payments.map((p) => (
             <tr key={p.id}><td>{p.customer}{p.note && <><br /><small className="muted">{p.note}</small></>}</td><td>{day(p.paid_on)}</td><td>{p.rate_pct}%</td><td>{money(p.amount, p.currency)}</td><td>{lineStatus(p)}</td></tr>
           ))}</tbody></table>
       )}
+
+      {canWork && team && <Team team={team} act={act} />}
 
       <h2>Payouts</h2>
       {d.payouts.length === 0 ? <p>No payouts yet.</p> : (

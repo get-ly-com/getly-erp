@@ -4,10 +4,15 @@ import PartnerAgreement from '@/components/admin/PartnerAgreement';
 import PartnerCommissions, { type CommissionLine } from '@/components/admin/PartnerCommissions';
 import PartnerDeals, { type PartnerDeal } from '@/components/admin/PartnerDeals';
 import PartnerLeadList, { type AdminLead } from '@/components/admin/PartnerLeadList';
+import PartnerBatches from '@/components/admin/PartnerBatches';
+import PartnerInbox from '@/components/admin/PartnerInbox';
+import PartnerList from '@/components/admin/PartnerList';
+import PartnerRules from '@/components/admin/PartnerRules';
 import PartnerPayouts, { type PartnerPayout } from '@/components/admin/PartnerPayouts';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { rpc } from '@/lib/db';
 import { type MoneyRow, money, total } from '@/lib/partnerMoney';
+import type { Inbox } from '@/lib/partnerScale';
 import { type DealWork, type Start, doneCount, steps } from '@/lib/partnerWork';
 
 // Platform admin: worldwide distribution network. Distributors sign in on their own portal.
@@ -32,6 +37,7 @@ type PartnerWork = { start: Record<string, Start>; no_payout: string[]; draft: s
   deals: Record<string, DealWork>; leads: AdminLead[] };
 
 const call = <T,>(name: string, params: Record<string, unknown> = {}) => rpc<T>('distribution', name, params, false);
+const TABS = ['Needs you', 'Partners', 'Leads and deals', 'Money', 'Settings'] as const;
 const EMPTY = { company_name: '', email: '', home_country: '', contact_name: '', tier: 'referral' };
 
 export default function DistributionPage() {
@@ -41,6 +47,9 @@ export default function DistributionPage() {
 function Distribution() {
   const [data, setData] = useState<Overview | null>(null);
   const [work, setWork] = useState<PartnerWork | null>(null);
+  // From migration 9540. Without it the page shows everything on one tab, as before.
+  const [inbox, setInbox] = useState<Inbox | null>(null);
+  const [tab, setTab] = useState<(typeof TABS)[number]>('Needs you');
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
   const [form, setForm] = useState(EMPTY);
@@ -51,6 +60,9 @@ function Distribution() {
     catch (e: any) { setError(e.message || 'Could not load the distribution network'); }
     // The page works without 9510
     setWork(await call<PartnerWork>('admin_partner_work').catch(() => null));
+    // One failed answer must not close the tab someone is working in
+    const next = await call<Inbox>('admin_inbox').catch(() => null);
+    setInbox((before) => next ?? before);
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -63,6 +75,8 @@ function Distribution() {
   if (error && !data) return <main className="page"><p role="alert">{error}</p></main>;
   if (!data) return <main className="page"><p>Loading…</p></main>;
   const k = data.kpis;
+  const on = (name: (typeof TABS)[number]) => !inbox || tab === name;
+  const waiting = inbox ? inbox.review_count + inbox.flag_count + inbox.intros + (inbox.emails.failed ? 1 : 0) + (inbox.agreement ? 0 : 1) : 0;
 
   return (
     <main className="page" style={{ width: '100%', minWidth: 0 }}>
@@ -83,7 +97,14 @@ function Distribution() {
         <Kpi label="Commission ready to pay" value={total(data.money || [], (r) => r.ready)} />
       </section>
 
-      <section>
+      {inbox && <div className="tabs" role="tablist" style={{ margin: '16px 0' }}>{TABS.map((t) => (
+        <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => { setTab(t); setNote(''); setError(''); }}>{t}{t === 'Needs you' && waiting > 0 && ` (${waiting.toLocaleString()})`}</button>
+      ))}</div>}
+      {inbox && tab === 'Needs you' && <PartnerInbox inbox={inbox} act={act} call={call} />}
+      {inbox && tab === 'Partners' && <PartnerList tiers={data.tiers} act={act} call={call} />}
+      {inbox && tab === 'Money' && <PartnerBatches settings={inbox.settings} act={act} call={call} />}
+
+      {on('Settings') && <section>
         <h2>Autopilot</h2>
         <Autopilot settings={data.settings} onSave={(s) => act(() => call('admin_save_settings', { p: s }), 'Autopilot settings saved')} />
         <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
@@ -91,14 +112,15 @@ function Distribution() {
             const r = await call<Record<string, number>>('run_autopilot', { p_force: true });
             setNote(`Ran now: ${r.routed} routed, ${r.rescued} rescued, ${r.dormant} dormant, ${r.tier_changes} tier changes, ${r.commissions} commissions`);
           })}>Run now</button>
-          <button onClick={async () => {
+          {!inbox && <button onClick={async () => {
             if (!(await confirmDialog('Make draft payouts from commission that is ready to pay?', { confirmLabel: 'Make drafts' }))) return;
             act(async () => { const n = await call<number>('admin_build_payouts'); setNote(`${n} draft payout${n === 1 ? '' : 's'} made. No money was sent.`); });
-          }}>Build payouts</button>
+          }}>Build payouts</button>}
         </div>
-      </section>
+      </section>}
+      {inbox && tab === 'Settings' && <PartnerRules settings={inbox.settings} onSave={(p) => act(() => call('admin_scale_settings', { p }), 'Rules saved')} />}
 
-      {data.recruit_targets.length > 0 && (
+      {on('Leads and deals') && data.recruit_targets.length > 0 && (
         <section>
           <h2>Where to recruit next</h2>
           <p className="muted">Countries with leads waiting and no active distributor.</p>
@@ -106,7 +128,7 @@ function Distribution() {
         </section>
       )}
 
-      <section>
+      {!inbox && <section>
         <h2>Distributors</h2>
         <div style={{ overflowX: 'auto' }}><table>
           <thead><tr><th>Company</th><th>Home</th><th>Tier</th><th>Status</th>{work && <th>Ready</th>}<th>Territories</th><th>Open leads</th><th>Customers paid ($)</th><th /></tr></thead>
@@ -145,21 +167,21 @@ function Distribution() {
             ))}
           </tbody>
         </table></div>
-      </section>
+      </section>}
 
-      {work && <PartnerLeadList leads={work.leads} />}
-      {data.deals && <PartnerDeals deals={data.deals} work={work?.deals} onLink={(deal, tenant, company) => act(() => call('admin_link_deal', { p_deal: deal, p_tenant: tenant }), `Linked to ${company}`)} />}
-      {data.commissions && <PartnerCommissions lines={data.commissions} onCancel={(id, reason) => act(() => call('admin_cancel_commission', { p_id: id, p_reason: reason }), 'Commission cancelled')} />}
-      {data.payouts && <PartnerPayouts payouts={data.payouts} waiting={work?.no_payout}
+      {on('Leads and deals') && work && <PartnerLeadList leads={work.leads} />}
+      {on('Leads and deals') && data.deals && <PartnerDeals deals={data.deals} work={work?.deals} onLink={(deal, tenant, company) => act(() => call('admin_link_deal', { p_deal: deal, p_tenant: tenant }), `Linked to ${company}`)} />}
+      {on('Money') && data.commissions && <PartnerCommissions lines={data.commissions} onCancel={(id, reason) => act(() => call('admin_cancel_commission', { p_id: id, p_reason: reason }), 'Commission cancelled')} />}
+      {on('Money') && data.payouts && <PartnerPayouts payouts={data.payouts} waiting={work?.no_payout}
         howToPay={work ? (id) => call<any>('admin_payout_details', { p_payout: id }).catch((e: any) => { setError(e.message || 'Could not load the details'); return null; }) : undefined}
         onStart={(p) => act(() => call('admin_lock_payout', { p_id: p.id, p_amount: p.amount }), 'Payment started. The amount is locked.')}
         onNotSent={(id) => act(() => call('admin_unlock_payout', { p_id: id }), 'Payout taken back. Build payouts again when you are ready.')}
         onPaid={(id) => act(() => call('admin_mark_payout_paid', { p_id: id }), 'Payout marked as paid')} />}
 
-      {work && <PartnerAgreement draft={work.draft} published={work.published}
+      {on('Settings') && work && <PartnerAgreement draft={work.draft} published={work.published}
         onSave={(body, publish) => act(() => call('admin_agreement_save', { p_body: body, p_publish: publish }), publish ? 'Agreement published' : 'Draft saved')} />}
 
-      <section>
+      {on('Partners') && <section>
         <h2>Add a distributor</h2>
         <form onSubmit={(e) => { e.preventDefault(); act(() => call('admin_save_distributor', { p: form }), 'Distributor added').then(() => setForm(EMPTY)); }}
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 8 }}>
@@ -170,9 +192,9 @@ function Distribution() {
           <label>Tier<select value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })}>{data.tiers.map((t) => <option key={t.code} value={t.code}>{t.name}</option>)}</select></label>
           <button type="submit" style={{ alignSelf: 'end' }}>Add</button>
         </form>
-      </section>
+      </section>}
 
-      <section>
+      {on('Settings') && <section>
         <h2>Tiers</h2>
         <table>
           <thead><tr><th>Tier</th><th>First-year commission</th><th>Recurring</th><th>Needs revenue (12m)</th><th>Needs customers</th></tr></thead>
@@ -180,12 +202,12 @@ function Distribution() {
             <tr key={t.code}><td>{t.name}</td><td>{t.commission_pct}%</td><td>{t.recurring_pct}%</td><td>{money(t.min_annual_revenue)}</td><td>{t.min_active_customers}</td></tr>
           ))}</tbody>
         </table>
-      </section>
+      </section>}
 
-      <section>
+      {on('Settings') && <section>
         <h2>Autopilot log</h2>
         <ul>{data.log.map((l, i) => <li key={i}><small>{new Date(l.ran_at).toLocaleString()}</small> — {l.action.replace('_', ' ')} {l.action === 'run' ? JSON.stringify(l.detail) : ''}</li>)}</ul>
-      </section>
+      </section>}
     </main>
   );
 }

@@ -6,6 +6,7 @@ export type DealWork = { next_step: string | null; next_on: string | null; lost_
 export type Prospect = { id: string; business: string; trade: string | null; contacted: boolean; deal: boolean };
 export type PayoutMethod = 'bank' | 'wise' | 'paypal';
 export type Work = {
+  leads_ok?: boolean;   // from migration 9540
   start: Start; lead_days: number; leads: Record<string, string>; deals: Record<string, DealWork>; prospects: Prospect[];
   agreement: { version: number; body: string; signed: { name: string; at: string } | null } | null;
   payout: { method: PayoutMethod; account_name: string; hint: string; changed_at: string } | null;

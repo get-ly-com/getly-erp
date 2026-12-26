@@ -50,7 +50,7 @@ function Agreement({ work, act }: { work: Work; act: Act }) {
   const [read, setRead] = useState(false);
   const { busy, run } = useSaving();
   const a = work.agreement;
-  if (!a) return <p>We are getting the agreement ready. You can do the training and your list of businesses now, and we send leads as soon as you have accepted it.</p>;
+  if (!a) return <p>We are getting the agreement ready. You can do the training and your list of businesses now, and your partner link opens as soon as you have accepted it.</p>;
   return (
     <>
       <div tabIndex={0} role="region" aria-label="Partner agreement" style={{ whiteSpace: 'pre-wrap', maxHeight: 320, overflowY: 'auto', padding: 12, border: '1px solid var(--border)', borderRadius: 8, fontSize: 14 }}>{a.body}</div>

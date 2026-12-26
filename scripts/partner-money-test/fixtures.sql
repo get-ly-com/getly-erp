@@ -1,6 +1,6 @@
 -- The few live tables and functions the plan billing and distribution migrations read, in their live shapes.
 create schema auth; create schema core; create schema accounting; create schema sysadmin; create schema integrations;
-create schema vault; create schema net;
+create schema vault; create schema net; create schema extensions; create extension pgcrypto schema extensions;
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.user', true), '')::uuid $$;
 create function auth.jwt() returns jsonb language sql stable as $$ select jsonb_build_object('aal', coalesce(nullif(current_setting('test.aal', true), ''), 'aal1')) $$;
 create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz default now());
@@ -41,3 +41,5 @@ create function vault.create_secret(new_secret text, new_name text default null,
 create function vault.update_secret(secret_id uuid, new_secret text) returns void language sql as $$ update vault.secrets set secret = new_secret where id = secret_id $$;
 create table public.sent (n bigint generated always as identity, body jsonb);
 create function net.http_post(url text, body jsonb, headers jsonb, timeout_milliseconds int) returns bigint language sql as $$ insert into public.sent (body) values (body) returning n $$;
+-- What came back for each request
+create table net._http_response (id bigint, status_code int, error_msg text, content text);

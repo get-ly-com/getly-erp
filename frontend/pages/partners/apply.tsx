@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import Head from 'next/head';
+import { KINDS } from '@/lib/partnerScale';
+import { COUNTRIES } from '@/lib/shieldScreen';
 import { getSupabase } from '@/lib/supabase';
 
 // Public page: anyone worldwide can apply to sell ErpJoy. No sign-in needed.
-const EMPTY = { company_name: '', contact_name: '', email: '', phone: '', website: '', country: '', sales_staff: '', current_clients: '', erp_experience: 'no', trades: '', pitch: '' };
+const EMPTY = { kind: '', company_name: '', contact_name: '', email: '', phone: '', website: '', country: '', sales_staff: '', current_clients: '', erp_experience: 'no', trades: '', pitch: '' };
 
 export default function PartnerApply() {
   const [f, setF] = useState(EMPTY);
@@ -22,24 +24,25 @@ export default function PartnerApply() {
     setBusy(false);
     if (err) { setError(err.message || 'Something went wrong. Please try again.'); return; }
     const s = (data as { status: string })?.status;
-    setResult(s === 'approved' ? "You're in. Your country is open and we've approved you as a Referral partner. We'll email you how to sign in."
+    setResult(s === 'approved' ? "You're in. We've approved you as a Referral partner. We'll email you how to sign in."
       : s === 'already_applied' ? 'We already have an application from this email. We will be in touch.'
       : 'Thanks. Your application is in review and we will reply by email.');
   };
 
   return (
     <main style={{ maxWidth: 640, margin: '40px auto', padding: 16, fontFamily: 'system-ui, sans-serif' }}>
-      <Head><title>Sell ErpJoy in your country</title></Head>
-      <h1>Sell ErpJoy in your country</h1>
-      <p>Earn 10–40% of first-year sales plus recurring commission. We send you leads from your country and move you up a tier as you grow.</p>
+      <Head><title>Become an ErpJoy partner</title></Head>
+      <h1>Become an ErpJoy partner</h1>
+      <p>For accountants, consultants, resellers and anyone who knows business owners. You start at 10% of what each customer pays in their first year. Higher levels earn up to 40%, and a share of later years too.</p>
       {result ? <p role="status"><b>{result}</b></p> : (
         <form onSubmit={submit} style={{ display: 'grid', gap: 10 }}>
+          <label>What do you do?<select required value={f.kind} onChange={set('kind')}><option value="">Choose one</option>{Object.entries(KINDS).map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
           <label>Company name<input required value={f.company_name} onChange={set('company_name')} /></label>
           <label>Your name<input value={f.contact_name} onChange={set('contact_name')} /></label>
           <label>Email<input required type="email" value={f.email} onChange={set('email')} /></label>
           <label>Phone<input value={f.phone} onChange={set('phone')} /></label>
           <label>Website<input type="url" placeholder="https://" value={f.website} onChange={set('website')} /></label>
-          <label>Country (2-letter code, e.g. AE, GB, NG)<input required maxLength={2} value={f.country} onChange={set('country')} /></label>
+          <label>Country<select required value={f.country} onChange={set('country')} suppressHydrationWarning><option value="">Choose your country</option>{COUNTRIES.map((c) => <option key={c.code} value={c.code} suppressHydrationWarning>{c.name}</option>)}</select></label>
           <label>Sales staff<input type="number" min={0} value={f.sales_staff} onChange={set('sales_staff')} /></label>
           <label>Business clients you serve today<input type="number" min={0} value={f.current_clients} onChange={set('current_clients')} /></label>
           <label>Have you sold business software before?
